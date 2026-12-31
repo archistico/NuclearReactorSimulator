@@ -1,0 +1,12 @@
+vr-gate=VR1-Point-Kinetics-Independent-Benchmark
+primary-source=Alain-Hebert-Applied-Reactor-Physics-3e-2020
+source-section=5.4.1
+source-equations=5.240|5.251|5.252|5.256
+source-exercises=5.10|5.11
+reference-method=test-only-adaptive-Dormand-Prince-5-4-CSharp
+reference-calls-production-solver=False
+production-generates-reference=False
+new-runtime-dependency=False
+python-project-tooling=False
+claim-boundary=generic-point-kinetics-equation-implementation-only
+exact-v9-plant-parameter-calibration-claim=False

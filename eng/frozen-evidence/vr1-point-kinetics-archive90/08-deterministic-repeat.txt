@@ -1,0 +1,2 @@
+deterministic-repeat=True
+comparison=bitwise-double-equality-across-all-frozen-cases-samples-and-caller-steps

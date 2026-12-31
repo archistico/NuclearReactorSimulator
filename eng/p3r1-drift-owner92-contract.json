@@ -1,0 +1,87 @@
+{
+  "schema": "p3r1-drift-owner92-v1",
+  "policy": {
+    "interval_seconds": [
+      900,
+      3600
+    ],
+    "A": "suction mass identical in every recorded state of trial 74; node masses add up to the plant mass change within 1e-6 kg",
+    "B": "recorded pressures of suction and pressure given back by C4 within 1 Pa; suction pressure rise in IF97 within 5% of C4",
+    "C": "suction pressure contributes at least 90% of the pump flow change; pump boost at most 10%",
+    "D": "minutes identical to trial 74; recirculation equals pump flow within 1e-9 kg/s at every step, never inventory limited; suction energy change rebuilt within 1%",
+    "E": "suction starts with 5 kg more or less at equal specific energy; offset kept within 1e-6 kg in every minute; final flow at least 2 kg/s higher with more, lower with less",
+    "rules": [
+      "ADR 0082: recirculated liquid equals pump flow",
+      "ADR 0029: drum separation moves mass without creating it"
+    ],
+    "outcomes": [
+      "CANONICAL-CONTRACT-CONTRADICTION",
+      "COHERENT-SLOW-REDISTRIBUTION",
+      "INCONCLUSIVE"
+    ],
+    "plant_runs": 3,
+    "attempts": 1
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 962,
+      "tree_sha256": "D742150A7AAE091C5CE651EB09A1C9DD0EC1A540CEA300F029F87CA08E621C6E"
+    },
+    "tests": {
+      "file_count": 419,
+      "tree_sha256": "DF11BC78F7C4207452DB0AE34DB0F0374DED808033ABF1F9A4521651C6D28A23"
+    }
+  },
+  "implementation_files": [
+    {
+      "path": "eng/contracts/p3r1-drift-owner92.md",
+      "sha256": "D358B3C7360EE3EA3090A90F11ED00B4B1F463DC85C717731562F6A1B626EDB4"
+    },
+    {
+      "path": "eng/contracts/p3r1-drift-owner-planning91.md",
+      "sha256": "864E8F27700F1D7BE9D7D8FEE4FD1E5F89AE10202DA6C238A0FF12A9859D28DD"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/R4Judgement76/IapwsIf97Reference.cs",
+      "sha256": "88FBEF8B371D80ADD441B52EB768A3B9BAF052EDB05C07E285BDA0BA0551B994"
+    },
+    {
+      "path": "eng/diagnostics/P3DriftOwner/Judgement.cs",
+      "sha256": "FEF40A6D08B0AA8DE175D48DBD6831C1FFFE424A69FA7D5A695DF2525BEA98DC"
+    },
+    {
+      "path": "eng/diagnostics/P3DriftOwner/Plant.cs",
+      "sha256": "3BBFECF417692C986644E9BE5A8502256DE8E0C29009A46ADB28616D6102BECC"
+    },
+    {
+      "path": "eng/diagnostics/P3DriftOwner/Program.cs",
+      "sha256": "94FAE6FC90205AAD5D70325D7FF7E8AFA2B43FDC137C42173163A1F721B3D9F8"
+    },
+    {
+      "path": "eng/diagnostics/P3DriftOwner/P3DriftOwner.csproj",
+      "sha256": "2D6E0317A246A603826FB02D286167A9A75BC7E8659176F4FE06DC51F21D4980"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "docs/adr/0082-steam-drum-liquid-recirculation-closes-on-circulation-demand.md",
+      "sha256": "AE20A7D5BBEEA4338099D0449D907DA7A93C2E7111DCBA3C32E01928899E4926"
+    },
+    {
+      "path": "docs/adr/0029-steam-drum-separation-is-staged-internal-transfer.md",
+      "sha256": "98CA78C46FA5A9A68A0C9DE8E42BFE68D0ACE0885E627E006E7103B520463470"
+    },
+    {
+      "path": "eng/r4-materiality-recheck74-returned.json",
+      "sha256": "B88A43B71EE080B80A5DAAE6378B3983E20EC5DA8E9C9750064B94F5462BD63D"
+    }
+  ]
+}

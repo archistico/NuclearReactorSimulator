@@ -1,0 +1,26 @@
+{
+  "schema": "vr1-point-kinetics-archive90-v1",
+  "attempts": 1,
+  "files": [
+    {
+      "path": "eng/contracts/vr1-point-kinetics-archive90.md",
+      "sha256": "F9353D6E6B4A503BE44D05F2723A2CA0B8A402A613CB0F67B3E99125DB203678"
+    },
+    {
+      "path": "eng/diagnostics/vr1_archive90.py",
+      "sha256": "86C4737B0C51468BB85B65CD98F5175E41627FAF70F42C2CDBA993F9967370CC"
+    },
+    {
+      "path": "eng/m10-final-physical-reference-vr1-contract.json",
+      "sha256": "EB9129549906C0799FCB0CE39620181A84C6B02BAFC391C0C0289C7E48040BA5"
+    },
+    {
+      "path": "src/NuclearReactorSimulator.Simulation/Physics/Reactor/Neutronics/PointKineticsSolver.cs",
+      "sha256": "B3AF2D7F5098C729B69263D77734465D543FA53DE18758F3709C4F2498FBF79E"
+    },
+    {
+      "path": "tests/NuclearReactorSimulator.Simulation.Tests/Physics/Reactor/Neutronics/M10FinalPhysicalReferenceVr1PointKineticsBenchmarkTests.cs",
+      "sha256": "EA619FCFCDFAB9BC58A4176B4A1AB903FC6B0C8CECD7BC645F0495EAF733C7A5"
+    }
+  ]
+}

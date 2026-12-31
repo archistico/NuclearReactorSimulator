@@ -1,0 +1,290 @@
+{
+  "outcome": "INCONCLUSIVE",
+  "offline": {
+    "A": {
+      "pass": true,
+      "suction_mass_kg": 7503.396749023405,
+      "recorded_states": 88,
+      "distinct_values": 1,
+      "plant_change_kg": -1.964508555829525E-10,
+      "budget": [
+        {
+          "node": "control-out",
+          "change_kg": 131.39803781624323
+        },
+        {
+          "node": "drum",
+          "change_kg": -156.5521434111829
+        },
+        {
+          "node": "exhaust",
+          "change_kg": 3.5024633147718447
+        },
+        {
+          "node": "feedwater-inventory",
+          "change_kg": -1862.8029188384298
+        },
+        {
+          "node": "header",
+          "change_kg": 150.13593324727162
+        },
+        {
+          "node": "hotwell",
+          "change_kg": -7.224382858228637
+        },
+        {
+          "node": "outlet",
+          "change_kg": 1349.0812742735272
+        },
+        {
+          "node": "pressure",
+          "change_kg": -33.88252749849835
+        },
+        {
+          "node": "steam",
+          "change_kg": 154.3010209442723
+        },
+        {
+          "node": "stop-out",
+          "change_kg": 146.04385669668864
+        },
+        {
+          "node": "suction",
+          "change_kg": 0
+        },
+        {
+          "node": "turbine-inlet",
+          "change_kg": 125.9993863133609
+        }
+      ]
+    },
+    "B": {
+      "pass": true,
+      "largest_c4_mismatch_pa": 0,
+      "suction_rise_pa": 3083270.648035366,
+      "suction_rise_if97_pa": 3081354.206015368,
+      "drum_rise_pa": 262865.5345724458
+    },
+    "C": {
+      "pass": true,
+      "flow_change_kg_s": 96.02838001094487,
+      "from_suction_pressure": 210.92471784715806,
+      "from_pump_boost": 0,
+      "from_header_pressure": -114.8961802404725
+    },
+    "agree": true
+  },
+  "online": {
+    "complete": true,
+    "ends": [
+      {
+        "Kind": "end",
+        "Completed": true,
+        "Failure": "",
+        "Steps": 360000,
+        "LogicalStep": 362787,
+        "LargestMismatchKgS": 0,
+        "LargestSeparationResidualKgS": 2.842170943040401E-14,
+        "InventoryLimitedSteps": 0
+      },
+      {
+        "Kind": "end",
+        "Completed": true,
+        "Failure": "",
+        "Steps": 360000,
+        "LogicalStep": 362787,
+        "LargestMismatchKgS": 0,
+        "LargestSeparationResidualKgS": 2.842170943040401E-14,
+        "InventoryLimitedSteps": 0
+      },
+      {
+        "Kind": "end",
+        "Completed": true,
+        "Failure": "",
+        "Steps": 360000,
+        "LogicalStep": 362787,
+        "LargestMismatchKgS": 0,
+        "LargestSeparationResidualKgS": 2.842170943040401E-14,
+        "InventoryLimitedSteps": 0
+      }
+    ],
+    "D": {
+      "pass": true,
+      "identical_minutes": 61,
+      "rule_0082_respected": true,
+      "rule_0029_respected": true,
+      "suction_heating_j": 81956150.04762077,
+      "suction_heating_rebuilt_j": 81956150.0593872,
+      "passed": {
+        "RecirculationKg": 404958.3956478531,
+        "PumpKg": 404958.3956478531,
+        "ReturnKg": 403643.1969010747,
+        "SteamKg": 42258.58607993362,
+        "RecirculationJ": 503417356486.86536,
+        "SuctionOutflowJ": 503335400336.80597,
+        "NuclearJ": 109877042060.3765,
+        "PumpWorkJ": 907479072.32268,
+        "CondenserJ": 89442872901.83543,
+        "ShaftJ": 17745993811.254807,
+        "ConditioningJ": 0
+      },
+      "feedwater_into_drum_kg": 43417.2326833008
+    },
+    "E": {
+      "pass": false,
+      "largest_offset_change_kg": 3.446788286964875E-05,
+      "final_flow_kg_s": [
+        194.99912317984476,
+        202.57695010230367,
+        186.8224009157649
+      ],
+      "curves": [
+        {
+          "minute": 0,
+          "suction_mpa": [
+            6.484654235255489,
+            6.604087048124638,
+            6.415989429922785
+          ],
+          "drum_mpa": [
+            6.447610353465306,
+            6.402062473193009,
+            6.449251534032714
+          ],
+          "flow_kg_s": [
+            101.17406067381215,
+            107.64103547184232,
+            96.98709050545133
+          ]
+        },
+        {
+          "minute": 5,
+          "suction_mpa": [
+            6.226711771772738,
+            6.231419493703932,
+            6.225258807087888
+          ],
+          "drum_mpa": [
+            6.228678987542798,
+            6.232131913985299,
+            6.228281515592039
+          ],
+          "flow_kg_s": [
+            99.93294645808996,
+            99.99371478649145,
+            99.8808919152494
+          ]
+        },
+        {
+          "minute": 10,
+          "suction_mpa": [
+            6.277174078400099,
+            6.281075853607838,
+            6.275989877785275
+          ],
+          "drum_mpa": [
+            6.300363021847799,
+            6.303124118008292,
+            6.3000979090545695
+          ],
+          "flow_kg_s": [
+            98.82511366166672,
+            98.88295016993884,
+            98.77855630254886
+          ]
+        },
+        {
+          "minute": 15,
+          "suction_mpa": [
+            6.3561668212170375,
+            6.359507488556679,
+            6.35506246518688
+          ],
+          "drum_mpa": [
+            6.376335249139218,
+            6.378598501418242,
+            6.37614621717575
+          ],
+          "flow_kg_s": [
+            98.97074316889989,
+            99.02531206033346,
+            98.9244608996491
+          ]
+        },
+        {
+          "minute": 20,
+          "suction_mpa": [
+            6.516871078860989,
+            6.669218616536263,
+            6.426985071275049
+          ],
+          "drum_mpa": [
+            6.425682500427708,
+            6.410939925714986,
+            6.443232157429017
+          ],
+          "flow_kg_s": [
+            104.59242096525938,
+            112.3347641563748,
+            99.17192313261783
+          ]
+        },
+        {
+          "minute": 30,
+          "suction_mpa": [
+            7.295306015172539,
+            7.5019934061665445,
+            7.1091246646623585
+          ],
+          "drum_mpa": [
+            6.481540053456028,
+            6.47135109366377,
+            6.4932582652970865
+          ],
+          "flow_kg_s": [
+            134.81978548958762,
+            142.64744983135722,
+            127.25657285019477
+          ]
+        },
+        {
+          "minute": 45,
+          "suction_mpa": [
+            8.44289065842284,
+            8.691298252573544,
+            8.209583064222524
+          ],
+          "drum_mpa": [
+            6.566063056608627,
+            6.558634253840644,
+            6.574463977726918
+          ],
+          "flow_kg_s": [
+            169.73538754450036,
+            177.11981742892212,
+            162.45056214676052
+          ]
+        },
+        {
+          "minute": 60,
+          "suction_mpa": [
+            9.439437469252404,
+            9.735619588471803,
+            9.130479072088866
+          ],
+          "drum_mpa": [
+            6.639200783711663,
+            6.635676354440702,
+            6.641504763414037
+          ],
+          "flow_kg_s": [
+            194.99912317984476,
+            202.57695010230367,
+            186.8224009157649
+          ]
+        }
+      ]
+    }
+  },
+  "production_default_changed": false
+}

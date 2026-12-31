@@ -31,12 +31,14 @@ NRS-MARKER:R3-H-BOUNDED-SCALED-LOCAL-MODEL-DESIGN1-NEXT
 
 R3 e R4 sono superati con la chiusura C4 riparata: il candidato è stabile per 120 secondi a 5 MWe e completa una salita a
 6 MWe con un'ora di osservazione. È superato anche **R5**, il confronto della chiusura con lo standard IF97 che Exact-V9
-aveva fallito. VR3, su iodio e xeno, è accettato come non bloccante. I dettagli sono nel [checkpoint](PROJECT.md#r4-ricontrollo-lungo-con-la-salita-di-carico).
+aveva fallito. VR3, su iodio e xeno, è accettato come non bloccante; VR4, sul calore di decadimento,
+è chiuso come mancanza dichiarata. I dettagli sono nel [checkpoint](PROJECT.md#r4-ricontrollo-lungo-con-la-salita-di-carico).
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | Decidere sulla [revisione di VR4](../eng/contracts/vr4-decay-heat-review88.md). | Mancanza del calore di decadimento accettata come non bloccante, oppure nuovo lavoro. |
-| Dopo VR4 | Decisione complessiva VR5. | R6 resta una decisione separata. |
+| Adesso | Completare P3-R1, per ora `INCONCLUSIVE`, con la prova 94 proposta dalla [revisione 93](../eng/contracts/p3r1-drift-owner-review93.md); da approvare. | Causa della deriva identificata e provata, oppure esito inconcludente. |
+| Dopo P3-R1 | P3-R2: decidere se riparare. | Una riparazione richiede nuove prove R3, R4 e R5. |
+| Dopo P3-R2 | Decisione R6. | Spostata qui dalla [decisione 89](../eng/contracts/vr5-consolidated-decision89.md). |
 
 ```mermaid
 flowchart TD
@@ -46,7 +48,10 @@ flowchart TD
     Q -->|"no"| D["Diagnosi e proposta; R3 e R4 da ripetere se cambia src"]
     D --> R5
     Q -->|"sì"| V["Revisione di R5"]
-    V --> N["VR3 e decisione R6"]
+    V --> N["VR3 e VR4 non bloccanti"]
+    N --> F["VR5: Exact-V9 bloccato, si prosegue con C4"]
+    F --> T["P3-R1: causa della deriva"]
+    T --> U["P3-R2, poi decisione R6"]
 ```
 
 Un punto stabile a potenza costante non dimostra che regga una manovra: le prime due prove R4 si erano fermate per due

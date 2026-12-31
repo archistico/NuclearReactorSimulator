@@ -37,7 +37,12 @@ Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
   uguali, 0,024% nel contratto e 0,29% in una scansione successiva. Revisione 85 approvata: non bloccante.
 - Piano 86 per VR4, calore di decadimento: verifica di ciò che manca, senza misure eseguite.
 - VR4, contratto 87: `REFERENCE-GAP-NO-CANONICAL-PRODUCTION-CONFIG`. Nessun impianto usa il calore di decadimento; corretti
-  `README.md` e i limiti del modello. Revisione 88 da approvare.
+  `README.md` e i limiti del modello. Revisione 88 approvata.
+- VR5, decisione 89 approvata: `BLOCK-P3R1-MODEL-REPAIR` per Exact-V9; causa della deriva da cercare sul candidato C4, R6 dopo P3-R2.
+- VR1 rieseguito una volta per archiviarne i numeri (contratto 90): `REFERENCE-CONCORDANT`.
+- Piano 91 per P3-R1: ipotesi della massa bloccata nel nodo di aspirazione, da verificare.
+- P3-R1 92: `INCONCLUSIVE`. Dati della prova 74 e ripetizione confermano; nella prova causale lo scarto di massa resta entro
+  3,4e-5 kg invece di 1e-6. Limite non modificato; la revisione 93 propone una prova integrativa.
 - CI `ordinary-ci`: riprodotto in locale il fallimento presente dall'11 novembre. La conversione dei fine riga cambiava
   l'impronta di un file verificato da un test; `.gitattributes` ora la disattiva per tutto il repository.
 - Suite ordinaria: 1.428 superati, zero fallimenti.

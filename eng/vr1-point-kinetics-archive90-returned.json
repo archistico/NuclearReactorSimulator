@@ -1,0 +1,46 @@
+{
+  "schema": "vr1-point-kinetics-archive90-returned-v1",
+  "contract_sha256": "DA2ED2B7E39843B59F18C2027B116006D4AF66FBE770557B766C16E9A85E3A35",
+  "files": [
+    {
+      "file": "01-source-provenance-manifest.txt",
+      "sha256": "36F4744686F93EDC8508BBB6A38552F3DE03B837E404B81219ACE5794913868B"
+    },
+    {
+      "file": "02-frozen-parameter-inputs.csv",
+      "sha256": "A93B2F6182BECF8A44BA659C58DE28226EFAFCDF7F6F5F9B38FE96738FB92A87"
+    },
+    {
+      "file": "03-reference-selfcheck.csv",
+      "sha256": "CA72F29AEA12D2BD1C750F3E9655582D7EE903BB89531EF234F20903D76C5DE2"
+    },
+    {
+      "file": "04-reference-trajectory.csv",
+      "sha256": "C1098412208CA9691772E63BA402C02097259C616AE74120F6AC64A240E2F064"
+    },
+    {
+      "file": "05-production-trajectory.csv",
+      "sha256": "C5DD792A82757A88820A6C86180BD4FC4579B020C1682FE1DCA8A73E6F4AA80B"
+    },
+    {
+      "file": "06-error-map.csv",
+      "sha256": "83D2011FC4565491FEB746B4B4B389925C908EFA9D46E11485A6E4F593AEF9C5"
+    },
+    {
+      "file": "07-refinement-summary.csv",
+      "sha256": "9BFA0A54977C8409299864A0BD882FD098483D97A60D6C424DCD8B99AF0A575F"
+    },
+    {
+      "file": "08-deterministic-repeat.txt",
+      "sha256": "C40EBF3FD5C56AD71E5EC4AF5341106D41EA29EC0A71731E7F97E651FB69F85F"
+    },
+    {
+      "file": "09-vr1-assessment-summary.txt",
+      "sha256": "EF69A1E5DAE5AC4C6A5BC7592EEDE790538F20F5DE02E63404DC7B0AAA2CFCC0"
+    },
+    {
+      "file": "10-impact-known-limitations.txt",
+      "sha256": "C9E3FCC2C9674253AD9A4D226B09DF00EC7B0AAFDB0D502CBF25FFFA1791A402"
+    }
+  ]
+}

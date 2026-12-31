@@ -1,7 +1,7 @@
 # Revisione di VR4
 
-**Esito registrato: `REFERENCE-GAP-NO-CANONICAL-PRODUCTION-CONFIG`. Proposta: accettarlo come mancanza dichiarata, non bloccante
-per P3-R1. Serve l'approvazione dell'utente.**
+**Decisione: VR4 chiuso come mancanza dichiarata, non bloccante per P3-R1**, approvata dall'utente il 31 dicembre 2026.
+Esito registrato: `REFERENCE-GAP-NO-CANONICAL-PRODUCTION-CONFIG`.
 
 Il [contratto 87](vr4-decay-heat87.md) è stato eseguito una sola volta il 31 dicembre 2026. Rilettura identica; `src` e `tests` invariati.
 
@@ -39,9 +39,9 @@ decadimento zero e nessun modello collegato. Per confronto, la potenza di fissio
 Il manuale utente e la pagina sulla perdita di alimentazione dichiaravano già il limite. Corretti `README.md`, che elencava il calore
 di decadimento fra le funzioni attive, e `docs/KNOWN_MODEL_LIMITATIONS.md`, che non diceva che è assente.
 
-## Da accettare esplicitamente
+## Accettato esplicitamente
 
 1. VR4 si chiude senza un confronto numerico: non c'è nulla da confrontare.
 2. La fonte dei coefficienti resta un requisito aperto di M12.5, insieme ai tempi già fissati da 1 s a 1 giorno.
 
-Dopo l'approvazione si può preparare VR5, la decisione complessiva su VR1–VR4. È un documento, senza nuove misure.
+Si può ora preparare VR5, la decisione complessiva su VR1–VR4. È un documento, senza nuove misure.

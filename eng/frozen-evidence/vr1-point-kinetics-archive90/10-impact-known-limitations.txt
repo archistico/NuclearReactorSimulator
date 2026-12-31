@@ -1,0 +1,9 @@
+classification=REFERENCE-CONCORDANT
+assessment-scope=generic-point-kinetics-equation-implementation
+exact-v9-solver-owner-active=True
+exact-v9-parameterization=REDUCED-ONE-GROUP
+exact-v9-parameter-calibration-assessed=False
+rbmk-specific-kinetics-validation-created=False
+space-time-kinetics-validation-created=False
+external-reference=Hebert-six-group-point-kinetics
+interpretation=VR1 can support implementation-level model assessment only; plant-specific calibration remains a separate fidelity question.
