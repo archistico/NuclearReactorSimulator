@@ -10,6 +10,10 @@ opzione esplicita, non attiva nel desktop, con questi limiti:
   con giudizio conforme e approvato, ma la portata della pompa principale sta ancora salendo dopo un'ora.
 - **Vapore molto surriscaldato con C4:** la pressione è entro il 5% fino a 30 K sopra la saturazione; oltre, l'errore arriva
   al 22,7%. In R4 l'impianto resta vicino alla saturazione.
+- **Calore di decadimento assente:** il modello esiste ma nessun impianto lo usa e il suo contributo è zero. Dopo uno spegnimento il
+  simulatore sottostima il calore da smaltire. Non è dichiarata alcuna conformità ad ANS-5.1.
+- **Xeno a bassa potenza:** se il flusso resta fermo dove xeno e iodio spariscono alla stessa velocità, il solutore può sbagliare
+  lo xeno fino allo 0,29% in 12 ore. Basta una minima variazione del flusso per annullare l'effetto.
 - **Liquido vicino a 350 °C:** dove la tabella finisce restano salti di pressione fino a 1,5 MPa, lontano dal campo di
   lavoro dell'impianto, circa 280 °C.
 - **Vapore sotto 0,005 MPa:** la sua tabella ha errori di pressione fino all'1,2% rispetto a IF97.

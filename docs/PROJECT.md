@@ -19,8 +19,12 @@ Checkpoint del **31 dicembre 2026**.
   [revisione 77](../eng/contracts/r4-materiality-review77.md) è approvata.
 - **R5 superato:** la C4 riparata supera il confronto con IF97 che Exact-V9 aveva fallito. La
   [revisione 81](../eng/contracts/r5-vr2-review81.md) è approvata.
-- **Prossimo passo:** eseguire VR3, il confronto su iodio e xeno. Il [piano 82](../eng/contracts/vr3-iodine-xenon-planning82.md) è pronto; **l'esecuzione non è ancora approvata.**
-- **M10 aperto:** restano VR3–VR5, R6 e le verifiche finali.
+- **VR3 accettato come non bloccante:** il solutore iodio-xeno riproduce il caso pubblicato. Ha un difetto numerico in una fascia
+  strettissima di bassa potenza. La [revisione 85](../eng/contracts/vr3-iodine-xenon-review85.md) è approvata.
+- **VR4 eseguito, da approvare:** nessun impianto usa il modello di calore di decadimento. La [revisione 88](../eng/contracts/vr4-decay-heat-review88.md) propone di
+  registrarlo come mancanza non bloccante.
+- **Prossimo passo:** decidere su VR4, poi preparare VR5, la decisione complessiva.
+- **M10 aperto:** restano VR4, VR5, R6 e le verifiche finali.
 
 | Ambito | Stato verificato |
 | --- | --- |
@@ -32,6 +36,8 @@ Checkpoint del **31 dicembre 2026**.
 | Prova R4 74 | Percorso completo, 6,0046 MWe finali. Esito originale `R4-REFERENCE-GAP`: riferimento IF97 incompleto. |
 | Giudizio R4 76 | **PASS** revisionato (revisione 77): rapporto massimo 0,0104, limite 0,1; impianto non rieseguito. |
 | Confronto IF97 R5 | **PASS** revisionato (revisione 81): errore massimo 1,5% sugli stati visitati in R4; fino al 22,7% nel vapore molto surriscaldato, limite 25%. |
+| Iodio e xeno VR3 | `VR3-BOUNDED-PENDING-REVIEW`: errore 1,3e-9 sul caso pubblicato; 0,024% vicino a velocità uguali, 0,29% nel punto peggiore trovato dopo. |
+| Calore di decadimento VR4 | `REFERENCE-GAP-NO-CANONICAL-PRODUCTION-CONFIG`: potenza zero in Exact-V9, nel candidato e nelle altre 18 condizioni iniziali. |
 | Chiusura C4 | Vapore riparato nella prova 67, liquido nella 70. Nel raccordo del liquido l'errore di pressione rispetto a IF97 è al massimo 9,7 kPa fino a 15 MPa. |
 | Suite ordinaria | 1.428 superati, zero fallimenti, 177 espliciti non eseguiti. |
 
@@ -39,6 +45,8 @@ Checkpoint del **31 dicembre 2026**.
 
 - **Deriva durante la salita:** a 6 MWe la portata della pompa principale passa da 99 a 195 kg/s e sta ancora salendo dopo un'ora. L'errore di pressione non la spiega.
 - **Vapore molto surriscaldato:** oltre 30 K sopra la saturazione C4 sbaglia la pressione fino al 22,7%. L'impianto in R4 non ci arriva; per usarlo serve una tabella più fitta.
+- **Xeno a bassa potenza:** quando xeno e iodio spariscono quasi alla stessa velocità il solutore perde cifre. Riguarda solo gli scenari sullo xeno; correzione rimandata alla prossima modifica di `src`.
+- **Calore di decadimento:** assente in tutti gli impianti. Dopo uno spegnimento il calore è sottostimato; il modello va definito in M12.5.
 - **Liquido vicino a 350 °C:** dove la tabella finisce restano salti di pressione fino a 1,5 MPa. L'impianto lavora a circa 280 °C.
 - **Vapore sotto 0,005 MPa:** la tabella di C4 ha errori di pressione fino all'1,2%, anche fuori dal tratto riparato.
 - **Test esplicito R1 di C4:** richiede stati identici alla vecchia chiusura. Dopo la riparazione 70 non è più un
@@ -1457,10 +1465,14 @@ però stati già risolti, compresi tre nodi del punto R3.
 
 ## Handoff
 
-La prossima attività è **VR3**, secondo il [piano 82](../eng/contracts/vr3-iodine-xenon-planning82.md), da eseguire solo dopo l'approvazione. R5 e R4 si
+La prossima attività è la decisione sulla [revisione 88](../eng/contracts/vr4-decay-heat-review88.md) di VR4, poi VR5. VR4, VR3, R5 e R4 si
 rileggono senza avviare l'impianto:
 
 ```powershell
+dotnet build eng/diagnostics/Vr4DecayHeat -c Release
+dotnet eng/diagnostics/Vr4DecayHeat/bin/Release/net10.0/Vr4DecayHeat.dll review
+dotnet build eng/diagnostics/Vr3Xenon -c Release
+dotnet eng/diagnostics/Vr3Xenon/bin/Release/net10.0/Vr3Xenon.dll review
 dotnet build eng/diagnostics/R5Reentry -c Release
 dotnet eng/diagnostics/R5Reentry/bin/Release/net10.0/NuclearReactorSimulator.Simulation.Tests.dll review
 dotnet build eng/diagnostics/R4Judgement76 -c Release
@@ -1470,7 +1482,7 @@ dotnet build eng/diagnostics/R4ReferenceGap -c Release
 dotnet eng/diagnostics/R4ReferenceGap/bin/Release/net10.0/R4ReferenceGap.dll
 ```
 
-Prima di modificare `src` o `tests` occorre archiviarli: i contratti 72, 74, 76 e 79 li vincolano.
+Prima di modificare `src` o `tests` occorre archiviarli: i contratti 72, 74, 76, 79, 83 e 87 li vincolano.
 
 I protocolli sono in C#. Ogni contratto vincola il codice per cui è stato scritto, quindi le riletture usano una
 cartella nuova, fuori dal progetto, ricostruita da un archivio:
@@ -1643,6 +1655,8 @@ Nessuna nuova ricerca o prova lunga è attualmente in corso.
 | [Terza prova R4](../eng/contracts/r4-materiality-recheck74.md) e [ricevuta](../eng/r4-materiality-recheck74-returned.json) | `R4-REFERENCE-GAP`. [Revisione](../eng/contracts/r4-materiality-recheck74-review.md) e [diagnosi](../eng/frozen-evidence/r4-reference-gap75/result.txt). |
 | [Giudizio R4 76](../eng/contracts/r4-materiality-judgement76.md) e [ricevuta](../eng/r4-materiality-judgement76-returned.json) | `R4-PASS-PENDING-REVIEW`; [revisione 77](../eng/contracts/r4-materiality-review77.md): R4 PASS. |
 | [R5, contratto 79](../eng/contracts/r5-vr2-reentry79.md) e [ricevuta](../eng/r5-vr2-reentry79-returned.json) | `R5-PASS-PENDING-REVIEW`; [revisione 81](../eng/contracts/r5-vr2-review81.md): R5 PASS. [Scansione del vapore](../eng/frozen-evidence/r5-vapor-scan80/result.txt). |
+| [VR3, contratto 83](../eng/contracts/vr3-iodine-xenon83.md) e [ricevuta](../eng/vr3-iodine-xenon83-returned.json) | `VR3-BOUNDED-PENDING-REVIEW`; [revisione 85](../eng/contracts/vr3-iodine-xenon-review85.md) approvata. [Scansione successiva](../eng/frozen-evidence/vr3-rate-gap-scan84/result.txt). |
+| [VR4, contratto 87](../eng/contracts/vr4-decay-heat87.md) e [ricevuta](../eng/vr4-decay-heat87-returned.json) | `REFERENCE-GAP-NO-CANONICAL-PRODUCTION-CONFIG`; [revisione 88](../eng/contracts/vr4-decay-heat-review88.md) da approvare. |
 | [Sintesi](validation/README.md) e [decisioni](validation/MODEL_DECISIONS.md) | Ambito delle conclusioni e vincoli durevoli. |
 
 Verifiche del 31 dicembre 2026, dopo la riparazione 70 di C4. Compilazione Release: **zero avvisi e zero errori**.

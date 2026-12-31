@@ -11,7 +11,8 @@ together in one interface.
 
 ## Explore the plant
 
-- **Reactor core:** neutron kinetics, control rods, decay heat and xenon dynamics.
+- **Reactor core:** neutron kinetics, control rods and xenon dynamics. A decay-heat
+  model exists in the code but is not yet connected to the plant.
 - **Water and steam cycle:** coolant circulation, steam drums, turbine admission,
   condenser and feedwater systems.
 - **Electrical generation:** turbine and rotor dynamics, generator operation and

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Vr3Xenon</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/NuclearReactorSimulator.Simulation/NuclearReactorSimulator.Simulation.csproj" />
+    <Compile Include="../R3Protocol/Evidence.cs" Link="Evidence.cs" />
+    <Compile Include="../R3Protocol/JsonExtensions.cs" Link="JsonExtensions.cs" />
+  </ItemGroup>
+</Project>

@@ -30,13 +30,13 @@ il significato delle verifiche; questa roadmap definisce le consegne future.
 NRS-MARKER:R3-H-BOUNDED-SCALED-LOCAL-MODEL-DESIGN1-NEXT
 
 R3 e R4 sono superati con la chiusura C4 riparata: il candidato è stabile per 120 secondi a 5 MWe e completa una salita a
-6 MWe con un'ora di osservazione. Anche **R5**, il confronto della chiusura con lo standard IF97 che Exact-V9 non aveva
-superato, è superato. I dettagli sono nel [checkpoint](PROJECT.md#r4-ricontrollo-lungo-con-la-salita-di-carico).
+6 MWe con un'ora di osservazione. È superato anche **R5**, il confronto della chiusura con lo standard IF97 che Exact-V9
+aveva fallito. VR3, su iodio e xeno, è accettato come non bloccante. I dettagli sono nel [checkpoint](PROJECT.md#r4-ricontrollo-lungo-con-la-salita-di-carico).
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | Eseguire VR3 secondo il [piano 82](../eng/contracts/vr3-iodine-xenon-planning82.md). | Approvazione; caso e soglie di VR0 invariati; impianto non avviato. |
-| Dopo VR3 | Piano di VR4, calore di decadimento, poi decisione VR5. | R6 resta una decisione separata. |
+| Adesso | Decidere sulla [revisione di VR4](../eng/contracts/vr4-decay-heat-review88.md). | Mancanza del calore di decadimento accettata come non bloccante, oppure nuovo lavoro. |
+| Dopo VR4 | Decisione complessiva VR5. | R6 resta una decisione separata. |
 
 ```mermaid
 flowchart TD

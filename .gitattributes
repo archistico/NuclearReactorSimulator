@@ -1,3 +1,7 @@
+# Tests and contracts authenticate files by the hash of their raw bytes, so no checkout may convert line endings.
+# GitHub Windows runners convert by default: without this rule ordinary-ci fails while the local suite passes.
+* -text
+
 # Validator inputs are authenticated as raw bytes. Preserve their original EOLs.
 eng/contracts/m10/*.md -text whitespace=cr-at-eol
 eng/contracts/m10/navigation/*.md -text whitespace=cr-at-eol

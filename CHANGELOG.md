@@ -33,6 +33,13 @@ Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 - R5, contratto 79: **conforme**, nessuna discrepanza bloccante rispetto a IF97. Livello e vuoto entro lo 0,022%; vapore molto
   surriscaldato fino al 22,7%, limite 25%. Revisione 81 approvata: **R5 PASS**.
 - Piano 82 di VR3 preparato: iodio e xeno dopo lo spegnimento. Solutore non ancora misurato.
+- VR3, contratto 83: `VR3-BOUNDED-PENDING-REVIEW`. Caso pubblicato riprodotto entro 1,3e-9; perdita di cifre a velocità quasi
+  uguali, 0,024% nel contratto e 0,29% in una scansione successiva. Revisione 85 approvata: non bloccante.
+- Piano 86 per VR4, calore di decadimento: verifica di ciò che manca, senza misure eseguite.
+- VR4, contratto 87: `REFERENCE-GAP-NO-CANONICAL-PRODUCTION-CONFIG`. Nessun impianto usa il calore di decadimento; corretti
+  `README.md` e i limiti del modello. Revisione 88 da approvare.
+- CI `ordinary-ci`: riprodotto in locale il fallimento presente dall'11 novembre. La conversione dei fine riga cambiava
+  l'impronta di un file verificato da un test; `.gitattributes` ora la disattiva per tutto il repository.
 - Suite ordinaria: 1.428 superati, zero fallimenti.
 
 ## 2026-12-30

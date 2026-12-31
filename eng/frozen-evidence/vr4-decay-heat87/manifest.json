@@ -1,0 +1,12 @@
+{
+  "schema": "vr4-decay-heat87-frozen-v1",
+  "files": [
+    {
+      "file": "analysis.json",
+      "stored": "analysis.json",
+      "bytes": 9771,
+      "sha256": "C6870D5BCEA7B89A8C5574BFC03A9D62C96DCFF69C0C944AB437CBAC64B07293",
+      "stored_sha256": "C6870D5BCEA7B89A8C5574BFC03A9D62C96DCFF69C0C944AB437CBAC64B07293"
+    }
+  ]
+}

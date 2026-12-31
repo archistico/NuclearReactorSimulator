@@ -85,6 +85,8 @@ la percentuale di completamento di questa sequenza.
 | Terza prova R4 | Prova 74: percorso completo, nessun limite violato, due processi identici. | `R4-REFERENCE-GAP`: 5 portate su 288 senza riferimento IF97. |
 | Giudizio R4 76 | Stessi dati, ricerca IF97 estesa al confine di saturazione: rapporto massimo 0,0104, limite 0,1. | Correzione decisa dopo la misura. La deriva della portata resta senza causa. Revisione 77 approvata: R4 PASS. |
 | Confronto IF97 R5 | Contratto 79: VR2 ripetuto con C4, 12.000 stati fuori dai nodi e 864 visitati in R4. Nessun blocco. | Vapore oltre 30 K di surriscaldamento solo qualitativo, errore fino al 22,7%. Revisione 81 approvata: R5 PASS. |
+| Iodio e xeno VR3 | Contratto 83: caso pubblicato riprodotto entro 1,3e-9, picco entro 0,5 s. | Esito limitato: perdita di cifre a velocità quasi uguali, fino allo 0,29% fuori dai punti del contratto. Revisione 85 approvata: non bloccante. |
+| Calore di decadimento VR4 | Contratto 87: nessun modello collegato, potenza zero in tutti gli impianti. | Nessun confronto con ANS-5.1. Revisione 88 da approvare. |
 
 ## Che cosa insegnano le prove R4
 

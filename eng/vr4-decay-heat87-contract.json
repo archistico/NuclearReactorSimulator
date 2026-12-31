@@ -1,0 +1,76 @@
+{
+  "schema": "vr4-decay-heat87-v1",
+  "policy": {
+    "plants": [
+      "Exact-V9",
+      "Candidate C4",
+      "every other versioned initial condition"
+    ],
+    "inactive_when": "no use of the decay-heat types outside their own folders, only zero or copied values, no model object and zero decay power in every plant",
+    "outcomes": [
+      "REFERENCE-GAP-NO-CANONICAL-PRODUCTION-CONFIG",
+      "VR4-STOP-ACTIVE-OWNER",
+      "VR4-INVALID"
+    ],
+    "runtime_steps_after_construction": 0,
+    "attempts": 1
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 962,
+      "tree_sha256": "D742150A7AAE091C5CE651EB09A1C9DD0EC1A540CEA300F029F87CA08E621C6E"
+    },
+    "tests": {
+      "file_count": 419,
+      "tree_sha256": "DF11BC78F7C4207452DB0AE34DB0F0374DED808033ABF1F9A4521651C6D28A23"
+    }
+  },
+  "implementation_files": [
+    {
+      "path": "eng/contracts/vr4-decay-heat87.md",
+      "sha256": "CF1D1C26D60903523B30525E05F5ECA090520F8DE585F2064763AFB19E03E07F"
+    },
+    {
+      "path": "eng/contracts/vr4-decay-heat-planning86.md",
+      "sha256": "4B84AE5C0A7F343D76D7D9C3A8E01DFEB21BD1E63800A5E83ED86A57A18F8C1F"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/Vr4DecayHeat/Judgement.cs",
+      "sha256": "36337CF6B472E25AD3B379A162A6AB30A2DEF953A1468EFE44B871FD9BAACF1D"
+    },
+    {
+      "path": "eng/diagnostics/Vr4DecayHeat/Plant.cs",
+      "sha256": "7B90711071083258BF601E675C966572CDCD12F2443B6D96CD4DF34AAE1BA708"
+    },
+    {
+      "path": "eng/diagnostics/Vr4DecayHeat/Program.cs",
+      "sha256": "E677D257BB7E746C160A3CF30D06238254F232F8CF3E89F439FCE045AFC4DFBD"
+    },
+    {
+      "path": "eng/diagnostics/Vr4DecayHeat/Source.cs",
+      "sha256": "87E2F9D41E2E24FA11673EF33B0689C60AD98BABBC9DC63EC2BD50ECA2228270"
+    },
+    {
+      "path": "eng/diagnostics/Vr4DecayHeat/Vr4DecayHeat.csproj",
+      "sha256": "4596D8D3DA95C14DA9B1AB905AD4BFD4778143B164826B454246D67D9F9403A8"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/contracts/m10/M10_FINAL_VR0_REFERENCE_PROVENANCE_CONTRACT.md",
+      "sha256": "85EB1FA6E78C5AD846810AD2C967C3C449D6CE685118F0C417530D342A582A0A"
+    },
+    {
+      "path": "eng/vr3-iodine-xenon83-returned.json",
+      "sha256": "D79249390284A70C2F54C9BB13D3E2676EA9ACDD5EB95D033F2016E238A1192A"
+    }
+  ]
+}

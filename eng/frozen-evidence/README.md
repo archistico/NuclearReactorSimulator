@@ -18,6 +18,7 @@ usare oggi; questo indice descrive come trovare e autenticare le evidenze.
 | `r4-materiality-*/` | Collaudo 63 su Exact-V9 e prove 64 e 68 del candidato, non superate. |
 | `r4-liquid-seam69/` | Misura del salto di C4 nel liquido e fattibilità di un raccordo: solo risultato testuale. |
 | `c4-liquid-seam-repair70/`, `r3-seam-equilibrium71/` | Riparazione del liquido di C4 e nuovo punto di equilibrio: risultati testuali, ricetta e passi della conferma, senza ricevuta JSON. |
+| `vr3-rate-gap-scan84/` | Scansione dopo VR3 delle velocità quasi uguali: solo risultato testuale. |
 | `r5-vapor-scan80/` | Scansione densa del vapore dopo R5: solo risultato testuale. |
 | `r4-reference-gap75/` | Diagnosi degli stati che il giudizio 74 non ha risolto: solo risultato testuale. |
 | `r4-vapor-gap65/`, `c4-vapor-gap-repair66/`, `c4-vapor-gap-repair67/` | Misura del vuoto di C4, riparazione non accettata e riparazione applicata: risultati testuali, impronte SHA-256 e versione candidata, senza ricevuta JSON. |

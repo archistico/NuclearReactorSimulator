@@ -1,0 +1,142 @@
+{
+  "schema": "vr3-iodine-xenon83-v1",
+  "policy": {
+    "published": {
+      "IodineSource": 0.0639,
+      "XenonSource": 0.00237,
+      "IodineDecay": 2.87E-05,
+      "XenonDecay": 2.09E-05,
+      "Burnup": 0.0001325,
+      "Equilibrium": {}
+    },
+    "training": {
+      "IodineSource": 0.02,
+      "XenonSource": 0.005,
+      "IodineDecay": 0.02,
+      "XenonDecay": 0.01,
+      "Burnup": 0.02,
+      "Equilibrium": {}
+    },
+    "shutdown_hours": [
+      0,
+      0.25,
+      1,
+      4,
+      8,
+      9,
+      10,
+      12,
+      16,
+      24,
+      36,
+      48
+    ],
+    "power_hours": [
+      1,
+      4,
+      8,
+      12,
+      24,
+      48,
+      72,
+      120
+    ],
+    "low_power_hours": [
+      1,
+      4,
+      12
+    ],
+    "rate_gaps_per_second": [
+      0,
+      5E-13,
+      9.9E-13,
+      1.01E-12,
+      1E-11,
+      1E-10,
+      1E-09,
+      1E-08,
+      1E-07,
+      1E-06
+    ],
+    "concordant": {
+      "relative": 1E-05,
+      "peak_seconds": 60
+    },
+    "bounded": {
+      "relative": 0.001,
+      "peak_seconds": 300,
+      "requires": "same comparison within 1e-5 with another step"
+    },
+    "references_agree": 1E-09,
+    "peak_window_hours": [
+      9,
+      11
+    ],
+    "outcomes": [
+      "VR3-CONCORDANT-PENDING-REVIEW",
+      "VR3-BOUNDED-PENDING-REVIEW",
+      "VR3-MODEL-DISCREPANCY",
+      "VR3-REFERENCE-GAP"
+    ],
+    "plant_steps": 0,
+    "attempts": 1
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 962,
+      "tree_sha256": "D742150A7AAE091C5CE651EB09A1C9DD0EC1A540CEA300F029F87CA08E621C6E"
+    },
+    "tests": {
+      "file_count": 419,
+      "tree_sha256": "DF11BC78F7C4207452DB0AE34DB0F0374DED808033ABF1F9A4521651C6D28A23"
+    }
+  },
+  "implementation_files": [
+    {
+      "path": "eng/contracts/vr3-iodine-xenon83.md",
+      "sha256": "06680E5F28B244F6FF0D58A28EB15621DDCF9C3E0E28526E13863C8D8D42648C"
+    },
+    {
+      "path": "eng/contracts/vr3-iodine-xenon-planning82.md",
+      "sha256": "974E3FE0B7AB30372883E2F77ED29950791633BF2737640659E6156D6081CA93"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/Vr3Xenon/Judgement.cs",
+      "sha256": "7CC5BF71B018F199C0F14FA7ADA361CD1C8D91E3BE3E455D9151F1B6ADC0397C"
+    },
+    {
+      "path": "eng/diagnostics/Vr3Xenon/Program.cs",
+      "sha256": "BF2C407722BE67CEC3691DD6637582ADA7173778296F3B370926E5ED301F14AF"
+    },
+    {
+      "path": "eng/diagnostics/Vr3Xenon/Reference.cs",
+      "sha256": "DBEEE17A59FFDD562AD946A17704F029B78721E7EE9836A80566FE0E7BA33C98"
+    },
+    {
+      "path": "eng/diagnostics/Vr3Xenon/Vr3Xenon.csproj",
+      "sha256": "A58829A3FC45A0B70494E1B5433BAC0934145CD762694A76853F0F602F2ECA12"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/contracts/m10/M10_FINAL_VR0_REFERENCE_PROVENANCE_CONTRACT.md",
+      "sha256": "85EB1FA6E78C5AD846810AD2C967C3C449D6CE685118F0C417530D342A582A0A"
+    },
+    {
+      "path": "eng/contracts/r5-vr2-review81.md",
+      "sha256": "4F553E886C1C7E4D368C9715966D413112C78313F4C891BE00F73CB9E24AF07F"
+    },
+    {
+      "path": "eng/r5-vr2-reentry79-returned.json",
+      "sha256": "815FD4C9F22AD543156855CB11EE7591496A1B6D6E58F44504B9A36F689A9324"
+    }
+  ]
+}

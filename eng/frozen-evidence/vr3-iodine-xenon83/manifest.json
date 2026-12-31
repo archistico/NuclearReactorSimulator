@@ -1,0 +1,19 @@
+{
+  "schema": "vr3-iodine-xenon83-frozen-v1",
+  "files": [
+    {
+      "file": "analysis.json",
+      "stored": "analysis.json",
+      "bytes": 30208,
+      "sha256": "8195CE8FDA26F29477A989E90D2A0EEEEE23A92CBE85BDA570744F81BB440392",
+      "stored_sha256": "8195CE8FDA26F29477A989E90D2A0EEEEE23A92CBE85BDA570744F81BB440392"
+    },
+    {
+      "file": "rows.csv",
+      "stored": "rows.csv.gz",
+      "bytes": 62902,
+      "sha256": "3F24924971452A144FFB9A27017E63FDF18980409B81116117838545EEE5FD98",
+      "stored_sha256": "040811D3E771A213951195142C08B8E771C2F6BDE584CE968CDBD45E6B716C04"
+    }
+  ]
+}

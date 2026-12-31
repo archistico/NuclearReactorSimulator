@@ -1,0 +1,12 @@
+gap 1.01E-12: factor error 0.030%, xenon error measured in trial 83 0.0232%
+gap 1E-12..1E-11: largest factor error 0.720% at 1.003E-12 1/s; scaled xenon error 0.5565%; flux within 7.5E-08 of full flux
+gap 1E-11..1E-10: largest factor error 0.072% at 1.003E-11 1/s; scaled xenon error 0.0558%; flux within 7.5E-07 of full flux
+gap 1E-10..1E-9: largest factor error 0.007% at 1.002E-10 1/s; scaled xenon error 0.0056%; flux within 7.5E-06 of full flux
+gap 1E-9..1E-8: largest factor error 0.001% at 1.002E-09 1/s; scaled xenon error 0.0006%; flux within 7.5E-05 of full flux
+gap 1E-8..1E-7: largest factor error 0.000% at 1.004E-08 1/s; scaled xenon error 0.0001%; flux within 7.5E-04 of full flux
+gap 1E-7..1E-6: largest factor error 0.000% at 1.006E-07 1/s; scaled xenon error 0.0000%; flux within 7.5E-03 of full flux
+gap 1.010E-12 1/s, flux wobble 0: xenon 973.7829968, error 0.0232%
+gap 1.003E-12 1/s, flux wobble 0: xenon 970.7091906, error 0.2925%
+gap 1.003E-11 1/s, flux wobble 0: xenon 974.0383066, error 0.0494%
+gap 1.003E-12 1/s, flux wobble 1e-06: xenon 973.5631837, error 0.0006%
+gap 1.003E-12 1/s, flux wobble 0.0001: xenon 973.5567559, error 0.0000%

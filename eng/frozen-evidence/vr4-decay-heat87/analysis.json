@@ -1,0 +1,292 @@
+{
+  "outcome": "REFERENCE-GAP-NO-CANONICAL-PRODUCTION-CONFIG",
+  "repeated_identical": true,
+  "source": {
+    "files": 953,
+    "users_outside_the_model": [],
+    "constructions": [],
+    "decay_power_given_to_the_primary_circuit": [
+      "ColdShutdownInitialConditionFactory.cs: Power.Zero",
+      "ProtectedAutomaticFullPlantSolver.cs: primary.TotalDecayHeatPower",
+      "ReactorPrimaryControlledFullPlantSolver.cs: primary.TotalDecayHeatPower",
+      "TurbineSecondaryControlledFullPlantSolver.cs: primary.TotalDecayHeatPower"
+    ]
+  },
+  "plants": [
+    {
+      "plant": "Exact-V9",
+      "logical_step": 0,
+      "objects": 933,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 32971176.50655722
+    },
+    {
+      "plant": "Candidate C4",
+      "logical_step": 0,
+      "objects": 2443,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 33912527.34771107
+    },
+    {
+      "plant": "ColdShutdownInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 808,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 0
+    },
+    {
+      "plant": "DesktopIntegratedOperationsInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 808,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 10000000
+    },
+    {
+      "plant": "DesktopSustainedGenerationGridDroopIntegralReferenceCandidateInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 933,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 32484253.87176408
+    },
+    {
+      "plant": "DesktopSustainedGenerationH29ActivationCandidateInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 933,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 30000000
+    },
+    {
+      "plant": "DesktopSustainedGenerationI5RepairedActivationCandidateInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 933,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 30000000
+    },
+    {
+      "plant": "DesktopSustainedGenerationInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 927,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 30000000
+    },
+    {
+      "plant": "DesktopSustainedGenerationMoistureDrainCandidateInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 933,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 32484253.87176408
+    },
+    {
+      "plant": "DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 933,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 32971176.50655722
+    },
+    {
+      "plant": "DesktopSustainedGenerationReferenceOperatingPointCandidateInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 933,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 30000000
+    },
+    {
+      "plant": "DesktopSustainedGenerationWholeCycleEquilibriumCandidateInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 933,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 32484253.87176408
+    },
+    {
+      "plant": "FirstCriticalityInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 808,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 0.999900037481965
+    },
+    {
+      "plant": "GridSynchronizationCorrectedInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 933,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 30000000
+    },
+    {
+      "plant": "GridSynchronizationInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 808,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 5000000
+    },
+    {
+      "plant": "GridSynchronizationSustainedInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 927,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 30000000
+    },
+    {
+      "plant": "HeatUpTurbineStartupInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 808,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 5000000
+    },
+    {
+      "plant": "LowPowerXenonInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 813,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 3000029.376198151
+    },
+    {
+      "plant": "PowerManoeuvringInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 808,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 10000000
+    },
+    {
+      "plant": "SecondaryTransientInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 808,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 10000000
+    },
+    {
+      "plant": "XenonRestartInitialConditionFactory",
+      "logical_step": 0,
+      "objects": 813,
+      "model_objects": 0,
+      "powers_read": [
+        "FuelChannelGroupSetSnapshot.TotalDecayHeatPower",
+        "FuelChannelGroupSnapshot.DecayHeatPower",
+        "IntegratedPrimaryCircuitInputs.TotalDecayHeatPower"
+      ],
+      "largest_decay_watts": 0,
+      "largest_fission_watts": 500011.821298503
+    }
+  ],
+  "runtime_steps_after_construction": 0,
+  "production_default_changed": false
+}
