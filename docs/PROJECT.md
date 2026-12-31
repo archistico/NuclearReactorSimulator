@@ -6,70 +6,130 @@ le consegne e il [changelog](../CHANGELOG.md) conserva la cronologia.
 
 ## Stato corrente
 
-Checkpoint del **12 novembre 2026**, dopo le prove 23–25. Le proposte ora
-minimizzano direttamente il massimo dei 75 residui originali, con vincoli
-termici e operativi separati. La prova 23 ottiene una riduzione del **5,35%**
-con tutti i controlli conformi. La prova 25 misura una riduzione del **21,36%**,
-con salute, fase e inviluppo conservati, ma manca la soglia di previsione
-operativa. Prima della ricerca serve isolare e misurare la risposta
-accoppiata della riserva iniziale in suction.
+Checkpoint del **30 dicembre 2026**.
+
+- **Desktop:** usa ancora Exact-V9. Nessuna delle prove descritte qui lo ha cambiato.
+- **R3 superato:** il nuovo punto di equilibrio con la chiusura termodinamica C4 resta stabile per 120 s a
+  5 MWe costanti.
+- **R4 non superato:** nella prima prova la salita verso 6 MWe si è fermata dopo 16,33 s, per un vuoto
+  nella tabella del vapore di C4.
+- **C4 riparata:** il vuoto è chiuso, gli stati già risolti e i risultati di R3 non sono cambiati.
+- **Prossimo passo:** eseguire la seconda prova R4 con C4 riparata. È pronta, ma **l'avvio non è ancora approvato.**
+- **M10 aperto:** restano R4, R5, R6 e le verifiche finali.
 
 | Ambito | Stato verificato |
 | --- | --- |
 | Desktop ordinario | Exact-V9 e missione v3 invariati; nessun nuovo seed installato o default C4 attivato. |
-| Base diagnostica | Trasporto di fase riparato; nuovo punto 19 e trenta direzioni rimisurate, 28 centrali e due unilaterali. |
-| Proposta interamente conforme | Prova 23, passo al 25%: massimo originale **7.917.982,871**, riduzione del 5,35% rispetto al punto 19. Tutti i controlli dichiarati conformi; nessun aggiornamento di ricerca. |
-| Punto 25 con fasi conservate | Prova 25, passo completo: massimo originale **6.578.689,455**, riduzione del 21,36%, con salute, fase, inviluppo e limiti termici conservati. Previsione operativa non conforme: 6,71% dell'intervallo contro 1%. |
-| Blocco immediato | Misurare separatamente la risposta accoppiata di massa ed energia iniziali di suction; verificarne la composizione con le altre direzioni. |
-| Equilibrio R3 | **RED**: il massimo dei 75 residui deve essere **≤1**; nessuna radice o conferma di 100 passi acquisita nel nuovo percorso. |
-| Chiusura M10 | **Aperta**: R3 precede R4–R6 e le successive verifiche di chiusura. |
+| Candidato C4 | Metodo interno non predefinito, punto della prova 56: massimo dei 75 residui **0,366**, criterio ≤1; governor 29,285%. |
+| Qualifica R3 | **PASS** revisionato: 12.000 passi senza violazioni, solo a potenza costante. |
+| Prova R4 64 | **Non superata**: 600 s a 5 MWe completi, salita interrotta. L'effetto dell'errore di pressione sulle portate non è stato valutato. |
+| Chiusura C4 | Riparata nella prova 67. Nel tratto riparato l'errore di pressione rispetto a IF97 è al massimo 0,074% da 0,005 MPa in su. |
+| Suite ordinaria | 1.421 superati, zero fallimenti, 177 espliciti non eseguiti. |
 
-Revisione documentale del **13 novembre 2026**. Le percentuali sopra misurano
-riduzioni del residuo, non l'avanzamento percentuale di R3. I risultati H9
-appartengono alla legge precedente e restano storici. Specifiche e ricevute
-sono raccolte nelle [evidenze](#evidenze-e-verifiche).
+### Questioni aperte
 
-## Che cosa manca per chiudere R3
+- **Salita del candidato:** dopo i primi 16 secondi il suo comportamento è sconosciuto.
+- **Vapore sotto 0,005 MPa:** la tabella di C4 ha errori di pressione fino all'1,2%, anche fuori dal tratto riparato.
+- **Test esplicito R1 di C4:** fallisce perché vincola l'impronta di un file modificato in passato. Il confronto
+  delle 1.679 osservazioni storiche, che lo precede, è conforme. Il test non fa parte della suite ordinaria.
+
+Specifiche e ricevute sono raccolte nelle [evidenze](#evidenze-e-verifiche).
+
+<a id="che-cosa-manca-per-chiudere-r3"></a>
+
+## Come è stato chiuso R3
 
 R3 verifica se la nuova chiusura acqua–vapore può essere composta nel runtime
 senza perdere i contratti di salute, conservazione, controllo e identità.
 L'accuratezza locale della proprietà e un punto sano per tre checkpoint
-non rispondono ancora a questa domanda. La sequenza da completare è questa:
+non bastavano a rispondere. La sequenza completata è questa:
 
 | Passaggio | Risultato necessario | Situazione attuale |
 | --- | --- | --- |
-| 1. Rendere predittivo il modello accoppiato | Isolare la direzione massa/energia di suction e verificare nuove proposte con tutte le soglie dichiarate. | Il punto 25 resta nell'inviluppo, ma manca la previsione operativa. |
-| 2. Dichiarare la ricerca e trovare una radice | Motivare famiglia, incognite, limiti, budget e arresti; ottenere massimo assoluto dei **75 residui originali ≤1**, senza compensazioni fra nodi o checkpoint. | Le riduzioni sono reali, ma i residui restano nell'ordine dei milioni. |
-| 3. Confermare la ricetta congelata | Tre ricette fresche indipendenti, identità ripetibile e **100 passi Running** ciascuna, cioè 1 s a 10 ms; residui e inviluppo verificati lungo la traiettoria prevista dal contratto. | Da eseguire dopo una radice; non sono un nuovo periodo di assestamento o taratura. |
-| 4. Integrare un candidato esplicito | Contratto d'integrazione coerente con la famiglia scelta, vettore congelato, 12 nodi risolti con fasi previste, due passi preparatori invariati da 10 ms, controllo breve di 100 passi e regressioni ordinarie. | Nessun punto delle nuove prove è installato o promosso a candidato produttivo. |
-| 5. Eseguire la qualifica R3 completa | Equivalenza canonical Exact-V9/baseline di confronto per **128 passi**, ripetizione deterministica del candidato per **128 passi**, poi **120 s / 12.000 passi** con inviluppo, ownership e conservazione conformi a ogni passo. | Non sostituita dalle sonde o dai loro replay offline. |
-| 6. Revisionare l'esito restituito | Provenienza e artefatti completi, classificazione e revisione esplicita del PASS R3. | Solo allora si pianifica R4; R3 non attiva C4 per default e non chiude M10. |
+| 1. Rendere predittivo il modello accoppiato | Isolare la direzione massa/energia di suction e verificare nuove proposte con tutte le soglie dichiarate. | Completato per un passo attorno al punto 19: prova 26 spiega lo scarto, prova 27 conforme. |
+| 2. Dichiarare la ricerca e trovare una radice | Motivare famiglia, incognite, limiti, budget e arresti; ottenere massimo assoluto dei **75 residui originali ≤1**, senza compensazioni fra nodi o checkpoint. | Radice osservata nella prova 56: massimo 0,366, nella fascia ufficiale, su tre checkpoint. |
+| 3. Confermare la ricetta congelata | Tre ricette fresche indipendenti, identità ripetibile e **100 passi Running** ciascuna, cioè 1 s a 10 ms; residui e inviluppo verificati lungo la traiettoria prevista dal contratto. | Superato nella prova 57: tre esecuzioni identiche, massimo 0,378 ai passi campionati, ogni passo negli intervalli ufficiali. |
+| 4. Integrare un candidato esplicito | Contratto d'integrazione coerente con la famiglia scelta, vettore congelato, 12 nodi risolti con fasi previste, due passi preparatori invariati da 10 ms, controllo breve di 100 passi e regressioni ordinarie. | Completato: metodo interno separato, 100 passi identici alla prova 57, suite ordinaria senza errori. Il desktop usa ancora Exact-V9. |
+| 5. Eseguire la qualifica R3 completa | Equivalenza canonical Exact-V9/baseline di confronto per **128 passi**, ripetizione deterministica del candidato per **128 passi**, poi **120 s / 12.000 passi** con inviluppo, ownership e conservazione conformi a ogni passo. | Conforme nella qualifica 61: 128/128, 128/128 e 12.000 passi senza violazioni. |
+| 6. Revisionare l'esito restituito | Provenienza e artefatti completi, classificazione e revisione esplicita del PASS R3. | Completato nella revisione 62: R3 PASS. Non attiva C4 e non chiude M10. |
 
-Il passaggio d'integrazione richiede particolare attenzione. Il vecchio
+Il vecchio
 [piano di seed](../eng/contracts/m10/M10_FINAL_VR2_R3_REFERENCE_CONSISTENT_SEED_INTEGRATION_PLANNING1.md)
-manteneva fisse le condizioni non fluide di Exact-V9, mentre le sonde correnti
-variano anche popolazione neutronica, temperature e alcuni bias iniziali.
-Non si può installare il punto 25 sotto quel vecchio contratto: la famiglia
-ammessa, il confronto con la baseline e la provenienza del candidato vanno
-definiti e revisionati prima dell'integrazione. Le eccezioni diagnostiche
-non autorizzano da sole un nuovo dominio di ricerca o una nuova identità.
+manteneva fisse le condizioni non fluide di Exact-V9. Il nuovo candidato le cambia, con l'approvazione
+dell'utente, sotto un [contratto proprio](../eng/contracts/r3-confirmed-candidate-integration59.md).
+Il vecchio piano e il vecchio candidato C4 restano invariati.
 
 Il [contratto della ricostruzione](../eng/contracts/m10/M10_FINAL_VR2_R3_EQUILIBRIUM_RECONSTRUCTION_PLANNING1.md)
 esplicita residui e conferme; il
 [contratto della qualifica breve](../eng/contracts/m10/M10_FINAL_VR2_R3_SHORT_EXACT_V9_EQUIVALENT_SHADOW_COMPOSITION_REQUALIFICATION_PLANNING1.md)
 definisce i controlli ereditati del gate completo. Questi documenti conservano
-i propri ambiti storici: la tabella indica le prove ancora necessarie,
-senza riaprire automaticamente un vecchio protocollo di esecuzione.
+i propri ambiti storici: la tabella riassume come sono stati soddisfatti,
+senza riaprire un vecchio protocollo di esecuzione.
 
 ### Il problema da risolvere
 
-Il trasporto di fase è stato corretto, ma manca un punto in cui i bilanci
-dei singoli inventari siano contemporaneamente stazionari. La risposta
-accoppiata di suction è il blocco immediato del modello; la distanza dalla
-radice e la successiva qualifica integrata restano problemi distinti.
+Il trasporto di fase è stato corretto e serviva un punto in cui i bilanci dei singoli inventari
+fossero insieme stazionari. La prova 56 lo ha trovato e R3 lo ha qualificato. Le prove seguenti
+conservano il percorso e i rifiuti.
 
 <details>
 <summary>Ricostruzione tecnica delle prove, delle decisioni e dei rifiuti conservati</summary>
+
+Le sezioni seguenti usano il presente del momento in cui furono scritte. Lo stato attuale è in apertura della
+pagina.
+
+### La ricerca in sintesi
+
+Le percentuali misurano riduzioni del massimo dei residui, non l'avanzamento di R3. I risultati H9
+appartengono alla legge di trasporto precedente. Le proposte
+minimizzano direttamente il massimo dei 75 residui originali, con vincoli
+termici e operativi separati. La prova 23 ottiene una riduzione del **5,35%**
+con tutti i controlli conformi. La prova 25 misura una riduzione del **21,36%**,
+con salute, fase e inviluppo conservati, ma manca la soglia di previsione
+operativa. La prova 26 ne individua la causa: le due colonne separate di
+suction appartengono a rami diversi del risolutore C4 e non si possono sommare.
+La prova 27 usa la coppia misurata: riduzione del **21,36%** con tutti i
+controlli e tutte le previsioni conformi. La prova 28 sposta il centro su quel
+punto e rimisura la base: **30 direzioni su 30** disponibili. La prova 29 misura
+il passo successivo: **−9,55%**, tutto conforme. La prova 30 mappa passi accoppiati più
+ampi: il migliore ammissibile dà **−6,33%** in più; uno non ammissibile **−37,3%**.
+La prova 31 è la prima ricerca a più passi: **−26,85%** in tre iterazioni, poi stallo.
+La prova 32 accetta i passi intermedi sulla riduzione misurata: **−80,98%** in tredici
+passi, fino a **775.717**. La prova 33 orienta il passo al massimo e arriva a
+**77.463**, ma porta hotwell a **931 kPa**: il punto non è fisicamente plausibile.
+La prova 34 riparte dalla 30 con hotwell limitato a 30 kPa: **347.812**, −93,76%.
+La prova 35 porta suction oltre il gradino del risolutore: **149.557**, −57,00%.
+La prova 36 corregge il passo con l'errore termico misurato ma non trova miglioramenti.
+La prova 37 calcola esattamente le temperature dei solidi e scende a **69.628**.
+La prova 38 riduce insieme residuo e surplus di energia: **66.445** e 157,6 kW.
+La prova 39 allarga margini e governor ma si ferma a **66.173**: il limite è nel calcolo del passo.
+La prova 40 usa il passo esatto e arriva a **65.869**: con i limiti attuali la discesa locale è quasi esaurita.
+La prova 41 raggiunge **65.837**.
+La prova 42 confronta cinque partenze e si ferma a 66.014: l'ostacolo è un salto di pressione fra due formule del liquido.
+La prova 43 compensa quel salto e scende a **61.198**, con governor a 29,176%: sotto la fascia ufficiale.
+La prova 44 chiude le pressioni anche sulla linea vapore e scende a **59.820**, governor a 29,152%.
+La prova 45 recupera la base completa ma non accetta alcun passo: il massimo resta 59.820.
+La prova 46 usa la legge delle pompe e scende a **58.775**, governor a 29,128%.
+La prova 47 impone il rientro termico e scende a **54.615**, governor a 29,057%.
+La prova 48 corregge il modello dello scambio e scende a **45.041**, governor a 28,924%.
+La prova 49 chiude la pressione di outlet e scende a **11.631**, governor a 28,579%.
+La prova 51 riparte da lì con il dominio centrato e scende a **41,5**, governor a 28,550%.
+La prova 53 scende sotto il criterio: massimo **0,483**, governor a 28,550%, ancora fuori fascia.
+La prova 55 riporta il governor nella fascia ufficiale, **29,285%**, con massimo **936**.
+La prova 56 trova la radice nella fascia ufficiale: massimo **0,366**, governor **29,285%**.
+La prova 57 la conferma per **100 passi** in tre esecuzioni identiche, massimo **0,388**.
+La sonda 58 lo tiene per **120 s** senza violare alcun limite della qualifica breve R3.
+
+| Riferimento della ricerca | Risultato |
+| --- | --- |
+| Base diagnostica | Prova 28, attorno al punto della prova 27: trenta direzioni, tutte centrali, con ampiezze ammesse distinte per segno. |
+| Punto con il massimo più basso | Prova 56: massimo originale **0,366492**, sotto il criterio di 1 su tutti e tre i checkpoint, governor **29,285%**, surplus 0,04 W, tutte le soglie della ricerca rispettate. |
+| Migliore punto interamente conforme | Prova 42, seconda partenza, candidato `held/b10/0.4`: massimo **67.879,896**, potenze termiche entro 0,7 W. Con governor fuori fascia la prova 43 arriva a 66.876,125. |
+| Punti esclusi | Finali delle prove 31–33: hotwell sale fino a **931 kPa**, con exhaust a 8,8 kPa. Il massimo di 77.463 della prova 33 non è un riferimento. |
+| Punto 25 con fasi conservate | Prova 25, passo completo: massimo originale **6.578.689,455**, riduzione del 21,36%, con salute, fase, inviluppo e limiti termici conservati. Previsione operativa non conforme: 6,71% dell'intervallo contro 1%. |
+| Risposta di suction | Prova 26: previsione per ramo conforme in quattro sonde su cinque; la quinta, a +2e-6, esce dall'inviluppo ed è respinta. Previsione additiva non conforme in tutte. |
+
+### Dal trasporto riparato alle prime diagnosi
 
 Lo stadio usava energie di vapore e condensa storiche mentre il fluido era
 risolto da C4. Ora le ricava dal provider della chiusura attiva, indicizzato
@@ -577,6 +637,725 @@ al primo checkpoint, −0,1243 kg/s. La composizione delle due variazioni di
 suction deve essere osservata separatamente prima di attribuire lo scarto
 o rimisurare un modello per la ricerca.
 
+### Perché le due colonne di suction non si sommano
+
+La [prova 26](../eng/contracts/r3-repaired-suction-pair26.md) misura solo massa
+ed energia iniziali di suction: 14 ricette e 44 passi runtime, con contratto e
+due previsioni congelati prima della misura. Il centro si trova sul confine
+fra due rami del risolutore C4:
+
+| Variazione, +1e-6 | Ramo | Pressione di suction |
+| --- | --- | ---: |
+| Solo massa | `C2NearBoundaryLiquidPrefix` | +170,16 Pa |
+| Solo energia | `C2LiquidTablePrefix` | +465,30 Pa |
+| Entrambe | `C2LiquidTablePrefix` | +769,75 Pa, contro 635,46 Pa della somma |
+
+I 134 Pa mancanti alzano la portata primaria di circa 0,0134 kg/s, cioè lo
+scarto della prova 25. Il modello per ramo corregge la somma con la pressione
+risolta, senza coefficienti stimati sulla prova 25.
+
+| Sonda | Errore operativo additivo | Errore operativo per ramo | Esito per ramo |
+| --- | ---: | ---: | --- |
+| Coppia +5e-7 | 3,359% | 0,003% | conforme |
+| Coppia +1e-6 | 6,706% | 0,007% | conforme |
+| Coppia +2e-6 | 13,379% | 0,044% | respinta: portata oltre 100,1 kg/s |
+| Mista, ramo tabella | 6,713% | 0,004% | conforme |
+| Mista, vicino al confine | 2,314% | meno di 0,001% | conforme |
+
+Sostituendo a posteriori la coppia misurata nella previsione della prova 25,
+l'errore operativo passa da 6,71% a 0,13%. Il suo rifiuto resta congelato.
+
+Le valutazioni offline mostrano anche un **salto** di circa 195 Pa fra i due
+rami, per massa +1e-6 ed energia +3,01e-7. È piccolo rispetto a 6,4 MPa, ma
+vale circa 0,019 kg/s di portata, un decimo dell'intervallo operativo. Una
+ricerca deve quindi restare su un solo ramo oppure trattare il confine in modo
+esplicito. Il salto non è stato misurato nell'impianto.
+
+### Le proposte con il modello corretto
+
+La [prova 27](../eng/contracts/r3-repaired-suction-branch27.md) sostituisce la
+somma delle colonne di suction con la coppia misurata. Obiettivo, vincoli,
+ampiezze e soglie restano quelli della prova 25. L'ottimizzatore è in C# e
+ricostruisce esattamente il passo congelato della prova 25, certificati compresi.
+
+| Passo | Massimo previsto | Massimo osservato | Variazione | Errore operativo |
+| ---: | ---: | ---: | ---: | ---: |
+| 50% | 7.470.183,575 | 7.471.161,050 | −10,69% | 0,036% |
+| 100% | 6.574.854,016 | 6.578.744,252 | −21,36% | 0,136% |
+
+Entrambe le proposte sono conformi e ammissibili alla revisione. Tutti i dodici
+nodi iniziali restano sul ramo del centro e le loro pressioni coincidono con
+quelle risolte offline. La riduzione è uguale a quella della prova 25: è
+migliorata l'affidabilità della previsione, non la distanza dalla radice.
+
+Il passo è fermato dalle ampiezze campionate, raggiunte da 18 coefficienti su 30
+compresa la coppia fissata, da due limiti termici e dal margine interno della
+portata al primo Running, 100,08 kg/s. Dominano l'energia di hotwell al primo
+Running, +31,68 kW, e le perdite di massa al primo checkpoint di hotwell,
+−0,1243 kg/s, e pressure, −0,5922 kg/s.
+
+### La base attorno al nuovo punto
+
+La [prova 28](../eng/contracts/r3-repaired-recentered-basis28.md) misura ogni
+direzione nei due segni, da 0,03 a 10 volte l'ampiezza precedente: 724 ricette e
+2.174 passi runtime. Baseline e centro coincidono con i record della prova 27.
+Tutte le trenta direzioni hanno una colonna centrale lineare entro il 10%; il
+rango numerico diagnostico è 30.
+
+Il programma lineare con le nuove colonne prevede 5.948.660,967, −9,58% dal
+centro. **Il passo non è stato eseguito.** Senza i vincoli termici e operativi il
+valore cambia solo a 5.947.882: a questo punto limitano le ampiezze misurate, non
+quei vincoli. Con ampiezze estrapolate di 3 e 10 volte si ottengono 5.561.881 e
+4.224.463; oltre, i programmi lineari non superano il certificato.
+
+Pressure, outlet e suction sono le direzioni più corte: piccole variazioni
+portano la portata fuori inviluppo oppure cambiano il ramo o la fase di suction.
+Dodici direzioni raggiungono invece in entrambi i versi il limite della
+scala misurata e potrebbero ammettere ampiezze maggiori.
+
+Un controllo esplorativo ai minimi quadrati, non congelato, su 72 righe riduce
+i residui lineari a circa 10.000. Richiede però variazioni irrealistiche, come
++240% sulla pompa condensato. L'analisi successiva alla prova 29, qui sotto,
+mostra che correzioni accoppiate molto più piccole spiegano quasi tutto il calo.
+
+### Il passo della nuova base e l'origine degli squilibri
+
+La [prova 29](../eng/contracts/r3-repaired-recentered-step29.md) ha prima
+respinto offline il passo previsto dalla 28: massa ed energia di steam, ammesse
+singolarmente, insieme superano la saturazione. Un vincolo congiunto sul confine
+del risolutore corregge il passo; la previsione cambia solo a 5.949.301,668.
+
+| Passo | Massimo previsto | Massimo osservato | Variazione | Errore operativo |
+| ---: | ---: | ---: | ---: | ---: |
+| 25% | 6.416.151,172 | 6.416.193,317 | −2,47% | 0,001% |
+| 50% | 6.260.534,671 | 6.260.698,490 | −4,83% | 0,003% |
+| 100% | 5.949.301,668 | 5.950.373,787 | −9,55% | 0,014% |
+
+Tutte e tre le proposte sono conformi. Le portate ricostruite al primo Running
+mostrano gli squilibri da chiudere:
+
+- hotwell e feedwater-inventory perdono 0,112 e 0,106 kg/s;
+- pressure riceve 100,008 kg/s e ne cede 100,286; outlet ne cede 99,881;
+- drum fornisce 12,966 kg/s di vapore, contro 13,339 richiesti dalla turbina.
+
+Una stima esplorativa, non congelata, risolve insieme i 75 residui, l'inviluppo e
+i limiti termici con minimi quadrati regolarizzati. Nel modello lineare il massimo
+scende a circa 100.000–170.000, con frazioni fluide sotto l'1% e la pompa
+feedwater ridotta del 20–30%. Il grosso della correzione è accoppiato: per esempio
+massa di hotwell e feedwater-inventory insieme, circa +0,1%.
+
+Non emerge quindi una variabile mancante. Le ampiezze ammesse per singola
+direzione impediscono movimenti in cui gli squilibri si compensano. La stima
+estrapola però centinaia di volte oltre le ampiezze misurate, usa la base della
+prova 28 e ignora rami del risolutore e margini delle capacità: va misurata.
+
+### Fin dove regge un passo accoppiato
+
+La [prova 30](../eng/contracts/r3-repaired-coupled-ladder30.md) misura dodici passi
+accoppiati a cinque frazioni: 124 ricette e 374 passi runtime. Diciotto punti
+su sessanta sono conformi; il migliore ammissibile arriva a 5.574.005,728. I passi
+ampi stimati a −97% falliscono: arrivano fino a 58 volte il massimo iniziale.
+
+Le cause dei fallimenti sono distinte:
+
+- **Hotwell e feedwater-inventory** dominano l'errore con smorzamento 0,03 o minore.
+  La risposta non è lineare e, ai passi più ampi, i due nodi cambiano anche ramo.
+- **Margine delle capacità**: i passi completi a 0,3 e 0,1 lo esauriscono nella
+  previsione offline e mostrano errori sul governor del 14% e 44% dell'intervallo.
+- **Riferimento di coppia del rotore**: il controllo di regime cambia quando la
+  velocità supera quella nominale. All'equilibrio le due coincidono, quindi il
+  controllo può scattare vicino alla soluzione anche con scarti minimi.
+
+Il passo completo a 0,1 con suction fermo misura 3.732.355, −37,3%, con salute,
+inviluppo, fasi, rami e termica conservati. **Non è ammissibile**: fallisce la
+previsione del governor e cambia il regime del rotore. Mostra però che il calo è
+possibile entro l'inviluppo. Tenere fermo suction cambia poco le riduzioni.
+
+### La prima ricerca a più passi
+
+La [prova 31](../eng/contracts/r3-repaired-recentering-search31.md) rimisura la base
+a ogni centro e accetta solo candidati interamente conformi: 872 ricette e 2.628
+passi runtime.
+
+| Iterazione | Massimo iniziale | Massimo accettato | Variazione | Ammissibili |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 5.574.006 | 4.137.599 | −25,8% | 7 su 24 |
+| 2 | 4.137.599 | 4.117.947 | −0,5% | 4 su 24 |
+| 3 | 4.117.947 | 4.077.592 | −1,0% | 10 su 24 |
+
+La ricerca si ferma per la regola di stallo dichiarata. I vincoli introdotti
+funzionano: nessun candidato misurato perde salute, inviluppo, fasi, rami, regimi
+o il margine minimo di capacità. La regola del rotore non è mai servita.
+
+I passi maggiori sono respinti per l'errore di previsione sui 75 residui, oltre il
+10%, e in alcuni casi per il limite termico, ormai di circa 2 W. Diversi riducono
+comunque il massimo: alla prima iterazione uno arriva a 3.609.669 (−35,2%) e alla
+terza uno a 3.306.811 (−19,7%), entrambi con tutti gli altri controlli conformi.
+Restano dominanti hotwell ed exhaust: +19,6 kW e +425 kW al primo Running.
+
+### Passi accettati sulla riduzione misurata
+
+La [prova 32](../eng/contracts/r3-repaired-decrease-search32.md) mantiene tutti i
+limiti fisici e termici, ma accetta un passo intermedio se ottiene almeno metà
+della riduzione prevista. Sono 4.412 ricette e 13.296 passi runtime. Il massimo
+scende da 4.077.592 a 775.717 in tredici passi; al quattordicesimo nessun candidato
+è accettabile e l'iterazione di chiusura non trova un punto interamente conforme.
+
+Al punto finale gli squilibri maggiori sono quasi alla pari, vicino a 0,77 milioni:
+
+- hotwell: +3,7 kW e −0,012 kg/s;
+- exhaust: +86 kW;
+- suction: −9,3 kW.
+
+I minimi quadrati riducono la somma dei residui, ma all'ultima iterazione ogni
+passo calcolato farebbe crescere il massimo previsto. Non è quindi dimostrato un
+limite fisico. Contribuiscono tre direzioni non più utilizzabili alle ampiezze
+misurate, massa ed energia di suction e massa di control-out, il bordo inferiore
+del governor e i margini di capacità. Il cambio di riferimento del rotore compare
+spesso; la regola severa ha escluso alcuni candidati, ma non spiega l'arresto.
+
+### Passo orientato al massimo e pressione di hotwell
+
+La [prova 33](../eng/contracts/r3-repaired-peak-search33.md) cambia solo il calcolo
+del passo: ripesatura di Lawson, vincoli rilasciabili e ampiezze minori per le
+direzioni perse. In 5.352 ricette e 16.146 passi runtime il massimo scende da
+775.717 a 77.463 e il punto di chiusura rispetta tutte le soglie dichiarate.
+
+**La riduzione non va letta come avvicinamento a un equilibrio plausibile.** La
+pressione iniziale di hotwell cresce a ogni ricerca:
+
+| Punto | Massimo | Hotwell | Feedwater-inventory |
+| --- | ---: | ---: | ---: |
+| Baseline storica | — | 10,8 kPa | 17,5 kPa |
+| Fine prova 30 | 5.574.006 | 25 kPa | 29 kPa |
+| Fine prova 31 | 4.077.592 | 105 kPa | 108 kPa |
+| Fine prova 32 | 775.717 | 822 kPa | 850 kPa |
+| Prova 33, ultimo centro | 77.573 | 931 kPa | 952 kPa |
+
+Exhaust resta a circa 8,8 kPa. `CondenserSystemSolver` versa la condensa in hotwell
+senza confrontare le due pressioni, quindi il modello non si oppone. I controlli su
+fase, inviluppo, rami e capacità non coprono questa grandezza. Le prove 31–33
+restano valide come misure, ma i loro punti finali non sono candidati per un seed.
+
+Al punto finale oltre venti residui sono vicini a 76.000. Una stima lineare
+esplorativa, non congelata, indica come limite principale l'inviluppo, con il
+governor al bordo inferiore interno: senza quel vincolo si scenderebbe a circa
+50.500, senza inviluppo, capacità e rami a circa 11.400. Suction è a 553,15 K, su
+un salto del risolutore: le sue due direzioni non hanno una derivata utilizzabile.
+
+### Ricerca con pressioni limitate
+
+La [prova 34](../eng/contracts/r3-repaired-pressure-search34.md) riparte dal punto
+della prova 30 con limiti di 30 kPa per hotwell e 35 kPa per feedwater-inventory,
+sullo stato iniziale e sui tre checkpoint. In 3.762 ricette e 11.338 passi runtime
+il massimo scende da 5.574.006 a 347.812 in nove passi. L'ultimo passo rispetta
+tutte le soglie; l'iterazione di chiusura non trova un miglioramento ulteriore.
+
+**La pressione alta delle prove 31–33 non era quindi necessaria.** Gli altri dieci
+nodi restano vicini alla baseline: exhaust +4,0%, tutti gli altri entro lo 0,4%. I
+limiti approvati sono però quasi raggiunti e hotwell resta a 2,7 volte la baseline.
+
+L'arresto dipende da una discontinuità. All'ultima iterazione i passi che
+prevedono una riduzione misurano un salto fino a circa 1,15 milioni, anche alla
+frazione più piccola. Il salto è sui residui di pressure e nasce in suction:
+
+| Ramo del risolutore | Pressione | Temperatura |
+| --- | ---: | ---: |
+| `C2LiquidTablePrefix`, centro | 6.418.226,57 Pa | 553,15000 K |
+| `C2NearBoundaryLiquidPrefix`, energia −7,5e-9 | circa 6.417.468 Pa | 553,14934 K |
+
+Il controllo dei rami guardava solo lo stato iniziale, mentre suction attraversa il
+gradino nei passi successivi. Il fenomeno appartiene alla chiusura C4 diagnostica,
+non attivata in produzione. Suction riceve liquido saturo dal drum, a circa
+553,148 K: è plausibile, ma non dimostrato, che l'equilibrio stia sul ramo vicino al
+confine e non su quello usato dalla prova 19 in poi.
+
+### Suction oltre il gradino
+
+La [prova 35](../eng/contracts/r3-repaired-branch-search35.md) aumenta la sola massa
+di suction di 4,4 milionesimi e passa a `C2NearBoundaryLiquidPrefix` alla stessa
+pressione. Il massimo resta 347.812. Tutti i nodi devono ora conservare il ramo anche
+nei tre checkpoint: nessun candidato è stato respinto per questo e tutte le 30
+direzioni sono disponibili a ogni iterazione.
+
+In 4.062 ricette e 12.232 passi runtime il massimo scende a 149.557 in nove passi,
+tutti conformi a tutte le soglie. L'iterazione di chiusura non migliora oltre. Exhaust
+è a +4,1% dalla baseline; gli altri nodi, esclusi hotwell e feedwater-inventory,
+restano entro lo 0,2%.
+
+**L'arresto dipende dal limite termico.** Nell'ultima iterazione tutti i 63 candidati
+lo superano. Per 30 è l'unico controllo fallito; il migliore misura 97.711. Le
+previsioni dei residui sono spesso accurate, per esempio 119.527 misurato contro
+119.546, ma le potenze termiche previste entro pochi watt arrivano a decine o
+centinaia. Sono bilanci di flussi fino a circa 24 MW: 10 W corrispondono a circa
+0,00001 K in outlet. L'errore cresce circa in
+proporzione al passo: la causa è identificata nella prova 36.
+
+### Correzione termica e nodo della tabella
+
+La [prova 36](../eng/contracts/r3-repaired-thermal-search36.md) corregge fino a 20
+candidati per giro, al massimo due volte, usando le potenze misurate. In 866 ricette
+e 2.614 passi runtime **nessun candidato diventa accettabile** e il punto resta quello
+della prova 35. La correzione riduce gli errori maggiori, ma lascia quasi sempre 4–8 W
+sul combustibile; il miglior candidato corretto misura 105.936 con −5,1 W.
+
+La causa è nella temperatura di outlet, che il risolutore interpola a tratti. Un nodo
+cade a 8,5 milionesimi di energia sotto il centro e lì la pendenza cambia di circa lo
+0,5%. I passi spostano massa ed energia di outlet con effetti opposti e quasi uguali:
+il piccolo errore di pendenza diventa decine o centinaia di watt. La potenza al primo
+checkpoint si calcola però esattamente da potenza nucleare, conduttanza e temperatura
+risolta di outlet, senza derivate.
+
+**Significato del limite.** La regola nasce nella prova 23, quando gli squilibri erano
+di circa 2 kW, per impedire che un passo trasferisse lo squilibrio dai fluidi ai
+solidi. Segue il valore del centro e ora vale circa 2–3 W, su 23,8 MW nel combustibile.
+Uno squilibrio di 283 W, il maggiore osservato fra i candidati migliori, scalderebbe il
+combustibile di circa 0,00003 K/s e si riassorbirebbe con una costante di tempo di
+circa 10 s. Nello stesso punto i residui fluidi ancora accettati arrivano a 65 kW.
+Una precisione dell'ordine del watt serve al punto finale, dove il criterio ≤1 sui
+fluidi equivale a circa 0,005–1,4 W, non ai passi intermedi.
+
+### Chiusura termica esatta e surplus globale
+
+La [prova 37](../eng/contracts/r3-repaired-closed-thermal-search37.md) ricava le
+temperature di combustibile e struttura dalla temperatura risolta di outlet. La
+formula riproduce 4.928 record precedenti entro 0,0001 W. I passi intermedi ammettono
+20 W per corpo, il punto finale 2 W. In 3.102 ricette e 9.350 passi runtime il massimo
+scende da 149.557 a 69.628 in sette passi. Il quinto, 70.382,510, rispetta tutte le
+soglie finali; i due successivi solo quelle intermedie. La chiusura non riesce.
+
+Il limite termico non determina più l'arresto: dal quinto passo non respinge nessun
+candidato. Nell'ultima iterazione 25 candidati su 36 cambiano ramo, tutti quelli
+esaminati per feedwater-inventory al terzo checkpoint.
+
+**Resta un surplus globale di energia.** Al primo checkpoint entrano 34.112 kW nucleari
+e 224 kW di pompaggio; escono 28.529 kW dal condensatore e 5.602 kW all'albero. Il
+fluido accumula quindi 204,9 kW. Le portate interne si annullano nella somma: solo
+potenza nucleare, condensatore, pompe o albero possono chiudere questa differenza. Il
+massimo dei residui non la misura direttamente: durante la prova è salita da 86 a
+255 kW, poi è scesa a 205, mentre il massimo calava sempre. Nella baseline storica era
+0,4 kW. Quasi 50 dei 75 residui sono ormai entro il 10% dal massimo.
+
+Stime lineari esplorative, non congelate: con tutti e tre i checkpoint il massimo
+non scende sotto circa 44.000 neppure senza limiti; con il solo primo checkpoint
+arriva a circa 570. Il motivo della differenza non è ancora dimostrato; le derivate di
+outlet:mass e feedwater-inventory:mass mancano in questo punto.
+
+### Surplus nel passo e limiti in conflitto
+
+La [prova 38](../eng/contracts/r3-repaired-surplus-search38.md) sposta
+feedwater-inventory di 1e-5 in energia sull'altro ramo, a pressione e massimo
+invariati, e tratta il surplus globale come settantaseiesimo residuo. In 3.682 ricette e
+11.090 passi runtime il massimo scende da 69.628 a 66.445 e il surplus da 204,9 a
+157,6 kW, senza mai risalire. Nessun candidato cambia ramo. Hotwell torna da 29,4 a
+13,4 kPa, contro 10,8 nella baseline. L'arresto è per tre riduzioni consecutive sotto
+lo 0,5%.
+
+**I margini delle valvole non possono sopravvivere all'equilibrio.** La differenza fra
+le portate di due elementi in serie è il residuo di massa del nodo che li separa. Al
+punto finale stop meno control vale −0,011246 kg/s, come la massa di stop-out; control
+meno admission 0,008322, come control-out; admission meno expansion 0,003107, come
+turbine-inlet. A residuo zero le quattro portate coincidono, come nella baseline
+storica. La regola che conserva almeno metà del margine a ogni passo, scelta nella
+prova 23, impedisce quindi di arrivare a zero in un numero finito di passi.
+
+**La fascia del governor sembra il secondo ostacolo.** Stime lineari esplorative dal
+punto finale, non congelate:
+
+| Limiti tolti nel solo calcolo | Massimo stimato | Surplus | Governor |
+| --- | ---: | ---: | ---: |
+| Nessuno | 66.560 | 156 kW | 29,273% |
+| Tutti tranne il governor | 52.409 | 119 kW | 29,273% |
+| Governor e margini | 51.240 | 121 kW | 29,216% |
+| Governor, margini e rami | 12.415 | 23 kW | 28,569% |
+| Tutti | 6.495 | 7 kW | 28,479% |
+
+La fascia 29,27–29,30% è verificata dai test di Exact-V9, che non usa la chiusura C4. È
+plausibile, ma non dimostrato, che con C4 l'equilibrio a 5 MWe richieda un'apertura
+diversa. Gli spostamenti stimati arrivano al 2,7%, oltre il campo verificato.
+
+### Margini e governor aperti nella ricerca
+
+La [prova 39](../eng/contracts/r3-repaired-open-search39.md) permette di usare il 90%
+di ogni margine e un governor fra 28,0 e 29,30%, solo nella ricerca. La fascia
+ufficiale non cambia. In 1.426 ricette e 4.294 passi runtime il massimo scende soltanto
+da 66.445 a 66.173 in due passi e il governor resta a 29,272%. **L'ipotesi che bastasse
+allargare questi due limiti non è confermata.**
+
+All'ultima iterazione tutti i 51 candidati aumentano il massimo misurato, e per 50 lo
+prevedeva già il calcolo. Il problema linearizzato è convesso e il passo nullo è
+ammesso: un calcolo corretto non può prevedere un aumento. Il metodo a pesi iterati non
+converge quando molti residui sono quasi uguali e più limiti sono attivi.
+
+Una verifica offline, non congelata, usa la programmazione lineare con certificato del
+progetto sulla stessa base misurata. Riduzione massima prevista del massimo:
+
+| Vincolo su expansion | Governor ≥ 29,27% | Governor ≥ 28,0% |
+| --- | ---: | ---: |
+| Limitante, 10% del margine conservato | −0,5% | −1,4% |
+| Libero | **−8,2%** | −6,7%, con passo tre volte minore |
+
+Alcuni casi con passi maggiori non ottengono il certificato e non sono usati.
+
+**Correzione dopo la prova 40:** la riga "Libero" non è valida. Quei passi portano stop
+sotto expansion, ma usano le derivate misurate con expansion limitante. La conclusione
+che expansion fosse il freno principale era quindi sbagliata.
+
+### Passo esatto certificato
+
+La [prova 40](../eng/contracts/r3-repaired-exact-search40.md) calcola ogni passo con la
+programmazione lineare certificata, ammette qualunque elemento limitante e riporta il
+governor nella fascia ufficiale. In 1.252 ricette e 3.772 passi runtime il massimo scende
+da 66.173 a **65.869** (−0,46%) in due passi, poi nessun candidato è accettabile.
+
+Una prima esecuzione si è fermata prima di giudicare i candidati per un valore mancante
+nella policy. È conservata in `artifacts/r3-repaired-exact-search40-aborted1/` e non è usata.
+
+- Il calcolo del passo è risolto: nessun passo certificato prevede un aumento.
+- Quando stop scende sotto expansion i residui crescono in proporzione allo scarto. Con
+  questa derivata aggiunta, i due lati del cambio danno lo stesso guadagno: il punto è
+  sul fondo di una valle e l'ordine delle portate non è il freno.
+- Con expansion limitante resta un errore proporzionale al passo sul bilancio di hotwell:
+  termini di circa ±4 milioni si compensano fino a poche migliaia. Le pressioni iniziali
+  sono previste bene; l'origine nel passo runtime non è ancora identificata.
+
+Stima offline, non congelata, della massima riduzione per un passo dal secondo centro:
+
+| Limiti tolti | Ampiezza 30 | Ampiezza 100 | Ampiezza 300 |
+| --- | ---: | ---: | ---: |
+| Nessuno | −0,3% | −0,3% | −0,3% |
+| Solo rami del resolver e pressioni | −1,0% | −1,7% | −3,8% |
+| Solo fascia operativa e pressioni | −0,4% | −0,6% | −0,9% |
+| Rami e governor da 28%, pressioni conservate | **−2,2%** | **−4,6%** | **−10,8%** |
+
+Sono previsioni lineari, non misure.
+
+**Correzione dopo la prova 41:** le righe che tolgono i rami non sono realizzabili.
+Estrapolano le pressioni di hotwell e feedwater-inventory sotto la saturazione, fino a
+valori negativi. L'errore sul bilancio di hotwell è invece spiegato e corretto.
+
+### Cambi di ramo e limite di ebollizione
+
+La [prova 41](../eng/contracts/r3-repaired-wide-search41.md) ammette insieme cambi di ramo
+e governor da 28,0%, solo nella ricerca. In 940 ricette e 2.834 passi runtime il massimo
+scende da 65.869 a **65.837** (−0,05%) in un solo passo.
+
+- **Errore di hotwell risolto.** Nasceva dalle secanti di un solo lato, sbagliate dello
+  0,1%. Con l'estrapolazione ad ampiezza nulla l'errore del passo più piccolo della
+  prova 40 scende da 1.128–3.778 a 42–138.
+- **Il cambio di ramo è l'inizio dell'ebollizione.** I passi chiedono riduzioni di pressione
+  fino a circa 300 kPa partendo da 12 e 20 kPa. La pressione risolta si ferma invece a
+  circa 11 kPa in entrambi i nodi, e i residui misurati salgono da 65 mila a milioni.
+- **Il passo corda non aiuta**, perché anche i suoi passi attraversano la saturazione.
+
+Stima offline, non congelata, dal punto finale con il confine di ebollizione rispettato e
+l'ordine delle portate conservato: −0,3% con i limiti ufficiali, −0,4% con governor da
+28%. Allargare anche potenza elettrica, portata delle pompe e livello non cambia nulla.
+Oltre l'ampiezza 100 alcuni casi non hanno certificato. È un minimo locale del massimo
+dei residui nel modello lineare; non dimostra che manchi un equilibrio altrove.
+
+**Correzione dopo la prova 42:** questo minimo locale dipendeva in buona parte dai tagli
+sui rami, che per feedwater-inventory fermavano anche un cambio di formula fra liquidi.
+Con un limite diretto di 12,5 kPa la stessa stima dà −3,5% nella fascia ufficiale.
+
+### Confronto fra punti di partenza
+
+La [prova 42](../eng/contracts/r3-repaired-start-search42.md) misura cinque partenze con
+governor ufficiale e prosegue da quella scelta. Usa 2.686 ricette e 8.114 passi runtime.
+
+| Partenza | Massimo iniziale | Dopo un passo misurato | Previsione ufficiale | Previsione governor da 28% |
+| --- | ---: | ---: | ---: | ---: |
+| Prova 37, batch 10 | 71.831 | nessuno | −5,9% | −29,8% |
+| Prova 38, batch 8 | 68.381 | 66.852 | −4,3% | −24,8% |
+| Prova 38, batch 12 | 67.536 | 66.861 | −5,2% | −18,9% |
+| Prova 38, batch 18 | 66.746 | **66.014** | −4,3% | −7,3% |
+| Prova 41, finale | 65.837 | nessuno | −3,5% | −14,6% |
+
+Le previsioni sono lineari: ampiezza 300 per la fascia ufficiale, 1000 per quella ampia
+(300 per il batch 18, dove 1000 non ha certificato). La regola sceglie il batch 18; al passo
+seguente nessun candidato è accettabile e il finale, 66.014, supera dello 0,3% la prova 41.
+
+- **Il metodo è migliorato:** la seconda partenza dà 25 candidati accettabili, di cui quattro
+  rispettano tutte le soglie finali. Il migliore è a 67.879,896.
+- **Causa degli arresti:** gli errori maggiori sono sui bilanci di hotwell e
+  feedwater-inventory. Quando quest'ultimo cambia formula la pressione salta di 500–800 Pa.
+  Il salto spiega oltre il 99% di errori di circa un milione, secondo una verifica offline.
+- **Linea vapore:** il vapore lascia il separatore a circa 2.779 kJ/kg e arriva alla turbina
+  a 2.764. I moltiplicatori del programma lineare indicano questo accumulo di energia fra i
+  bilanci che fissano il massimo; ridurlo richiede spostamenti ampi e coordinati.
+
+### Chiusura delle pressioni e governor allargato
+
+La [prova 43](../eng/contracts/r3-repaired-pressure-closed43.md) corregge la massa di hotwell e
+feedwater-inventory di meno di cinque milionesimi, così la pressione iniziale coincide con
+quella prevista. Il governor può scendere a 28,0% nella sola ricerca. In 3.412 ricette e
+10.306 passi runtime:
+
+| Partenza | Massimo iniziale | Dopo un passo misurato |
+| --- | ---: | ---: |
+| Prova 37, batch 10 | 71.831 | 65.350 (−9,0%) |
+| Prova 38, batch 8, scelta | 68.381 | **62.763** (−8,2%) |
+| Prova 38, batch 12 | 67.536 | 65.552 (−2,9%) |
+| Prova 38, batch 18 | 66.746 | 66.314 (−0,6%) |
+| Prova 41, finale | 65.837 | nessuno |
+
+Dalla partenza scelta altri due passi portano a 61.227 e **61.198**, −7,0% rispetto alla prova
+41, con surplus da 153,0 a 130,6 kW. Poi nessun candidato è accettabile.
+
+- **Il salto fra formule è compensato:** i candidati che lo attraversano ora sono utilizzabili.
+- **Nuovo arresto:** la pendenza della pressione di control-out cambia dell'1,5% proprio nel
+  punto finale. Nei passi held delle ultime tre iterazioni scarti da 0,2 a 15 Pa spiegano in
+  mediana il 98,5% dell'errore sul bilancio di ingresso turbina, in una verifica offline.
+- **Governor:** il finale è a 29,176%. Dal punto finale la previsione lineare ad ampiezza 300
+  è −9,5% con governor da 28% e −3,9% tornando nella fascia ufficiale.
+
+### Chiusura delle pressioni sulla linea vapore
+
+La [prova 44](../eng/contracts/r3-repaired-steam-closed44.md) estende la chiusura a steam,
+header, stop-out, control-out e turbine-inlet. Parte dal punto della prova 43. In 1.938
+ricette e 5.860 passi runtime il massimo scende in tre passi da 61.198 a 60.948, 60.100 e
+**59.820** (−2,3%), con surplus da 130,6 a 121,5 kW e governor a 29,152%.
+
+- **L'errore sulla linea vapore è eliminato** come causa principale degli arresti: gli errori
+  maggiori tornano sui bilanci di hotwell, con l'ampiezza attesa dalla curvatura.
+- **Nuovo arresto:** nel punto finale expansion limita i primi due checkpoint e stop il
+  terzo, con uno scarto di 3e-7 kg/s. Quasi ogni campione inverte qualche checkpoint e la
+  regola della base lo scarta. Restano senza derivata massa ed energia di header e stop-out.
+- **Effetto misurabile:** al secondo passo, con 30 direzioni, la previsione certificata ad
+  ampiezza 300 è 55.468 (−9,0%); al terzo, con 26, è 59.579 (−0,9%).
+- **Candidato escluso dalla regola:** `switched/b1000/0.4` misura 59.255, meno del punto finale,
+  ma ottiene il 32% del calo previsto contro il 50% richiesto. Non è stato accettato.
+
+### Scambio fra valvola di stop ed expansion
+
+La [prova 45](../eng/contracts/r3-repaired-switch-search45.md) modella la portata dello stadio come
+la minore fra stop ed expansion. Accetta i passi intermedi sul calo misurato, almeno 0,5%.
+Parte dal punto della prova 44. In 778 ricette e 2.350 passi runtime **nessun candidato è
+accettabile** e il punto finale non cambia.
+
+- **Base completa:** tutte le 30 direzioni hanno una derivata. La previsione certificata ad
+  ampiezza 300 è 55.129 (−7,8%), 57.074 (−4,6%) nella fascia ufficiale del governor. I passi
+  misurati però non la seguono.
+- **Causa:** l'errore sul bilancio di hotwell cresce con il quadrato del passo. In una
+  verifica offline la legge della pompa, con le sole pressioni e un coefficiente stimato per
+  riga, toglie il 91% dell'errore quadratico medio sui candidati della prova 44, non usati
+  per la stima. Il coefficiente differisce dell'1,6% da quello fisico.
+- **Ipotesi scartata:** una correzione quadratica generica peggiora i candidati non usati per
+  la stima.
+- **Correzione:** l'effetto della velocità sembrava peggiorare l'accordo perché era letta la
+  colonna della valvola di controllo. Con quella della pompa di condensato la legge completa
+  toglie il 97% dell'errore di hotwell, con un coefficiente entro lo 0,2% di quello fisico.
+- **Effetto della nuova soglia:** `ess/b3/0.1` misura 59.758,885 (−0,10%) entro tutti i limiti
+  intermedi. La regola precedente lo avrebbe accettato; la soglia dello 0,5% lo esclude.
+
+### Legge delle pompe nel calcolo del passo
+
+La [prova 46](../eng/contracts/r3-repaired-pump-search46.md) aggiunge al modello la legge delle pompe
+di condensato e alimento, senza coefficienti stimati. Accetta un passo se scende di almeno
+0,5% oppure ottiene almeno metà del calo previsto. Dal punto della prova 44, in 1.568 ricette
+e 4.736 passi runtime, il massimo scende da 59.820 a 59.690 e **58.775** (−1,7%), con surplus
+da 121,5 a 116,3 kW e governor a 29,128%.
+
+- **Previsione verificata prima della prova:** l'errore mediano sul massimo passa da 4.129 a 20
+  sui 123 candidati della prova 44 e da 5.559 a 36 sui 66 della prova 45, passi corda esclusi.
+- **Occasione persa al secondo passo:** `sss/b300/1/c1-10/c2-1` misura 54.301 contro 54.149
+  previsti, −9,0% dal centro. È scartato perché la potenza termica arriva a 32 W, oltre i 20 W.
+- **Difetto del metodo:** se il punto di partenza di un passo correttivo supera già il limite
+  termico, il modello impedisce solo di peggiorare. Chiedendo il rientro, una verifica offline
+  prevede 54.239–54.410 con 15 W, per ampiezze fra 1 e 10. Non è ancora misurato.
+- **Arresto:** il punto finale ha hotwell e feedwater-inventory al limite inferiore di 12,5 kPa.
+  Restano errori non spiegati di circa 900–2.000 sui bilanci di steam e drum al terzo checkpoint.
+
+### Rientro nel limite termico
+
+La [prova 47](../eng/contracts/r3-repaired-return-search47.md) chiede a ogni passo di finire entro
+15 W termici lineari, anche quando parte oltre il limite. Riparte dal secondo centro della
+prova 46. In 1.184 ricette e 3.576 passi runtime un solo passo porta da 59.690 a **54.615**
+(−8,5%), entro 15,2 W, con surplus a 100,4 kW e governor a 29,057%. Rispetto al punto finale
+della prova 46 il calo è del 7,1%. Poi nessun candidato è accettabile.
+
+- **Causa dell'arresto:** un errore del modello dello scambio introdotto nella prova 45. La
+  pendenza è stimata su tutti i residui e al terzo checkpoint assegna allo scambio effetti su
+  steam, drum e control-out, che sono a monte dello stadio.
+- **Verifica offline:** per `ees/b0.1/1` la massa di steam cambia di −445. Le derivate centrali
+  semplici prevedono −443, il modello +442. Le pressioni dei passi piccoli restano invece
+  lineari in tutti e tre i checkpoint, entro 0,2 Pa.
+- **Effetto sulle prove precedenti:** lo stesso errore può aver contribuito agli arresti delle
+  prove 45 e 46. Le misure restano valide; cambia solo la scelta dei passi.
+
+### Scambio nei soli bilanci che ne dipendono
+
+La [prova 48](../eng/contracts/r3-repaired-stage-search48.md) assegna l'effetto dello scambio
+stop-expansion a ingresso turbina, scarico, hotwell e coppia dello stesso checkpoint, e a
+stop-out e control-out del checkpoint successivo, attraverso il regolatore. In 3.514 ricette e
+10.616 passi runtime sette passi portano da 54.615 a **45.041** (−17,5%), con surplus a 71,3 kW
+e governor a 28,924%. Poi nessun candidato è accettabile.
+
+- **Ipotesi iniziale corretta prima della misura:** limitare lo scambio ai soli nodi dello stadio
+  peggiorava le previsioni nel primo centro della prova 47, da 237 a 12.449. Mancava il ritardo
+  del regolatore.
+- **Causa dell'arresto:** la pressione di outlet. La derivata usa campioni che superano un cambio
+  di pendenza vicino al centro. Uno scarto di 1 Pa vale circa 2.300 unità sul nodo pressure.
+- **Verifica offline:** tolto quello scarto, l'errore mediano sul circuito primario nel punto
+  finale scende da 10.348 a 867. Derivate estrapolate a zero lo riducono solo di circa il 5%.
+
+### Pressione di outlet chiusa
+
+La [prova 49](../eng/contracts/r3-repaired-outlet-search49.md) aggiunge outlet ai nodi con
+pressione chiusa. In 6.642 ricette e 20.080 passi runtime diciotto passi portano da 45.041 a
+**11.631** (−74,2%), con surplus a 7,3 kW e governor a 28,579%. L'arresto è per budget di
+iterazioni; nessun passo utile nella chiusura.
+
+- **Causa del rallentamento finale:** il dominio di misura, 2% intorno al punto di partenza.
+  Nelle ultime due iterazioni la coordinata di hotwell è a 0,01998 e i passi grandi escono dal
+  dominio: restano 9 e 8 candidati misurati invece di circa 55.
+- **Previsioni:** dal centro a 12.750, nei passi corretti controllati a campione, il massimo
+  misurato differisce da quello previsto di meno di 160.
+- **Hotwell:** lo spostamento reale è piccolo: dall'inizio della prova la temperatura scende di
+  circa 1 K e la massa cresce dello 0,04%.
+- **Fascia ufficiale:** la previsione registrata non è utilizzabile; vedi la correzione nella
+  sezione della prova 51.
+
+### Discesa vicino al criterio
+
+La [prova 50](../eng/contracts/r3-repaired-center-search50.md) riparte dal punto della prova 49 e
+misura un passo valido, ma lo scarta per un difetto del codice di selezione fra più partenze:
+710 ricette, nessun punto nuovo. La [prova 51](../eng/contracts/r3-repaired-center-search51.md)
+corregge solo quella selezione. In 2.808 ricette e 8.506 passi runtime sette passi portano da
+11.631 a **41,5**, con surplus di circa 4 W e governor a 28,550%.
+
+- **Causa dell'arresto:** nell'ultima iterazione tutti i 14 candidati cambiano
+  `TorqueReferenceAboveRated` e la regola del rotore li respinge. Il migliore misura 4,7.
+  Lo scarto massimo dalla velocità nominale è 5,2e-9 rad/s.
+- **Precisione numerica:** la pressione di outlet calcolata dal simulatore avanza a gradini di circa
+  0,003 Pa, cioè circa 7 unità sul nodo pressure. La chiusura attuale tollera 0,01 Pa. Scendere
+  sotto 1 richiede una chiusura più precisa; non è ancora dimostrato che basti.
+- **Correzione sulla fascia ufficiale:** dalla prova 43 in poi le previsioni "nella fascia ufficiale"
+  non imponevano il rientro. Con il centro fuori fascia vietavano solo di allontanarsi ancora,
+  quindi quei numeri non misurano il costo del rientro. Con il rientro imposto, nello stesso
+  modello lineare e dal centro a 12.750, il massimo previsto è circa 1,29 milioni all'ampiezza
+  200; ad ampiezze maggiori il risolutore non dà una soluzione certificata. Il costo reale
+  resta sconosciuto. Le misure e i punti accettati non cambiano.
+
+### Primo punto sotto il criterio
+
+La [prova 52](../eng/contracts/r3-repaired-polish-search52.md) aggiunge la rifinitura sui gradini di
+pressione e la tolleranza del rotore approvata, 1e-6 rad/s. Misura un punto a 0,483, poi il programma
+si interrompe nella chiusura: i suoi 11 batch restano in `artifacts`, senza ricevuta. La
+[prova 53](../eng/contracts/r3-repaired-polish-search53.md) ripete la stessa ricerca e la completa:
+1.348 ricette, 4.070 passi runtime. Le misure dei primi 11 batch sono identiche.
+
+- **Punto:** massimo 0,433, 0,483 e 0,424 ai tre checkpoint; potenza 5,000 MWe; portata pompe
+  100,08 kg/s; livello drum 0,500; potenze termiche nette dei solidi nulle entro l'arrotondamento.
+- **Conferma nella stessa iterazione:** otto candidati misurati sono sotto 1. Uno, a 0,864, rispetta
+  anche tutte le soglie di previsione. Il punto finale a 0,483 ne manca una: errore di previsione
+  sugli 81 residui pesati 11,2% contro il 10%.
+- **Chiusura:** nessun punto finale stretto. All'equilibrio le portate in serie coincidono, la base
+  perde molte direzioni e la chiusura non può produrre candidati. `integrated_root_observed` resta falso.
+- **Governor, analisi lineare con il rientro imposto:** dal centro a 5.140 della prova 51, +0,1 punti
+  a potenza e livello fissi lasciano i residui quasi invariati. Una famiglia di equilibri verso la
+  fascia ufficiale è quindi plausibile, non dimostrata: servono circa +0,72 punti e i limiti di
+  portata e pressione possono intervenire prima.
+
+### Governor nella fascia ufficiale
+
+Il massimo può salire fino a 5.000 durante il percorso, per decisione dell'utente; il criterio finale resta 1.
+
+- [Prova 54](../eng/contracts/r3-repaired-governor-search54.md): 950 ricette, 2.868 passi runtime.
+  Governor da 28,577% a 28,680%, massimo da 5.140 a 2.007. Poi nessun candidato: il modello
+  accettava solo campioni limitati da valvola di stop o espansione, il nuovo centro è limitato
+  dall'ammissione. L'adattamento della base era approvato ma mancava.
+- [Prova 55](../eng/contracts/r3-repaired-governor-search55.md): 958 ricette, 2.898 passi runtime,
+  dal punto a 0,483. La pendenza misurata vale per la portata minima della linea, qualunque elemento
+  la limiti, e agisce anche su governor e valvola di controllo del checkpoint seguente. In tre passi
+  il governor va da 28,550% a **29,285%**; massimo finale 936, 638 e 440 ai tre checkpoint,
+  5,000 MWe, 100,05 kg/s, livello 0,500, surplus 0,2 kW, hotwell e feedwater-inventory a 20 kPa.
+- **Equilibri vicini:** lungo il percorso il massimo misurato è 4 a 28,650%, 11 a 28,700% e 26 a
+  28,750%. Il residuo finale segue la frazione che il passo conserva apposta, 0,3 per 3.106; la
+  discesa da lì non è ancora stata provata.
+- Nel registro della 55 la voce `start` riporta 41,488, il punto finale della prova 51 usato come
+  riferimento; la partenza effettiva è 0,483.
+
+### Radice nella fascia ufficiale
+
+La [prova 56](../eng/contracts/r3-repaired-final-search56.md) riparte dal punto a 936 e torna alle regole
+severe, senza il tetto di 5.000: 474 ricette, 1.438 passi runtime, una sola iterazione.
+
+- **Discesa:** 42 dopo il primo passo, 1,89 e 0,78 dopo i due giri di correzione, **0,366** dopo la
+  rifinitura sui gradini di pressione. Gli 11 candidati sotto 1 rispettano tutti ogni soglia.
+- **Punto finale:** 0,366, 0,365 e 0,363 ai tre checkpoint; 5,000 MWe; 100,049 kg/s; livello 0,500;
+  governor 29,285%; hotwell e feedwater-inventory a 20,00 kPa; potenze termiche nette nulle entro
+  l'arrotondamento. Errore di previsione 0,04% contro il limite del 10%.
+- **Chiusura:** `integrated_root_observed` è vero per la prima volta. La regola, dichiarata prima
+  della misura, accetta come finale un candidato che rispetta già tutte le soglie, senza un'altra
+  iterazione. Le soglie non cambiano.
+- **Limite:** tre checkpoint, cioè tre passi da 10 ms. Non dimostra stabilità su 100 passi o 120 s.
+
+### Conferma di 100 passi
+
+La [prova 57](../eng/contracts/r3-repaired-confirmation57.md) esegue il punto della 56 senza modifiche, in
+tre processi separati. Esito `CANDIDATE-CONFIRMED-100-STEPS`.
+
+- **Identità:** le tre esecuzioni coincidono in ogni valore e i primi tre checkpoint sono quelli della 56.
+- **Residui:** massimo 0,378 ai passi campionati e 0,388 su tutti, ai passi 79 e 80.
+  Prima cala da 0,366 a circa 0,32, poi risale con il bilancio di energia di control-out, poi cala di nuovo.
+- **Impianto:** sano e negli intervalli ufficiali a ogni passo; 5,000000 MWe, 100,04851 kg/s,
+  livello 0,5000000 e governor 29,285000% invariati alle cifre riportate.
+- **Bilanci:** ricalcolati offline a tutti i 102 checkpoint di ogni esecuzione, energia entro 0,0027 W.
+- **Confronto:** la ricetta storica con C4, provata per collaudare la console, parte da un massimo di
+  8,58 milioni ed esce dall'intervallo della portata pompe entro il passo 25.
+- **Limite:** un secondo simulato. Non è la prova di 120 s né autorizza l'integrazione.
+
+### Sonda di 120 secondi
+
+La [prova 58](../eng/contracts/r3-repaired-long-probe58.md) porta lo stesso punto a 12.000 passi senza
+correzioni. Esito `PROBE-MEETS-GATE-LIMITS-120-S`: zero passi fuori dai limiti della qualifica breve.
+
+- **Impianto:** potenza entro 0,00000003 MWe da 5, pompe 100,048507–100,048508 kg/s, livello
+  entro 0,0000000013 e governor entro 0,0000004 punti dai valori iniziali. Fasi invariate, pressioni spostate al più di 0,015 Pa.
+- **Residui:** superano 1 dal passo 257 e oscillano fino a 6,89 al passo 10.237, senza crescere
+  stabilmente; all'ultimo passo sono a 1,28. La qualifica breve non li limita. Il criterio di 1 vale per la
+  radice e per la conferma di 100 passi.
+- **Identità:** i primi 100 passi coincidono con la prova 57.
+- **Limite:** è una diagnosi, non la qualifica ufficiale: il candidato non è integrato, equivalenza
+  della baseline e ripetizione deterministica mancano.
+
+Decisione dell'utente: il candidato integrato può cambiare anche popolazione neutronica,
+temperature di combustibile e struttura, valvola di controllo e pompe di condensato e alimento.
+
+### Integrazione del candidato
+
+Il [contratto d'integrazione](../eng/contracts/r3-confirmed-candidate-integration59.md) porta in `src` il punto
+delle prove 56–58, come metodo interno non predefinito
+`CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine`.
+
+- **Modifiche:** un file di `src`, solo righe aggiunte, e un nuovo file di test. Exact-V9, il
+  vecchio candidato C4, il desktop e la chiusura predefinita non cambiano.
+- **Identità:** stato dopo la preparazione e 100 passi coincidono bit per bit con la prova 57.
+- **Suite ordinaria:** 1.411 superati, 168 espliciti esclusi, zero fallimenti; evidenze correnti PASS.
+- **Riletture:** i contratti 25–58 vincolano il codice precedente, conservato in
+  `eng/baselines/src-tests-before-integration59.zip`. Si rileggono in una cartella ricostruita.
+
+### Qualifica R3 del candidato
+
+La [qualifica 61](../eng/contracts/r3-confirmed-candidate-qualification61.md) usa passi e limiti della
+Requalification 2. Esito `PASS-R3-QUALIFICATION-PENDING-REVIEW`.
+
+- **Baseline:** 128 passi su 128 identici a Exact-V9.
+- **Composizione:** 128 su 128; rispetto a Exact-V9 cambiano solo chiusura e punto iniziale dichiarato.
+- **Determinismo:** 128 su 128, e due processi producono evidenze identiche byte per byte.
+- **Tenuta:** 12.000 passi, zero violazioni. Il candidato C4 precedente è respinto dagli stessi limiti.
+- **Suite ordinaria:** 1.411 superati, 173 espliciti esclusi, zero fallimenti; evidenze correnti PASS.
+- **Tentativo 60:** non valido per un difetto del test, prima di creare l'impianto; conservato.
+- **Accettato nella revisione:** la Requalification 2 cambiava solo la chiusura, questa anche il punto
+  iniziale. I residui, non limitati da questa prova, arrivano a 6,89 nella sonda 58.
+
+### Revisione di R3
+
+La [revisione 62](../eng/contracts/r3-confirmed-candidate-review62.md) registra **R3 PASS**. Dieci controlli
+conformi, fra cui 128 impronte di Exact-V9 identiche a quelle storiche, precedenti alle riparazioni di
+`src`. Il PASS vale per 120 s a potenza costante.
+
 ### Conservazione, portata e revisione della verifica
 
 Nel condensatore resta la stessa legge di limite termico, inventario e portata
@@ -602,42 +1381,143 @@ L'esito congelato precedente non viene riscritto.
 
 </details>
 
+## R4: ricontrollo lungo con la salita di carico
+
+R4 ripete con il candidato R3 il percorso lungo di P1B: 600 s a 5 MWe, poi la salita a 6 MWe e un'ora di
+osservazione. La domanda è se l'errore di pressione della chiusura altera ancora le portate in modo
+rilevante. Con Exact-V9 la risposta fu sì.
+
+| Passaggio | Esito |
+| --- | --- |
+| [Piano e collaudo 63](../eng/contracts/r4-materiality-calibration63.md) | PASS: il nuovo test ritrova tutti i risultati lunghi archiviati di Exact-V9. |
+| [Prova 64 del candidato](../eng/contracts/r4-materiality-recheck64-review.md) | **Non superata**: salita ferma dopo 16,33 s, prima del comando di carico. |
+| [Riparazione 66 di C4](../eng/contracts/c4-vapor-gap-repair66-review.md) | Non accettata: tre limiti incompatibili con i valori già presenti nella tabella. |
+| [Riparazione 67 di C4](../eng/contracts/c4-vapor-gap-repair67-review.md) | PASS con criteri sostitutivi approvati; applicata a `src`. |
+| [Seconda prova, contratto 68](../eng/contracts/r4-materiality-recheck68.md) | **Pronta, non eseguita.** Stesso giudizio e stessi limiti della prova 64. |
+
+### Piano e collaudo
+
+- **Collaudo:** ritrovati il comando al passo 2.785, 3 punti di controllo su 3, 360 stati, 288 portate,
+  16 finestre, 25 tendenze e la classificazione CONFIRMED.
+- **Correzione prima della prova:** durante la salita il drenaggio dell'umidità può essere zero, perché con vapore
+  secco lo è correttamente anche in Exact-V9. La [correzione](../eng/contracts/r4-materiality-recheck64-proposal.md)
+  fu approvata prima di eseguire il candidato.
+
+### Prova 64 del candidato
+
+**Esito: `R4-TRAJECTORY-BLOCKING`.** I 600 s a 5 MWe sono completi e stabili. La salita si ferma dopo
+16,33 s, in modo identico in due processi. La materialità non è stata valutata.
+
+C4 copriva il vapore appena surriscaldato fino a 100 J/kg oltre la saturazione, poi non rispondeva fino alla
+prima riga della tabella. Lo stato rifiutato era a 100,05 J/kg. R3 non lo incontrava perché resta a potenza
+costante.
+
+### Riparazione della chiusura C4
+
+Un ultimo tentativo, usato solo quando tutti gli altri rami falliscono, raccorda l'ultimo stato già risolto con la
+prima riga della tabella del vapore.
+
+- **Stati già risolti:** nessuno cambiato su 10,3 milioni di confronti; i record di R3 sono identici.
+- **Stati aggiunti:** sempre compresi fra i due valori esistenti confinanti.
+- **Criteri:** tre limiti della prova 66 sono stati sostituiti dopo avere visto le misure, con approvazione
+  dell'utente. La prova 66 resta conservata come non accettata.
+- **Ambito:** C4 resta opzionale. La riparazione non dimostra che la salita di R4 arrivi in fondo.
+
 ## Handoff
 
-La prossima attività è **misurare isolatamente la direzione accoppiata di
-massa ed energia iniziali di suction e verificarne la composizione**.
-La prova 23 ha una proposta interamente conforme con −5,35% sul massimo
-originale. La prova 25 misura −21,36%, ma la previsione operativa non è
-conforme. Il centro del modello resta il punto 19: nessuna proposta è
-stata accettata come aggiornamento di una ricerca integrata.
-
-Dalla radice del repository:
+La prossima attività è la **seconda prova R4 del candidato**, da eseguire solo dopo l'approvazione.
+Il [contratto 68](../eng/contracts/r4-materiality-recheck68.md) è fissato. Controllo che non avvia l'impianto:
 
 ```powershell
-python .\eng\run-r3-repaired-root-objective23.py review
-python .\eng\run-r3-repaired-envelope-objective24.py review
-python .\eng\run-r3-repaired-suction-reserve25.py review
+dotnet eng/diagnostics/R4SecondRun/bin/Release/net10.0/R4SecondRun.dll ready
 ```
 
-I replay devono confermare l'evidenza congelata, compresi i rifiuti delle
-prove 23–25; non chiamano l'impianto. PASS dell'evidenza non equivale a
-PASS dell'equilibrio. R3 resta RED e M10 aperto.
+`execute` avvia il candidato e si può usare una volta sola; seguono `freeze`, `review` e la revisione dell'esito.
+Fino ad allora `src` e `tests` non vanno modificati: il contratto li vincola.
 
-1. Leggere i [risultati sul criterio originale](../eng/frozen-evidence/r3-repaired-root-objective23/04-analysis.json)
-   e quelli [con riserva accoppiata](../eng/frozen-evidence/r3-repaired-suction-reserve25/04-analysis.json).
-   Distinguere riduzione misurata, permanenza nei controlli e conformità
-   di tutte le previsioni; il punto al 25% della prova 23 è il solo nuovo
-   punto conforme all'intero giudizio dichiarato in queste tre prove.
-2. Dichiarare una misura della sola coppia suction:mass/suction:energy,
-   alle ampiezze già usate, con ripetizioni di centro e baseline. Osservare
-   portata primaria, inventari, tassi termici, capacità e fase lungo tutta
-   la ricetta; il confronto con la somma delle colonne deve isolare lo scarto.
-3. Ristimare la parte del modello giustificata dalla nuova misura e congelare
-   altre previsioni prima di eseguirle. Conservare obiettivo sui 75 residui,
+I protocolli sono in C#. Ogni contratto vincola il codice per cui è stato scritto, quindi le riletture usano una
+cartella nuova, fuori dal progetto, ricostruita da un archivio:
+
+| Prove da rileggere | Comando per creare la cartella | Archivio in `eng/baselines/` |
+| --- | --- | --- |
+| 25–58 | `baseline-restore` | `src-tests-before-integration59.zip` |
+| Qualifica 61 e revisione 62 | `baseline-restore-r3` | `src-tests-after-r3-review62.zip` |
+| R4: collaudo 63 e prova 64 | `baseline-restore-r4` | `src-tests-after-r4-recheck64.zip` |
+
+La riparazione 67 si verifica invece sul codice attuale:
+
+```powershell
+dotnet build src/NuclearReactorSimulator.Simulation -c Release
+dotnet build eng/diagnostics/C4VaporAcceptance -c Release
+dotnet eng/diagnostics/C4VaporAcceptance/bin/Release/net10.0/NuclearReactorSimulator.Simulation.Tests.dll
+```
+
+Esempio per una prova 25–58, dalla radice del progetto:
+
+```powershell
+$dll = "$PWD\eng\diagnostics\R3Protocol\bin\Release\net10.0\R3Protocol.dll"
+dotnet build eng/diagnostics/R3Protocol -c Release
+dotnet $dll baseline-restore C:\percorso\nuova-cartella
+cd C:\percorso\nuova-cartella
+dotnet $dll trial58 review
+```
+
+Elenco completo; nella copia usare `dotnet $dll` al posto del percorso relativo:
+
+```powershell
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll self-test
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll replay25
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial26 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial27 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial28 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial29 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial30 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial31 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial32 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial33 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial34 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial35 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial36 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial37 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial38 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial39 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial40 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial41 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial42 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial43 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial44 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial45 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial46 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial47 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial48 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial49 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial50 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial51 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial53 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial55 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial56 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial57 review
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll trial58 review
+```
+
+Gli script Python delle prove 1–25 restano archivio fissato dai contratti e non
+servono per proseguire. `replay25` ricalcola giudizio e passo ottimo dalle misure
+congelate. I replay devono confermare l'evidenza congelata,
+compresi i rifiuti delle prove 23–26; non chiamano l'impianto. PASS dell'evidenza non equivale a
+PASS dell'equilibrio. R3 è PASS nella revisione 62; M10 resta aperto.
+
+1. Leggere gli esiti della [prova 26](../eng/frozen-evidence/r3-repaired-suction-pair26/04-analysis.json)
+   e della [prova 27](../eng/frozen-evidence/r3-repaired-suction-branch27/04-analysis.json).
+2. Non usare come partenza i punti finali delle prove 31–33: hotwell è già in
+   pressione. Il calcolo del passo della prova 33 è riutilizzabile.
+3. Ricavare le temperature dei solidi dalla temperatura risolta di outlet, non dalle
+   derivate. Mantenere il controllo dei rami nei checkpoint. Se la
+   radice cade nel gradino di suction, correggere la continuità del risolutore C4 in un'attività separata:
+   modifica `src` e richiede nuove identità di riferimento. Conservare obiettivo sui 75 residui,
    scale, vincoli termici e operativi, margini delle capacità e soglie di
    previsione: non promuovere il punto 25 rilassando il controllo operativo.
-4. Solo dopo tale riscontro motivare una ricerca a più passi, con dominio,
-   budget, arresti e rimisura dichiarati. Le riserve iniziali di hotwell e
+4. Riesaminare la famiglia di variabili solo se i passi accoppiati non seguono la
+   previsione. Le riserve iniziali di hotwell e
    suction non dimostrano permanenza di fase per 100 passi. Nessun seed
    o nuovo guadagno dei controllori è implicato.
 
@@ -679,11 +1559,56 @@ Nessuna nuova ricerca o prova lunga è attualmente in corso.
 | [Obiettivo originale](../eng/contracts/r3-repaired-root-objective23.md) e [ricevuta](../eng/r3-repaired-root-objective23-returned.json) | Otto ricette; −5,35% con giudizio completo conforme, passo al 50% escluso per inviluppo e termica. |
 | [Vincoli operativi](../eng/contracts/r3-repaired-envelope-objective24.md) e [ricevuta](../eng/r3-repaired-envelope-objective24-returned.json) | Otto ricette; inviluppo e termica conformi, cambio di fase di suction al primo Running. |
 | [Riserva accoppiata](../eng/contracts/r3-repaired-suction-reserve25.md) e [ricevuta](../eng/r3-repaired-suction-reserve25-returned.json) | Otto ricette; −21,36% con fasi e inviluppo conservati, previsione operativa non conforme. Nessun aggiornamento di ricerca. |
+| [Coppia di suction](../eng/contracts/r3-repaired-suction-pair26.md) e [ricevuta](../eng/r3-repaired-suction-pair26-returned.json) | 14 ricette in C#; modello per ramo conforme in quattro sonde su cinque, una fuori inviluppo. Modello additivo non conforme. |
+| [Proposte per ramo](../eng/contracts/r3-repaired-suction-branch27.md) e [ricevuta](../eng/r3-repaired-suction-branch27-returned.json) | Otto ricette in C#; −10,69% e −21,36%, entrambe conformi e ammissibili alla revisione. Nessun aggiornamento di ricerca. |
+| [Base ricentrata](../eng/contracts/r3-repaired-recentered-basis28.md) e [ricevuta](../eng/r3-repaired-recentered-basis28-returned.json) | 724 ricette in C#; trenta direzioni centrali attorno al punto 27. Passo successivo solo previsto. |
+| [Passo ricentrato](../eng/contracts/r3-repaired-recentered-step29.md) e [ricevuta](../eng/r3-repaired-recentered-step29-returned.json) | Dieci ricette in C#; tre frazioni conformi fino a −9,55%. Il passo originale della prova 28 è respinto offline. |
+| [Passi accoppiati](../eng/contracts/r3-repaired-coupled-ladder30.md) e [ricevuta](../eng/r3-repaired-coupled-ladder30-returned.json) | 124 ricette in C#; sessanta punti, migliore ammissibile a −6,33%. Fallimenti dei passi ampi conservati. |
+| [Ricerca con base rimisurata](../eng/contracts/r3-repaired-recentering-search31.md) e [ricevuta](../eng/r3-repaired-recentering-search31-returned.json) | 872 ricette in C#; tre iterazioni accettate, −26,85%, poi stallo dichiarato. |
+| [Ricerca sulla riduzione misurata](../eng/contracts/r3-repaired-decrease-search32.md) e [ricevuta](../eng/r3-repaired-decrease-search32-returned.json) | 4.412 ricette in C#; tredici passi, −80,98%. Chiusura con tutte le soglie non riuscita. |
+| [Ricerca orientata al massimo](../eng/contracts/r3-repaired-peak-search33.md) e [ricevuta](../eng/r3-repaired-peak-search33-returned.json) | 5.352 ricette in C#; massimo 77.463 e soglie rispettate, con hotwell a 931 kPa. |
+| [Ricerca con pressioni limitate](../eng/contracts/r3-repaired-pressure-search34.md) e [ricevuta](../eng/r3-repaired-pressure-search34-returned.json) | 3.762 ricette in C#; massimo 347.812 con hotwell a 29,4 kPa. Arresto sul gradino del risolutore. |
+| [Suction oltre il gradino](../eng/contracts/r3-repaired-branch-search35.md) e [ricevuta](../eng/r3-repaired-branch-search35-returned.json) | 4.062 ricette in C#; massimo 149.557 con rami stabili. Arresto sul limite termico. |
+| [Correzione termica](../eng/contracts/r3-repaired-thermal-search36.md) e [ricevuta](../eng/r3-repaired-thermal-search36-returned.json) | 866 ricette in C#; nessun miglioramento. Causa individuata nella tabella di outlet. |
+| [Chiusura termica esatta](../eng/contracts/r3-repaired-closed-thermal-search37.md) e [ricevuta](../eng/r3-repaired-closed-thermal-search37-returned.json) | 3.102 ricette in C#; massimo 69.628. Surplus globale di circa 205 kW. |
+| [Surplus nel passo](../eng/contracts/r3-repaired-surplus-search38.md) e [ricevuta](../eng/r3-repaired-surplus-search38-returned.json) | 3.682 ricette in C#; massimo 66.445 e surplus 157,6 kW. Limiti in conflitto con l'equilibrio. |
+| [Margini e governor aperti](../eng/contracts/r3-repaired-open-search39.md) e [ricevuta](../eng/r3-repaired-open-search39-returned.json) | 1.426 ricette in C#; massimo 66.173. Calcolo del passo da correggere. |
+| [Passo esatto certificato](../eng/contracts/r3-repaired-exact-search40.md) e [ricevuta](../eng/r3-repaired-exact-search40-returned.json) | 1.252 ricette in C#; massimo 65.869. Discesa locale quasi esaurita con i limiti attuali. |
+| [Cambi di ramo e governor](../eng/contracts/r3-repaired-wide-search41.md) e [ricevuta](../eng/r3-repaired-wide-search41-returned.json) | 940 ricette in C#; massimo 65.837. Discesa bloccata dal limite di ebollizione. |
+| [Confronto fra partenze](../eng/contracts/r3-repaired-start-search42.md) e [ricevuta](../eng/r3-repaired-start-search42-returned.json) | 2.686 ricette in C#; cinque partenze, finale 66.014. Salto di pressione fra formule del liquido. |
+| [Chiusura delle pressioni](../eng/contracts/r3-repaired-pressure-closed43.md) e [ricevuta](../eng/r3-repaired-pressure-closed43-returned.json) | 3.412 ricette in C#; massimo 61.198 con governor a 29,176%, fuori dalla fascia ufficiale. |
+| [Linea vapore](../eng/contracts/r3-repaired-steam-closed44.md) e [ricevuta](../eng/r3-repaired-steam-closed44-returned.json) | 1.938 ricette in C#; massimo 59.820 con governor a 29,152%, fuori dalla fascia ufficiale. |
+| [Scambio stop-expansion](../eng/contracts/r3-repaired-switch-search45.md) e [ricevuta](../eng/r3-repaired-switch-search45-returned.json) | 778 ricette in C#; base completa, nessun passo accettato. |
+| [Legge delle pompe](../eng/contracts/r3-repaired-pump-search46.md) e [ricevuta](../eng/r3-repaired-pump-search46-returned.json) | 1.568 ricette in C#; massimo 58.775 con governor a 29,128%, fuori dalla fascia ufficiale. |
+| [Rientro termico](../eng/contracts/r3-repaired-return-search47.md) e [ricevuta](../eng/r3-repaired-return-search47-returned.json) | 1.184 ricette in C#; massimo 54.615 con governor a 29,057%, fuori dalla fascia ufficiale. |
+| [Scambio nei bilanci dipendenti](../eng/contracts/r3-repaired-stage-search48.md) e [ricevuta](../eng/r3-repaired-stage-search48-returned.json) | 3.514 ricette in C#; massimo 45.041 con governor a 28,924%, fuori dalla fascia ufficiale. |
+| [Pressione di outlet chiusa](../eng/contracts/r3-repaired-outlet-search49.md) e [ricevuta](../eng/r3-repaired-outlet-search49-returned.json) | 6.642 ricette in C#; massimo 11.631 con governor a 28,579%, fuori dalla fascia ufficiale. |
+| [Dominio centrato](../eng/contracts/r3-repaired-center-search50.md) e [ricevuta](../eng/r3-repaired-center-search50-returned.json) | 710 ricette in C#; fermata da un difetto della selezione, nessun punto nuovo. |
+| [Dominio centrato, selezione corretta](../eng/contracts/r3-repaired-center-search51.md) e [ricevuta](../eng/r3-repaired-center-search51-returned.json) | 2.808 ricette in C#; massimo 41,5 con governor a 28,550%, fuori dalla fascia ufficiale. |
+| [Sotto il criterio](../eng/contracts/r3-repaired-polish-search53.md) e [ricevuta](../eng/r3-repaired-polish-search53-returned.json) | 1.348 ricette in C#; massimo 0,483 con governor a 28,550%, fuori dalla fascia ufficiale. |
+| [Governor nella fascia ufficiale](../eng/contracts/r3-repaired-governor-search55.md) e [ricevuta](../eng/r3-repaired-governor-search55-returned.json) | 958 ricette in C#; governor 29,285%, massimo 936. |
+| [Radice nella fascia ufficiale](../eng/contracts/r3-repaired-final-search56.md) e [ricevuta](../eng/r3-repaired-final-search56-returned.json) | 474 ricette in C#; massimo 0,366, governor 29,285%, tutte le soglie rispettate. |
+| [Conferma di 100 passi](../eng/contracts/r3-repaired-confirmation57.md) e [ricevuta](../eng/r3-repaired-confirmation57-returned.json) | Tre esecuzioni identiche in C#; massimo 0,388, ogni passo negli intervalli ufficiali. |
+| [Sonda di 120 s](../eng/contracts/r3-repaired-long-probe58.md) e [ricevuta](../eng/r3-repaired-long-probe58-returned.json) | 12.000 passi in C#, zero violazioni dei limiti della qualifica breve; diagnosi, non qualifica. |
+| [Integrazione del candidato](../eng/contracts/r3-confirmed-candidate-integration59.md) e [contratto](../eng/r3-confirmed-candidate-integration59-contract.json) | Metodo interno separato; 100 passi identici alla prova 57; Exact-V9 invariato. |
+| [Qualifica R3](../eng/contracts/r3-confirmed-candidate-qualification61.md) e [ricevuta](../eng/r3-confirmed-candidate-qualification61-returned.json) | Equivalenza, determinismo e 120 s conformi. |
+| [Revisione R3](../eng/contracts/r3-confirmed-candidate-review62.md) e [decisione](../eng/r3-confirmed-candidate-review62-decision.json) | R3 PASS; R4 pianificabile, produzione invariata. |
+| [Piano e collaudo R4](../eng/contracts/r4-materiality-calibration63.md) e [ricevuta](../eng/r4-materiality-calibration63-returned.json) | Risultati storici di Exact-V9 riprodotti. |
+| [Prova R4](../eng/contracts/r4-materiality-recheck64.md) e [revisione](../eng/contracts/r4-materiality-recheck64-review.md) | R4 non superato: vuoto nella chiusura C4 dopo 16,33 s di salita. |
+| [Riparazione C4](../eng/contracts/c4-vapor-gap-repair66.md) ed [esito](../eng/contracts/c4-vapor-gap-repair66-review.md) | Prova 66 non accettata: tre criteri incompatibili con la tabella esistente. |
+| [Riparazione applicata](../eng/contracts/c4-vapor-gap-repair67.md) ed [esito](../eng/contracts/c4-vapor-gap-repair67-review.md) | PASS; stati esistenti e record R3 identici. |
+| [Seconda prova R4](../eng/contracts/r4-materiality-recheck68.md) e [contratto](../eng/r4-materiality-recheck68-contract.json) | Preparata, non eseguita. |
 | [Sintesi](validation/README.md) e [decisioni](validation/MODEL_DECISIONS.md) | Ambito delle conclusioni e vincoli durevoli. |
 
-Compilazione Release: **zero avvisi e zero errori**. Suite ordinaria completa:
-**1.409 superati, 167 espliciti esclusi, zero fallimenti**, su 414 file di test.
-PASS anche il contratto CI e le baseline correnti, incluso Exact-V9.
+Verifiche del 30 dicembre 2026, dopo la riparazione di C4. Compilazione Release: **zero avvisi e zero errori**.
+Suite ordinaria completa:
+**1.421 superati, 177 espliciti esclusi, zero fallimenti**.
+PASS anche le evidenze correnti, incluso Exact-V9.
+
+### Note di esecuzione delle prove precedenti
+
+Queste note valgono per il codice del momento: «invariato» si riferisce agli alberi `src` e `tests` di allora.
+
 Il controllo ordinario del vecchio CSV C4 è stato separato dalla regressione
 attiva: dati e valori attesi storici restano intatti, nessun controllo ordinario
 è stato spostato fra gli espliciti.
@@ -732,6 +1657,98 @@ alberi produttivi e di test: 24 ricette e 78 passi runtime, con fixture,
 preflight e replay PASS. I bilanci energetici chiudono entro 0,00224 W,
 contro 0,01 W. I giudizi negativi delle singole proposte restano congelati;
 la suite ordinaria non è stata rieseguita per queste aggiunte Python.
+
+La prova 26 usa la console C# `R3Protocol` e la console di misura della prova 20,
+ricompilate senza avvisi o errori: 14 ricette e 44 passi runtime. Autotest,
+preflight e replay PASS; bilanci energetici entro 0,00245 W, contro 0,01 W.
+Alberi `src` e `tests` invariati; suite ordinaria non rieseguita.
+
+La prova 27 aggiunge 8 ricette e 26 passi runtime con la stessa console di misura.
+Fixture, preflight e replay PASS; bilanci energetici entro 0,0037 W, contro 0,01 W.
+
+La prova 28 aggiunge 724 ricette e 2.174 passi runtime con una nuova console di
+misura: stessa fisica, dominio letto dal contratto. Baseline e centro identici ai
+record precedenti; fixture, preflight e replay PASS; energia entro 0,0034 W.
+
+La prova 29 aggiunge 10 ricette e 32 passi runtime. Un primo preflight ha respinto
+una coordinata composta fuori dal dominio, prima di ogni misura; il contratto è
+stato rigenerato con il vincolo. Fixture, preflight finale e replay PASS.
+
+La prova 30 aggiunge 124 ricette e 374 passi runtime con la console
+`R3CoupledObservation`: stessa fisica, dominio più ampio. Fixture, preflight e
+replay PASS.
+
+La prova 31 aggiunge 872 ricette e 2.628 passi runtime in sei batch, con la console
+`R3SearchObservation`. La rilettura ripercorre tutta la ricerca e ritrova le stesse
+richieste, previsioni e scelte. Fixture e replay PASS; energia entro 0,0042 W.
+
+La prova 32 aggiunge 4.412 ricette e 13.296 passi runtime in trenta batch con la
+stessa console. Fixture e replay PASS; energia entro 0,0042 W.
+
+La prova 33 aggiunge 5.352 ricette e 16.146 passi runtime in 45 batch, con la
+console `R3WideSearchObservation`: stessa fisica, comandi iniziali fino a 0,5. Un
+primo avvio è stato respinto prima di ogni misura e il contratto rigenerato.
+Fixture e replay PASS; energia entro 0,0047 W.
+
+La prova 34 aggiunge 3.762 ricette e 11.338 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0042 W.
+
+La prova 35 aggiunge 4.062 ricette e 12.232 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0036 W.
+
+La prova 36 aggiunge 866 ricette e 2.614 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0035 W.
+
+La prova 37 aggiunge 3.102 ricette e 9.350 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0039 W.
+
+La prova 38 aggiunge 3.682 ricette e 11.090 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0044 W.
+
+La prova 39 aggiunge 1.426 ricette e 4.294 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0036 W.
+
+La prova 40 aggiunge 1.252 ricette e 3.772 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0039 W. Il tentativo interrotto non è contato.
+
+La prova 41 aggiunge 940 ricette e 2.834 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0039 W.
+
+La prova 42 aggiunge 2.686 ricette e 8.114 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0044 W.
+
+La prova 43 aggiunge 3.412 ricette e 10.306 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0044 W.
+
+La prova 44 aggiunge 1.938 ricette e 5.860 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0041 W.
+
+La prova 45 aggiunge 778 ricette e 2.350 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0033 W.
+
+La prova 46 aggiunge 1.568 ricette e 4.736 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0036 W.
+
+La prova 47 aggiunge 1.184 ricette e 3.576 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0036 W.
+
+La prova 48 aggiunge 3.514 ricette e 10.616 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0041 W.
+
+La prova 49 aggiunge 6.642 ricette e 20.080 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0041 W.
+
+Le prove 50 e 51 aggiungono 3.518 ricette e 10.652 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0043 W.
+
+La prova 53 aggiunge 1.348 ricette e 4.070 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0035 W.
+
+Le prove 54 e 55 aggiungono 1.908 ricette e 5.766 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0038 W.
+
+La prova 56 aggiunge 474 ricette e 1.438 passi runtime con la stessa console.
+Fixture e replay PASS; energia entro 0,0035 W.
 
 I vecchi replay richiedono i propri commit: H4–H9 e revisione di sufficienza
 `72b0910`; diagnostiche non fluide e revisione vincolata `ed35d9e`;

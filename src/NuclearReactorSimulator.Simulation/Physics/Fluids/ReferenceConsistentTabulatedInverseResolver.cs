@@ -22,6 +22,7 @@ internal sealed class ReferenceConsistentTabulatedInverseResolver
     private const int ExpectedVaporRowCount = 401;
     private const double MinimumBoundaryEnergyMarginJoulesPerKilogram = 0.05d;
     private const double MaximumBoundaryEnergyMarginJoulesPerKilogram = 100d;
+    private const double MaximumVaporRowGapKelvins = 6.1d;
 
     private static readonly Lazy<PayloadData> ProcessPayload = new(
         LoadPayload,
@@ -155,6 +156,12 @@ internal sealed class ReferenceConsistentTabulatedInverseResolver
         if (TryResolveNearVaporBoundary(specificVolume, specificEnergy, false, out state))
         {
             path = ResolutionPath.C3SaturatedVaporSeamFallback;
+            return true;
+        }
+
+        if (TryResolveVaporGap(specificVolume, specificEnergy, out state))
+        {
+            path = ResolutionPath.VaporGapBridge;
             return true;
         }
 
@@ -320,6 +327,87 @@ internal sealed class ReferenceConsistentTabulatedInverseResolver
             boundary.PressureMegapascals,
             1d);
         return true;
+    }
+
+    /// <summary>
+    /// Answers only what the branches above leave unanswered beside dry saturated steam: the seam's own dead band, and
+    /// the energies between the last existing answer and the first vapor row, where pressure and temperature are interpolated
+    /// at constant volume so that both ends stay continuous.
+    /// </summary>
+    private bool TryResolveVaporGap(double specificVolume, double specificEnergy, out ResolvedState state)
+    {
+        state = default;
+        if (!TryInterpolateSaturationByVaporVolume(specificVolume, out var boundary))
+        {
+            return false;
+        }
+
+        var energyMargin = specificEnergy - boundary.VaporSpecificEnergy;
+        if (Math.Abs(energyMargin) <= MinimumBoundaryEnergyMarginJoulesPerKilogram)
+        {
+            state = new ResolvedState(
+                energyMargin < 0d ? FluidPhase.SaturatedMixture : FluidPhase.SuperheatedVapor,
+                boundary.TemperatureKelvins - 273.15d,
+                boundary.PressureMegapascals,
+                energyMargin < 0d ? 1d : null);
+            return true;
+        }
+
+        if (energyMargin <= MaximumBoundaryEnergyMarginJoulesPerKilogram)
+        {
+            return false;
+        }
+
+        foreach (var row in _payload.VaporRows)
+        {
+            if (row.TemperatureKelvins <= boundary.TemperatureKelvins
+                || !TryInterpolateAtSpecificVolume(row, specificVolume, out var first))
+            {
+                continue;
+            }
+
+            // The existing near-boundary branch may answer beyond the seam at low pressure: start from its last answer.
+            var startEnergy = boundary.VaporSpecificEnergy + MaximumBoundaryEnergyMarginJoulesPerKilogram;
+            var startCelsius = boundary.TemperatureKelvins - 273.15d;
+            var startPressure = boundary.PressureMegapascals;
+            if (TryResolveNearBoundaryVapor(specificVolume, startEnergy, out var last))
+            {
+                var unanswered = specificEnergy;
+                for (var iteration = 0; iteration < 48; iteration++)
+                {
+                    var middle = 0.5d * (startEnergy + unanswered);
+                    if (TryResolveNearBoundaryVapor(specificVolume, middle, out var answer))
+                    {
+                        startEnergy = middle;
+                        last = answer;
+                    }
+                    else
+                    {
+                        unanswered = middle;
+                    }
+                }
+
+                startCelsius = last.TemperatureCelsius;
+                startPressure = last.PressureMegapascals;
+            }
+
+            if (row.TemperatureKelvins - boundary.TemperatureKelvins > MaximumVaporRowGapKelvins
+                || specificEnergy > first.SpecificEnergy
+                || first.SpecificEnergy <= startEnergy)
+            {
+                return false;
+            }
+
+            var fraction = (specificEnergy - startEnergy) / (first.SpecificEnergy - startEnergy);
+            state = new ResolvedState(
+                FluidPhase.SuperheatedVapor,
+                Lerp(startCelsius, first.TemperatureKelvins - 273.15d, fraction),
+                Lerp(startPressure, first.PressureMegapascals, fraction),
+                null);
+            return true;
+        }
+
+        return false;
     }
 
     private bool TryInterpolateSaturationByVaporVolume(double specificVolume, out SaturationNode node)
@@ -964,6 +1052,7 @@ internal sealed class ReferenceConsistentTabulatedInverseResolver
         C2NearBoundaryLiquidPrefix = 4,
         ImmutableC2Fallback = 5,
         C3SaturatedVaporSeamFallback = 6,
+        VaporGapBridge = 7,
     }
 
     private sealed class PayloadData(

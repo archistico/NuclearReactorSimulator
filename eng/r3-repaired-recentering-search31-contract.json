@@ -1,0 +1,244 @@
+{
+  "schema": "r3-repaired-recentering-search31-v1",
+  "policy": {
+    "maximum_iterations": 20,
+    "maximum_batches": 40,
+    "maximum_batch_recipes": 244,
+    "maximum_recipes": 5802,
+    "maximum_runtime_steps": 17486,
+    "repeats": 2,
+    "start": "r3-repaired-coupled-ladder30 best_eligible_point",
+    "direction_source": "r3-repaired-recentered-basis28 working_directions; vectors and largest measured amplitudes only",
+    "basis_factors": [
+      0.1,
+      0.3
+    ],
+    "basis_selection": "column at the smaller amplitude, central or else one-sided, agreeing with the larger one within tolerance",
+    "dampings": [
+      3,
+      1,
+      0.3,
+      0.1,
+      0.03,
+      0.01,
+      0.003,
+      0.001
+    ],
+    "step_fractions": [
+      1,
+      0.3,
+      0.1
+    ],
+    "step": "least squares on 75 residuals (unit: center maximum / 5), six thermal rates (10 W) and damping; crossed limits become equalities of weight 100",
+    "step_limits": "10% envelope buffer, 60% of each capacity margin, 90% of the distance to a resolver-branch boundary",
+    "unmeasured_candidates": "outside the domain, on another resolver path or without settled limits",
+    "acceptance": "lowest observed maximum among eligible candidates",
+    "stops": "root; no eligible candidate; two consecutive reductions below 1%; iteration budget",
+    "rotor_reference_rule": "TorqueReferenceAboveRated may differ from the center only when every other guard and every prediction threshold holds; approved before this trial, not applied to earlier ones",
+    "domain_center_coordinates": [
+      -0.0010113155218474167,
+      -0.00039739288895832714,
+      3.224503926817598E-06,
+      3.174186183725694E-06,
+      -0.006228739364372913,
+      0.03056016467605895,
+      4.200000262457458E-06,
+      3.8896220940801206E-05,
+      -8.697705087866132E-07,
+      2.064868360455367E-07,
+      6.12064285751928E-06,
+      1.391841204850374E-05,
+      0.00013509840912468294,
+      8.12689906416206E-05,
+      2.4554015167813246E-06,
+      1.147583697318273E-06,
+      6.195855472649807E-06,
+      6.77747865402727E-05,
+      1.0919554763288732E-06,
+      -2.032881306454345E-07,
+      8.258638303794336E-07,
+      1.1619213488709406E-06,
+      -3.714940744043577E-05,
+      -1.9922961197928996E-05
+    ],
+    "domain_center_operating": [
+      4.725719479993176E-05,
+      0.0006320296536474161,
+      -0.0004761025049682683,
+      0.030676740756222495,
+      0.002303061855191748,
+      0.0006852595521687692
+    ],
+    "domain_fluid_radius": 0.02,
+    "domain_operating_radius": 0.5,
+    "operational_envelope": {
+      "ElectricalMwe": [
+        4.99,
+        5.01
+      ],
+      "PumpKgS": [
+        99.9,
+        100.1
+      ],
+      "DrumLevel": [
+        0.49,
+        0.51
+      ],
+      "Governor": [
+        29.27,
+        29.3
+      ]
+    },
+    "thermal_measurement_allowance_w": 1,
+    "relative_prediction_tolerance": 0.1,
+    "capacity_relative_tolerance": 0.1,
+    "capacity_prediction_norm_floor_kg_s": 1E-09,
+    "envelope_prediction_absolute_tolerance_in_range_units": 0.01,
+    "measured_minimum_margin_fraction": 0.5,
+    "original_maximum_must_decrease": true,
+    "energy_ledger_tolerance_w": 0.01,
+    "mass_ledger_tolerance_kg_s": 1E-06,
+    "torque_ledger_tolerance_nm": 1E-06,
+    "production_changes": 0,
+    "root_criterion_unchanged": true,
+    "seed_installation": false,
+    "r3_passed": false,
+    "m10_closed": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 962,
+      "tree_sha256": "68092E7A6F2FDFE30C7A32D94B4109E31F06CF88FED1676F9744039066EFADF7"
+    },
+    "tests": {
+      "file_count": 414,
+      "tree_sha256": "C295C3AB2EC4638A85B78BCD682191D4E215A37DD6C68B73A5ED2DA8D0EDF833"
+    }
+  },
+  "output": "artifacts/r3-repaired-recentering-search31",
+  "incoming_commit": "unavailable: source archive without git history; identity given by the pinned trees and files",
+  "implementation_files": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "7E32B87057A13A6C15BBF2316F1E71C52487B1434FD977D50F3EC8E9EEE7B4EF"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "57CC81E76A6B8D41E9BCC49AFF7D008A17CD60C834D10681932789D35635E109"
+    },
+    {
+      "path": "eng/contracts/r3-repaired-recentering-search31.md",
+      "sha256": "37AAC66B78FC98CDF1207A31009BB086C4C8E81AC7E727F80CE5B524086F9119"
+    },
+    {
+      "path": "eng/diagnostics/R3SearchObservation/Program.cs",
+      "sha256": "438E7D83AB1E3FEABF9321C559C732F38C16929679DDAF9731B1B6A2D1E4D713"
+    },
+    {
+      "path": "eng/diagnostics/R3SearchObservation/R3SearchObservation.csproj",
+      "sha256": "8C2F431B01D808F1CF05F083C3B3E5391058F35344EC5C5BE5B0E1006714286C"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/BoxedModel.cs",
+      "sha256": "0FFC8CB46CE7B3A072CCB3E5C5C268B83C96186DCBF14FEA09EE10DDC41E7DA0"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/BranchMap.cs",
+      "sha256": "B797E8612A2D21C79000E9152BA008CEB131E92552F1706D17AAC580F0B69893"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/BranchModel.cs",
+      "sha256": "D5C856EA8F5FE76BC0D7BF2219AFFBCC46CC2F3F74FD63B5DF5BC4BAD717C75C"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/CoupledModel.cs",
+      "sha256": "784194DE51ACCF2D04DC145D3845A976F90943C7CABE7D4E5A9D5CF0DECA06D3"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/LinearProgram.cs",
+      "sha256": "B6058C9877B841FF5E31DE8326292E835F69F11C3C3952232F0F2462350D1486"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/LocalModel.cs",
+      "sha256": "1F9D03E06277E3B8D774135918BC43E90E8E6209C6A9C49C3B09041076DF3DC0"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Numerics.cs",
+      "sha256": "6C078A54B63087CB691274A9840CEBED370B3D903248B9CD8E186493FEB6EF36"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/ProposalJudge.cs",
+      "sha256": "7B95A3B33664298FD23A1AD7177825C883988E9BB999641F96040A8F13E08A9F"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/ProtocolRun.cs",
+      "sha256": "612AFE5A5A64FBCA7897CB0D5D6E877C178291B500E852D847EA9DEDE7149551"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/RecenteringSearch31.cs",
+      "sha256": "4F285290F09522BDE1AD3D63F017B2FAA5A14FDDAF57D070A39F57A976DFADE6"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/RecordAudit.cs",
+      "sha256": "DBF9BE12ABA9307742E2757D523D0345F7FC9E062DB3DC0D88CB6ED0772C3377"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/ResolverProbe.cs",
+      "sha256": "F5512FAF94561F2855DD507DD52E232C570716EE125CE1075135132C2F40AA1E"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/SearchModel.cs",
+      "sha256": "75D05F3C50D14C91B39DD5FC583EB16669D6DC63C972C0845286F6A915C08E46"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/SearchRun.cs",
+      "sha256": "02FCD8B8AAB080BE16C7DB68F72F0FA78D035E5BE28DBF206A634E66B9785BDD"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/R3Protocol.csproj",
+      "sha256": "3CC5C173CED9CE75E08A3DD52B64E9BBB0F5A7CF2764A5D80BBE14417DDE622F"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/r3-equilibrium-reconstruction-planning1-contract.json",
+      "sha256": "FDDAA218CD81587DF222603ECC7F49381E9DF4E189F4F85F34038B8AA6224E3C"
+    },
+    {
+      "path": "eng/m10-final-vr2-r3-reference-consistent-seed-integration-implementation1-contract.json",
+      "sha256": "6FC87CF574BA8FFB5078104742A11B16C9D7382E7492164ACE90BCCBF0A92F5F"
+    },
+    {
+      "path": "eng/r3-repaired-recentered-basis28-contract.json",
+      "sha256": "21F0C28D9878A2D135932780433BB9FCE9BB620FDEBB105E43E924B84A7D7995"
+    },
+    {
+      "path": "eng/r3-repaired-recentered-basis28-returned.json",
+      "sha256": "47FEA44ECD2E2CB85C06EF08B22629240F33E73FC46205F4B19CECC9B45E1B9F"
+    },
+    {
+      "path": "eng/frozen-evidence/r3-repaired-recentered-basis28/manifest.json",
+      "sha256": "A8B66609E2818A94E677126231A55C546230D32CC22339741F79B34C27620D6E"
+    },
+    {
+      "path": "eng/r3-repaired-coupled-ladder30-contract.json",
+      "sha256": "B6C05888B62E4A97ACF16A27A07878DE9307A3E5928765D20139F8D8AE734049"
+    },
+    {
+      "path": "eng/r3-repaired-coupled-ladder30-returned.json",
+      "sha256": "8AFE15DE79EC547CB41469B1E526B0108234129E22BE1DC65304D4417173D601"
+    },
+    {
+      "path": "eng/frozen-evidence/r3-repaired-coupled-ladder30/manifest.json",
+      "sha256": "18C70BE1AEA5B19916D42E5BF7582E8443B364FB052C76963E0011C202FF7631"
+    }
+  ]
+}

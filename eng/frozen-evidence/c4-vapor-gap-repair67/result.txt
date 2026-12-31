@@ -1,0 +1,7 @@
+volumes 0.00880105..206.134 m3/kg; states compared 10294245; changed 0; added 1964531; added elsewhere 0
+intervals 1445; unanswered 0; wrong phase 0; outside existing neighbours 0
+IF97 from 0.005 MPa: pressure error 0.0007356 (limit 0.001)
+IF97 below 0.005 MPa: pressure error 0.004259 (limit 0.01224, worst existing answer)
+IF97 temperature error 0.09117 K (limit 0.1)
+R4 stop resolved=True SuperheatedVapor 6.402998 MPa 279.8608 C; allocated bytes 0
+PASS-C4-VAPOR-REPAIR

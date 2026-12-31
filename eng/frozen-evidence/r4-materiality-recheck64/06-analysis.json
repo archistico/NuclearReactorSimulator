@@ -1,0 +1,59 @@
+{
+  "outcome": "R4-TRAJECTORY-BLOCKING",
+  "processes_identical": true,
+  "arrived": false,
+  "limit_violations": [],
+  "classification": "NOT-EVALUATED",
+  "formula_classification": "NOT-EVALUATED",
+  "upper_classification": "NOT-EVALUATED",
+  "unresolved_paths": 0,
+  "sign_changes": 0,
+  "windows": [],
+  "load_command_step": null,
+  "points": [],
+  "active_trends": [],
+  "ends": [
+    {
+      "Kind": "end",
+      "Completed": true,
+      "Failure": null,
+      "Steps": 60000,
+      "LogicalStep": 60000,
+      "Maxima": {
+        "TransferMismatchKgS": 0,
+        "StageOwnershipW": 1.210719347000122E-08,
+        "MassClosureKg": 2.9103830456733704E-11,
+        "EnergyClosureJ": 4.814550979062918E-05,
+        "BalanceMassKgS": 7.105427357601002E-15,
+        "BalancePowerW": 4.257890395820141E-08
+      },
+      "MinimumMoistureDrainKgS": 0.16552173465649567,
+      "RollbackSteps": 0,
+      "FallbackCommitViolations": 0,
+      "UnsafeCommitViolations": 0,
+      "UntargetedBranchDisagreementSteps": 0
+    },
+    {
+      "Kind": "end",
+      "Completed": false,
+      "Failure": "WaterSteamStateOutOfRangeException: Fluid node \u0027steam\u0027 is outside the supported simplified water/steam state envelope (v=0,030223667080057422 m^3/kg, u=2586561,5151841207 J/kg).",
+      "Steps": 1633,
+      "LogicalStep": 1633,
+      "Maxima": {
+        "TransferMismatchKgS": 0,
+        "StageOwnershipW": 1.0244548320770264E-08,
+        "MassClosureKg": 2.1827872842550278E-11,
+        "EnergyClosureJ": 3.9959558762348024E-05,
+        "BalanceMassKgS": 7.105427357601002E-15,
+        "BalancePowerW": 3.795139491558075E-08
+      },
+      "MinimumMoistureDrainKgS": 0.1655217523507666,
+      "RollbackSteps": 0,
+      "FallbackCommitViolations": 0,
+      "UnsafeCommitViolations": 0,
+      "UntargetedBranchDisagreementSteps": 0
+    }
+  ],
+  "r4_passed_before_review": false,
+  "production_default_changed": false
+}

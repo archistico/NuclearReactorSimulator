@@ -1,0 +1,866 @@
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using static R3Protocol.Evidence;
+using static R3Protocol.Numerics;
+
+namespace R3Protocol;
+
+/// <summary>
+/// Trial 42: five measured starting points compared with a declared rule, then a descent from the selected one. The
+/// governor stays in its official range; the condensate nodes stay in a direct pressure window.
+/// </summary>
+internal sealed class StartSearch42 : IAdaptiveSearch
+{
+    private const string Basis = "r3-repaired-recentered-basis28";
+    private const string Parent = "r3-repaired-wide-search41";
+    private const string Plan = "eng/r3-equilibrium-reconstruction-planning1-contract.json";
+    private const string Volumes = "eng/m10-final-vr2-r3-reference-consistent-seed-integration-implementation1-contract.json";
+    private const int MaximumIterations = 13;
+    private const int CorrectionRounds = 2;
+    private const int MaximumCorrected = 20;
+    private const int BatchesPerIteration = 3 + CorrectionRounds;
+    private const int RecipesPerIteration = 242 + 240 + 72 + (2 * CorrectionRounds * MaximumCorrected);
+    private const int StallLimit = 3;
+    private const double StallReduction = 0.005;
+    private const double RequiredDecrease = 0.5;
+    private const double Tolerance = 0.1;
+    private const double FluidRadius = 0.02;
+    private const double OperatingRadius = 0.5;
+    private static readonly double[] BasisFactors = [0.1, 0.3];
+    private static readonly double[] RecoveryFactors = [0.01, 0.03];
+    private static readonly double[] Boxes = [1, 3, 10, 30, 100, 300];
+    private static readonly double[] Fractions = [1, 0.4, 0.1];
+    private const double PressureFloorPa = 12_500;
+    private const double SelectionBox = 300;
+    private static readonly double[] WiderGovernor = [28.0, 29.30];
+    private static readonly double[] WiderBoxes = [300, 1000];
+    private static readonly (string Protocol, int Batch)[] Origins =
+    [
+        ("r3-repaired-closed-thermal-search37", 10), ("r3-repaired-surplus-search38", 8), ("r3-repaired-surplus-search38", 12),
+        ("r3-repaired-surplus-search38", 18), (Parent, 4),
+    ];
+    private static readonly double[] ChordBoxes = [1, 10];
+    private static readonly Dictionary<string, double[]> SearchEnvelope = new()
+    {
+        ["ElectricalMwe"] = [4.99, 5.01],
+        ["PumpKgS"] = [99.9, 100.1],
+        ["DrumLevel"] = [0.49, 0.51],
+        ["Governor"] = [29.27, 29.30],
+    };
+    private static readonly PressureLimit[] PressureLimits = [new("hotwell", 30_000), new("feedwater-inventory", 35_000)];
+    private const double StepThermalLimitW = 20;
+    private const double FinalThermalLimitW = 2;
+    private const double SurplusAllowanceW = 1;
+    private readonly int[] energyRows;
+    private readonly ThermalClosure closure;
+    private readonly RecordAudit audit;
+    private readonly BranchMap map;
+    private readonly JsonElement volumes;
+    private readonly JsonElement historical;
+    private readonly JsonElement reference;
+    private readonly ResolverProbe probe = new();
+    private readonly JsonElement policy;
+    private readonly (string Name, JsonElement Center)[] starts;
+    private readonly (string Label, double Unit, double[] Coordinates, double[] Operating)[] directions;
+
+    public StartSearch42(Evidence evidence)
+    {
+        audit = new RecordAudit(evidence.Load(Plan));
+        Dictionary<string, byte[]> parent = evidence.Frozen(Parent);
+        JsonElement previous = Parse(parent["04-analysis.json"]);
+        JsonElement[] Records(int batch) => ParseLines(parent[$"batch-{batch:D3}/03-measurements.jsonl"]).ToArray();
+        historical = Records(1).Single(r => r.Text("Id") == "historical/repeat/1");
+        reference = Enumerable.Range(1, previous.GetProperty("batches").GetInt32()).Reverse()
+            .SelectMany(b => Records(b).Where(r => r.Text("Id") == "center/repeat/1")).First();
+        Require(reference.Numbers("Coordinates").SequenceEqual(previous.Numbers("final_coordinates"))
+            && reference.Numbers("OperatingPointFractions").SequenceEqual(previous.Numbers("final_operating")), "Parent final point");
+        starts = Origins.Select(o => (
+            $"{o.Protocol}/batch-{o.Batch:D3}",
+            ParseLines(evidence.Frozen(o.Protocol)[$"batch-{o.Batch:D3}/03-measurements.jsonl"]).Single(r => r.Text("Id") == "center/repeat/1"))).ToArray();
+        Require(JsonExtensions.Difference(starts[^1].Center, reference, "start", "Id") is null, "Last start is the parent final point");
+        volumes = evidence.Load(Volumes).GetProperty("candidate_node_volumes_cubic_metres");
+        map = new BranchMap(historical, volumes);
+        energyRows = SurplusSearchModel.EnergyRows(audit);
+        directions = Parse(evidence.Frozen(Basis)["04-analysis.json"]).Items("working_directions").Select(d =>
+            (d.Text("label"), Math.Max(-d.Number("lower"), d.Number("upper")), d.Numbers("coordinates"), d.Numbers("operating"))).ToArray();
+        int Operating(string label) => Array.FindIndex(directions.Single(d => d.Label == label).Operating, v => v != 0);
+        closure = new ThermalClosure(
+            historical, reference, volumes.Number("outlet"), Operating("neutron-population"), Operating("fuel-temperature-celsius"), Operating("structure-temperature-celsius"));
+        Policy = new
+        {
+            maximum_iterations = MaximumIterations,
+            closing_iterations = 1,
+            maximum_batches = BatchesPerIteration * (MaximumIterations + Origins.Length + 1),
+            maximum_batch_recipes = 244,
+            maximum_recipes = ((MaximumIterations + Origins.Length + 1) * RecipesPerIteration) + 2,
+            maximum_runtime_steps = (3 * (((MaximumIterations + Origins.Length + 1) * RecipesPerIteration) + 2)) + (2 * BatchesPerIteration * (MaximumIterations + Origins.Length + 1)),
+            repeats = 2,
+            start = "the selected start; the domain center is the final point of " + Parent,
+            starts = starts.Select(s => s.Name).ToArray(),
+            start_rule = "every start gets a basis, candidates and chord steps; among starts with an acceptable measured candidate, the one with the lowest certified prediction at the selection box, over both variants, is selected; its maximum may exceed that of the parent",
+            selection_box_factor = SelectionBox,
+            wider_governor_estimate = new { range = WiderGovernor, box_factors = WiderBoxes, use = "offline prediction recorded for each start; no recipe is measured outside the official range" },
+            condensate_pressure_floor_pa = PressureFloorPa,
+            condensate_pressure_rule = "hotwell and feedwater-inventory: linear pressure of a step between the floor, above saturation, and 98% of the maximum; their liquid resolver paths may change; every other node keeps 50% of the distance to a resolver-branch boundary",
+            series_margin_rule = "any series element may be the limiting one at any checkpoint, for intermediate steps and for the final point; at zero residual the four series flows coincide",
+            basis_limiting_rule = "a basis sample is used only when its limiting element equals that of the center at every checkpoint, so that no column mixes the two sides of a switch",
+            measured_minimum_margin_fraction = 0.1,
+            measured_minimum_margin_use = "read by the shared judge only; its verdict on the limiting element is replaced, so this value decides nothing here",
+            surplus = "sum of the twelve node energy residuals, in watts, equal to the net energy stored by the circuit",
+            surplus_step = "76th residual scaled so that its center value equals the center maximum, with a floor of 0.1 W per unit",
+            surplus_rule = "largest absolute surplus over the three checkpoints not above that of the center plus the allowance; for intermediate steps and for the final point",
+            surplus_allowance_w = SurplusAllowanceW,
+            thermal_closure = "fuel and structure temperatures of every candidate, corrected or not, make both net powers zero at the first checkpoint, from nuclear heat, conductance and the resolved outlet temperature; later checkpoints are predicted with the linear drift",
+            intermediate_thermal_limit_w = StepThermalLimitW,
+            final_thermal_limit_w = FinalThermalLimitW,
+            thermal_limit = "absolute net power of each solid body at every checkpoint; replaces the limit relative to the center for intermediate steps and is added to it for the final point",
+            chord_rounds = CorrectionRounds,
+            chord_maximum_candidates = MaximumCorrected,
+            chord_box_factors = ChordBoxes,
+            chord_step = "certified program restarted from a measured candidate with the basis of the center; the prediction is the measured change plus the new linear change; sources are the candidates with every guard, persistent paths and pressures within limits, lowest observed maximum first",
+            resolver_path_rule = "a step may move a node to another resolver path; every node then keeps its raw path at all three checkpoints. Basis samples stay on the paths of the center",
+            direction_source = Basis + " working_directions; vectors and largest measured amplitudes only",
+            basis_factors = BasisFactors,
+            recovery_factors = RecoveryFactors,
+            recovery = "one extra batch at the smaller factors, only for directions without an accepted column",
+            basis_selection = "column at the smaller amplitude, central or else one-sided, agreeing with the larger one within tolerance; a one-sided column is extrapolated to zero amplitude from its two samples",
+            box_factors = Boxes,
+            step_fractions = Fractions,
+            step = "certified linear program: smallest predicted maximum of the 75 residuals and of the scaled surplus, each direction within the box factor times its unit; solid temperatures eliminated with the exact closure; one held variant that keeps the limiting elements of the center and one switched variant that makes the second smallest flow limiting; without a certificate the box is reduced to 90%, 80% and 70%, then the step is dropped",
+            switched_derivative = "residual change per unit of flow difference between the two elements, least squares over the basis samples that switch at all three checkpoints; without such samples the variant is dropped",
+            step_limits = "buffer of 10% of the envelope width, 15 W of predicted thermal drift, 10% of each capacity margin; the buffer keeps the official width",
+            node_pressure_limits = PressureLimits,
+            node_pressure_rule = "raw state and all three checkpoints; for intermediate steps and for the final point",
+            unmeasured_candidates = "above a node pressure limit, outside the domain, unresolved or without settled limits",
+            intermediate_acceptance = "lowest observed maximum among candidates with exact raw state, every guard, thermal limits and at least half of the predicted decrease of the maximum",
+            required_fraction_of_predicted_decrease = RequiredDecrease,
+            closing_acceptance = "after the search stops, one more basis and candidate batch; only a candidate meeting every threshold becomes the final point",
+            stops = "maximum <= 1; no acceptable candidate; three consecutive reductions below 0.5%; iteration budget",
+            rotor_reference_rule = "TorqueReferenceAboveRated may differ from the center only when every other guard and every prediction threshold holds; also for intermediate steps",
+            domain_center_coordinates = reference.Numbers("Coordinates"),
+            domain_center_operating = reference.Numbers("OperatingPointFractions"),
+            domain_fluid_radius = FluidRadius,
+            domain_operating_radius = OperatingRadius,
+            operational_envelope = new Dictionary<string, double[]>
+            {
+                ["ElectricalMwe"] = [4.99, 5.01],
+                ["PumpKgS"] = [99.9, 100.1],
+                ["DrumLevel"] = [0.49, 0.51],
+                ["Governor"] = [29.27, 29.30],
+            },
+            thermal_measurement_allowance_w = 1.0,
+            relative_prediction_tolerance = Tolerance,
+            capacity_relative_tolerance = 0.1,
+            capacity_prediction_norm_floor_kg_s = 1e-9,
+            envelope_prediction_absolute_tolerance_in_range_units = 0.01,
+            original_maximum_must_decrease = true,
+            energy_ledger_tolerance_w = 0.01,
+            mass_ledger_tolerance_kg_s = 1e-6,
+            torque_ledger_tolerance_nm = 1e-6,
+            production_changes = 0,
+            root_criterion_unchanged = true,
+            seed_installation = false,
+            r3_passed = false,
+            m10_closed = false,
+        };
+        policy = Policy.ToElement();
+    }
+
+    public string Protocol => "r3-repaired-start-search42";
+
+    public string MeasurementConsole => "R3WideSearchObservation";
+
+    public object Policy { get; }
+
+    public string[] ParentProtocols => [Basis, .. Origins.Select(o => o.Protocol).Distinct().Where(p => p != Parent), Parent];
+
+    public string[] InputFiles => [Plan, Volumes];
+
+    public string[] ConsoleFiles =>
+    [
+        "AdaptiveRun", "BoxedModel", "BranchMap", "BranchModel", "CoupledModel", "Evidence", "JsonExtensions", "LinearProgram", "LocalModel", "Numerics",
+        "PressureSearchModel", "ProposalJudge", "ProtocolRun", "RecordAudit", "ResolverProbe", "SearchModel", "SurplusSearchModel", "StartSearch42", "ThermalClosure", "WindowStepModel",
+    ];
+
+    /// <summary>The same code drives the acquisition and its offline review; only the source of the records differs.</summary>
+    public JsonElement Run(MeasureBatch measure)
+    {
+        List<object> iterations = [];
+        double energyError = 0;
+        int recipes = 0;
+        int batch = 0;
+        int stalled = 0;
+        string? stop = null;
+        Dictionary<string, JsonElement> Acquire(object[] requests, object predictions)
+        {
+            recipes += requests.Length;
+            Dictionary<string, JsonElement> points = audit.AuditPairs(measure(++batch, requests, predictions), requests.ToElement().EnumerateArray().ToArray(), out double error);
+            energyError = Math.Max(energyError, error);
+            return points;
+        }
+
+        JsonElement center = reference;
+        string? phase = null;
+        double? bound = null;
+        JsonElement? Iterate(int iteration, bool closing)
+        {
+            Dictionary<string, JsonElement> samples = Acquire(BasisRequests(center, iteration == 1), new { center_maximum_original = Maximum(center) });
+            Same(samples["center"], center);
+            if (iteration == 1)
+            {
+                Same(samples["historical"], historical);
+            }
+
+            (BoxedDirection[] columns, Dictionary<string, string> stencils) = Columns(center, samples, directions, BasisFactors);
+            var lost = directions.Where(d => stencils[d.Label] == "unavailable").ToArray();
+            string[] recovered = [];
+            if (lost.Length > 0)
+            {
+                Dictionary<string, JsonElement> closer = Acquire(Pairs(Samples(center, lost, RecoveryFactors)), new { recovery = lost.Select(d => d.Label).ToArray() });
+                (BoxedDirection[] extra, Dictionary<string, string> found) = Columns(center, closer, lost, RecoveryFactors);
+                recovered = extra.Select(d => d.label).ToArray();
+                columns = [.. columns.Concat(extra).OrderBy(d => d.label, StringComparer.Ordinal)];
+                foreach ((string label, string stencil) in found)
+                {
+                    stencils[label] = stencil;
+                }
+            }
+
+            Side[] sides = columns.Length == directions.Length ? Sides(center, columns, samples) : columns.Length == 0 ? [] : [new Side("held", WindowStepModel.Limiting(RecordAudit.ReconstructCapacities(center)), columns, new double[81])];
+            Candidate[] candidates = Candidates(center, sides);
+            double before = Maximum(center);
+            JsonElement? accepted = null;
+            string? acceptedId = null;
+            List<JsonObject> results = [];
+            if (candidates.Length > 0)
+            {
+                Dictionary<string, JsonElement> points = Acquire(Pairs(candidates.Select(c => (c.id, c.coordinates, c.operating))), candidates);
+                results = candidates.Select(c => Judge(c, points[c.id], center, closing)).ToList();
+                JsonObject[] judged = [.. results];
+                for (int round = 1; round <= CorrectionRounds; round++)
+                {
+                    (string, JsonElement)[] sources = judged.Where(r => (bool)r["chord_source"]!).OrderBy(r => (double)r["observed_maximum_original"]!).Take(MaximumCorrected / ChordBoxes.Length)
+                        .Select(r => (string)r["id"]!).Select(id => (id, points[id])).ToArray();
+                    Candidate[] corrected = Chords(center, sides, sources, round);
+                    if (corrected.Length == 0)
+                    {
+                        break;
+                    }
+
+                    foreach ((string id, JsonElement point) in Acquire(Pairs(corrected.Select(c => (c.id, c.coordinates, c.operating))), corrected))
+                    {
+                        points[id] = point;
+                    }
+
+                    judged = corrected.Select(c => Judge(c, points[c.id], center, closing)).ToArray();
+                    results.AddRange(judged);
+                }
+
+                JsonObject? best = results.Where(r => (bool)r[closing ? "eligible" : "acceptable_step"]!).MinBy(r => (double)r["observed_maximum_original"]!);
+                if (best is not null)
+                {
+                    acceptedId = (string)best["id"]!;
+                    accepted = points[acceptedId];
+                }
+            }
+
+            double after = accepted is { } record ? Maximum(record) : before;
+            double[] official = policy.GetProperty("operational_envelope").Numbers("Governor");
+            bound = Bound(center, sides, SelectionBox, official);
+            iterations.Add(new
+            {
+                start = phase,
+                certified_prediction_at_selection_box = bound,
+                wider_governor_predictions = WiderBoxes.Select(b => Bound(center, sides, b, WiderGovernor)).ToArray(),
+                iteration,
+                closing,
+                center_maximum_original = before,
+                accepted = acceptedId,
+                accepted_maximum_original = after,
+                accepted_limiting_elements = WindowStepModel.Limiting(RecordAudit.ReconstructCapacities(accepted ?? center)).Select(i => RecordAudit.Capacities[i]).ToArray(),
+                accepted_envelope = RecordAudit.EnvelopeVector(accepted ?? center),
+                accepted_surplus_w = Surplus(accepted ?? center),
+                accepted_node_pressures_pa = Pressures(accepted ?? center),
+                recovered_directions = recovered,
+                unavailable_directions = stencils.Where(s => s.Value == "unavailable").Select(s => s.Key).ToArray(),
+                one_sided_directions = stencils.Where(s => s.Value.StartsWith("one-sided", StringComparison.Ordinal)).Select(s => s.Key).ToArray(),
+                candidates = results,
+            });
+            return accepted;
+        }
+
+        int count = 0;
+        List<(string Name, JsonElement Center, JsonElement? Accepted, double? Bound)> compared = [];
+        foreach ((string name, JsonElement start) in starts)
+        {
+            phase = name;
+            center = start;
+            compared.Add((name, start, Iterate(++count, closing: false), bound));
+        }
+
+        phase = null;
+        var selected = compared.Where(s => s.Accepted is not null && s.Bound is not null).OrderBy(s => s.Bound).FirstOrDefault();
+        center = selected.Accepted ?? reference;
+        double selectedStart = selected.Name is null ? Maximum(reference) : Maximum(selected.Center);
+        if (selected.Name is null)
+        {
+            stop = "NO-START-WITH-ACCEPTABLE-CANDIDATE";
+        }
+
+        while (stop is null)
+        {
+            double before = Maximum(center);
+            JsonElement? accepted = Iterate(++count, closing: false);
+            center = accepted ?? center;
+            double after = Maximum(center);
+            stalled = after > (1 - StallReduction) * before ? stalled + 1 : 0;
+            stop = accepted is null ? "NO-ACCEPTABLE-CANDIDATE"
+                : after <= 1 ? "MAXIMUM-WITHIN-CRITERION"
+                : stalled >= StallLimit ? "STALLED"
+                : count == MaximumIterations + starts.Length ? "ITERATION-BUDGET"
+                : null;
+        }
+
+        double searched = Maximum(center);
+        JsonElement? closed = Iterate(count + 1, closing: true);
+        center = closed ?? center;
+
+        return new
+        {
+            status = "PASS-REPAIRED-START-SEARCH-42-EVIDENCE",
+            stop,
+            search_iterations = count,
+            selected_start = selected.Name,
+            selected_start_maximum_original = selectedStart,
+            search_maximum_original = searched,
+            final_point_meets_every_threshold = closed is not null,
+            recipes,
+            runtime_steps = (3 * recipes) + (2 * batch),
+            batches = batch,
+            exact_repeats = true,
+            maximum_global_energy_ledger_error_w = energyError,
+            start_surplus_w = Surplus(reference),
+            historical_surplus_w = Surplus(historical),
+            start_node_pressures_pa = Pressures(reference),
+            historical_node_pressures_pa = Pressures(historical),
+            start_maximum_original = Maximum(reference),
+            final_maximum_original = Maximum(center),
+            integrated_root_observed = closed is not null && Maximum(center) <= 1,
+            final_coordinates = center.Numbers("Coordinates"),
+            final_operating = center.Numbers("OperatingPointFractions"),
+            final_envelope = RecordAudit.EnvelopeVector(center),
+            final_thermal_w = audit.WeightedVector(center)[75..].Select(v => v * 1e6).ToArray(),
+            final_physical_residuals = audit.PhysicalResiduals(center),
+            iterations,
+            seed_installed = false,
+            r3_passed = false,
+            m10_closed = false,
+            limits = (string[])
+            [
+                "Diagnostic search inside a declared neighbourhood; its final point is not a qualified equilibrium",
+                "Intermediate steps meet the physical limits, not the 10% prediction thresholds; the basis is remeasured after each one",
+                "Phase persistence is observed over three checkpoints only",
+                "No seed installation, hundred-step confirmation or R3 qualification",
+            ],
+        }.ToElement();
+    }
+
+    public string Fixtures()
+    {
+        Require(directions.Length == 30 && BasisRequests(reference, true).Length == 244 && BasisRequests(reference, false).Length == 242, "Basis budget fixture");
+        Require(Boxes.Length * 2 * Fractions.Length * 2 == 72 && BatchesPerIteration * (MaximumIterations + Origins.Length + 1) <= 99, "Candidate budget fixture");
+        Require(map.Resolve(reference.Numbers("Coordinates")).Zip(reference.Items("Raw")).All(p => p.First.pressure_pa == p.Second.Number("Pressure")), "Center resolver fixture");
+
+        Require(PressuresWithinLimits(historical) && PressuresWithinLimits(reference), "Start pressure fixture");
+        for (int checkpoint = -1; checkpoint < 3; checkpoint++)
+        {
+            JsonNode altered = JsonSerializer.SerializeToNode(reference)!;
+            JsonArray nodes = (checkpoint < 0 ? altered["Raw"] : altered["Observations"]![checkpoint]!["Nodes"])!.AsArray();
+            nodes.Single(n => (string)n!["Id"]! == "hotwell")!["Pressure"] = 30_001.0;
+            Require(!PressuresWithinLimits(altered.ToElement()), "Pressure limit fixture");
+        }
+
+        Require(PathsPersistent(reference), "Reference path fixture");
+        JsonNode moved = JsonSerializer.SerializeToNode(reference)!;
+        JsonNode suction = moved["Observations"]![2]!["Nodes"]!.AsArray().Single(n => (string)n!["Id"]! == "suction")!;
+        suction["Mass"] = (double)suction["Mass"]! * (1 - 1e-4);
+        Require(!PathsPersistent(moved.ToElement()), "Changed path fixture");
+
+        foreach (JsonElement record in new[] { historical, reference })
+        {
+            double[] operating = record.Numbers("OperatingPointFractions");
+            double[] rates = closure.Rates(record.Numbers("Coordinates"), operating);
+            Require(rates.Zip(audit.WeightedVector(record)[75..77]).All(p => Math.Abs(p.First - (p.Second * 1e6)) < 0.001), "Thermal closure fixture");
+            Require(MaximumAbsolute(closure.Rates(record.Numbers("Coordinates"), closure.Close(record.Numbers("Coordinates"), operating))) < 0.001, "Closed point fixture");
+        }
+
+        foreach (JsonElement record in new[] { historical, reference })
+        {
+            // The runtime balance also contains the two solid bodies.
+            double[] thermal = audit.WeightedVector(record)[75..];
+            for (int k = 0; k < 3; k++)
+            {
+                double expected = record.Items("Observations")[k].GetProperty("CyclePower").Number("ThermofluidExpectedW");
+                Require(Math.Abs(Surpluses(record)[k] + ((thermal[2 * k] + thermal[(2 * k) + 1]) * 1e6) - expected) < 0.01, "Surplus fixture");
+            }
+        }
+
+        // Only values inside the official range may be read as inside; the wider estimate never reaches a guard.
+        foreach ((double governor, bool healthy, bool available) in new[] { (29.28, true, true), (28.5, true, false), (29.31, true, false), (28.5, false, false) })
+        {
+            JsonNode altered = JsonSerializer.SerializeToNode(reference)!;
+            altered["Observations"]![2]!["Governor"] = governor;
+            altered["Observations"]![2]!["InEnvelope"] = false;
+            altered["Reason"] = healthy ? "VALID" : "HEALTH-SENTINEL";
+            JsonElement record = altered.ToElement();
+            Require(!RecordAudit.Guards(record, reference).Flag("available") && RecordAudit.Guards(GuardCopy(record, reference), reference).Flag("available") == available, "Search envelope fixture");
+        }
+
+        // The rotor rule hides one flag only: every other mechanical flag must still be seen by the guards.
+        foreach ((string flag, bool available) in new[] { ("TorqueReferenceAboveRated", true), ("ThermodynamicWorkLimited", false) })
+        {
+            JsonNode altered = JsonSerializer.SerializeToNode(reference)!;
+            JsonNode mechanical = altered["Observations"]![1]!["Extra"]!["Mechanical"]!;
+            mechanical[flag] = !(bool)mechanical[flag]!;
+            JsonElement record = altered.ToElement();
+            Require(!RecordAudit.Guards(record, reference).Flag("available") && RotorChanged(record, reference) == available, "Rotor flag fixture");
+            Require(RecordAudit.Guards(GuardCopy(record, reference), reference).Flag("available") == available, "Rotor rule fixture");
+        }
+
+        JsonObject Full(double predicted, double observed) => new()
+        {
+            ["guards"] = new JsonObject { ["available"] = true },
+            ["thermal_constraints_conforming"] = true,
+            ["observed_winners"] = new JsonArray("expansion", "expansion", "expansion"),
+            ["predicted_maximum_original"] = predicted,
+            ["observed_maximum_original"] = observed,
+        };
+        Require(AcceptableStep(Full(80, 90), 100) && !AcceptableStep(Full(80, 91), 100) && !AcceptableStep(Full(101, 90), 100), "Measured decrease fixture");
+        foreach ((string key, JsonNode value) in new (string, JsonNode)[]
+        {
+            ("guards", new JsonObject { ["available"] = false }), ("thermal_constraints_conforming", false),
+        })
+        {
+            JsonObject altered = Full(80, 80);
+            altered[key] = value;
+            Require(!AcceptableStep(altered, 100), "Physical limit fixture: " + key);
+        }
+
+        JsonObject switched = Full(80, 80);
+        switched["observed_winners"] = new JsonArray("stop", "expansion", "stop");
+        Require(AcceptableStep(switched, 100), "Limiting element fixture");
+        switched.Remove("observed_winners");
+        Require(!AcceptableStep(switched, 100), "Capacity reconstruction fixture");
+        // The complete judgement must run with this policy: a zero step on the reference is exact and never a decrease.
+        double[] same = reference.Numbers("Coordinates");
+        Candidate still = new("fixture", 1, [], Maximum(reference), new double[75], new double[81], new double[15], new double[12], same,
+            reference.Numbers("OperatingPointFractions"), reference.Items("Raw").Select(n => n.Number("Pressure")).ToArray());
+        JsonObject verdict = Judge(still, reference, reference, false);
+        Require((bool)verdict["raw_pressures_exact"]! && (bool)verdict["prediction_conforming"]! && !(bool)verdict["eligible"]! && !(bool)verdict["acceptable_step"]!, "Complete judgement fixture");
+        return "PASS-START-SEARCH-42-FIXTURES";
+    }
+
+    public string Summary(JsonElement analysis)
+    {
+        StringBuilder text = new();
+        foreach (JsonElement i in analysis.Items("iterations"))
+        {
+            JsonElement[] candidates = i.Items("candidates");
+            text.AppendLine(
+                $"{i.GetProperty("iteration")}{(i.Flag("closing") ? " closing" : "")}: {i.Number("center_maximum_original"):F0} -> {i.Number("accepted_maximum_original"):G9} via {i.GetProperty("accepted")} "
+                + $"surplus={i.Number("accepted_surplus_w") / 1e3:F1}kW governor={i.GetProperty("accepted_envelope")[11].GetDouble():F3} limiting={string.Join(',', i.Items("accepted_limiting_elements"))} hotwell={i.GetProperty("accepted_node_pressures_pa").Number("hotwell") / 1e3:F1}kPa acceptable={candidates.Count(c => c.Flag("acceptable_step"))} eligible={candidates.Count(c => c.Flag("eligible"))}/{candidates.Length} thermal-rejected={candidates.Count(c => c.TryGetProperty("thermal_constraints_conforming", out JsonElement t) && !t.GetBoolean())} path-rejected={candidates.Count(c => !c.Flag("resolver_paths_persistent"))} thermal={candidates.Where(c => c.Text("id") == i.GetProperty("accepted").GetString()).Select(c => c.Number("maximum_thermal_w")).FirstOrDefault():F1}W corrected={candidates.Count(c => c.Text("id").Contains("/t", StringComparison.Ordinal))} surplus-rejected={candidates.Count(c => !c.Flag("surplus_within_limit"))} rotor={candidates.Count(c => c.Flag("rotor_reference_changed"))} recovered={i.Items("recovered_directions").Length} unavailable=[{string.Join(' ', i.Items("unavailable_directions"))}]");
+        }
+
+        return text.Append($"{analysis.Text("stop")} start={analysis.Number("start_maximum_original"):F3} final={analysis.Number("final_maximum_original"):G9} strict={analysis.Flag("final_point_meets_every_threshold")} recipes={analysis.GetProperty("recipes")} steps={analysis.GetProperty("runtime_steps")} ledger={analysis.Number("maximum_global_energy_ledger_error_w"):G3} W\n")
+            .Append(analysis.Text("status")).ToString();
+    }
+
+    private object[] BasisRequests(JsonElement center, bool withHistorical)
+    {
+        List<(string, double[], double[])> points = [("center", center.Numbers("Coordinates"), center.Numbers("OperatingPointFractions"))];
+        if (withHistorical)
+        {
+            points.Insert(0, ("historical", historical.Numbers("Coordinates"), historical.Numbers("OperatingPointFractions")));
+        }
+
+        return Pairs(points.Concat(Samples(center, directions, BasisFactors)));
+    }
+
+    private static IEnumerable<(string Id, double[] Coordinates, double[] Operating)> Samples(
+        JsonElement center, IEnumerable<(string Label, double Unit, double[] Coordinates, double[] Operating)> selected, double[] factors) =>
+        from d in selected
+        from factor in factors
+        from sign in (int[])[1, -1]
+        let h = sign * factor * d.Unit
+        select (SampleId(d.Label, sign, factor), Shift(center, "Coordinates", d.Coordinates, h), Shift(center, "OperatingPointFractions", d.Operating, h));
+
+    private (BoxedDirection[] Columns, Dictionary<string, string> Stencils) Columns(
+        JsonElement center, Dictionary<string, JsonElement> samples, IEnumerable<(string Label, double Unit, double[] Coordinates, double[] Operating)> selected, double[] factors)
+    {
+        string[] paths = map.Resolve(center.Numbers("Coordinates")).Select(n => n.resolver_path).ToArray();
+        int[] limiting = WindowStepModel.Limiting(RecordAudit.ReconstructCapacities(center));
+        double[][] origin = Vectors(center);
+        List<BoxedDirection> columns = [];
+        Dictionary<string, string> stencils = [];
+        foreach ((string label, double unit, double[] fluid, double[] controls) in selected)
+        {
+            double[][]? Secant(int sign, double factor)
+            {
+                JsonElement record = samples[SampleId(label, sign, factor)];
+                double h = sign * factor * unit;
+                if (!RecordAudit.HasResiduals(record) || !RecordAudit.Guards(GuardCopy(record, center), center).Flag("available")
+                    || !WindowStepModel.Limiting(RecordAudit.ReconstructCapacities(record)).SequenceEqual(limiting) || !PathsPersistent(record) || !map.Resolve(record.Numbers("Coordinates")).Select(n => n.resolver_path).SequenceEqual(paths))
+                {
+                    return null;
+                }
+
+                return Vectors(record).Zip(origin, (a, b) => Subtract(a, b).Select(v => v / h).ToArray()).ToArray();
+            }
+
+            double[][]? Central(double factor) => Secant(1, factor) is { } plus && Secant(-1, factor) is { } minus
+                ? plus.Zip(minus, (a, b) => a.Zip(b, (x, y) => 0.5 * (x + y)).ToArray()).ToArray()
+                : null;
+            stencils[label] = "unavailable";
+            foreach ((string stencil, Func<double, double[][]?> read) in new (string, Func<double, double[][]?>)[]
+            {
+                ("central", Central), ("one-sided-plus", f => Secant(1, f)), ("one-sided-minus", f => Secant(-1, f)),
+            })
+            {
+                if (read(factors[0]) is { } near && read(factors[1]) is { } far
+                    && Deviation(far[0], near[0]) <= Tolerance && Deviation(far[1], near[1], 1e-12) <= Tolerance)
+                {
+                    stencils[label] = stencil;
+                    double weight = stencil == "central" ? 0 : factors[0] / (factors[1] - factors[0]);
+                    double[] Limit(int i) => near[i].Zip(far[i], (a, b) => a - (weight * (b - a))).ToArray();
+                    columns.Add(new BoxedDirection(label, 0, unit, fluid, controls, Limit(0), Limit(1), Limit(2)));
+                    break;
+                }
+            }
+        }
+
+        return ([.. columns], stencils);
+    }
+
+    private sealed record Side(string Name, int[] Limiting, BoxedDirection[] Columns, double[] Offset);
+
+    /// <summary>The side of the center and, when basis samples show it, the side where the second smallest series flow is limiting.</summary>
+    private Side[] Sides(JsonElement center, BoxedDirection[] columns, Dictionary<string, JsonElement> samples)
+    {
+        double[] capacities = RecordAudit.ReconstructCapacities(center);
+        int[] limiting = WindowStepModel.Limiting(capacities);
+        Side held = new("held", limiting, columns, new double[81]);
+        int[] other = Enumerable.Range(0, 3).Select(k => Enumerable.Range(0, 5).Where(j => j != limiting[k]).MinBy(j => capacities[(5 * k) + j])).ToArray();
+        double Gap(double[] values, int k) => values[(5 * k) + other[k]] - values[(5 * k) + limiting[k]];
+        double[] origin = audit.WeightedVector(center);
+        string[] paths = map.Resolve(center.Numbers("Coordinates")).Select(n => n.resolver_path).ToArray();
+        double[] numerator = new double[81];
+        double[] denominator = new double[3];
+        foreach (BoxedDirection column in columns)
+        {
+            foreach ((int sign, double factor) in from s in new[] { 1, -1 } from f in BasisFactors.Concat(RecoveryFactors) select (s, f))
+            {
+                if (!samples.TryGetValue(SampleId(column.label, sign, factor), out JsonElement record) || !RecordAudit.HasResiduals(record)
+                    || !RecordAudit.Guards(GuardCopy(record, center), center).Flag("available")
+                    || !PathsPersistent(record) || !map.Resolve(record.Numbers("Coordinates")).Select(n => n.resolver_path).SequenceEqual(paths))
+                {
+                    continue;
+                }
+
+                double[] observed = RecordAudit.ReconstructCapacities(record);
+                if (!WindowStepModel.Limiting(observed).SequenceEqual(other))
+                {
+                    continue;
+                }
+
+                double h = sign * factor * column.upper;
+                double[] weighted = audit.WeightedVector(record);
+                for (int i = 0; i < 81; i++)
+                {
+                    int k = i < 75 ? i / 25 : (i - 75) / 2;
+                    numerator[i] += Gap(observed, k) * (weighted[i] - origin[i] - (h * column.weighted[i]));
+                }
+
+                for (int k = 0; k < 3; k++)
+                {
+                    denominator[k] += Gap(observed, k) * Gap(observed, k);
+                }
+            }
+        }
+
+        if (denominator.Any(v => v == 0))
+        {
+            return [held];
+        }
+
+        int Checkpoint(int i) => i < 75 ? i / 25 : (i - 75) / 2;
+        double[] slope = numerator.Select((v, i) => v / denominator[Checkpoint(i)]).ToArray();
+        return
+        [
+            held,
+            new Side(
+                "switched", other,
+                columns.Select(d => new BoxedDirection(
+                    d.label, d.lower, d.upper, d.coordinates, d.operating,
+                    d.weighted.Select((v, i) => v + (slope[i] * Gap(d.capacities, Checkpoint(i)))).ToArray(), d.capacities, d.envelope)).ToArray(),
+                slope.Select((v, i) => v * Gap(capacities, Checkpoint(i))).ToArray()),
+        ];
+    }
+
+    private WindowStepModel Model(JsonElement origin, Side side, double[]? offset) => new(
+        audit, policy.GetProperty("operational_envelope"), policy.GetProperty("operational_envelope"), origin, side.Columns, new BranchMap(historical, volumes), PressureLimits, PressureFloorPa, offset);
+
+    /// <summary>Lowest certified prediction over the variants, for the start selection and for the unmeasured governor estimate.</summary>
+    private double? Bound(JsonElement center, Side[] sides, double box, double[] governor)
+    {
+        JsonObject range = (JsonObject)JsonSerializer.SerializeToNode(policy.GetProperty("operational_envelope"))!;
+        range["Governor"] = new JsonArray(governor[0], governor[1]);
+        double[] found = sides.Select(s => new WindowStepModel(
+                audit, range.ToElement(), policy.GetProperty("operational_envelope"), center, s.Columns, new BranchMap(historical, volumes), PressureLimits, PressureFloorPa, s.Offset).Solve(box, s.Limiting))
+            .OfType<SearchStep>().Select(z => MaximumAbsolute(center.Numbers("Residuals").Zip(z.original_change, (a, b) => a + b))).ToArray();
+        return found.Length == 0 ? null : found.Min();
+    }
+
+    private Candidate[] Candidates(JsonElement center, Side[] sides)
+    {
+        // Independent solves; each owns its resolver and the results keep the declared order.
+        (Side Side, SearchStep? Step)[] solved = (from side in sides from box in Boxes select (Side: side, Box: box)).ToArray()
+            .AsParallel().AsOrdered()
+            .Select(s => (s.Side, Model(center, s.Side, s.Side.Offset).Solve(s.Box, s.Side.Limiting)))
+            .ToArray();
+        return
+        [
+            .. from s in solved
+               where s.Step is not null
+               from f in Fractions
+               let candidate = Build($"{s.Side.Name}/b{LocalModel.Label(s.Step.damping)}/{ProposalJudge.Fraction(f)}", center, center, s.Step, f)
+               where candidate is not null
+               select candidate,
+        ];
+    }
+
+    /// <summary>Chord steps: the basis of the center applied to the measured record of an earlier candidate.</summary>
+    private Candidate[] Chords(JsonElement center, Side[] sides, (string Id, JsonElement Record)[] sources, int round)
+    {
+        var work = (from source in sources
+                    let side = sides.FirstOrDefault(s => s.Limiting.SequenceEqual(WindowStepModel.Limiting(RecordAudit.ReconstructCapacities(source.Record))))
+                    where side is not null
+                    from box in ChordBoxes
+                    select (source.Id, source.Record, Side: side, Box: box)).ToArray();
+        return work.AsParallel().AsOrdered()
+            .Select(w => (w.Id, w.Record, w.Box, Step: Model(w.Record, w.Side, null).Solve(w.Box, w.Side.Limiting))).ToArray()
+            .Where(w => w.Step is not null)
+            .Select(w => Build($"{w.Id}/c{round}-{LocalModel.Label(w.Box)}", center, w.Record, w.Step!, 1))
+            .OfType<Candidate>().ToArray();
+    }
+
+    private Candidate? Build(string id, JsonElement center, JsonElement origin, SearchStep step, double f)
+    {
+        double[] coordinates = Shift(origin, "Coordinates", step.coordinates, f);
+        double[] operating = closure.Close(coordinates, Shift(origin, "OperatingPointFractions", step.operating, f));
+        BranchNode[] raw = map.Resolve(coordinates);
+        if (!Admissible(raw, coordinates, operating))
+        {
+            return null;
+        }
+
+        double[] Total(double[] from, double[] to, double[] change) => to.Zip(from, (a, b) => a - b).Zip(change, (a, c) => a + (f * c)).ToArray();
+        double[] original = Total(center.Numbers("Residuals"), origin.Numbers("Residuals"), step.original_change);
+        return new Candidate(
+            id, f, step.active_limits, MaximumAbsolute(center.Numbers("Residuals").Zip(original, (a, b) => a + b)), original,
+            Closed(Total(audit.WeightedVector(center), audit.WeightedVector(origin), step.weighted_change), audit.WeightedVector(center)),
+            Total(RecordAudit.ReconstructCapacities(center), RecordAudit.ReconstructCapacities(origin), step.capacity_change),
+            Total(RecordAudit.EnvelopeVector(center), RecordAudit.EnvelopeVector(origin), step.envelope_change),
+            coordinates, operating, raw.Select(n => n.pressure_pa!.Value).ToArray());
+    }
+
+    /// <summary>The first checkpoint is closed exactly, so only the drift between checkpoints is left to the prediction.</summary>
+    private static double[] Closed(double[] change, double[] center)
+    {
+        double[] result = (double[])change.Clone();
+        for (int i = 75; i < 81; i++)
+        {
+            int first = 75 + ((i - 75) % 2);
+            result[i] = change[i] + center[i] - (change[first] + center[first]) - center[i];
+        }
+
+        return result;
+    }
+
+    private bool Admissible(BranchNode[] raw, double[] coordinates, double[] operating) =>
+        raw.All(n => n.pressure_pa is not null)
+        && PressureLimits.All(l => raw.Single(n => n.id == l.node).pressure_pa <= l.maximum_pa)
+        && MaximumAbsolute(Subtract(coordinates, reference.Numbers("Coordinates"))) <= FluidRadius
+        && MaximumAbsolute(Subtract(operating, reference.Numbers("OperatingPointFractions"))) <= OperatingRadius;
+
+    private JsonObject Judge(Candidate candidate, JsonElement record, JsonElement center, bool closing)
+    {
+        JsonObject full = new ProposalJudge(audit, policy, center).Judge(candidate.ToElement(), GuardCopy(record, center));
+        bool exact = record.TryGetProperty("Raw", out _) && record.Items("Raw").Zip(candidate.raw_pressures_pa).All(p => p.First.Number("Pressure") == p.Second);
+        double thermal = RecordAudit.HasResiduals(record) ? MaximumAbsolute(audit.WeightedVector(record)[75..]) * 1e6 : double.MaxValue;
+        bool finalThermal = thermal <= FinalThermalLimitW;
+        full["prediction_conforming"] = Conforming(full);
+        full["thermal_constraints_conforming"] = thermal <= StepThermalLimitW;
+        double surplus = RecordAudit.HasResiduals(record) ? MaximumAbsolute(Surpluses(record)) : double.MaxValue;
+        bool contained = surplus <= MaximumAbsolute(Surpluses(center)) + SurplusAllowanceW;
+        bool pressures = PressuresWithinLimits(record);
+        bool persistent = PathsPersistent(record);
+        JsonObject result = new()
+        {
+            ["id"] = candidate.id,
+            ["eligible"] = exact && pressures && persistent && contained && finalThermal && (bool)full["prediction_conforming"]! && (bool)full["reduces_original_maximum"]!,
+            ["acceptable_step"] = exact && pressures && persistent && contained && AcceptableStep(full, Maximum(center)) && (!RotorChanged(record, center) || (bool)full["prediction_conforming"]!),
+            ["node_pressures_within_limits"] = pressures,
+            ["resolver_paths_persistent"] = persistent,
+            ["raw_pressures_exact"] = exact,
+            ["rotor_reference_changed"] = RotorChanged(record, center),
+            ["maximum_thermal_w"] = thermal,
+            ["official_envelope"] = RecordAudit.HasResiduals(record) && record.Items("Observations").All(o => o.Flag("InEnvelope")),
+            ["maximum_surplus_w"] = surplus,
+            ["surplus_within_limit"] = contained,
+            ["chord_source"] = exact && pressures && persistent && full["observed_winners"] is JsonArray && (bool)full["guards"]!["available"]!,
+            ["paths_changed_from_center"] = RecordAudit.HasResiduals(record) && !PathNames(record).SequenceEqual(PathNames(center)),
+        };
+
+        // The complete judgement is recomputed by the review; the evidence keeps only its scalar findings.
+        foreach (string key in (string[])
+        [
+            "guards", "prediction_conforming", "observed_maximum_original", "predicted_maximum_original", "relative_prediction_error_original_75",
+            "relative_prediction_error_weighted_81", "relative_capacity_prediction_error", "envelope_prediction_error_in_range_units",
+            "observed_winners", "thermal_constraints_conforming", "reduces_original_maximum", "capacity_failure",
+        ])
+        {
+            if (full[key] is { } value)
+            {
+                result[key] = value.DeepClone();
+            }
+        }
+
+        return result;
+    }
+
+    /// <summary>Every physical limit of the judge plus the measured share of the predicted decrease; no prediction-error threshold.</summary>
+    private bool AcceptableStep(JsonObject judged, double before)
+    {
+        if (judged["observed_winners"] is not JsonArray || !(bool)judged["guards"]!["available"]! || !(bool)judged["thermal_constraints_conforming"]!)
+        {
+            return false;
+        }
+
+        double predicted = before - (double)judged["predicted_maximum_original"]!;
+        double observed = before - (double)judged["observed_maximum_original"]!;
+        return predicted > 0 && observed > 0 && observed >= RequiredDecrease * predicted;
+    }
+
+    /// <summary>The prediction thresholds of the judge without its rule on the limiting element.</summary>
+    private bool Conforming(JsonObject judged)
+    {
+        double tolerance = policy.Number("relative_prediction_tolerance");
+        return judged["observed_winners"] is JsonArray && (bool)judged["guards"]!["available"]!
+            && (double)judged["relative_prediction_error_original_75"]! <= tolerance
+            && (double)judged["relative_prediction_error_weighted_81"]! <= tolerance
+            && (double)judged["relative_capacity_prediction_error"]! <= policy.Number("capacity_relative_tolerance")
+            && (double)judged["envelope_prediction_error_in_range_units"]! <= policy.Number("envelope_prediction_absolute_tolerance_in_range_units");
+    }
+
+    private static Dictionary<string, double> Pressures(JsonElement record) => record.Items("Raw").ToDictionary(n => n.Text("Id"), n => n.Number("Pressure"));
+
+    private static bool PressuresWithinLimits(JsonElement record) =>
+        RecordAudit.HasResiduals(record) && record.Items("Observations").Select(o => o.Items("Nodes")).Prepend(record.Items("Raw"))
+            .All(nodes => PressureLimits.All(l => nodes.Single(n => n.Text("Id") == l.node).Number("Pressure") <= l.maximum_pa));
+
+    /// <summary>Every node keeps the resolver path of its raw state at the three checkpoints.</summary>
+    private bool PathsPersistent(JsonElement record)
+    {
+        if (!RecordAudit.HasResiduals(record))
+        {
+            return false;
+        }
+
+        string[] raw = PathNames(record);
+        return record.Items("Observations").All(o => PathNames(o.Items("Nodes")).SequenceEqual(raw));
+    }
+
+    private string[] PathNames(JsonElement record) => PathNames(record.Items("Raw"));
+
+    private string[] PathNames(JsonElement[] nodes) => nodes.OrderBy(n => n.Text("Id"), StringComparer.Ordinal).Select(Path).ToArray();
+
+    private string Path(JsonElement node)
+    {
+        double mass = node.Number("Mass");
+        return probe.Resolve(volumes.Number(node.Text("Id")) / mass, node.Number("Energy") / mass).Item2;
+    }
+
+    /// <summary>Net energy stored by the twelve nodes at each checkpoint, in watts.</summary>
+    private double[] Surpluses(JsonElement record)
+    {
+        double[] values = audit.WeightedVector(record);
+        return Enumerable.Range(0, 3).Select(k => ExactSum(energyRows.Select(i => values[i + (25 * k)])) * 1e6).ToArray();
+    }
+
+    private double Surplus(JsonElement record) => Surpluses(record)[0];
+
+    private double[][] Vectors(JsonElement record) => [audit.WeightedVector(record), RecordAudit.ReconstructCapacities(record), RecordAudit.EnvelopeVector(record)];
+
+    private static bool RotorChanged(JsonElement record, JsonElement center) =>
+        RecordAudit.HasResiduals(record) && !RotorReference(record).SequenceEqual(RotorReference(center));
+
+    private static bool[] RotorReference(JsonElement record) =>
+        record.Items("Observations").Select(o => o.GetProperty("Extra").GetProperty("Mechanical").Flag("TorqueReferenceAboveRated")).ToArray();
+
+    /// <summary>Copy used by the guards only; ledgers and residuals always read the original record.</summary>
+    private static JsonElement GuardCopy(JsonElement record, JsonElement center)
+    {
+        if (!RecordAudit.HasResiduals(record))
+        {
+            return record;
+        }
+
+        double[] envelope = RecordAudit.EnvelopeVector(record);
+        bool searchable = !record.Items("Observations").All(o => o.Flag("InEnvelope")) && record.Text("Reason") == "VALID" && Enumerable.Range(0, 12).All(i =>
+            envelope[i] >= SearchEnvelope[RecordAudit.EnvelopeKeys[i % 4]][0] && envelope[i] <= SearchEnvelope[RecordAudit.EnvelopeKeys[i % 4]][1]);
+        if (!RotorChanged(record, center) && !searchable)
+        {
+            return record;
+        }
+
+        JsonNode copy = JsonSerializer.SerializeToNode(record)!;
+        bool[] reference = RotorReference(center);
+        for (int i = 0; i < reference.Length; i++)
+        {
+            JsonNode observation = copy["Observations"]![i]!;
+            observation["Extra"]!["Mechanical"]!["TorqueReferenceAboveRated"] = reference[i];
+            if (searchable)
+            {
+                observation["InEnvelope"] = true;
+            }
+        }
+
+        return copy.ToElement();
+    }
+
+    private static void Same(JsonElement actual, JsonElement expected)
+    {
+        string? drift = JsonExtensions.Difference(actual, expected, "center", "Id");
+        Require(drift is null, "Center full-record drift: " + drift);
+    }
+
+    private static object[] Pairs(IEnumerable<(string Id, double[] Coordinates, double[] Operating)> points) =>
+        points.SelectMany(p => Enumerable.Range(1, 2).Select(repeat => (object)new
+        {
+            Id = $"{p.Id}/repeat/{repeat}",
+            p.Coordinates,
+            OperatingPointFractions = p.Operating,
+        })).ToArray();
+
+    private static double[] Shift(JsonElement center, string field, double[] change, double f) =>
+        center.Numbers(field).Zip(change, (a, v) => a + (f * v)).ToArray();
+
+    private static double Maximum(JsonElement record) => MaximumAbsolute(record.Numbers("Residuals"));
+
+    private static string SampleId(string label, int sign, double factor) => $"{label}/{(sign > 0 ? "plus" : "minus")}/x{LocalModel.Label(factor)}";
+
+    private sealed record Candidate(
+        string id, double step_fraction, string[] active_limits, double predicted_maximum_original, double[] original_change, double[] weighted_change,
+        double[] capacity_change, double[] envelope_change, double[] coordinates, double[] operating, double[] raw_pressures_pa);
+}

@@ -1,0 +1,11 @@
+{
+  "recovery": [
+    "header:energy",
+    "header:mass",
+    "steam:energy",
+    "stop-out:energy",
+    "stop-out:mass",
+    "turbine-inlet:energy",
+    "turbine-inlet:iso-specific-internal-energy"
+  ]
+}

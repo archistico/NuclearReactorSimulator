@@ -1,0 +1,87 @@
+{
+  "outcome": "PASS-R4-CALIBRATION",
+  "load_command_step": 2785,
+  "checkpoints_matched": 3,
+  "node_rows_matched": 360,
+  "path_rows_matched": 288,
+  "windows_matched": 16,
+  "trends_matched": 25,
+  "classification": "HYDRAULIC-MATERIALITY-CONFIRMED",
+  "formula_classification": "HYDRAULIC-MATERIALITY-CONFIRMED",
+  "maximum_flow_minus_formula_kg_s": 0.009952798974779853,
+  "ends": [
+    {
+      "Kind": "end",
+      "Completed": true,
+      "Failure": null,
+      "Steps": 60000,
+      "LogicalStep": 60000,
+      "Maxima": {
+        "TransferMismatchKgS": 0,
+        "StageOwnershipW": 1.210719347000122E-08,
+        "MassClosureKg": 2.1827872842550278E-11,
+        "EnergyClosureJ": 5.1780182402580963E-05,
+        "BalanceMassKgS": 7.105427357601002E-15,
+        "BalancePowerW": 3.573950380086899E-08
+      },
+      "MinimumMoistureDrainKgS": 0.31123523053342694,
+      "RollbackSteps": 0,
+      "FallbackCommitViolations": 0,
+      "UnsafeCommitViolations": 0,
+      "UntargetedBranchDisagreementSteps": 0
+    },
+    {
+      "Kind": "end",
+      "Completed": true,
+      "Failure": null,
+      "Steps": 362784,
+      "LogicalStep": 362784,
+      "Maxima": {
+        "TransferMismatchKgS": 0,
+        "StageOwnershipW": 1.4901161193847656E-08,
+        "MassClosureKg": 2.9103830456733704E-11,
+        "EnergyClosureJ": 5.291350134939421E-05,
+        "BalanceMassKgS": 1.5987211554602254E-14,
+        "BalancePowerW": 9.266659617424011E-08
+      },
+      "MinimumMoistureDrainKgS": 0,
+      "RollbackSteps": 0,
+      "FallbackCommitViolations": 0,
+      "UnsafeCommitViolations": 0,
+      "UntargetedBranchDisagreementSteps": 0
+    }
+  ],
+  "pump_flow_kg_s": [
+    {
+      "elapsed": 0,
+      "pump": 107.86984523242108,
+      "output_mwe": 5.00003662231227,
+      "level": 0.5006446920988739
+    },
+    {
+      "elapsed": 900,
+      "pump": 98.81669314030025,
+      "output_mwe": 5.87105229931665,
+      "level": 0.4963173833629651
+    },
+    {
+      "elapsed": 1800,
+      "pump": 152.29338743305206,
+      "output_mwe": 5.932191717552278,
+      "level": 0.48795748816060486
+    },
+    {
+      "elapsed": 2700,
+      "pump": 199.5071667007628,
+      "output_mwe": 5.966472380807402,
+      "level": 0.4820710155848921
+    },
+    {
+      "elapsed": 3600,
+      "pump": 233.94763612278393,
+      "output_mwe": 6.000344232909117,
+      "level": 0.477042570375649
+    }
+  ],
+  "candidate_executed": false
+}

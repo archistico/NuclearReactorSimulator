@@ -1,0 +1,54 @@
+{
+  "schema": "r3-repaired-recentered-basis28-frozen-v1",
+  "files": [
+    {
+      "file": "00-domain-fixtures.log",
+      "stored": "00-domain-fixtures.log",
+      "bytes": 54,
+      "sha256": "CD67BCE631600381E305AC1B47DCE6EDE74ABE06E2CC5A140189E372AD9C6505",
+      "stored_sha256": "CD67BCE631600381E305AC1B47DCE6EDE74ABE06E2CC5A140189E372AD9C6505"
+    },
+    {
+      "file": "01-predictions.json",
+      "stored": "01-predictions.json",
+      "bytes": 1265,
+      "sha256": "0BED10E5A8573BABB953D40BC98832C016735BD69F428E6592AB3B0394B1607F",
+      "stored_sha256": "0BED10E5A8573BABB953D40BC98832C016735BD69F428E6592AB3B0394B1607F"
+    },
+    {
+      "file": "01-requests.json",
+      "stored": "01-requests.json",
+      "bytes": 561837,
+      "sha256": "36CD6942B9A3F72EBDE9FBA9D8AAB9AF678F694D3BC0A744BAA2DA7686078AF8",
+      "stored_sha256": "36CD6942B9A3F72EBDE9FBA9D8AAB9AF678F694D3BC0A744BAA2DA7686078AF8"
+    },
+    {
+      "file": "02-preexecution.json",
+      "stored": "02-preexecution.json",
+      "bytes": 3192,
+      "sha256": "4C34DEB6E0E4F13E36239DFA21247A46A3F1F2E5D2AE25E385B67D47E120103A",
+      "stored_sha256": "4C34DEB6E0E4F13E36239DFA21247A46A3F1F2E5D2AE25E385B67D47E120103A"
+    },
+    {
+      "file": "03-measurements.jsonl",
+      "stored": "03-measurements.jsonl.gz",
+      "bytes": 22224684,
+      "sha256": "C5CA0C34CB7DA655C0C5DD0FF476755284A48207FEDBFCCB634428D727031AA8",
+      "stored_sha256": "B22ED209475531524AD16B74BE560117C60F63BA04133B792C5DC5443109362C"
+    },
+    {
+      "file": "04-analysis.json",
+      "stored": "04-analysis.json",
+      "bytes": 154593,
+      "sha256": "F8312C91B1FA7B5CB1AA7553EAEA46123A49EF838EED3670AD8606408B725C10",
+      "stored_sha256": "F8312C91B1FA7B5CB1AA7553EAEA46123A49EF838EED3670AD8606408B725C10"
+    },
+    {
+      "file": "execution.log",
+      "stored": "execution.log",
+      "bytes": 99,
+      "sha256": "D6F8095B8FAABB48679B76E787CF34CED8DCA37CE15079CA7F8AFE01E9B6BA63",
+      "stored_sha256": "D6F8095B8FAABB48679B76E787CF34CED8DCA37CE15079CA7F8AFE01E9B6BA63"
+    }
+  ]
+}

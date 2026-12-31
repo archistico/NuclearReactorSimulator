@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>R4Materiality</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../R3Protocol/Evidence.cs" Link="Evidence.cs" />
+    <Compile Include="../R3Protocol/JsonExtensions.cs" Link="JsonExtensions.cs" />
+    <Compile Include="../../../tests/NuclearReactorSimulator.Simulation.Tests/Physics/Fluids/Reference/IapwsIf97Reference.cs" Link="IapwsIf97Reference.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,12 @@
+using System.Globalization;using System.Reflection;
+using After=NuclearReactorSimulator.Simulation.Physics.Fluids.ReferenceConsistentTabulatedInverseResolver;using Before=C4VaporRepair.Before.ReferenceConsistentTabulatedInverseResolver;
+CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;var b=new Before();var a=new After();var m=typeof(Before).GetMethod("TryInterpolateSaturationByVaporVolume",BindingFlags.NonPublic|BindingFlags.Instance)!;
+double Ug(double v){var x=new object?[]{v,null};m.Invoke(b,x);return(double)x[1]!.GetType().GetProperty("VaporSpecificEnergy")!.GetValue(x[1])!;}
+long n=0,outP=0,outT=0;double wp=0,wt=0;int spans=0;
+double[] g=[..Enumerable.Range(-200,401).Select(i=>i*.001),..Enumerable.Range(1,20000).Select(i=>(double)i)];
+Parallel.For(0,1200,k=>{double v=0.0088011*Math.Pow(206.13/0.0088011,k/1199d),ug=Ug(v);int i=0;while(i<g.Length){if(b.TryResolve(v,ug+g[i],out _)){i++;continue;}int j=i;while(j<g.Length&&!b.TryResolve(v,ug+g[j],out _))j++;if(i==0||j==g.Length)throw new Exception("open "+v);
+ // vicini esistenti raffinati al bordo
+ double Edge(double ok,double no){for(int q=0;q<50;q++){double c=.5*(ok+no);if(b.TryResolve(v,ug+c,out _))ok=c;else no=c;}return ok;}
+ b.TryResolve(v,ug+Edge(g[i-1],g[i]),out var l);b.TryResolve(v,ug+Edge(g[j],g[j-1]),out var r);Interlocked.Increment(ref spans);
+ for(int q=i;q<j;q++){a.TryResolve(v,ug+g[q],out var s);Interlocked.Increment(ref n);double Out(double x,double p,double y)=>Math.Max(0,Math.Max(Math.Min(p,y)-x,x-Math.Max(p,y)));double op=Out(s.PressureMegapascals,l.PressureMegapascals,r.PressureMegapascals)/s.PressureMegapascals,ot=Out(s.TemperatureCelsius,l.TemperatureCelsius,r.TemperatureCelsius);if(op>1e-9)Interlocked.Increment(ref outP);if(ot>1e-6)Interlocked.Increment(ref outT);lock(b){wp=Math.Max(wp,op);wt=Math.Max(wt,ot);}}i=j;}});
+Console.WriteLine($"spans {spans} new states {n}; pressure outside its neighbours {outP} (worst {wp:G3}); temperature outside {outT} (worst {wt:G3} K)");

@@ -1,0 +1,54 @@
+{
+  "schema": "r3-repaired-coupled-ladder30-frozen-v1",
+  "files": [
+    {
+      "file": "00-domain-fixtures.log",
+      "stored": "00-domain-fixtures.log",
+      "bytes": 51,
+      "sha256": "672003BCFAC5A33686CB29D36131271955CE718AF45C249DAD9CE993998373C8",
+      "stored_sha256": "672003BCFAC5A33686CB29D36131271955CE718AF45C249DAD9CE993998373C8"
+    },
+    {
+      "file": "01-predictions.json",
+      "stored": "01-predictions.json",
+      "bytes": 558594,
+      "sha256": "6F48404CF41D0CDA84E09A5D44C9D36FDC798C75398BFAD4BABD011B492A8258",
+      "stored_sha256": "6F48404CF41D0CDA84E09A5D44C9D36FDC798C75398BFAD4BABD011B492A8258"
+    },
+    {
+      "file": "01-requests.json",
+      "stored": "01-requests.json",
+      "bytes": 121991,
+      "sha256": "76ADB1C777EB4F4078F922E0691FC314191D4E09D9421741F84B109B70790DBB",
+      "stored_sha256": "76ADB1C777EB4F4078F922E0691FC314191D4E09D9421741F84B109B70790DBB"
+    },
+    {
+      "file": "02-preexecution.json",
+      "stored": "02-preexecution.json",
+      "bytes": 3187,
+      "sha256": "40BE47D3C45E836A12A632ECEC6C573693067D2E748089B5BA63AE150337B110",
+      "stored_sha256": "40BE47D3C45E836A12A632ECEC6C573693067D2E748089B5BA63AE150337B110"
+    },
+    {
+      "file": "03-measurements.jsonl",
+      "stored": "03-measurements.jsonl.gz",
+      "bytes": 3825536,
+      "sha256": "AFBEF5CCD0B33D5C10D37E77BB2BAC8ACB3010AFAB509D83A5927AD588EC5CC5",
+      "stored_sha256": "2844500306452AB5C025DEA7EC9A7C6301BFB2E00B3B32356506667786F9E587"
+    },
+    {
+      "file": "04-analysis.json",
+      "stored": "04-analysis.json",
+      "bytes": 1262815,
+      "sha256": "47A9A7E6BA3B4E53469B511E2651407641699CD20022CE5D8711006F58C0FB3F",
+      "stored_sha256": "47A9A7E6BA3B4E53469B511E2651407641699CD20022CE5D8711006F58C0FB3F"
+    },
+    {
+      "file": "execution.log",
+      "stored": "execution.log",
+      "bytes": 98,
+      "sha256": "47E2A96BF6A5A6524F250863A4B6E52A1BAB01982FCE69522F43F7243AAB81C0",
+      "stored_sha256": "47E2A96BF6A5A6524F250863A4B6E52A1BAB01982FCE69522F43F7243AAB81C0"
+    }
+  ]
+}

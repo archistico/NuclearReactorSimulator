@@ -1,0 +1,6 @@
+volumes 0.00880105..206.134 m3/kg; states compared 8614000; changed 0; added 1963103; added elsewhere 0
+unanswered 0; wrong phase 0; falling pressure 88; largest relative pressure step 0.0003942 (limit 1E-05)
+IF97 repaired states 19965: pressure error 0.004259 (limit 0.001), temperature error 0.09117 K (limit 0.1)
+IF97 states already resolved 75585: pressure error 0.01224, temperature error 0.3557 K
+R4 stop resolved=True SuperheatedVapor 6.402998 MPa 279.8608 C; allocated bytes 0
+C4-VAPOR-REPAIR-NOT-MET

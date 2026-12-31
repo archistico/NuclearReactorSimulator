@@ -29,48 +29,36 @@ il significato delle verifiche; questa roadmap definisce le consegne future.
 
 NRS-MARKER:R3-H-BOUNDED-SCALED-LOCAL-MODEL-DESIGN1-NEXT
 
-La priorità è chiudere il divario fra una riduzione misurata dei residui e
-un candidato di equilibrio qualificabile. La prova 23 riduce il massimo
-originale del 5,35% con tutti i controlli conformi; la prova 25 misura
-−21,36%, ma manca la soglia di previsione della portata. Non sono percentuali
-di completamento di R3: i residui restano nell'ordine dei milioni contro ≤1.
-La cronologia delle prove e i loro rifiuti restano nel
-[checkpoint](PROJECT.md#il-problema-da-risolvere), senza duplicarli qui.
+R3 è superato: il nuovo punto con la chiusura C4 è stabile per 120 secondi a 5 MWe costanti. La priorità è ora
+**R4**, cioè verificare che regga anche una salita di carico e un'ora di osservazione. La prima prova si è
+fermata dopo 16,33 secondi di salita per un vuoto nella tabella del vapore di C4, poi riparato. I dettagli sono
+nel [checkpoint](PROJECT.md#r4-ricontrollo-lungo-con-la-salita-di-carico).
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | Misurare isolatamente la coppia massa/energia iniziali di suction e confrontarla con la somma delle colonne separate. | Modello ristimato dove giustificato, nuove previsioni conformi anche sui valori operativi, senza rilassare soglie. |
-| Poi | Dichiarare la famiglia e la ricerca a più passi, con dominio, budget, arresti e rimisura. | Ambito delle variazioni motivato; le vecchie famiglie H/C/J o le eccezioni diagnostiche non vengono estese implicitamente. |
-| Obiettivo numerico | Trovare una radice dei 75 residui originali, con vincoli termici e capacità osservati separatamente. | Massimo assoluto ≤1, criteri e scale invariati, ricetta congelata. Una previsione lineare o un residuo ridotto non bastano. |
-| Conferma | Ripetere tre ricette fresche e verificare 100 passi Running per ciascuna. | Stessa ricetta e traiettoria, residui e inviluppo conformi; niente assestamento aggiunto o reintegri durante il runtime. |
-| Integrazione | Comporre un candidato interno esplicito e verificarne inizializzazione e regressioni. | Contratto coerente con la nuova famiglia; identità Exact-V9 conservata, due passi preparatori invariati e controllo breve conforme. |
-| R3 completo | Eseguire equivalenza della baseline, determinismo e prova integrata di 120 s / 12.000 passi. | Controlli ereditati conformi e revisione delle evidenze restituite: solo un PASS R3 revisionato consente R4. |
+| Adesso | Eseguire la seconda prova R4 del candidato con C4 riparata: [contratto 68](../eng/contracts/r4-materiality-recheck68.md) pronto. | Approvazione dell'avvio; stesso giudizio e stessi limiti della prova 64; Exact-V9 e default invariati. |
+| Se la prova arriva in fondo | Revisione dell'effetto dell'errore di pressione sulle portate. | Esito favorevole e revisionato: solo allora R4 è superato. |
+| Se si ferma o l'effetto è rilevante | Diagnosi della causa e proposta di intervento. | Esito conservato; nessuna soglia cambiata dopo la misura senza una nuova approvazione. |
+| Dopo R4 | Piano di R5. | R4 superato. |
 
 ```mermaid
 flowchart TD
-    M["Misurare la risposta accoppiata di suction"] --> P["Verificare tutte le previsioni del modello"]
-    P --> R["Dichiarare ricerca e famiglia del candidato"]
-    R --> Z{"75 residui originali entro soglia?"}
-    Z -->|"no"| M
-    Z -->|"sì"| C["Tre conferme indipendenti di 100 passi"]
-    C --> I["Candidato integrato e controllo breve"]
-    I --> Q["Equivalenza, determinismo e R3 di 120 secondi"]
-    Q --> V["Revisione dell'esito prima di R4"]
+    R3["R3 superato: 120 s a 5 MWe"] --> P1["Prova R4 64: salita ferma dopo 16,33 s"]
+    P1 --> C["C4 riparata; R3 invariato"]
+    C --> P2["Seconda prova R4: pronta, da approvare"]
+    P2 --> Q{"Percorso completo ed effetto non rilevante?"}
+    Q -->|"no"| D["Diagnosi e nuova proposta"]
+    D --> P2
+    Q -->|"sì"| V["Revisione di R4"]
+    V --> N["Piano di R5"]
 ```
 
-Il diagramma separa la validità di una previsione, l'esistenza di una radice
-e la qualifica del runtime composto. Una riserva iniziale può mantenere
-una fase nella ricetta breve, ma questo non dimostra permanenza su 100
-passi né sulla prova di 120 secondi. Se una misura manca i controlli, si
-torna a un modello giustificato dai dati, conservando l'esito negativo.
+Un punto stabile a potenza costante non dimostra che regga una manovra: la prima prova R4 lo ha mostrato. Chiudere
+il vuoto toglie quel blocco, ma non dice che cosa accade nel resto della salita.
 
-La definizione del candidato è una consegna tecnica ancora aperta. Il vecchio
-piano d'integrazione manteneva fisse le condizioni non fluide di Exact-V9;
-i punti diagnostici correnti variano anche popolazione neutronica,
-temperature e bias. Occorre rendere coerenti famiglia, baseline di confronto
-e contratto d'integrazione prima di comporre il candidato. Il dettaglio dei
-[passaggi mancanti per R3](PROJECT.md#che-cosa-manca-per-chiudere-r3) è mantenuto
-nel checkpoint. Non è ancora giustificata una data di chiusura.
+Rispetto a Exact-V9 il candidato cambia la chiusura termodinamica e il punto iniziale, comprese le condizioni
+non fluide ammesse dall'utente. I [passaggi di R3](PROJECT.md#che-cosa-manca-per-chiudere-r3) e la cronologia della
+ricerca sono nel checkpoint. Non è ancora giustificata una data di chiusura di M10.
 
 ## 3. Che cosa manca dopo R3 per chiudere M10
 
@@ -80,7 +68,7 @@ non diventa «abbiamo qualificato tutto».
 
 | Fase | Domanda alla quale deve rispondere | Uscita necessaria |
 | --- | --- | --- |
-| R4 | La nuova composizione regge il ricontrollo lungo di materialità equivalente a P1B? | Confronto lungo completo e revisionato. Non è ancora la campagna finale di chiusura. |
+| R4 | La nuova composizione regge il ricontrollo lungo di materialità equivalente a P1B? | Confronto lungo completo e revisionato. **Prima prova non superata; da ripetere.** Non è ancora la campagna finale di chiusura. |
 | R5 | Il candidato soddisfa il rientro nella valutazione fisica acqua-vapore VR2? | Risultato non bloccante nel dominio e nei criteri dichiarati. |
 | R6 | È giustificato attivare una nuova versione produttiva? | Decisione esplicita; Exact-V9 e vecchi archivi mantengono il proprio significato. |
 | VR3–VR5 | Quali conclusioni sono sostenute dai riferimenti di xeno, calore di decadimento e dalla valutazione consolidata? | Benchmark e applicabilità espliciti; non introduzione automatica di nuovi modelli nel desktop. |
@@ -178,6 +166,6 @@ esito se la prova non riesce. Aggiorniamo il checkpoint e questa roadmap, manten
 i dettagli eseguibili con i contratti di ingegneria. Non serve una nuova catena di
 documenti di stato per ogni tentativo.
 
-Non fissiamo ora date per i rami ancora dipendenti dalla ricerca di equilibrio.
+Non fissiamo ora date per i passaggi che dipendono dall'esito di R4.
 Le priorità e le condizioni di avanzamento sono definite; il calendario potrà
 essere stimato quando il percorso fisico sarà sufficientemente prevedibile.

@@ -1,0 +1,106 @@
+{
+  "schema": "r3-confirmed-candidate-integration59-v1",
+  "source_file": "src/NuclearReactorSimulator.Application/Scenarios/Training/DesktopSustainedGenerationInitialConditionFactory.cs",
+  "source_sha256_before": "24643F49F98F905C4CE4716B6ECBEC3B35B3C0A372F3CF57E8150F618248520F",
+  "source_sha256_after": "E2431241A8022DAD8346D742400C9268C6D11AE1448360CA3FF2B5E328883D86",
+  "factory_method": "CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine",
+  "recipe_source": "r3-repaired-confirmation57",
+  "recipe_manifest_sha256": "F2BCDF918A6F89FE0058559D6F011A517876B91F46DE6E454F6D0B534ED605A9",
+  "baseline_archive": "eng/baselines/src-tests-before-integration59.zip",
+  "baseline_archive_sha256": "9892B3C0822F0D7879AA90E6CAD4CED3C51300E1B6B2D818FAB5769666505153",
+  "nodes": [
+    {
+      "node_id": "control-out",
+      "mass_kg": 2056.0507111726174,
+      "internal_energy_j": 5311159068.26603,
+      "phase": "SaturatedMixture"
+    },
+    {
+      "node_id": "drum",
+      "mass_kg": 3918.187799278333,
+      "internal_energy_j": 5036350448.985293,
+      "phase": "SaturatedMixture"
+    },
+    {
+      "node_id": "exhaust",
+      "mass_kg": 66.05126587086016,
+      "internal_energy_j": 147855946.2716962,
+      "phase": "SaturatedMixture"
+    },
+    {
+      "node_id": "feedwater-inventory",
+      "mass_kg": 9897.555250533629,
+      "internal_energy_j": 1907380680.4478648,
+      "phase": "SubcooledLiquid"
+    },
+    {
+      "node_id": "header",
+      "mass_kg": 3224.50027090318,
+      "internal_energy_j": 8338915156.415783,
+      "phase": "SaturatedMixture"
+    },
+    {
+      "node_id": "hotwell",
+      "mass_kg": 9897.734244057368,
+      "internal_energy_j": 1905674487.5414243,
+      "phase": "SubcooledLiquid"
+    },
+    {
+      "node_id": "outlet",
+      "mass_kg": 1380.0330132822696,
+      "internal_energy_j": 2109371760.9006612,
+      "phase": "SaturatedMixture"
+    },
+    {
+      "node_id": "pressure",
+      "mass_kg": 7505.784988672385,
+      "internal_energy_j": 9221645962.737183,
+      "phase": "SubcooledLiquid"
+    },
+    {
+      "node_id": "steam",
+      "mass_kg": 3304.8292263844737,
+      "internal_energy_j": 8547422981.075282,
+      "phase": "SaturatedMixture"
+    },
+    {
+      "node_id": "stop-out",
+      "mass_kg": 3130.3219195690635,
+      "internal_energy_j": 8094518906.671747,
+      "phase": "SaturatedMixture"
+    },
+    {
+      "node_id": "suction",
+      "mass_kg": 7503.402317059631,
+      "internal_energy_j": 9213691801.718473,
+      "phase": "SubcooledLiquid"
+    },
+    {
+      "node_id": "turbine-inlet",
+      "mass_kg": 1965.853497299008,
+      "internal_energy_j": 5077833596.14396,
+      "phase": "SaturatedMixture"
+    }
+  ],
+  "operating_point": {
+    "control_valve_percent": 29.28499971263866,
+    "condensate_pump_percent": 41.721623774608865,
+    "feedwater_pump_percent": 96.85816874153277,
+    "neutron_population_relative": 0.3391252378016251,
+    "fuel_temperature_c": 306.2516313848165,
+    "structure_temperature_c": 289.29536949473527
+  },
+  "user_approved_non_fluid_changes": [
+    "neutron population",
+    "fuel temperature",
+    "structure temperature",
+    "control valve",
+    "condensate pump",
+    "feedwater pump"
+  ],
+  "production_default_changed": false,
+  "exact_v9_changed": false,
+  "previous_candidate_changed": false,
+  "r3_passed": false,
+  "m10_closed": false
+}

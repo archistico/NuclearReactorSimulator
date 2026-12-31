@@ -5,7 +5,7 @@ confronto con riferimenti indipendenti. Il [checkpoint](../PROJECT.md#stato-corr
 mantiene risultati e stato verificato; l'[handoff](../PROJECT.md#handoff) contiene
 i comandi di ripresa e la [roadmap](../ROADMAP.md) definisce il percorso futuro.
 
-I [passaggi mancanti per chiudere R3](../PROJECT.md#che-cosa-manca-per-chiudere-r3)
+I [passaggi con cui è stato chiuso R3](../PROJECT.md#che-cosa-manca-per-chiudere-r3)
 separano modello predittivo, radice, conferme indipendenti, integrazione e
 qualifica di 120 secondi. Le percentuali di riduzione dei residui non misurano
 la percentuale di completamento di questa sequenza.
@@ -16,7 +16,7 @@ la percentuale di completamento di questa sequenza.
 | --- | --- | --- |
 | Operatività e replay | Regressioni dedicate a flussi operatore, missioni, salvataggi, checkpoint e replay deterministico. | I test non sostituiscono l'accettazione manuale HMI applicabile. |
 | Identità esatte | Baseline produttive e archivi conservano la propria versione. | Un esperimento non modifica automaticamente il desktop o il significato di un replay. |
-| Termodinamica C4 | Implementazione R1 e verifiche locali R2 dell'opzione esplicita. | Non qualificano l'equilibrio integrato R3. |
+| Termodinamica C4 | Implementazione R1 e verifiche locali R2 dell'opzione esplicita. | Non avevano rivelato il vuoto nel vapore appena surriscaldato, trovato da R4 e poi riparato. |
 | Trasporto di fase | Identità storiche, test locali e due misure ripetute con la legge riparata; adjudication 2 del bilancio con accumulo. | Tre checkpoint sani non dimostrano equilibrio o qualificazione R3. Il primo esito non conforme resta conservato. |
 | Ricerche di equilibrio | Proposte fisiche, confronti delle derivate e ricerche con criteri e budget congelati. | Un residuo ridotto non equivale a una radice o a un seed qualificato. |
 | Confine di fase | Osservazioni lungo tutta la ricetta e ricostruzione locale del margine energetico. | L'accordo sui campioni non prova equivalenza con l'intero resolver. |
@@ -42,6 +42,53 @@ la percentuale di completamento di questa sequenza.
 | Proposte sul criterio originale | Prova 23: otto ricette, vincoli termici e di capacità separati. Passo al 25%: massimo 7.917.982,871, −5,35%, con tutti i controlli conformi. | Passo al 50% escluso per inviluppo della pompa primaria e margine termico. Nessun aggiornamento di ricerca o conferma lunga. |
 | Inviluppo e fase nella composizione | Prova 24: otto ricette con vincoli operativi previsti e margine termico; inviluppo e termica rispettati. | Entrambe cambiano fase in suction al primo Running: errori numerici sotto soglia non rendono conforme la proposta. |
 | Riserva iniziale di suction | Prova 25: otto ricette; massa ed energia accoppiate fino a +1e-6. Massimo 6.578.689,455, −21,36%; salute, fasi, inviluppo e limiti termici conservati. | Errore operativo massimo 6,71% dell'intervallo contro 1%: previsione non conforme. La direzione accoppiata va osservata separatamente; nessuna nuova radice o seed. |
+| Coppia di suction isolata | Prova 26: 14 ricette, due previsioni congelate prima della misura. Il modello per ramo prevede i valori operativi entro lo 0,044% dell'intervallo e spiega lo scarto della prova 25. | Una sonda su cinque esce dall'inviluppo ed è respinta; risposta locale su tre checkpoint. Il salto fra i rami è valutato solo offline. |
+| Proposte con la coppia misurata | Prova 27: due previsioni congelate, entrambe conformi. Massimo 6.578.744,252, −21,36%; errore operativo 0,136% contro 1%. | Un solo passo entro ampiezze campionate; vincoli termici e portata già attivi. Nessuna radice, seed o ricerca a più passi. |
+| Base attorno al punto 27 | Prova 28: trenta direzioni centrali, lineari entro il 10%, con ampiezze per segno; rango diagnostico 30. | Risposte singole: la composizione prevista a −9,58% è respinta offline e corretta nella prova 29. Nessuna radice, seed o ricerca a più passi. |
+| Passo dalla nuova base | Prova 29: tre frazioni conformi; massimo 5.950.373,787, −9,55%. Vincolo congiunto massa/energia sul ramo di steam. | Un solo passo entro ampiezze misurate. Nessuna radice, seed o ricerca a più passi. |
+| Passi accoppiati | Prova 30: sessanta punti a frazioni crescenti; migliore ammissibile 5.574.005,728. | Modello valido solo per passi parziali; i passi ampi falliscono su hotwell, feedwater, capacità o regime del rotore. Nessuna radice o ricerca. |
+| Ricerca con base rimisurata | Prova 31: tre passi interamente conformi, massimo 4.077.591,67, −26,85%; arresto per stallo. | Ricerca diagnostica su tre checkpoint. Nessuna radice, seed o conferma di 100 passi. |
+| Ricerca sulla riduzione misurata | Prova 32: massimo 775.717,45, −80,98%, entro tutti i limiti fisici e termici. | Punto finale non interamente conforme: errore di previsione 11% contro 10%. Tre checkpoint; nessuna radice, seed o conferma di 100 passi. |
+| Ricerca orientata al massimo | Prova 33: massimo 77.463,347, −90,01%, tutte le soglie dichiarate rispettate. | Hotwell a 931 kPa con exhaust a 8,8 kPa: punto non plausibile, non utilizzabile come candidato. Nessuna radice o seed. |
+| Ricerca con pressioni limitate | Prova 34: massimo 347.811,972, −93,76%, hotwell a 29,4 kPa; ultimo passo conforme a tutte le soglie. | Arresto su una discontinuità del risolutore in suction. Nessuna radice, seed o conferma di 100 passi. |
+| Suction oltre il gradino | Prova 35: massimo 149.556,562, −57,00%; nove passi conformi a tutte le soglie, rami stabili nei checkpoint. | Arresto sul limite termico: previsione lineare non abbastanza accurata. Nessuna radice, seed o conferma di 100 passi. |
+| Correzione termica misurata | Prova 36: nessun candidato accettabile; massimo invariato a 149.556,562. | Derivate termiche imprecise accanto a un nodo della tabella di outlet; limite attuale di circa 2–3 W. |
+| Chiusura termica esatta | Prova 37: massimo 69.628,164, −53,44%; passo 5 a 70.382,510 conforme a tutte le soglie. | Surplus globale di circa 205 kW e cambio di ramo in feedwater-inventory. Nessuna radice, seed o conferma di 100 passi. |
+| Surplus nel passo | Prova 38: massimo 66.445,267, −4,57%; surplus da 204,9 a 157,6 kW; hotwell a 13,4 kPa; rami stabili. | Margini delle valvole incompatibili con residuo nullo; fascia del governor da decidere. Nessuna radice, seed o conferma di 100 passi. |
+| Margini e governor aperti | Prova 39: massimo 66.173,174, −0,41%; surplus 153,8 kW; governor ancora nella fascia ufficiale. | Il calcolo del passo non converge; serve il passo esatto con certificato. Nessuna radice, seed o conferma di 100 passi. |
+| Passo esatto certificato | Prova 40: massimo 65.869,355, −0,46%; surplus 153,1 kW; governor nella fascia ufficiale. | Discesa locale quasi esaurita con i limiti attuali. Nessuna radice, seed o conferma di 100 passi. |
+| Cambi di ramo e governor | Prova 41: massimo 65.837,468, −0,05%; surplus 153,0 kW; derivate da un solo lato corrette. | Discesa locale esaurita al limite di ebollizione. Nessuna radice, seed o conferma di 100 passi. |
+| Confronto fra partenze | Prova 42: finale 66.013,843, sopra i 65.837,468 della prova 41; nuovo miglior punto conforme 67.879,896. | Salto di pressione fra formule del liquido. Nessuna radice, seed o conferma di 100 passi. |
+| Chiusura delle pressioni | Prova 43: massimo 61.197,845, −7,0%; surplus 130,6 kW; governor 29,176%. | Punto fuori dalla fascia ufficiale; cambio di pendenza su control-out. Nessuna radice, seed o conferma di 100 passi. |
+| Linea vapore | Prova 44: massimo 59.819,938, −2,3%; surplus 121,5 kW; governor 29,152%. | Punto fuori dalla fascia ufficiale; base incompleta allo scambio fra stop ed expansion. Nessuna radice, seed o conferma di 100 passi. |
+| Scambio stop-expansion | Prova 45: 30 direzioni su 30, nessun passo accettato; massimo invariato a 59.819,938. | Curvatura delle pompe non ancora nel modello del passo. Nessuna radice, seed o conferma di 100 passi. |
+| Legge delle pompe | Prova 46: massimo 58.774,934, −1,7%; surplus 116,3 kW; governor 29,128%. | Punto fuori dalla fascia ufficiale; candidato a 54.301 scartato per 32 W termici. Nessuna radice, seed o conferma di 100 passi. |
+| Rientro termico | Prova 47: massimo 54.614,663, −7,1%; surplus 100,4 kW; governor 29,057%. | Punto fuori dalla fascia ufficiale; errore nel modello dello scambio da correggere. Nessuna radice, seed o conferma di 100 passi. |
+| Scambio nei bilanci dipendenti | Prova 48: massimo 45.040,596, −17,5%; surplus 71,3 kW; governor 28,924%. | Punto fuori dalla fascia ufficiale; pressione di outlet da chiudere. Nessuna radice, seed o conferma di 100 passi. |
+| Pressione di outlet chiusa | Prova 49: massimo 11.630,658, −74,2%; surplus 7,3 kW; governor 28,579%. | Punto fuori dalla fascia ufficiale; dominio di misura da centrare di nuovo. Nessuna radice, seed o conferma di 100 passi. |
+| Dominio centrato | Prove 50 e 51: massimo 41,488; surplus circa 4 W; governor 28,550%. | Punto fuori dalla fascia ufficiale; ultimi candidati respinti dalla regola del rotore. Nessuna radice, seed o conferma di 100 passi. |
+| Sotto il criterio | Prova 53: massimo 0,483; surplus 0,09 W; governor 28,550%. | Punto fuori dalla fascia ufficiale, nessun punto finale stretto. Nessun seed o conferma di 100 passi. |
+| Governor nella fascia ufficiale | Prova 55: governor 29,285%; massimo 936; surplus 0,2 kW. | Massimo ancora sopra 1. Nessun seed o conferma di 100 passi. |
+| Radice nella fascia ufficiale | Prova 56: massimo 0,366; governor 29,285%; surplus 0,04 W; tutte le soglie rispettate. | Tre checkpoint soltanto. Nessun seed o conferma di 100 passi. |
+| Conferma di 100 passi | Prova 57: tre esecuzioni identiche; massimo 0,388; impianto sano e negli intervalli ufficiali. | Un secondo simulato. Nessun seed installato, nessuna prova di 120 s. |
+| Sonda di 120 s | Prova 58: 12.000 passi, nessun limite della qualifica breve violato; residui fino a 6,89. | Diagnosi, non qualifica R3: candidato non integrato. |
+| Candidato integrato | Metodo interno separato; stato dopo la preparazione e 100 passi identici alla prova 57; suite ordinaria senza errori. | Non predefinito. |
+| Qualifica R3 | Qualifica 61: equivalenza, determinismo e 120 s conformi; vecchio candidato respinto dagli stessi limiti. | Il punto iniziale cambia insieme alla chiusura. |
+| Revisione R3 | Revisione 62: dieci controlli conformi, R3 PASS. | 120 s a 5 MWe costanti; nessuna manovra, produzione invariata. |
+| Collaudo R4 | Collaudo 63: risultati lunghi storici di Exact-V9 riprodotti. | Verifica solo lo strumento di misura, non il candidato. |
+| Prova R4 | Prova 64: 600 s a 5 MWe completi; salita fermata dopo 16,33 s dalla chiusura C4. | R4 non superato; effetto dell'errore di pressione sulle portate non valutato. |
+| Riparazione C4 | Prova 66: vuoto chiuso, stati esistenti e record R3 identici. | Tre limiti non conformi; modifica non applicata. |
+| Riparazione C4 applicata | Prova 67: PASS; stati già risolti e record R3 identici. | Tre criteri sostituiti dopo le misure della prova 66, con approvazione. Riguarda solo il vapore vicino alla saturazione; R4 da ripetere. |
+
+## Che cosa insegna la prima prova R4
+
+Il candidato era rimasto stabile per 120 secondi in R3 e per 600 secondi nel riferimento di R4, sempre a 5 MWe. A
+potenza costante il vapore resta sotto la saturazione e non raggiunge mai la zona difettosa della tabella. È
+bastato iniziare la salita per incontrarla.
+
+Una prova di stabilità dice quindi qualcosa solo sugli stati che visita. Per questo R4 richiede la salita di carico e
+un'ora di osservazione, e per questo la riparazione è stata verificata su 1.200 volumi, distribuiti su tutta la tabella, non
+soltanto sullo stato che aveva fermato la prova.
 
 ## Come leggere l'indagine di equilibrio
 
@@ -52,8 +99,8 @@ non disponibile nel ramo viene dichiarata tale; un passo che cambia fase resta
 un'osservazione fisica, con la sua classificazione conservata.
 
 Le [evidenze correnti](../PROJECT.md#evidenze-e-verifiche) collegano specifiche,
-risultati e ricevute. Il [blocco da risolvere](../PROJECT.md#il-problema-da-risolvere)
-spiega gli accumuli ancora presenti e il limite della previsione affine.
+risultati e ricevute. La [ricostruzione tecnica](../PROJECT.md#il-problema-da-risolvere)
+spiega gli accumuli osservati durante la ricerca e il limite della previsione affine.
 La diagnosi attribuisce il limite del condensatore alla superficie UA e distingue
 gli accumuli di massa ed energia. Le vecchie derivate non si riusano dopo la
 riparazione del trasporto. Queste conclusioni non dimostrano
@@ -87,8 +134,8 @@ frazioni esattamente zero: quelle residue dell'ottimizzatore producono ingressi
 identici in binary64. La correzione dichiara il nuovo controllo di identità
 effettiva e conserva codice, contratto e log originali, senza nuove simulazioni.
 
-Una radice richiede ancora conferme indipendenti e una verifica integrata R3.
-R4, R5, R6 e le prove finali mantengono i propri criteri di ingresso: la chiusura
+La radice della prova 56 è stata confermata e qualificata in R3, a potenza costante.
+R4 non è ancora superato. R4, R5, R6 e le prove finali mantengono i propri criteri di ingresso: la chiusura
 dei singoli fogli M10.1–M10.9 non equivale alla chiusura finale M10.
 
 ## Riferimenti

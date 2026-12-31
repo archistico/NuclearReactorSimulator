@@ -1,0 +1,7 @@
+{
+  "recovery": [
+    "control-out:mass",
+    "suction:energy",
+    "suction:mass"
+  ]
+}

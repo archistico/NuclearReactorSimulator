@@ -1,0 +1,97 @@
+{
+  "schema": "r3-confirmed-candidate-review62-v1",
+  "decision": "R3-PASS-REVIEWED",
+  "qualification_receipt_sha256": "830A753DF7781EEAC0CF9F2BCDC44B0A06106E5E6BEEF0FB08FC7D038847CD30",
+  "checks": [
+    {
+      "check": "provenance",
+      "observed": "contract, trees, inputs and 14 frozen files authentic; recorded judgement reproduced"
+    },
+    {
+      "check": "limits read independently",
+      "observed": "12000 steps, 0 violations"
+    },
+    {
+      "check": "agreement with the separate probe 58",
+      "observed": "11999 of 11999 common steps identical in 10 quantities; electrical power within one unit of the last binary digit"
+    },
+    {
+      "check": "exact-v9 unchanged since M10FinalVR2_R3_FailureDiagnostic1_ReturnedArtifacts",
+      "observed": "128 of 128 published fingerprints identical"
+    },
+    {
+      "check": "exact-v9 unchanged since M10FinalVR2_R3_Requalification2_FailureArtifacts",
+      "observed": "128 of 128 published fingerprints identical"
+    },
+    {
+      "check": "source change",
+      "observed": "1 of 962 files changed; without the new method it equals the archive"
+    },
+    {
+      "check": "candidate is not reachable from the product",
+      "observed": "only its definition mentions it in src"
+    },
+    {
+      "check": "exact-v9 identity files",
+      "observed": "5 files identical to Requalification 2; the two seed factories changed under later contracts and are covered by the fingerprints"
+    },
+    {
+      "check": "ordinary suite",
+      "observed": "1411 passed, 0 failed"
+    },
+    {
+      "check": "current evidence",
+      "observed": "exact-v9 production audit and current contracts passed"
+    }
+  ],
+  "accepted_by_user": [
+    "the starting point changes together with the thermodynamic closure; Requalification 2 changed only the closure",
+    "the 75 diagnostic residuals are not limited by this gate; they reached 6.89 in probe 58 while the plant quantities stayed constant",
+    "the outcome was already expected from probe 58; qualification 61 confirms it and is not a blind prediction"
+  ],
+  "scope": "short qualification of the integrated candidate: 120 s at constant 5 MWe, 10 ms steps",
+  "r3": "PASS",
+  "r4_planning_allowed": true,
+  "r4_execution_allowed": false,
+  "production_default_change_allowed": false,
+  "production_identity": "exact-v9",
+  "m10_closed": false,
+  "review_evidence": [
+    {
+      "file": "current-evidence.log.gz",
+      "sha256": "3D09D8A89C6D8FD6B432C1A3743BD570C88074AE36E369C15CEDB76B8B06F750"
+    },
+    {
+      "file": "ordinary-App.log.gz",
+      "sha256": "F4A4128DDF96A8F17061D040C4D15973CA7CF5800CCCE0480DC02EDF69D8E1A8"
+    },
+    {
+      "file": "ordinary-Application0.log.gz",
+      "sha256": "F176267ED2754C6D01D7CFC8D5177D3BCA3E1B9A68E9E04BD2EF2ED3D1E1C9CB"
+    },
+    {
+      "file": "ordinary-Application1.log.gz",
+      "sha256": "E95D7F2EFE3BE001E6CF7F2D6C42DA8966302E1312E8B71FF4F73E4C5E504529"
+    },
+    {
+      "file": "ordinary-Application2.log.gz",
+      "sha256": "1AB5BB1AFC0E495C252AE05F58093B3FBBA25990AD3C8C2F86E4607D2784327E"
+    },
+    {
+      "file": "ordinary-Application3.log.gz",
+      "sha256": "C837313A7BD229ECD47993716CD6EF7471F4E1E6E270644B12EB5571B84B0A40"
+    },
+    {
+      "file": "ordinary-Domain.log.gz",
+      "sha256": "F89CE1925A498EB3A7815CC0CA93FC332F3CAA535501528B4ECC565592278CAA"
+    },
+    {
+      "file": "ordinary-Infrastructure.log.gz",
+      "sha256": "20508E9346B250315824D70FC6ED10A31D62EBFFF75B0C776DAFB55EBE678B41"
+    },
+    {
+      "file": "ordinary-Simulation.log.gz",
+      "sha256": "1BA1FFEACA22F9423AA046877BD5D2648860D709B233CBC730987EB9C2125527"
+    }
+  ]
+}

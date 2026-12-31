@@ -1,0 +1,381 @@
+{
+  "schema": "r3-repaired-switch-search45-v1",
+  "policy": {
+    "maximum_iterations": 17,
+    "closing_iterations": 1,
+    "maximum_batches": 95,
+    "maximum_batch_recipes": 244,
+    "maximum_recipes": 12048,
+    "maximum_runtime_steps": 36334,
+    "repeats": 2,
+    "start": "the selected start; the domain center is the final point of r3-repaired-steam-closed44",
+    "starts": [
+      "r3-repaired-steam-closed44/batch-019"
+    ],
+    "start_rule": "only one start, so its first accepted candidate continues the descent; as in trial 42 every start gets a basis, candidates and chord steps; among starts with an acceptable measured candidate, the one with the lowest certified prediction at the selection box, over both variants, is selected; its maximum may exceed that of the parent",
+    "selection_box_factor": 300,
+    "official_governor_estimate": {
+      "range": [
+        29.27,
+        29.3
+      ],
+      "box_factor": 300,
+      "use": "offline prediction recorded for each iteration, for comparison only"
+    },
+    "search_envelope": {
+      "ElectricalMwe": [
+        4.99,
+        5.01
+      ],
+      "PumpKgS": [
+        99.9,
+        100.1
+      ],
+      "DrumLevel": [
+        0.49,
+        0.51
+      ],
+      "Governor": [
+        28,
+        29.3
+      ]
+    },
+    "search_envelope_rule": "replaces the official range only inside this diagnostic search; health, trips and breaker are still required, and every candidate records whether it lies in the official range",
+    "pressure_closure": {
+      "tolerance_pa": 0.01,
+      "nodes": [
+        {
+          "id": "hotwell",
+          "steam": false,
+          "maximum_correction": 5E-06
+        },
+        {
+          "id": "feedwater-inventory",
+          "steam": false,
+          "maximum_correction": 5E-06
+        },
+        {
+          "id": "steam",
+          "steam": true,
+          "maximum_correction": 5E-05
+        },
+        {
+          "id": "header",
+          "steam": true,
+          "maximum_correction": 5E-05
+        },
+        {
+          "id": "stop-out",
+          "steam": true,
+          "maximum_correction": 5E-05
+        },
+        {
+          "id": "control-out",
+          "steam": true,
+          "maximum_correction": 5E-05
+        },
+        {
+          "id": "turbine-inlet",
+          "steam": true,
+          "maximum_correction": 5E-05
+        }
+      ]
+    },
+    "pressure_closure_rule": "the resolved raw pressure of each closed node equals the linear prediction from the origin of the step; the pressure derivative of every direction comes from the raw pressures of the same samples and stencil as its residual column; liquid nodes move the relative mass, steam nodes mass and energy by the same factor; a candidate that cannot be closed is not measured",
+    "condensate_pressure_floor_pa": 12500,
+    "condensate_pressure_rule": "hotwell and feedwater-inventory: linear pressure of a step between the floor, above saturation, and 98% of the maximum; their liquid resolver paths may change; every other node keeps 50% of the distance to a resolver-branch boundary",
+    "series_margin_rule": "any series element may be the limiting one at any checkpoint, for intermediate steps and for the final point; at zero residual the four series flows coincide",
+    "basis_limiting_rule": "samples limited by the stop valve or by the expansion are both used: the residual is a smooth part plus a measured slope times min(0, stop flow - expansion flow) at the same checkpoint; the slope is fitted twice from the samples; at a checkpoint where no sample switches, the side of the center is kept",
+    "patterns_per_box": 2,
+    "pattern_rule": "one certified program for each combination of limiting elements over the three checkpoints; for each box the two lowest predictions are measured",
+    "measured_minimum_margin_fraction": 0.1,
+    "measured_minimum_margin_use": "read by the shared judge only; its verdict on the limiting element is replaced, so this value decides nothing here",
+    "surplus": "sum of the twelve node energy residuals, in watts, equal to the net energy stored by the circuit",
+    "surplus_step": "76th residual scaled so that its center value equals the center maximum, with a floor of 0.1 W per unit",
+    "surplus_rule": "largest absolute surplus over the three checkpoints not above that of the center plus the allowance; for intermediate steps and for the final point",
+    "surplus_allowance_w": 1,
+    "thermal_closure": "fuel and structure temperatures of every candidate, corrected or not, make both net powers zero at the first checkpoint, from nuclear heat, conductance and the resolved outlet temperature; later checkpoints are predicted with the linear drift",
+    "intermediate_thermal_limit_w": 20,
+    "final_thermal_limit_w": 2,
+    "thermal_limit": "absolute net power of each solid body at every checkpoint; replaces the limit relative to the center for intermediate steps and is added to it for the final point",
+    "chord_rounds": 2,
+    "chord_maximum_candidates": 20,
+    "chord_box_factors": [
+      1,
+      10
+    ],
+    "chord_step": "certified program restarted from a measured candidate with the basis of the center; the prediction is the measured change plus the new linear change; sources are the candidates with every guard, persistent paths and pressures within limits, lowest observed maximum first",
+    "resolver_path_rule": "a step may move a node to another resolver path; every node then keeps its raw path at all three checkpoints. Basis samples stay on the paths of the center",
+    "direction_source": "r3-repaired-recentered-basis28 working_directions; vectors and largest measured amplitudes only",
+    "basis_factors": [
+      0.1,
+      0.3
+    ],
+    "recovery_factors": [
+      0.01,
+      0.03
+    ],
+    "recovery": "one extra batch at the smaller factors, only for directions without an accepted column",
+    "basis_selection": "column at the smaller amplitude, central or else one-sided, agreeing with the larger one within tolerance; a one-sided column is extrapolated to zero amplitude from its two samples",
+    "box_factors": [
+      3,
+      10,
+      30,
+      100,
+      300,
+      1000
+    ],
+    "step_fractions": [
+      1,
+      0.4,
+      0.1
+    ],
+    "step": "certified linear program: smallest predicted maximum of the 75 residuals and of the scaled surplus, each direction within the box factor times its unit; solid temperatures eliminated with the exact closure; one program per combination of limiting elements; without a certificate the box is reduced to 90%, 80% and 70%, then the step is dropped",
+    "step_limits": "buffer of 10% of the envelope width, 15 W of predicted thermal drift, 10% of each capacity margin; the buffer keeps the official width",
+    "node_pressure_limits": [
+      {
+        "node": "hotwell",
+        "maximum_pa": 30000
+      },
+      {
+        "node": "feedwater-inventory",
+        "maximum_pa": 35000
+      }
+    ],
+    "node_pressure_rule": "raw state and all three checkpoints; for intermediate steps and for the final point",
+    "unmeasured_candidates": "above a node pressure limit, outside the domain, unresolved, without settled limits or without pressure closure",
+    "intermediate_acceptance": "lowest observed maximum among candidates with exact raw state, every guard, thermal limits, pressures, persistent paths and surplus within limits, at least the required reduction below the center; the predicted decrease is not used",
+    "required_measured_reduction": 0.005,
+    "closing_acceptance": "after the search stops, one more basis and candidate batch; only a candidate meeting every threshold becomes the final point",
+    "stops": "maximum \u003C= 1; no acceptable candidate; three consecutive reductions below 0.5%; iteration budget",
+    "rotor_reference_rule": "TorqueReferenceAboveRated may differ from the center only when every other guard and every prediction threshold holds; also for intermediate steps",
+    "domain_center_coordinates": [
+      -0.006865658767423177,
+      -0.005804412237399581,
+      0.0002915185615506171,
+      -0.00023677964001008508,
+      -0.00770165305493921,
+      0.03553696319330363,
+      -0.00018156919993894682,
+      0.00883754625093451,
+      0.0037654128333133308,
+      0.0007607665493318816,
+      -0.00017352315105223504,
+      0.008526427799750881,
+      -0.0009370168236343662,
+      -0.0013292866634510515,
+      -0.00017248972882814062,
+      9.139277969075969E-05,
+      0.003374053072104699,
+      0.000537463648822234,
+      0.005645302797920859,
+      0.0016414739917323118,
+      0.0002690295614029777,
+      -0.00019952937619492137,
+      -0.007587302676978491,
+      -0.006096949230186777
+    ],
+    "domain_center_operating": [
+      -0.004420059734586599,
+      -0.009151050691635788,
+      -0.0021486298442388693,
+      0.03254407914142627,
+      0.0021069095634551303,
+      0.00037150316023051275
+    ],
+    "domain_fluid_radius": 0.02,
+    "domain_operating_radius": 0.5,
+    "operational_envelope": {
+      "ElectricalMwe": [
+        4.99,
+        5.01
+      ],
+      "PumpKgS": [
+        99.9,
+        100.1
+      ],
+      "DrumLevel": [
+        0.49,
+        0.51
+      ],
+      "Governor": [
+        29.27,
+        29.3
+      ]
+    },
+    "thermal_measurement_allowance_w": 1,
+    "relative_prediction_tolerance": 0.1,
+    "capacity_relative_tolerance": 0.1,
+    "capacity_prediction_norm_floor_kg_s": 1E-09,
+    "envelope_prediction_absolute_tolerance_in_range_units": 0.01,
+    "original_maximum_must_decrease": true,
+    "energy_ledger_tolerance_w": 0.01,
+    "mass_ledger_tolerance_kg_s": 1E-06,
+    "torque_ledger_tolerance_nm": 1E-06,
+    "production_changes": 0,
+    "root_criterion_unchanged": true,
+    "seed_installation": false,
+    "r3_passed": false,
+    "m10_closed": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 962,
+      "tree_sha256": "68092E7A6F2FDFE30C7A32D94B4109E31F06CF88FED1676F9744039066EFADF7"
+    },
+    "tests": {
+      "file_count": 414,
+      "tree_sha256": "C295C3AB2EC4638A85B78BCD682191D4E215A37DD6C68B73A5ED2DA8D0EDF833"
+    }
+  },
+  "output": "artifacts/r3-repaired-switch-search45",
+  "incoming_commit": "unavailable: source archive without git history; identity given by the pinned trees and files",
+  "implementation_files": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "7E32B87057A13A6C15BBF2316F1E71C52487B1434FD977D50F3EC8E9EEE7B4EF"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "57CC81E76A6B8D41E9BCC49AFF7D008A17CD60C834D10681932789D35635E109"
+    },
+    {
+      "path": "eng/contracts/r3-repaired-switch-search45.md",
+      "sha256": "F8126ED421A213B40A92CC5701C57605D96BB4381AE166B31B7925901E1911F3"
+    },
+    {
+      "path": "eng/diagnostics/R3WideSearchObservation/Program.cs",
+      "sha256": "9E21651B080F21EF5B46C743F1CE3F23214C4C4F0D646D8D416DDCC34BCECE54"
+    },
+    {
+      "path": "eng/diagnostics/R3WideSearchObservation/R3WideSearchObservation.csproj",
+      "sha256": "8C2F431B01D808F1CF05F083C3B3E5391058F35344EC5C5BE5B0E1006714286C"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/AdaptiveRun.cs",
+      "sha256": "35B201F2A5B0FD4395373F394A3495B4F22BA4745DC2BFA5AEA0595D89D1C31E"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/BoxedModel.cs",
+      "sha256": "0FFC8CB46CE7B3A072CCB3E5C5C268B83C96186DCBF14FEA09EE10DDC41E7DA0"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/BranchMap.cs",
+      "sha256": "B797E8612A2D21C79000E9152BA008CEB131E92552F1706D17AAC580F0B69893"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/BranchModel.cs",
+      "sha256": "D5C856EA8F5FE76BC0D7BF2219AFFBCC46CC2F3F74FD63B5DF5BC4BAD717C75C"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/CoupledModel.cs",
+      "sha256": "784194DE51ACCF2D04DC145D3845A976F90943C7CABE7D4E5A9D5CF0DECA06D3"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/FlowSwitch.cs",
+      "sha256": "A82E625FDAF9E8C8919474010776707EF490EE01D4C6F29B5165925E00F6A551"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/LinearProgram.cs",
+      "sha256": "B6058C9877B841FF5E31DE8326292E835F69F11C3C3952232F0F2462350D1486"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/LocalModel.cs",
+      "sha256": "1F9D03E06277E3B8D774135918BC43E90E8E6209C6A9C49C3B09041076DF3DC0"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Numerics.cs",
+      "sha256": "6C078A54B63087CB691274A9840CEBED370B3D903248B9CD8E186493FEB6EF36"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/PressureSearchModel.cs",
+      "sha256": "85D5C2677CE65DC009392A073C08009EDA40702A0C0934A26EE9F466214FDFD8"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/PressureTargets.cs",
+      "sha256": "D6FD4F70A7E14A247AA9327AB4FB02D2CE6497AE0A47F7ABE612A0DB52ED0E6B"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/ProposalJudge.cs",
+      "sha256": "7B95A3B33664298FD23A1AD7177825C883988E9BB999641F96040A8F13E08A9F"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/ProtocolRun.cs",
+      "sha256": "612AFE5A5A64FBCA7897CB0D5D6E877C178291B500E852D847EA9DEDE7149551"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/RecordAudit.cs",
+      "sha256": "DBF9BE12ABA9307742E2757D523D0345F7FC9E062DB3DC0D88CB6ED0772C3377"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/ResolverProbe.cs",
+      "sha256": "F5512FAF94561F2855DD507DD52E232C570716EE125CE1075135132C2F40AA1E"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/SearchModel.cs",
+      "sha256": "75D05F3C50D14C91B39DD5FC583EB16669D6DC63C972C0845286F6A915C08E46"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/SurplusSearchModel.cs",
+      "sha256": "3ABEC3AC5B3A763F29B698C37EF9216D5F285050569A5DFB2005437246AF0D98"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/SwitchSearch45.cs",
+      "sha256": "4495FFE8C8F7F37EEC5810A41CA45A9B6869FB7C8B6D9E4BC71D7ECEE151194B"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/ThermalClosure.cs",
+      "sha256": "15B382ADEE8303C7C992F3B7327B441087B1E0C6868188DFB649AB403ED18264"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/WindowStepModel.cs",
+      "sha256": "4053DC9E12D6ED7A601D30B8182A1724A5B5347ABAD076742B76BEC2D44E20C9"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/R3Protocol.csproj",
+      "sha256": "3CC5C173CED9CE75E08A3DD52B64E9BBB0F5A7CF2764A5D80BBE14417DDE622F"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/r3-equilibrium-reconstruction-planning1-contract.json",
+      "sha256": "FDDAA218CD81587DF222603ECC7F49381E9DF4E189F4F85F34038B8AA6224E3C"
+    },
+    {
+      "path": "eng/m10-final-vr2-r3-reference-consistent-seed-integration-implementation1-contract.json",
+      "sha256": "6FC87CF574BA8FFB5078104742A11B16C9D7382E7492164ACE90BCCBF0A92F5F"
+    },
+    {
+      "path": "eng/r3-repaired-recentered-basis28-contract.json",
+      "sha256": "21F0C28D9878A2D135932780433BB9FCE9BB620FDEBB105E43E924B84A7D7995"
+    },
+    {
+      "path": "eng/r3-repaired-recentered-basis28-returned.json",
+      "sha256": "47FEA44ECD2E2CB85C06EF08B22629240F33E73FC46205F4B19CECC9B45E1B9F"
+    },
+    {
+      "path": "eng/frozen-evidence/r3-repaired-recentered-basis28/manifest.json",
+      "sha256": "A8B66609E2818A94E677126231A55C546230D32CC22339741F79B34C27620D6E"
+    },
+    {
+      "path": "eng/r3-repaired-steam-closed44-contract.json",
+      "sha256": "5B3324A5156FCBCC6434B80F54A5C6E8833E223623ECD80C27F9E0A1A299371E"
+    },
+    {
+      "path": "eng/r3-repaired-steam-closed44-returned.json",
+      "sha256": "89239B01F3EEF7A8FB5061B653A6633AB04EAA628BA7EC6B195446DDC62ABB0B"
+    },
+    {
+      "path": "eng/frozen-evidence/r3-repaired-steam-closed44/manifest.json",
+      "sha256": "9F0FD795DE9ADF164AEC77153B147EADF9D1104283C89ADA3F48F42255B9EF13"
+    }
+  ]
+}

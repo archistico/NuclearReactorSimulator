@@ -1,0 +1,16 @@
+xUnit.net v3 In-Process Runner v3.2.2+728c1dce01 (64-bit .NET 10.0.14)
+  Discovering: NuclearReactorSimulator.Application.Tests
+  Discovered:  NuclearReactorSimulator.Application.Tests
+  Starting:    NuclearReactorSimulator.Application.Tests
+    NuclearReactorSimulator.Application.Tests.Scenarios.Gameplay.M10R3ConfirmedCandidateQualificationTests.Composition_WithDeclaredInputsEqualsIntegratedCandidate [FAIL]
+      System.ArgumentOutOfRangeException : Specified argument was out of the range of valid values. (Parameter 'fractions')
+      Stack Trace:
+        tests\NuclearReactorSimulator.Application.Tests\Scenarios\Gameplay\R3HFeasibilityHarness.cs(75,0): at NuclearReactorSimulator.Application.Tests.Scenarios.Gameplay.R3HFeasibilityHarness.OperatingPoint.FromFractions(Double[] fractions)
+        tests\NuclearReactorSimulator.Application.Tests\Scenarios\Gameplay\M10R3ConfirmedCandidateQualificationTests.cs(153,0): at NuclearReactorSimulator.Application.Tests.Scenarios.Gameplay.M10R3ConfirmedCandidateQualificationTests.Confirmed()
+        tests\NuclearReactorSimulator.Application.Tests\Scenarios\Gameplay\M10R3ConfirmedCandidateQualificationTests.cs(60,0): at NuclearReactorSimulator.Application.Tests.Scenarios.Gameplay.M10R3ConfirmedCandidateQualificationTests.Composition_WithDeclaredInputsEqualsIntegratedCandidate()
+           at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+           at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Finished:    NuclearReactorSimulator.Application.Tests (ID = '286d85513360d885fa86d3a520a51dfe6d92b349780a0ce0b13f372baa5ad6b4')
+=== TEST EXECUTION SUMMARY ===
+   NuclearReactorSimulator.Application.Tests  Total: 5, Errors: 0, Failed: 1, Skipped: 0, Not Run: 0, Time: 11,162s
+exit=1

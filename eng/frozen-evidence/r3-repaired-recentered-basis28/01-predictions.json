@@ -1,0 +1,64 @@
+{
+  "center_paths": [
+    {
+      "node": "control-out",
+      "path": "C2MixturePrefix"
+    },
+    {
+      "node": "drum",
+      "path": "C2MixturePrefix"
+    },
+    {
+      "node": "exhaust",
+      "path": "C2MixturePrefix"
+    },
+    {
+      "node": "feedwater-inventory",
+      "path": "C2NearBoundaryLiquidPrefix"
+    },
+    {
+      "node": "header",
+      "path": "C2MixturePrefix"
+    },
+    {
+      "node": "hotwell",
+      "path": "C2NearBoundaryLiquidPrefix"
+    },
+    {
+      "node": "outlet",
+      "path": "C2MixturePrefix"
+    },
+    {
+      "node": "pressure",
+      "path": "C2LiquidTablePrefix"
+    },
+    {
+      "node": "steam",
+      "path": "C2MixturePrefix"
+    },
+    {
+      "node": "stop-out",
+      "path": "C2MixturePrefix"
+    },
+    {
+      "node": "suction",
+      "path": "C2LiquidTablePrefix"
+    },
+    {
+      "node": "turbine-inlet",
+      "path": "C2MixturePrefix"
+    }
+  ],
+  "samples_leaving_center_paths": [
+    "feedwater-inventory:mass/minus/x10",
+    "hotwell:mass/minus/x3",
+    "hotwell:mass/minus/x10",
+    "suction:energy/minus/x1",
+    "suction:energy/minus/x3",
+    "suction:energy/minus/x10",
+    "suction:mass/plus/x3",
+    "suction:mass/minus/x3",
+    "suction:mass/plus/x10",
+    "suction:mass/minus/x10"
+  ]
+}

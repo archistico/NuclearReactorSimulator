@@ -1,0 +1,6 @@
+{
+  "recovery": [
+    "control-out:mass",
+    "control-out:raw-isobaric"
+  ]
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>C4VaporRepair</RootNamespace>
+    <!-- The closure is internal and visible to this assembly name only. -->
+    <AssemblyName>NuclearReactorSimulator.Simulation.Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="NuclearReactorSimulator.Simulation.Physics.Fluids" />
+    <Reference Include="../../../src/NuclearReactorSimulator.Simulation/bin/Release/net10.0/*.dll" />
+    <Compile Include="../C4VaporRepair/ResolverBefore.cs" Link="ResolverBefore.cs" />
+    <Compile Include="../R3Protocol/Evidence.cs" Link="Evidence.cs" />
+    <Compile Include="../R3Protocol/JsonExtensions.cs" Link="JsonExtensions.cs" />
+    <Compile Include="../../../tests/NuclearReactorSimulator.Simulation.Tests/Physics/Fluids/Reference/IapwsIf97Reference.cs" Link="IapwsIf97Reference.cs" />
+    <EmbeddedResource Include="../../../src/NuclearReactorSimulator.Simulation/Physics/Fluids/ReferenceData/NRSVR2C4.v1.bin" LogicalName="NuclearReactorSimulator.Simulation.Physics.Fluids.ReferenceData.NRSVR2C4.v1.bin" />
+  </ItemGroup>
+</Project>

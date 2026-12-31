@@ -4,6 +4,140 @@ La cronologia registra le modifiche e gli esiti al momento della loro verifica.
 Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 [roadmap](docs/ROADMAP.md) mantengono rispettivamente checkpoint, ripresa e passi futuri.
 
+## 2026-12-30
+
+### R3 superato, prima prova R4 e riparazione di C4
+
+- Revisione 62: **R3 PASS** per 120 s a 5 MWe costanti. Exact-V9 identico alle impronte storiche e
+  ancora predefinito. R4 pianificabile.
+- Piano R4 e collaudo 63: il nuovo test ritrova tutti i risultati lunghi archiviati di Exact-V9.
+  Il limite sul drenaggio è stato corretto prima di eseguire il candidato.
+- Prova R4 64: **non superata**. 600 s a 5 MWe completi; salita fermata dopo 16,33 s da un vuoto della
+  chiusura C4 nel vapore appena surriscaldato. Materialità non valutata, produzione invariata.
+- Riparazione 66 di C4: la versione candidata chiude il vuoto e riproduce R3, ma tre limiti non sono
+  conformi. `src` ripristinato in attesa di una decisione sui criteri.
+- Riparazione 67 di C4: **PASS** con criteri sostitutivi approvati e applicata a `src`. Stati già risolti e
+  record R3 identici; nuovo test permanente. Suite ordinaria: 1.421 superati, zero fallimenti.
+- Seconda prova R4 68 preparata, **non eseguita**: giudizio e limiti della prova 64. Il registratore conserva anche
+  la preparazione e l'ultimo stato prima di un arresto; le righe già calibrate restano identiche.
+- Exact-V9 e desktop invariati. Archiviati in `eng/baselines/` i codici precedenti a R4 e alla riparazione.
+- Documentazione: stato corrente riscritto in forma breve, cronologia della ricerca spostata nella
+  ricostruzione tecnica, roadmap centrata su R4, aggiornati validazione, decisioni, limiti e manuale.
+
+## 2026-12-29
+
+### Console C# dei protocolli R3 e coppia di suction
+
+- Nuova console `eng/diagnostics/R3Protocol`: i nuovi protocolli sono in C#.
+  Gli script Python esistenti restano archivio, non modificati.
+- Prova 25 ricalcolata dalle misure congelate con uguaglianza esatta.
+- Prova 26: 14 ricette e 44 passi runtime sulla sola coppia massa/energia di
+  suction, con due previsioni congelate prima della misura. La somma delle
+  colonne separate non è conforme (errore operativo fino al 13,38%); il modello
+  per ramo resta entro lo 0,044%.
+- Quattro sonde su cinque sono conformi al modello per ramo. La coppia a +2e-6
+  supera 100,1 kg/s ed è respinta: l'esito complessivo dichiarato resta non
+  conforme ed è conservato.
+- Causa dello scarto della prova 25: le due colonne di suction appartengono a
+  rami diversi del risolutore C4. Fra i rami c'è un salto di circa 195 Pa,
+  valutato offline.
+- Ottimizzatore lineare certificato portato in C#: ricostruisce esattamente il
+  passo congelato della prova 25, con gli stessi certificati e pivot.
+- Prova 27: 8 ricette e 26 passi runtime con la coppia di suction misurata. Le
+  due proposte, −10,69% e −21,36% sul massimo originale, sono interamente
+  conformi; errore operativo massimo 0,136% contro 1%.
+- Prova 28: base rimisurata attorno al punto della prova 27 con 724 ricette e
+  2.174 passi runtime. Trenta direzioni su trenta disponibili; il passo
+  successivo, previsto a −9,58%, non è stato eseguito.
+- Nuova console `eng/diagnostics/R3RecenteredObservation`: stessa fisica della
+  precedente, centro e raggio del dominio dichiarati nel contratto.
+- Prova 29: 10 ricette e 32 passi runtime. Il passo previsto dalla 28 è respinto
+  offline perché porta steam oltre la saturazione; con il vincolo congiunto di
+  ramo le tre frazioni misurate sono conformi, fino a 5.950.373,787 (−9,55%).
+- Prova 30: 124 ricette e 374 passi runtime su sessanta passi accoppiati. Migliore
+  punto ammissibile 5.574.005,728 (−6,33%); i passi più ampi falliscono e sono
+  conservati. Nuova console `eng/diagnostics/R3CoupledObservation`, stessa fisica.
+- Prova 31: prima ricerca a più passi con base rimisurata, 872 ricette e 2.628 passi
+  runtime. Tre iterazioni accettate fino a 4.077.591,67 (−26,85%), poi arresto per
+  stallo. Nuova console `eng/diagnostics/R3SearchObservation`, stessa fisica.
+- Prova 32: passi intermedi accettati sulla riduzione misurata, con limiti fisici e
+  termici invariati. 4.412 ricette, 13.296 passi runtime e tredici passi fino a
+  775.717,45 (−80,98%); la chiusura con tutte le soglie non riesce.
+- Prova 33: passo orientato al massimo, 5.352 ricette e 16.146 passi runtime. Massimo
+  77.463,347 (−90,01%) con tutte le soglie dichiarate rispettate. Hotwell però sale a
+  931 kPa, non plausibile: il punto non è un candidato. Nuova console
+  `eng/diagnostics/R3WideSearchObservation`, stessa fisica.
+- Prova 34: ricerca con hotwell entro 30 kPa e feedwater-inventory entro 35 kPa, 3.762
+  ricette e 11.338 passi runtime. Massimo 347.811,972 (−93,76%), punto plausibile. La
+  ricerca si ferma su un gradino di circa 758 Pa del risolutore C4 in suction.
+- Prova 35: suction sul ramo vicino al confine a pressione invariata e controllo dei
+  rami nei checkpoint, 4.062 ricette e 12.232 passi runtime. Massimo 149.556,562
+  (−57,00%). La ricerca si ferma sul limite termico.
+- Prova 36: correzione con le potenze termiche misurate, 866 ricette e 2.614 passi
+  runtime. Nessun miglioramento: un nodo della tabella di outlet accanto al centro rende
+  imprecise le derivate termiche.
+- Prova 37: chiusura termica esatta e limite di 20 W per i passi intermedi, 2 W per il
+  punto finale; 3.102 ricette e 9.350 passi runtime. Massimo 69.628,164 (−53,44%);
+  70.382,510 con tutte le soglie finali. Resta un surplus globale di circa 205 kW.
+- Prova 38: surplus globale nel calcolo del passo e feedwater-inventory lontana dal
+  gradino, 3.682 ricette e 11.090 passi runtime. Massimo 66.445,267 (−4,57%), surplus
+  157,6 kW, hotwell a 13,4 kPa. La regola sui margini delle valvole risulta
+  incompatibile con un residuo nullo.
+- Prova 39: margini delle valvole e fascia del governor allargati solo nella ricerca,
+  1.426 ricette e 4.294 passi runtime. Massimo 66.173,174 (−0,41%): il calcolo
+  approssimato del passo non trova riduzioni che la programmazione lineare dimostra.
+- Prova 40: passo da programmazione lineare certificata, 1.252 ricette e 3.772 passi
+  runtime. Massimo 65.869,355 (−0,46%). Corretta la conclusione della prova 39 su
+  expansion: il freno sono insieme i rami del resolver e la fascia del governor.
+- Prova 41: cambi di ramo e governor allargato nella sola ricerca, 940 ricette e 2.834
+  passi runtime. Massimo 65.837,468 (−0,05%). Corrette le derivate da un solo lato. I rami
+  di hotwell e feedwater-inventory sono il limite di ebollizione: la stima della prova 40
+  che li toglieva non era realizzabile.
+- Prova 42: cinque partenze confrontate con una regola dichiarata, 2.686 ricette e 8.114
+  passi runtime. Finale 66.013,843, sopra la prova 41. Corretta la conclusione sul minimo
+  locale; individuato un salto di 500–800 Pa fra due formule del liquido.
+- Prova 43: chiusura esatta delle pressioni di hotwell e feedwater-inventory e governor da
+  28% nella sola ricerca, 3.412 ricette e 10.306 passi runtime. Massimo 61.197,845
+  (−7,0%), surplus 130,6 kW, governor 29,176%, fuori dalla fascia ufficiale.
+- Prova 44: chiusura delle pressioni estesa alla linea vapore, 1.938 ricette e 5.860 passi
+  runtime. Massimo 59.819,938 (−2,3%), surplus 121,5 kW, governor 29,152%, fuori dalla
+  fascia ufficiale.
+- Prova 45: base completa anche allo scambio fra stop ed expansion, 778 ricette e 2.350
+  passi runtime. Nessun passo accettato, massimo invariato; individuata la curvatura delle
+  portate delle pompe di condensato e alimento.
+- Prova 46: legge delle pompe nel calcolo del passo, 1.568 ricette e 4.736 passi runtime.
+  Massimo 58.774,934 (−1,7%), surplus 116,3 kW, governor 29,128%, fuori dalla fascia
+  ufficiale. Corretta la colonna della velocità della pompa di condensato.
+- Prova 47: rientro obbligatorio nel limite termico, 1.184 ricette e 3.576 passi runtime.
+  Massimo 54.614,663 (−7,1%), surplus 100,4 kW, governor 29,057%, fuori dalla fascia
+  ufficiale. Individuato un errore nel modello dello scambio stop-expansion.
+- Prova 48: scambio stop-expansion nei soli bilanci che ne dipendono, 3.514 ricette e 10.616
+  passi runtime. Massimo 45.040,596 (−17,5%), surplus 71,3 kW, governor 28,924%, fuori dalla
+  fascia ufficiale. Arresto dovuto alla pressione di outlet.
+- Prova 49: pressione di outlet chiusa, 6.642 ricette e 20.080 passi runtime. Massimo
+  11.630,658 (−74,2%), surplus 7,3 kW, governor 28,579%, fuori dalla fascia ufficiale.
+  Raggiunto il bordo del dominio di misura.
+- Prove 50 e 51: dominio centrato sul punto della prova 49. La 50 si ferma per un difetto della
+  selezione, corretto nella 51: massimo 41,488, surplus circa 4 W, governor 28,550%, fuori dalla
+  fascia ufficiale. Corretto il significato delle previsioni nella fascia ufficiale.
+- Prove 52 e 53: rifinitura sui gradini di pressione e tolleranza del rotore di 1e-6 rad/s.
+  Primo punto sotto il criterio: massimo 0,483, governor 28,550%, fuori dalla fascia ufficiale.
+  La 52 si interrompe nella chiusura; la 53 la ripete e la completa. R3 resta RED.
+- Prove 54 e 55: aumento imposto del governor con modello valido per ogni elemento in serie.
+  Governor da 28,550% a 29,285%, nella fascia ufficiale, con massimo 936. R3 resta RED.
+- Prova 56: prima radice osservata nella fascia ufficiale, massimo 0,366, governor 29,285%.
+  Tre checkpoint soltanto; conferma di 100 passi non eseguita. R3 resta RED.
+- Prova 57: conferma di 100 passi in tre esecuzioni identiche, massimo 0,388, ogni passo negli
+  intervalli ufficiali. Candidato non integrato. R3 resta RED.
+- Prova 58: sonda diagnostica di 120 s, 12.000 passi, zero violazioni dei limiti della qualifica
+  breve. Residui fino a 6,89 dopo il passo 257. Candidato non integrato. R3 resta RED.
+- Integrazione: nuovo candidato interno, non predefinito, con il punto delle prove 56–58; 100 passi
+  identici alla prova 57. Suite ordinaria: 1.411 superati, zero fallimenti.
+- Qualifica R3 61: baseline, composizione e determinismo 128/128; 12.000 passi senza violazioni.
+  Il tentativo 60 non è valido per un difetto del test ed è conservato.
+- Exact-V9, desktop e vecchie evidenze invariati; codice precedente archiviato per le riletture.
+  M10 aperto.
+
 ## 2026-11-13
 
 ### Chiarezza del percorso R3 e revisione del manuale

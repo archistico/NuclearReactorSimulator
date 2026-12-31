@@ -1,0 +1,203 @@
+{
+  "status": "PASS-REPAIRED-SUCTION-PAIR-26-EVIDENCE",
+  "recipes": 14,
+  "maximum_runtime_steps": 44,
+  "exact_repeats": true,
+  "parent_full_records_identical": true,
+  "maximum_global_energy_ledger_error_w": 0.002440810203552246,
+  "probes": [
+    {
+      "id": "pair/5e-07",
+      "guards": {
+        "available": true,
+        "healthy": true,
+        "in_envelope": true,
+        "phase_changes": [],
+        "same_hydraulic_and_cooling_regime": true,
+        "same_mechanical_regime": true
+      },
+      "raw_pressure_pa": 6416844.310840643,
+      "raw_pressure_exact": true,
+      "pump_change_kg_s": [
+        0.038484276300351894,
+        0.034497354306367356,
+        0.0317454926747871
+      ],
+      "observed_maximum_original": 8365497.202970297,
+      "additive": {
+        "original_error": 0.21150608198327553,
+        "weighted_error": 0.21150179965524685,
+        "capacity_error_kg_s": 0,
+        "envelope_error": 0.033588622142168845,
+        "conforming": false
+      },
+      "branch": {
+        "original_error": 0.0031159194249540624,
+        "weighted_error": 0.0003178179903948153,
+        "capacity_error_kg_s": 0,
+        "envelope_error": 2.591431607704142E-05,
+        "conforming": true
+      }
+    },
+    {
+      "id": "pair/1e-06",
+      "guards": {
+        "available": true,
+        "healthy": true,
+        "in_envelope": true,
+        "phase_changes": [],
+        "same_hydraulic_and_cooling_regime": true,
+        "same_mechanical_regime": true
+      },
+      "raw_pressure_pa": 6417229.147947804,
+      "raw_pressure_exact": true,
+      "pump_change_kg_s": [
+        0.07694578462592006,
+        0.06897719959415838,
+        0.06347846949037717
+      ],
+      "observed_maximum_original": 8365481.272277228,
+      "additive": {
+        "original_error": 0.21120220366786774,
+        "weighted_error": 0.2111821128682698,
+        "capacity_error_kg_s": 0,
+        "envelope_error": 0.06706340441041903,
+        "conforming": false
+      },
+      "branch": {
+        "original_error": 0.003122711278027242,
+        "weighted_error": 0.00038140347003643967,
+        "capacity_error_kg_s": 0,
+        "envelope_error": 7.106381258746575E-05,
+        "conforming": true
+      }
+    },
+    {
+      "id": "pair/2e-06",
+      "guards": {
+        "available": false,
+        "healthy": true,
+        "in_envelope": false,
+        "phase_changes": [],
+        "same_hydraulic_and_cooling_regime": true,
+        "same_mechanical_regime": true
+      },
+      "raw_pressure_pa": 6417998.82325954,
+      "raw_pressure_exact": true,
+      "pump_change_kg_s": [
+        0.15382460039627688,
+        0.13790594060539263,
+        0.12692096983825252
+      ],
+      "observed_maximum_original": 8365450.173267326,
+      "additive": {
+        "original_error": 0.21077108652450505,
+        "weighted_error": 0.21075096638704338,
+        "capacity_error_kg_s": 0,
+        "envelope_error": 0.1337919645430219,
+        "conforming": false
+      },
+      "branch": {
+        "original_error": 0.0031649702110387538,
+        "weighted_error": 0.000623371398970355,
+        "capacity_error_kg_s": 0,
+        "envelope_error": 0.00043765424081826376,
+        "conforming": false
+      }
+    },
+    {
+      "id": "mixed/table-branch",
+      "guards": {
+        "available": true,
+        "healthy": true,
+        "in_envelope": true,
+        "phase_changes": [],
+        "same_hydraulic_and_cooling_regime": true,
+        "same_mechanical_regime": true
+      },
+      "raw_pressure_pa": 6416996.538147359,
+      "raw_pressure_exact": true,
+      "pump_change_kg_s": [
+        0.053699992015111775,
+        0.048143774672936956,
+        0.04430999495453136
+      ],
+      "observed_maximum_original": 8365491.133663367,
+      "additive": {
+        "original_error": 0.33366397680241217,
+        "weighted_error": 0.3335559877754566,
+        "capacity_error_kg_s": 0,
+        "envelope_error": 0.06713187898746753,
+        "conforming": false
+      },
+      "branch": {
+        "original_error": 0.004470488341489577,
+        "weighted_error": 0.00047785773470372455,
+        "capacity_error_kg_s": 0,
+        "envelope_error": 4.329330423616384E-05,
+        "conforming": true
+      }
+    },
+    {
+      "id": "mixed/near-boundary-branch",
+      "guards": {
+        "available": true,
+        "healthy": true,
+        "in_envelope": true,
+        "phase_changes": [],
+        "same_hydraulic_and_cooling_regime": true,
+        "same_mechanical_regime": true
+      },
+      "raw_pressure_pa": 6416699.582421917,
+      "raw_pressure_exact": true,
+      "pump_change_kg_s": [
+        0.024015957419081246,
+        0.021535740043191254,
+        0.019824661605881033
+      ],
+      "observed_maximum_original": 8365503.272277228,
+      "additive": {
+        "original_error": 0.1617309060627352,
+        "weighted_error": 0.1616196352116788,
+        "capacity_error_kg_s": 0,
+        "envelope_error": 0.02313957517714016,
+        "conforming": false
+      },
+      "branch": {
+        "original_error": 0.003441559504547723,
+        "weighted_error": 0.0003610579040213166,
+        "capacity_error_kg_s": 0,
+        "envelope_error": 1.4770415745872512E-06,
+        "conforming": true
+      }
+    }
+  ],
+  "additive_model_conforming": false,
+  "branch_model_conforming": false,
+  "trial25_retrospective": [
+    {
+      "step_fraction": 0.5,
+      "frozen_envelope_error": 0.03358536451648958,
+      "corrected_envelope_error": 0.00035720074624379095,
+      "frozen_original_error": 0.019964386369511655,
+      "corrected_original_error": 0.0011027188331231132
+    },
+    {
+      "step_fraction": 1,
+      "frozen_envelope_error": 0.06713116045139456,
+      "corrected_envelope_error": 0.0013295657325329557,
+      "frozen_original_error": 0.0207896305222758,
+      "corrected_original_error": 0.002213147688215998
+    }
+  ],
+  "integrated_search_started": false,
+  "seed_installed": false,
+  "r3_passed": false,
+  "m10_closed": false,
+  "limits": [
+    "Local response of one node around center 19 over three checkpoints; no proposal or integrated search",
+    "The branch prediction was formulated after offline resolver evaluations and after trial 25, before these measurements",
+    "The trial 25 comparison is retrospective and does not change its frozen rejection",
+    "The mixed probes stay on the declared side of the resolver transition; the transition itself is not measured"
+  ]
+}

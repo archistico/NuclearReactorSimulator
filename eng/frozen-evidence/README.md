@@ -14,6 +14,9 @@ usare oggi; questo indice descrive come trovare e autenticare le evidenze.
 | [archive/](archive/README.md) | Contenitori compressi e istruzioni per ripristinare i payload storici quando un validatore li richiede. |
 | `r3-h-*/`, `r3-op-*/`, `r3-stage-*/` | Pacchetti delle indagini su inventari, punti operativi e trasporto: dati, esiti e manifest; le tracce dei batch sono compresse. |
 | `r3-repaired-*/` | Diagnosi del punto riparato, modelli, bilanci e proposte fino al criterio originale e alle riserve iniziali. Il checkpoint collega i protocolli correnti; ogni pacchetto conserva ambito, risultati e rifiuti. Un PASS dell'evidenza non promuove le proposte non conformi né qualifica R3. |
+| `r3-confirmed-candidate-*/` | Qualifica e revisione R3 del candidato integrato. Il pacchetto 60 conserva un tentativo non valido per un difetto del test. |
+| `r4-materiality-*/` | Collaudo 63 su Exact-V9 e prova 64 del candidato, non superata. |
+| `r4-vapor-gap65/`, `c4-vapor-gap-repair66/`, `c4-vapor-gap-repair67/` | Misura del vuoto di C4, riparazione non accettata e riparazione applicata: risultati testuali, impronte SHA-256 e versione candidata, senza ricevuta JSON. |
 
 Le grandi tracce storiche descritte dal manifest non sono incluse espanse
 nei pacchetti sorgente del candidato. La vecchia directory di test
@@ -22,7 +25,7 @@ non è una dipendenza del pacchetto sorgente.
 
 ## Identità dei protocolli di indagine
 
-Per un protocollo `r3-…`, il contratto macchina è `eng/<protocollo>-contract.json`
+Per un protocollo `r3-…` o `r4-materiality-…` con ricevuta, il contratto macchina è `eng/<protocollo>-contract.json`
 e la ricevuta è `eng/<protocollo>-returned.json`. La ricevuta autentica il
 contratto e il manifest del pacchetto. Il manifest registra nome logico,
 dimensione e hash dei byte originali, oltre al nome e all'hash del file conservato.

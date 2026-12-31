@@ -1,0 +1,105 @@
+{
+  "status": "R3-QUALIFICATION-61-EVIDENCE",
+  "outcome": "PASS-R3-QUALIFICATION-PENDING-REVIEW",
+  "tests_passed": true,
+  "files_different_between_processes": [],
+  "identities": [
+    {
+      "check": "01-baseline-equivalence.jsonl",
+      "steps": 128,
+      "mismatches": 0,
+      "last": "72841413d050c1418b8ee0ad06a74e6add703143160e423964883618eefbe1e6/F37775824D066ED19DE5A408BB93594C7F257E2B838CA98AAA0DEB90E1183F0E"
+    },
+    {
+      "check": "02-candidate-composition.jsonl",
+      "steps": 128,
+      "mismatches": 0,
+      "last": "963713ef9e9810cdff7a5833e824393902d444d59fc14380ddfe2c685ee04d77/2570B3E59C036254239026A9C1C0B2D71EF7CA2B4FDD11943492C8FA4735D1BD"
+    },
+    {
+      "check": "03-deterministic-repeat.jsonl",
+      "steps": 128,
+      "mismatches": 0,
+      "last": "963713ef9e9810cdff7a5833e824393902d444d59fc14380ddfe2c685ee04d77/2570B3E59C036254239026A9C1C0B2D71EF7CA2B4FDD11943492C8FA4735D1BD"
+    }
+  ],
+  "health_steps": 12000,
+  "violating_steps": 0,
+  "first_violations": [],
+  "ranges": [
+    {
+      "quantity": "ElectricalMwe",
+      "low": 4.999999978251684,
+      "high": 4.999999999889327
+    },
+    {
+      "quantity": "PumpKgS",
+      "low": 100.04850743035749,
+      "high": 100.04850806590093
+    },
+    {
+      "quantity": "DrumLevel",
+      "low": 0.499999999878212,
+      "high": 0.5000000012577278
+    },
+    {
+      "quantity": "Governor",
+      "low": 29.28499963083842,
+      "high": 29.284999840386256
+    }
+  ],
+  "limits": [
+    {
+      "quantity": "TransferMismatchKgS",
+      "maximum": 0,
+      "allowed": 1E-08
+    },
+    {
+      "quantity": "StageOwnershipW",
+      "maximum": 1.1175870895385742E-08,
+      "allowed": 0.001
+    },
+    {
+      "quantity": "MassClosureKg",
+      "maximum": 2.9103830456733704E-11,
+      "allowed": 1E-06
+    },
+    {
+      "quantity": "EnergyClosureJ",
+      "maximum": 4.344509565271435E-05,
+      "allowed": 0.01
+    },
+    {
+      "quantity": "BalanceMassKgS",
+      "maximum": 7.105427357601002E-15,
+      "allowed": 1E-08
+    },
+    {
+      "quantity": "BalancePowerW",
+      "maximum": 4.0279701352119446E-08,
+      "allowed": 0.001
+    }
+  ],
+  "minimum_moisture_drain_kg_s": 0.16552174855624635,
+  "control_violating_steps": 11979,
+  "control_first_violations": [
+    {
+      "quantity": "PumpKgS",
+      "first_step": 22,
+      "steps": 11979
+    },
+    {
+      "quantity": "Governor",
+      "first_step": 229,
+      "steps": 11772
+    },
+    {
+      "quantity": "ElectricalMwe",
+      "first_step": 562,
+      "steps": 11439
+    }
+  ],
+  "r3_passed_before_review": false,
+  "production_default_changed": false,
+  "m10_closed": false
+}

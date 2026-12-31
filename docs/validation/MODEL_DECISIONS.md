@@ -303,6 +303,28 @@ Una base compensata o una riserva energetica interna richiedono osservazioni
 esplicite e previsioni verificate. Nessuna di queste scelte introduce correzioni
 automatiche agli inventari durante il normale funzionamento.
 
+## Riparare una chiusura senza cambiarne gli stati
+
+La chiusura C4 non rispondeva in due intervalli accanto al vapore saturo secco. La riparazione è un ultimo tentativo,
+usato solo quando tutti i rami esistenti falliscono: così ogni stato già risolto resta identico bit per bit e le
+qualifiche precedenti restano confrontabili. Fuori da quegli intervalli gli stati non supportati sono ancora rifiutati;
+non si forza un valore per far proseguire una prova.
+
+Un raccordo tra valori esistenti ne eredita salti ed errori. I limiti di accettazione devono essere compatibili con
+i valori da unire: chiedere insieme «stati identici» e un raccordo più regolare di quegli stati è contraddittorio.
+La prova 66 lo aveva chiesto e non è stata accettata; i criteri della 67 richiedono invece valori compresi fra i due
+confinanti. Un limite cambiato dopo la misura richiede un'approvazione esplicita e la prova precedente si conserva.
+
+## Provare la manovra, non solo il punto
+
+La stabilità a potenza costante non esplora gli stati di una salita di carico. Un candidato qualificato in R3 non è
+quindi qualificato per le manovre. Le prove lunghe si fermano al primo evento anomalo e lo conservano; un arresto non
+permette di giudicare le grandezze che sarebbero state misurate dopo.
+
+Lo strumento di una prova lunga si collauda prima su una baseline con risultati noti. I limiti ereditati da un'altra
+prova vanno riesaminati nel nuovo contesto: il drenaggio dell'umidità, sempre positivo a 5 MWe, durante la salita può
+essere zero perché il vapore è secco.
+
 ## Separare le guide dagli input dei validatori
 
 Un controllo sulle perturbazioni deve riflettere l'aritmetica applicata agli

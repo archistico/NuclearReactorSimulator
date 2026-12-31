@@ -2,10 +2,15 @@
 
 Il desktop corrente usa `integrated-operations-desktop-stable@9` e la chiusura
 `CorrelationConsistentInverseDomain`. La variante C4 è implementata come
-opzione esplicita e verificata nel proprio ambito locale, ma l'integrazione
-R3 resta aperta. Lo [stato corrente](PROJECT.md#stato-corrente) e i
-[passaggi di qualifica](PROJECT.md#che-cosa-manca-per-chiudere-r3) distinguono
-questi risultati dalla selezione produttiva.
+opzione esplicita, non attiva nel desktop, con questi limiti:
+
+- **Potenza costante:** è qualificata in R3 solo per 120 s a 5 MWe.
+- **Manovre:** non è qualificata. La prima salita verso 6 MWe si è fermata dopo 16,33 s per un vuoto nel vapore
+  appena surriscaldato. Il vuoto è stato riparato, ma la salita non è ancora stata ripetuta.
+- **Vapore sotto 0,005 MPa:** la sua tabella ha errori di pressione fino all'1,2% rispetto a IF97.
+
+Lo [stato corrente](PROJECT.md#stato-corrente) e i [passaggi di qualifica](PROJECT.md#che-cosa-manca-per-chiudere-r3)
+distinguono questi risultati dalla selezione produttiva.
 
 Questo registro raccoglie i limiti di applicabilità. I richiami alle versioni
 Exact @2, @3 e @4 descrivono la provenienza storica delle rispettive verifiche:

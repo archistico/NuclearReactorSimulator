@@ -1,0 +1,1468 @@
+{
+  "status": "PASS-REPAIRED-SUCTION-BRANCH-27-EVIDENCE",
+  "recipes": 8,
+  "maximum_runtime_steps": 26,
+  "exact_repeats": true,
+  "parent_full_records_identical": true,
+  "maximum_global_energy_ledger_error_w": 0.0036016106605529785,
+  "baseline_maximum_original": 8365513.133663367,
+  "proposals": [
+    {
+      "step_fraction": 0.5,
+      "guards": {
+        "available": true,
+        "healthy": true,
+        "in_envelope": true,
+        "phase_changes": [],
+        "same_hydraulic_and_cooling_regime": true,
+        "same_mechanical_regime": true
+      },
+      "prediction_conforming": true,
+      "reduces_original_maximum": true,
+      "eligible_for_later_review": true,
+      "relative_prediction_error_original_75": 0.0010853629181653212,
+      "relative_prediction_error_weighted_81": 0.0005727237387845774,
+      "envelope_prediction_error_in_range_units": 0.00035539542025736444,
+      "observed_envelope": [
+        4.999999936158927,
+        99.99141881706349,
+        0.4999377429967279,
+        29.281329697436618,
+        4.999997414704481,
+        100.01817028938795,
+        0.4999373839090179,
+        29.282938507797848,
+        4.999994884393012,
+        100.03680326360718,
+        0.49993703798898814,
+        29.28299572504153
+      ],
+      "observed_maximum_original": 7471161.049504951,
+      "predicted_maximum_original": 7470183.57494523,
+      "observed_original_change": [
+        -2053.5089067411805,
+        -5550.9482570806285,
+        -233183.9560033694,
+        -264455.4634543604,
+        12261.689122950342,
+        12121.881420080492,
+        -745701.4691943126,
+        -742617.2305295949,
+        -57506.39522744221,
+        -61839.985456660856,
+        -1071331.923076923,
+        -847940.9851485146,
+        1245931.2458919843,
+        1197593.3200644369,
+        -3283039.5377643504,
+        -3421644.6743772244,
+        87754.59749806552,
+        91215.69686902245,
+        74.78347502656749,
+        77.21830985915585,
+        0,
+        -6930.59375,
+        5410.29624346172,
+        14831.143494423799,
+        121.95193628913876,
+        -2098.6989172196995,
+        -5597.438180827885,
+        -270866.613749757,
+        -281744.1818120122,
+        12241.757979809769,
+        12100.863215970576,
+        -666398.2701421801,
+        -663696.0529595015,
+        -56935.555555555555,
+        -61247.77603257708,
+        -1110067,
+        -877954.5346534653,
+        1073903.6882030743,
+        1049230.4434270211,
+        -2245347.7643504534,
+        -2339355.752669039,
+        78679.37412948156,
+        81826.18846270008,
+        101.11078639745028,
+        104.290596520299,
+        0,
+        -10401.3125,
+        5377.824536376604,
+        14796.356877323415,
+        122.46601197110976,
+        -2089.198742577716,
+        -5587.453976034885,
+        -294331.7280502819,
+        -290818.0906684764,
+        12221.974908093598,
+        12080.001306004957,
+        -609853.8483412322,
+        -607423.738317757,
+        -56411.10663683818,
+        -60703.694589877836,
+        -1131316.057692308,
+        -894352.0841584159,
+        952604.9711997173,
+        944047.4806477595,
+        -1530412.6022155085,
+        -1593698.2597864768,
+        69979.49097240134,
+        72825.04057183127,
+        85.70961742826785,
+        88.2744407622231,
+        0,
+        -13748.59375,
+        5344.555872563007,
+        14760.700371747225,
+        123.06248160070936
+      ],
+      "observed_thermal_w": [
+        -112.99610137939453,
+        -53.99799346923828,
+        -202.4092674255371,
+        -98.74763488769531,
+        -294.5344924926758,
+        -144.88677978515625
+      ],
+      "thermal_constraints_conforming": true,
+      "physical_residuals": [
+        {
+          "checkpoint": "seed-step1",
+          "node": "control-out",
+          "kind": "mass",
+          "scaled": -2053.590988473629,
+          "physical": -0.0002673655671969754
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "control-out",
+          "kind": "energy",
+          "scaled": 555583.1094771242,
+          "physical": 194559.20963287354
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "drum",
+          "kind": "mass",
+          "scaled": -233199.45532300914,
+          "physical": -0.16366207973987912
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "drum",
+          "kind": "energy",
+          "scaled": -379872.63108245673,
+          "physical": -533811.8762016296
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "exhaust",
+          "kind": "mass",
+          "scaled": 12261.67193791212,
+          "physical": 0.0005972204689896898
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "exhaust",
+          "kind": "energy",
+          "scaled": 12121.862416375703,
+          "physical": 1355.410087108612
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "feedwater-inventory",
+          "kind": "mass",
+          "scaled": 1422314.8151658769,
+          "physical": 0.05458940468088259
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "feedwater-inventory",
+          "kind": "energy",
+          "scaled": 1419485.1806853584,
+          "physical": 10863.655638694763
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "header",
+          "kind": "mass",
+          "scaled": -57503.388516032814,
+          "physical": -0.003506649773044046
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "header",
+          "kind": "energy",
+          "scaled": 18625.076788830716,
+          "physical": 3053.332042694092
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "hotwell",
+          "kind": "mass",
+          "scaled": -5501950.230769231,
+          "physical": -0.10408308735350147
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "hotwell",
+          "kind": "energy",
+          "scaled": 6613507.599009901,
+          "physical": 31851.0183095932
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "outlet",
+          "kind": "mass",
+          "scaled": 1245930.690617822,
+          "physical": 0.4810012159396138
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "outlet",
+          "kind": "energy",
+          "scaled": 815255.6728983849,
+          "physical": 458504.34465408325
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "pressure",
+          "kind": "mass",
+          "scaled": -3282914.0040281974,
+          "physical": -0.29648923427885165
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "pressure",
+          "kind": "energy",
+          "scaled": -2696786.1120996443,
+          "physical": -289076.57527923584
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "steam",
+          "kind": "mass",
+          "scaled": 87753.65591952541,
+          "physical": 0.03094291278102901
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "steam",
+          "kind": "energy",
+          "scaled": 92817.04812242021,
+          "physical": 87924.16944503784
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "stop-out",
+          "kind": "mass",
+          "scaled": 74.19925611052072,
+          "physical": 1.2700456863967702E-05
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "stop-out",
+          "kind": "energy",
+          "scaled": 33999.630488815244,
+          "physical": 15654.584503173828
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "suction",
+          "kind": "mass",
+          "scaled": 0,
+          "physical": 0
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "suction",
+          "kind": "energy",
+          "scaled": -6931.796875,
+          "physical": -84.61666107177734
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "turbine-inlet",
+          "kind": "mass",
+          "scaled": 18089.13076557299,
+          "physical": 0.0008649622486700537
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "turbine-inlet",
+          "kind": "energy",
+          "scaled": 175716.60669144982,
+          "physical": 22539.027786254883
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "rotor",
+          "kind": "torque",
+          "scaled": -11963.993376751832,
+          "physical": -0.8022505872038437
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "control-out",
+          "kind": "mass",
+          "scaled": 2899.3838630806845,
+          "physical": 0.0003774828655878082
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "control-out",
+          "kind": "energy",
+          "scaled": 560662.4980936819,
+          "physical": 196337.9567146301
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "drum",
+          "kind": "mass",
+          "scaled": -208993.74949782933,
+          "physical": -0.14667423492937814
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "drum",
+          "kind": "energy",
+          "scaled": -385327.34455378354,
+          "physical": -541477.0528793335
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "exhaust",
+          "kind": "mass",
+          "scaled": 12268.034778549338,
+          "physical": 0.000597530379309319
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "exhaust",
+          "kind": "energy",
+          "scaled": 12129.176257362937,
+          "physical": 1356.2278866767883
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "feedwater-inventory",
+          "kind": "mass",
+          "scaled": 123574.54976303318,
+          "physical": 0.004742874807561748
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "feedwater-inventory",
+          "kind": "energy",
+          "scaled": 126831.84423676012,
+          "physical": 970.6740856170654
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "header",
+          "kind": "mass",
+          "scaled": -57023.938105891124,
+          "physical": -0.0034774121104419464
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "header",
+          "kind": "energy",
+          "scaled": 19119.44793484584,
+          "physical": 3134.3775749206543
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "hotwell",
+          "kind": "mass",
+          "scaled": -4809412.355769231,
+          "physical": -0.09098200916923815
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "hotwell",
+          "kind": "energy",
+          "scaled": 7153022.826732674,
+          "physical": 34449.35348033905
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "outlet",
+          "kind": "mass",
+          "scaled": 1109226.4540903468,
+          "physical": 0.4282254841200483
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "outlet",
+          "kind": "energy",
+          "scaled": 699029.1482470643,
+          "physical": 393137.8979206085
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "pressure",
+          "kind": "mass",
+          "scaled": -2415465.4773413897,
+          "physical": -0.2181475082579709
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "pressure",
+          "kind": "energy",
+          "scaled": -1792131.7419928825,
+          "physical": -192103.96556854248
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "steam",
+          "kind": "mass",
+          "scaled": 71209.9922620583,
+          "physical": 0.025109433408943005
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "steam",
+          "kind": "energy",
+          "scaled": 75700.71478908688,
+          "physical": 71710.12878417969
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "stop-out",
+          "kind": "mass",
+          "scaled": -4189.000531349628,
+          "physical": -0.0007170182470872531
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "stop-out",
+          "kind": "energy",
+          "scaled": 29597.22265948633,
+          "physical": 13627.56643295288
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "suction",
+          "kind": "mass",
+          "scaled": 0,
+          "physical": 0
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "suction",
+          "kind": "energy",
+          "scaled": -13512.21875,
+          "physical": -164.94407653808594
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "turbine-inlet",
+          "kind": "mass",
+          "scaled": 19770.863528292914,
+          "physical": 0.0009453771326661807
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "turbine-inlet",
+          "kind": "energy",
+          "scaled": 177548.01412639406,
+          "physical": 22773.94094467163
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "rotor",
+          "kind": "torque",
+          "scaled": -11819.555544658175,
+          "physical": -0.7925652478725169
+        },
+        {
+          "checkpoint": "1",
+          "node": "control-out",
+          "kind": "mass",
+          "scaled": 2419.1100244498775,
+          "physical": 0.0003149540134472772
+        },
+        {
+          "checkpoint": "1",
+          "node": "control-out",
+          "kind": "energy",
+          "scaled": 560131.2489106754,
+          "physical": 196151.91898345947
+        },
+        {
+          "checkpoint": "1",
+          "node": "drum",
+          "kind": "mass",
+          "scaled": -223052.38696300137,
+          "physical": -0.1565407495945692
+        },
+        {
+          "checkpoint": "1",
+          "node": "drum",
+          "kind": "energy",
+          "scaled": -387816.46372582286,
+          "physical": -544974.8604774475
+        },
+        {
+          "checkpoint": "1",
+          "node": "exhaust",
+          "kind": "mass",
+          "scaled": 12274.496994806559,
+          "physical": 0.0005978451298460641
+        },
+        {
+          "checkpoint": "1",
+          "node": "exhaust",
+          "kind": "energy",
+          "scaled": 12136.574935366081,
+          "physical": 1357.0551723241806
+        },
+        {
+          "checkpoint": "1",
+          "node": "feedwater-inventory",
+          "kind": "mass",
+          "scaled": -108556.87677725118,
+          "physical": -0.004166486360190902
+        },
+        {
+          "checkpoint": "1",
+          "node": "feedwater-inventory",
+          "kind": "energy",
+          "scaled": -104392.93146417446,
+          "physical": -798.9437818527222
+        },
+        {
+          "checkpoint": "1",
+          "node": "header",
+          "kind": "mass",
+          "scaled": -56638.3139448173,
+          "physical": -0.0034538961244834354
+        },
+        {
+          "checkpoint": "1",
+          "node": "header",
+          "kind": "energy",
+          "scaled": 19516.513089005235,
+          "physical": 3199.471092224121
+        },
+        {
+          "checkpoint": "1",
+          "node": "hotwell",
+          "kind": "mass",
+          "scaled": -4401113.355769231,
+          "physical": -0.08325801700266311
+        },
+        {
+          "checkpoint": "1",
+          "node": "hotwell",
+          "kind": "energy",
+          "scaled": 7471161.049504951,
+          "physical": 35981.52475357056
+        },
+        {
+          "checkpoint": "1",
+          "node": "outlet",
+          "kind": "mass",
+          "scaled": 1014060.5177572295,
+          "physical": 0.3914859355745648
+        },
+        {
+          "checkpoint": "1",
+          "node": "outlet",
+          "kind": "energy",
+          "scaled": 617973.0953834414,
+          "physical": 347551.5209913254
+        },
+        {
+          "checkpoint": "1",
+          "node": "pressure",
+          "kind": "mass",
+          "scaled": -1817500.055387714,
+          "physical": -0.16414356241511996
+        },
+        {
+          "checkpoint": "1",
+          "node": "pressure",
+          "kind": "energy",
+          "scaled": -1168545.4733096086,
+          "physical": -125259.88693237306
+        },
+        {
+          "checkpoint": "1",
+          "node": "steam",
+          "kind": "mass",
+          "scaled": 53535.15965953057,
+          "physical": 0.018877091315516736
+        },
+        {
+          "checkpoint": "1",
+          "node": "steam",
+          "kind": "energy",
+          "scaled": 57414.15886439142,
+          "physical": 54387.55416870117
+        },
+        {
+          "checkpoint": "1",
+          "node": "stop-out",
+          "kind": "mass",
+          "scaled": -4319.506110520722,
+          "physical": -0.0007393564828817034
+        },
+        {
+          "checkpoint": "1",
+          "node": "stop-out",
+          "kind": "energy",
+          "scaled": 29462.073943661973,
+          "physical": 13565.339374542236
+        },
+        {
+          "checkpoint": "1",
+          "node": "suction",
+          "kind": "mass",
+          "scaled": 0,
+          "physical": 0
+        },
+        {
+          "checkpoint": "1",
+          "node": "suction",
+          "kind": "energy",
+          "scaled": -20621.890625,
+          "physical": -251.73206329345703
+        },
+        {
+          "checkpoint": "1",
+          "node": "turbine-inlet",
+          "kind": "mass",
+          "scaled": 21462.00713266762,
+          "physical": 0.0010262420119033777
+        },
+        {
+          "checkpoint": "1",
+          "node": "turbine-inlet",
+          "kind": "energy",
+          "scaled": 179389.16654275093,
+          "physical": 23010.104084014893
+        },
+        {
+          "checkpoint": "1",
+          "node": "rotor",
+          "kind": "torque",
+          "scaled": -11674.52388910309,
+          "physical": -0.782840089460251
+        }
+      ],
+      "cycle_powers": [
+        {
+          "NuclearW": 33914171.63898081,
+          "PrimaryBoundaryW": 0,
+          "GenericHeatW": 0,
+          "PumpHydraulicW": 224803.15285752475,
+          "FeedwaterConditioningW": 0,
+          "CondenserW": 28534021.391626444,
+          "TurbineShaftW": 5601788.71034658,
+          "GeneratorMechanicalW": 5102040.7511825785,
+          "ElectricalW": 4999999.936158927,
+          "GeneratorLossW": 102040.81502365135,
+          "PassiveLossW": 499999.99361589266,
+          "ThermofluidExpectedW": 3164.689865311084,
+          "NetExternalW": 2912.6554134190665,
+          "StoredEnergyChangeJ": 29.126556396484375,
+          "InitialThermofluidJ": 81968907261.56554,
+          "FinalThermofluidJ": 81968907293.21243,
+          "InitialRotorJ": 49348022.0054468,
+          "FinalRotorJ": 49348019.48510227,
+          "ClosureJ": 2.262293708810148E-06,
+          "ExternalMassKgS": 0
+        },
+        {
+          "NuclearW": 33914171.63898081,
+          "PrimaryBoundaryW": 0,
+          "GenericHeatW": 0,
+          "PumpHydraulicW": 225092.1660742597,
+          "FeedwaterConditioningW": 0,
+          "CondenserW": 28534023.645985875,
+          "TurbineShaftW": 5601789.154719895,
+          "GeneratorMechanicalW": 5102038.178269879,
+          "ElectricalW": 4999997.414704481,
+          "GeneratorLossW": 102040.76356539782,
+          "PassiveLossW": 499999.9681565373,
+          "ThermofluidExpectedW": 3451.004349304858,
+          "NetExternalW": 3202.0126427838113,
+          "StoredEnergyChangeJ": 32.02009582519531,
+          "InitialThermofluidJ": 81968907293.21243,
+          "FinalThermofluidJ": 81968907327.72246,
+          "InitialRotorJ": 49348019.48510227,
+          "FinalRotorJ": 49348016.995185204,
+          "ClosureJ": -3.060264280208003E-05,
+          "ExternalMassKgS": 0
+        },
+        {
+          "NuclearW": 33914171.63898081,
+          "PrimaryBoundaryW": 0,
+          "GenericHeatW": 0,
+          "PumpHydraulicW": 225123.50844756374,
+          "FeedwaterConditioningW": 0,
+          "CondenserW": 28534025.900345296,
+          "TurbineShaftW": 5601789.602873345,
+          "GeneratorMechanicalW": 5102035.596319401,
+          "ElectricalW": 4999994.884393012,
+          "GeneratorLossW": 102040.71192638855,
+          "PassiveLossW": 499999.9430057933,
+          "ThermofluidExpectedW": 3479.6442097336985,
+          "NetExternalW": 3233.707757885044,
+          "StoredEnergyChangeJ": 32.33711242675781,
+          "InitialThermofluidJ": 81968907327.72246,
+          "FinalThermofluidJ": 81968907362.51892,
+          "InitialRotorJ": 49348016.995185204,
+          "FinalRotorJ": 49348014.535820685,
+          "ClosureJ": 3.484790737218191E-05,
+          "ExternalMassKgS": 0
+        }
+      ],
+      "relative_capacity_prediction_error": 2.2888673506876501E-07,
+      "observed_winners": [
+        "expansion",
+        "expansion",
+        "expansion"
+      ],
+      "minimum_retained_capacity_margin_fraction": 0.9857279171090714,
+      "raw_pressures_exact": true
+    },
+    {
+      "step_fraction": 1,
+      "guards": {
+        "available": true,
+        "healthy": true,
+        "in_envelope": true,
+        "phase_changes": [],
+        "same_hydraulic_and_cooling_regime": true,
+        "same_mechanical_regime": true
+      },
+      "prediction_conforming": true,
+      "reduces_original_maximum": true,
+      "eligible_for_later_review": true,
+      "relative_prediction_error_original_75": 0.0021618217320932063,
+      "relative_prediction_error_weighted_81": 0.0011438368021272848,
+      "envelope_prediction_error_in_range_units": 0.0013639221182872112,
+      "observed_envelope": [
+        4.999999936809128,
+        99.98281777736152,
+        0.49993776998260264,
+        29.281329697436618,
+        4.999997441046077,
+        100.04016136461603,
+        0.49993711300298627,
+        29.282922122572245,
+        4.9999949369574175,
+        100.07972721557634,
+        0.49993643499416224,
+        29.282978475930996
+      ],
+      "observed_maximum_original": 6578744.252475248,
+      "predicted_maximum_original": 6574854.016227099,
+      "observed_original_change": [
+        -4107.26021655606,
+        -11102.631263616611,
+        -467086.5062528348,
+        -529234.0037326093,
+        24524.233092139813,
+        24244.712918787816,
+        -1487655.4644549761,
+        -1481520.1464174455,
+        -115030.03131991051,
+        -123696.53054101222,
+        -2141149.365384615,
+        -1694711.5,
+        2490792.1804582127,
+        2394439.8617152064,
+        -6557243.587109769,
+        -6834078.555160142,
+        175361.9766572092,
+        182278.84425651867,
+        149.567215727949,
+        154.4366197183117,
+        0,
+        -13856.578125,
+        10821.286733238232,
+        29664.374721189582,
+        243.80146347708796,
+        -4197.3126091512395,
+        -11195.273692810442,
+        -542283.7574029677,
+        -563739.0361723787,
+        24484.476221042187,
+        24202.784882326287,
+        -1330114.5781990523,
+        -1324736.6199376946,
+        -113888.46383296046,
+        -122512.24025596277,
+        -2217982.740384615,
+        -1754243.5990099013,
+        2147951.40744449,
+        2098736.6383907753,
+        -4488174.98489426,
+        -4676083.249110321,
+        157246.74516378643,
+        163536.27262659822,
+        202.1819872476094,
+        208.54038939519523,
+        0,
+        -20803.765625,
+        10755.547313361865,
+        29593.932342007407,
+        244.93515811557518,
+        -4178.394341599721,
+        -11175.390795207,
+        -589130.2336551546,
+        -581859.8173057346,
+        24445.01560949991,
+        24161.169487459687,
+        -1217740.7582938387,
+        -1212902.3800623054,
+        -112841.93288590605,
+        -121426.53984874928,
+        -2260133.461538462,
+        -1786768.8811881188,
+        1905889.5112786384,
+        1888817.467251685,
+        -3061139.6485397783,
+        -3187723.3024911033,
+        139879.44351302553,
+        145567.57374408538,
+        171.86450584484555,
+        177.01077050538515,
+        0,
+        -27504.484375,
+        10689.00095102235,
+        29522.56728624538,
+        246.23268107431613
+      ],
+      "observed_thermal_w": [
+        -109.35344696044922,
+        -49.67670440673828,
+        -108.32023620605469,
+        -49.20234680175781,
+        -114.55984115600586,
+        -52.36396789550781
+      ],
+      "thermal_constraints_conforming": true,
+      "physical_residuals": [
+        {
+          "checkpoint": "seed-step1",
+          "node": "control-out",
+          "kind": "mass",
+          "scaled": -4107.342298288509,
+          "physical": -0.0005347520072973566
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "control-out",
+          "kind": "energy",
+          "scaled": 550031.4264705882,
+          "physical": 192615.07015228271
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "drum",
+          "kind": "mass",
+          "scaled": -467102.00557247456,
+          "physical": -0.32781759964564117
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "drum",
+          "kind": "energy",
+          "scaled": -644651.1713607057,
+          "physical": -905889.0352249144
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "exhaust",
+          "kind": "mass",
+          "scaled": 24524.215907101592,
+          "physical": 0.0011944834113819525
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "exhaust",
+          "kind": "energy",
+          "scaled": 24244.693915083026,
+          "physical": 2710.9285324811935
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "feedwater-inventory",
+          "kind": "mass",
+          "scaled": 680360.8199052133,
+          "physical": 0.026112708474101964
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "feedwater-inventory",
+          "kind": "energy",
+          "scaled": 680582.2647975078,
+          "physical": 5208.65695476532
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "header",
+          "kind": "mass",
+          "scaled": -115027.02460850112,
+          "physical": -0.007014534276095219
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "header",
+          "kind": "energy",
+          "scaled": -43231.46829552065,
+          "physical": -7087.220573425293
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "hotwell",
+          "kind": "mass",
+          "scaled": -6571767.673076923,
+          "physical": -0.12432134790287819
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "hotwell",
+          "kind": "energy",
+          "scaled": 5766737.084158416,
+          "physical": 27772.92468547821
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "outlet",
+          "kind": "mass",
+          "scaled": 2490791.6251840508,
+          "physical": 0.9615894442504214
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "outlet",
+          "kind": "energy",
+          "scaled": 2012102.2145491543,
+          "physical": 1131617.5255537033
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "pressure",
+          "kind": "mass",
+          "scaled": -6557118.053373615,
+          "physical": -0.592191847954382
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "pressure",
+          "kind": "energy",
+          "scaled": -6109219.992882562,
+          "physical": -654865.5769348145
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "steam",
+          "kind": "mass",
+          "scaled": 175361.03507866908,
+          "physical": 0.06183424675327842
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "steam",
+          "kind": "energy",
+          "scaled": 183880.19550991643,
+          "physical": 174186.89556121826
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "stop-out",
+          "kind": "mass",
+          "scaled": 148.98299681190224,
+          "physical": 2.5500958145130426E-05
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "stop-out",
+          "kind": "energy",
+          "scaled": 34076.8487986744,
+          "physical": 15690.13843536377
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "suction",
+          "kind": "mass",
+          "scaled": 0,
+          "physical": 0
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "suction",
+          "kind": "energy",
+          "scaled": -13857.78125,
+          "physical": -169.16236877441406
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "turbine-inlet",
+          "kind": "mass",
+          "scaled": 23500.121255349502,
+          "physical": 0.0011236978707529488
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "turbine-inlet",
+          "kind": "energy",
+          "scaled": 190549.8379182156,
+          "physical": 24441.674423217773
+        },
+        {
+          "checkpoint": "seed-step1",
+          "node": "rotor",
+          "kind": "torque",
+          "scaled": -11842.143849563883,
+          "physical": -0.7940799161194718
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "control-out",
+          "kind": "mass",
+          "scaled": 800.7701711491443,
+          "physical": 0.00010425560503790621
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "control-out",
+          "kind": "energy",
+          "scaled": 555064.6625816993,
+          "physical": 194377.6551246643
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "drum",
+          "kind": "mass",
+          "scaled": -480410.89315103996,
+          "physical": -0.33715793115334236
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "drum",
+          "kind": "energy",
+          "scaled": -667322.19891415,
+          "physical": -937747.2496986389
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "exhaust",
+          "kind": "mass",
+          "scaled": 24510.753019781758,
+          "physical": 0.0011938276841760853
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "exhaust",
+          "kind": "energy",
+          "scaled": 24231.097923718648,
+          "physical": 2709.4082921743393
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "feedwater-inventory",
+          "kind": "mass",
+          "scaled": -540141.7582938388,
+          "physical": -0.020731006043206435
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "feedwater-inventory",
+          "kind": "energy",
+          "scaled": -534208.7227414331,
+          "physical": -4088.4256362915044
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "header",
+          "kind": "mass",
+          "scaled": -113976.84638329604,
+          "physical": -0.006950492706891963
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "header",
+          "kind": "energy",
+          "scaled": -42145.016288539846,
+          "physical": -6909.111309051513
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "hotwell",
+          "kind": "mass",
+          "scaled": -5917328.096153846,
+          "physical": -0.11194099388376344
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "hotwell",
+          "kind": "energy",
+          "scaled": 6276733.762376238,
+          "physical": 30229.09688949585
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "outlet",
+          "kind": "mass",
+          "scaled": 2183274.1733317627,
+          "physical": 0.8428699445403254
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "outlet",
+          "kind": "energy",
+          "scaled": 1748535.3432108187,
+          "physical": 983386.0447645189
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "pressure",
+          "kind": "mass",
+          "scaled": -4658292.697885197,
+          "physical": -0.4207035680337867
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "pressure",
+          "kind": "energy",
+          "scaled": -4128859.238434164,
+          "physical": -442584.7801208496
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "steam",
+          "kind": "mass",
+          "scaled": 149777.36329636315,
+          "physical": 0.05281316020955273
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "steam",
+          "kind": "energy",
+          "scaled": 157410.798952985,
+          "physical": 149112.8412246704
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "stop-out",
+          "kind": "mass",
+          "scaled": -4087.9293304994685,
+          "physical": -0.0006997182026680093
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "stop-out",
+          "kind": "energy",
+          "scaled": 29701.472452361228,
+          "physical": 13675.566577911377
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "suction",
+          "kind": "mass",
+          "scaled": 0,
+          "physical": 0
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "suction",
+          "kind": "energy",
+          "scaled": -23914.671875,
+          "physical": -291.9271469116211
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "turbine-inlet",
+          "kind": "mass",
+          "scaled": 25148.586305278175,
+          "physical": 0.00120252200304094
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "turbine-inlet",
+          "kind": "energy",
+          "scaled": 192345.58959107805,
+          "physical": 24672.014045715332
+        },
+        {
+          "checkpoint": "post-seed",
+          "node": "rotor",
+          "kind": "torque",
+          "scaled": -11697.08639851371,
+          "physical": -0.7843530279794777
+        },
+        {
+          "checkpoint": "1",
+          "node": "control-out",
+          "kind": "mass",
+          "scaled": 329.91442542787286,
+          "physical": 4.2952933654305525E-05
+        },
+        {
+          "checkpoint": "1",
+          "node": "control-out",
+          "kind": "energy",
+          "scaled": 554543.3120915033,
+          "physical": 194195.08380889893
+        },
+        {
+          "checkpoint": "1",
+          "node": "drum",
+          "kind": "mass",
+          "scaled": -517850.89256787405,
+          "physical": -0.36343375654723786
+        },
+        {
+          "checkpoint": "1",
+          "node": "drum",
+          "kind": "energy",
+          "scaled": -678858.190363081,
+          "physical": -953958.0760002135
+        },
+        {
+          "checkpoint": "1",
+          "node": "exhaust",
+          "kind": "mass",
+          "scaled": 24497.537696212872,
+          "physical": 0.001193184014880444
+        },
+        {
+          "checkpoint": "1",
+          "node": "exhaust",
+          "kind": "energy",
+          "scaled": 24217.74311682081,
+          "physical": 2707.9150199890137
+        },
+        {
+          "checkpoint": "1",
+          "node": "feedwater-inventory",
+          "kind": "mass",
+          "scaled": -716443.7867298578,
+          "physical": -0.027497597147885244
+        },
+        {
+          "checkpoint": "1",
+          "node": "feedwater-inventory",
+          "kind": "energy",
+          "scaled": -709871.5732087228,
+          "physical": -5432.814955711365
+        },
+        {
+          "checkpoint": "1",
+          "node": "header",
+          "kind": "mass",
+          "scaled": -113069.14019388516,
+          "physical": -0.006895139313201071
+        },
+        {
+          "checkpoint": "1",
+          "node": "header",
+          "kind": "energy",
+          "scaled": -41206.332169866204,
+          "physical": -6755.226612091064
+        },
+        {
+          "checkpoint": "1",
+          "node": "hotwell",
+          "kind": "mass",
+          "scaled": -5529930.759615385,
+          "physical": -0.1046124087224598
+        },
+        {
+          "checkpoint": "1",
+          "node": "hotwell",
+          "kind": "energy",
+          "scaled": 6578744.252475248,
+          "physical": 31683.596110343933
+        },
+        {
+          "checkpoint": "1",
+          "node": "outlet",
+          "kind": "mass",
+          "scaled": 1967345.0578361505,
+          "physical": 0.7595088331299849
+        },
+        {
+          "checkpoint": "1",
+          "node": "outlet",
+          "kind": "energy",
+          "scaled": 1562743.081987367,
+          "physical": 878895.4391717911
+        },
+        {
+          "checkpoint": "1",
+          "node": "pressure",
+          "kind": "mass",
+          "scaled": -3348227.101711984,
+          "physical": -0.30238784456741996
+        },
+        {
+          "checkpoint": "1",
+          "node": "pressure",
+          "kind": "energy",
+          "scaled": -2762570.516014235,
+          "physical": -296128.2024383545
+        },
+        {
+          "checkpoint": "1",
+          "node": "steam",
+          "kind": "mass",
+          "scaled": 123435.11220015476,
+          "physical": 0.04352459018264199
+        },
+        {
+          "checkpoint": "1",
+          "node": "steam",
+          "kind": "energy",
+          "scaled": 130156.69203664553,
+          "physical": 123295.44277191162
+        },
+        {
+          "checkpoint": "1",
+          "node": "stop-out",
+          "kind": "mass",
+          "scaled": -4233.351222104145,
+          "physical": -0.0007246096174640115
+        },
+        {
+          "checkpoint": "1",
+          "node": "stop-out",
+          "kind": "energy",
+          "scaled": 29550.810273405135,
+          "physical": 13606.196594238281
+        },
+        {
+          "checkpoint": "1",
+          "node": "suction",
+          "kind": "mass",
+          "scaled": 0,
+          "physical": 0
+        },
+        {
+          "checkpoint": "1",
+          "node": "suction",
+          "kind": "energy",
+          "scaled": -34377.78125,
+          "physical": -419.65065002441406
+        },
+        {
+          "checkpoint": "1",
+          "node": "turbine-inlet",
+          "kind": "mass",
+          "scaled": 26806.45221112696,
+          "physical": 0.0012817956530852825
+        },
+        {
+          "checkpoint": "1",
+          "node": "turbine-inlet",
+          "kind": "energy",
+          "scaled": 194151.03345724908,
+          "physical": 24903.596878051758
+        },
+        {
+          "checkpoint": "1",
+          "node": "rotor",
+          "kind": "torque",
+          "scaled": -11551.353689629483,
+          "physical": -0.7745808601425779
+        }
+      ],
+      "cycle_powers": [
+        {
+          "NuclearW": 33915580.478718475,
+          "PrimaryBoundaryW": 0,
+          "GenericHeatW": 0,
+          "PumpHydraulicW": 225124.3898134584,
+          "FeedwaterConditioningW": 0,
+          "CondenserW": 28532839.80153501,
+          "TurbineShaftW": 5601791.27796703,
+          "GeneratorMechanicalW": 5102040.751846049,
+          "ElectricalW": 4999999.936809128,
+          "GeneratorLossW": 102040.81503692083,
+          "PassiveLossW": 499999.99368091277,
+          "ThermofluidExpectedW": 6073.789029894251,
+          "NetExternalW": 5824.32146996283,
+          "StoredEnergyChangeJ": 58.24322509765625,
+          "InitialThermofluidJ": 81968451419.32178,
+          "FinalThermofluidJ": 81968451480.05968,
+          "InitialRotorJ": 49348022.0054468,
+          "FinalRotorJ": 49348019.5107712,
+          "ClosureJ": 1.0398027953328892E-05,
+          "ExternalMassKgS": 0
+        },
+        {
+          "NuclearW": 33915580.478718475,
+          "PrimaryBoundaryW": 0,
+          "GenericHeatW": 0,
+          "PumpHydraulicW": 225439.2037341057,
+          "FeedwaterConditioningW": 0,
+          "CondenserW": 28532844.310253855,
+          "TurbineShaftW": 5601791.761869279,
+          "GeneratorMechanicalW": 5102038.205149058,
+          "ElectricalW": 4999997.441046077,
+          "GeneratorLossW": 102040.76410298143,
+          "PassiveLossW": 499999.96848196856,
+          "ThermofluidExpectedW": 6383.610329447547,
+          "NetExternalW": 6137.1985676992335,
+          "StoredEnergyChangeJ": 61.371978759765625,
+          "InitialThermofluidJ": 81968451480.05968,
+          "FinalThermofluidJ": 81968451543.89578,
+          "InitialRotorJ": 49348019.5107712,
+          "FinalRotorJ": 49348017.04665358,
+          "ClosureJ": -6.917226713198943E-06,
+          "ExternalMassKgS": 0
+        },
+        {
+          "NuclearW": 33915580.478718475,
+          "PrimaryBoundaryW": 0,
+          "GenericHeatW": 0,
+          "PumpHydraulicW": 225486.96314261638,
+          "FeedwaterConditioningW": 0,
+          "CondenserW": 28532848.814409226,
+          "TurbineShaftW": 5601792.251810792,
+          "GeneratorMechanicalW": 5102035.649956548,
+          "ElectricalW": 4999994.936957417,
+          "GeneratorLossW": 102040.7129991306,
+          "PassiveLossW": 499999.94359300187,
+          "ThermofluidExpectedW": 6426.375641075603,
+          "NetExternalW": 6183.033902318275,
+          "StoredEnergyChangeJ": 61.830352783203125,
+          "InitialThermofluidJ": 81968451543.89578,
+          "FinalThermofluidJ": 81968451608.15955,
+          "InitialRotorJ": 49348017.04665358,
+          "FinalRotorJ": 49348014.61323619,
+          "ClosureJ": 1.3760020372899362E-05,
+          "ExternalMassKgS": 0
+        }
+      ],
+      "relative_capacity_prediction_error": 2.201357367524664E-07,
+      "observed_winners": [
+        "expansion",
+        "expansion",
+        "expansion"
+      ],
+      "minimum_retained_capacity_margin_fraction": 0.9714585057688648,
+      "raw_pressures_exact": true
+    }
+  ],
+  "both_predictions_conforming": true,
+  "both_proposals_eligible_for_later_review": true,
+  "integrated_root_observed": false,
+  "integrated_search_started": false,
+  "seed_installed": false,
+  "r3_passed": false,
+  "m10_closed": false,
+  "limits": [
+    "Two fractions of one composed step inside the sampled amplitudes; no multi-step search",
+    "The suction reserve is initial inventory only and does not prove phase persistence beyond three checkpoints",
+    "Branch identity is checked on the raw nodes; later checkpoints are covered by phase and regime guards only",
+    "No seed installation, hundred-step confirmation or R3 qualification"
+  ]
+}

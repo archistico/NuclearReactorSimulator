@@ -1,0 +1,47 @@
+{
+  "schema": "r4-materiality-calibration63-frozen-v1",
+  "files": [
+    {
+      "file": "00-preexecution.json",
+      "stored": "00-preexecution.json",
+      "bytes": 759,
+      "sha256": "0CDD39E86753EC3C814C01E5B2999017404E2C9D3E3D2662AEF1DA14D4A72016",
+      "stored_sha256": "0CDD39E86753EC3C814C01E5B2999017404E2C9D3E3D2662AEF1DA14D4A72016"
+    },
+    {
+      "file": "run-1/exact-v9-background.jsonl",
+      "stored": "run-1.exact-v9-background.jsonl.gz",
+      "bytes": 381717,
+      "sha256": "8AFDBF6184C324A27F51BB13DB8BBBF2A5D52600FDE52D6D57D48F78758F195F",
+      "stored_sha256": "AC2DF00AA5C90A371E3428E61BE45E34C461F3C5501ADEB71E8B7781C05828F3"
+    },
+    {
+      "file": "run-1/background.log",
+      "stored": "run-1.background.log",
+      "bytes": 528,
+      "sha256": "98933B373DFD8283EC3A4E52C2F2AA797EE8CE7A53B708AE5E0F3E24C5646F54",
+      "stored_sha256": "98933B373DFD8283EC3A4E52C2F2AA797EE8CE7A53B708AE5E0F3E24C5646F54"
+    },
+    {
+      "file": "run-1/exact-v9-load.jsonl",
+      "stored": "run-1.exact-v9-load.jsonl.gz",
+      "bytes": 2323323,
+      "sha256": "8072492D08703F48B838F0F0DD389CD5D0D8272470FEA47D9F637EC5F91FD522",
+      "stored_sha256": "F05A64309BA6056356B1DBF20C7021382F35F2C65BEF64B8ACBE1A1FCC5F551B"
+    },
+    {
+      "file": "run-1/load.log",
+      "stored": "run-1.load.log",
+      "bytes": 529,
+      "sha256": "C776B28F3359439DFD8B0B5ECA549D758AA0B66A7AAB24CC114AC101F525E41D",
+      "stored_sha256": "C776B28F3359439DFD8B0B5ECA549D758AA0B66A7AAB24CC114AC101F525E41D"
+    },
+    {
+      "file": "06-analysis.json",
+      "stored": "06-analysis.json",
+      "bytes": 2413,
+      "sha256": "4695B08D83F3CB4DCADB16737ADCFEA1E0CA44B1A234342FAAF2A8E3777F454D",
+      "stored_sha256": "4695B08D83F3CB4DCADB16737ADCFEA1E0CA44B1A234342FAAF2A8E3777F454D"
+    }
+  ]
+}

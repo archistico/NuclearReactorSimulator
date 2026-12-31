@@ -1,0 +1,2741 @@
+{
+  "status": "PASS-REPAIRED-RECENTERING-SEARCH-31-EVIDENCE",
+  "stop": "STALLED",
+  "recipes": 872,
+  "runtime_steps": 2628,
+  "batches": 6,
+  "exact_repeats": true,
+  "maximum_global_energy_ledger_error_w": 0.004156678915023804,
+  "start_maximum_original": 5574005.727722772,
+  "final_maximum_original": 4077591.668316832,
+  "integrated_root_observed": false,
+  "final_coordinates": [
+    -0.002849537810839633,
+    -0.001323606213935085,
+    6.635806274773477E-06,
+    1.1941052851955684E-05,
+    -0.005299301976295933,
+    0.019479669816700504,
+    3.051837707156624E-05,
+    0.00048712357101817405,
+    4.697084434744868E-05,
+    9.797431343996362E-06,
+    4.0063886095512177E-05,
+    0.00010008365589456174,
+    0.0001617701201410783,
+    0.00014050291506863347,
+    1.442813350310115E-07,
+    9.9151423138097E-07,
+    -0.00015710013064045423,
+    -6.102775454824647E-05,
+    7.661165728480975E-05,
+    -1.6498208452279767E-05,
+    4.2870295579365266E-07,
+    1.1040537624749607E-06,
+    -0.0004408951152260736,
+    -0.00034635852743563435
+  ],
+  "final_operating": [
+    -0.00028727778898695916,
+    -2.41841241395185E-05,
+    -0.006755698824413335,
+    0.035270178273599725,
+    0.002672428109763242,
+    0.0008138339893097034
+  ],
+  "final_envelope": [
+    4.999999995123986,
+    100.01379396026748,
+    0.4999424850289504,
+    29.272917821782542,
+    4.9999998030164985,
+    100.0130567358184,
+    0.4999425186762914,
+    29.273040698507337,
+    4.999999628978739,
+    100.01255081365449,
+    0.4999425971185012,
+    29.27303310859317
+  ],
+  "final_thermal_w": [
+    -0.11930465698242186,
+    -0.05931854248046875,
+    0.2384185791015625,
+    0.1194000244140625,
+    -0.0896453857421875,
+    -0.04444122314453125
+  ],
+  "final_physical_residuals": [
+    {
+      "checkpoint": "seed-step1",
+      "node": "control-out",
+      "kind": "mass",
+      "scaled": -6703.770695075096,
+      "physical": -0.0008727918384465738
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "control-out",
+      "kind": "energy",
+      "scaled": 374953.85212418303,
+      "physical": 131304.79288101196
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "drum",
+      "kind": "mass",
+      "scaled": 131953.49484870082,
+      "physical": 0.09260649158022714
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "drum",
+      "kind": "energy",
+      "scaled": -100361.9841194435,
+      "physical": -141032.58476257324
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "exhaust",
+      "kind": "mass",
+      "scaled": -1026049.5961661901,
+      "physical": -0.04997506246553485
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "exhaust",
+      "kind": "energy",
+      "scaled": 3810909.137023908,
+      "physical": 426118.0755853653
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "feedwater-inventory",
+      "kind": "mass",
+      "scaled": 657725.8578199052,
+      "physical": 0.025243963318644088
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "feedwater-inventory",
+      "kind": "energy",
+      "scaled": 523469.57632398757,
+      "physical": 4006.236410140991
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "header",
+      "kind": "mass",
+      "scaled": -83575.79045488441,
+      "physical": -0.005096587074149284
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "header",
+      "kind": "energy",
+      "scaled": 25981.207097149505,
+      "physical": 4259.271144866943
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "hotwell",
+      "kind": "mass",
+      "scaled": -3267864.894230769,
+      "physical": -0.061819800794182804
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "hotwell",
+      "kind": "energy",
+      "scaled": 3644870.297029703,
+      "physical": 17553.8969039917
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "outlet",
+      "kind": "mass",
+      "scaled": 34847.26043936628,
+      "physical": 0.013453055430545646
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "outlet",
+      "kind": "energy",
+      "scaled": 28827.216584001017,
+      "physical": 16212.587642669678
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "pressure",
+      "kind": "mass",
+      "scaled": -338301.01510574017,
+      "physical": -0.030552919997717254
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "pressure",
+      "kind": "energy",
+      "scaled": 372156.01067615655,
+      "physical": 39892.51670837402
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "steam",
+      "kind": "mass",
+      "scaled": -3281.282176940934,
+      "physical": -0.0011570165042940062
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "steam",
+      "kind": "energy",
+      "scaled": -5789.2042685996175,
+      "physical": -5484.024620056152
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "stop-out",
+      "kind": "mass",
+      "scaled": 99911.7972901169,
+      "physical": 0.017101592902690754
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "stop-out",
+      "kind": "energy",
+      "scaled": 141849.2446147473,
+      "physical": 65312.209415435784
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "suction",
+      "kind": "mass",
+      "scaled": 0,
+      "physical": 0
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "suction",
+      "kind": "energy",
+      "scaled": 43804.125,
+      "physical": 534.7183227539062
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "turbine-inlet",
+      "kind": "mass",
+      "scaled": 22357.789824060867,
+      "physical": 0.0010690753697417676
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "turbine-inlet",
+      "kind": "energy",
+      "scaled": 603248.6408921933,
+      "physical": 77378.21788787842
+    },
+    {
+      "checkpoint": "seed-step1",
+      "node": "rotor",
+      "kind": "torque",
+      "scaled": -913.7785474495989,
+      "physical": -0.06127380325119702
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "control-out",
+      "kind": "mass",
+      "scaled": -6500.73663988823,
+      "physical": -0.0008463579888484675
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "control-out",
+      "kind": "energy",
+      "scaled": 375139.1323529412,
+      "physical": 131369.67601776123
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "drum",
+      "kind": "mass",
+      "scaled": 186604.37458692412,
+      "physical": 0.13096111219965678
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "drum",
+      "kind": "energy",
+      "scaled": -84636.7486935867,
+      "physical": -118934.86900329591
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "exhaust",
+      "kind": "mass",
+      "scaled": -1023049.5920814612,
+      "physical": -0.04982894341623023
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "exhaust",
+      "kind": "energy",
+      "scaled": 3803861.641355047,
+      "physical": 425330.0575077534
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "feedwater-inventory",
+      "kind": "mass",
+      "scaled": -346960.36018957343,
+      "physical": -0.01331657331320457
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "feedwater-inventory",
+      "kind": "energy",
+      "scaled": -477222.507788162,
+      "physical": -3652.2966623306274
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "header",
+      "kind": "mass",
+      "scaled": -83431.08351976138,
+      "physical": -0.005087762610855862
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "header",
+      "kind": "energy",
+      "scaled": 26125.036067481095,
+      "physical": 4282.849979400635
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "hotwell",
+      "kind": "mass",
+      "scaled": -2896763.980769231,
+      "physical": -0.054799503050162464
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "hotwell",
+      "kind": "energy",
+      "scaled": 3941427.1485148515,
+      "physical": 18982.131099700928
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "outlet",
+      "kind": "mass",
+      "scaled": 33148.32139701985,
+      "physical": 0.012797166823474981
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "outlet",
+      "kind": "energy",
+      "scaled": 26089.337445419475,
+      "physical": 14672.789120674133
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "pressure",
+      "kind": "mass",
+      "scaled": -363303.39174219535,
+      "physical": -0.03281095523561817
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "pressure",
+      "kind": "energy",
+      "scaled": 345983.1921708185,
+      "physical": 37086.97395324707
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "steam",
+      "kind": "mass",
+      "scaled": -14730.952024761413,
+      "physical": -0.005194297136768
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "steam",
+      "kind": "energy",
+      "scaled": -17634.74428672103,
+      "physical": -16705.12342453003
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "stop-out",
+      "kind": "mass",
+      "scaled": 99505.67747077577,
+      "physical": 0.01703207863101852
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "stop-out",
+      "kind": "energy",
+      "scaled": 141429.48073736537,
+      "physical": 65118.93587112427
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "suction",
+      "kind": "mass",
+      "scaled": 0,
+      "physical": 0
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "suction",
+      "kind": "energy",
+      "scaled": 38990.828125,
+      "physical": 475.9622573852539
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "turbine-inlet",
+      "kind": "mass",
+      "scaled": 22879.77888730385,
+      "physical": 0.0010940351558019756
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "turbine-inlet",
+      "kind": "energy",
+      "scaled": 603819.03866171,
+      "physical": 77451.38235092163
+    },
+    {
+      "checkpoint": "post-seed",
+      "node": "rotor",
+      "kind": "torque",
+      "scaled": -813.8055380570717,
+      "physical": -0.054570071230955364
+    },
+    {
+      "checkpoint": "1",
+      "node": "control-out",
+      "kind": "mass",
+      "scaled": -6754.060950052392,
+      "physical": -0.0008793393362793722
+    },
+    {
+      "checkpoint": "1",
+      "node": "control-out",
+      "kind": "energy",
+      "scaled": 374853.1998910675,
+      "physical": 131269.54555511475
+    },
+    {
+      "checkpoint": "1",
+      "node": "drum",
+      "kind": "mass",
+      "scaled": 195906.2501781896,
+      "physical": 0.1374892762669333
+    },
+    {
+      "checkpoint": "1",
+      "node": "drum",
+      "kind": "energy",
+      "scaled": -72930.33783508652,
+      "physical": -102484.56268310547
+    },
+    {
+      "checkpoint": "1",
+      "node": "exhaust",
+      "kind": "mass",
+      "scaled": -1020056.6560366459,
+      "physical": -0.04968316862488109
+    },
+    {
+      "checkpoint": "1",
+      "node": "exhaust",
+      "kind": "energy",
+      "scaled": 3796827.9500253205,
+      "physical": 424543.5829669237
+    },
+    {
+      "checkpoint": "1",
+      "node": "feedwater-inventory",
+      "kind": "mass",
+      "scaled": -413349.2417061611,
+      "physical": -0.015864623492234387
+    },
+    {
+      "checkpoint": "1",
+      "node": "feedwater-inventory",
+      "kind": "energy",
+      "scaled": -543402.2710280374,
+      "physical": -4158.786034584045
+    },
+    {
+      "checkpoint": "1",
+      "node": "header",
+      "kind": "mass",
+      "scaled": -83345.82774049217,
+      "physical": -0.005082563575342647
+    },
+    {
+      "checkpoint": "1",
+      "node": "header",
+      "kind": "energy",
+      "scaled": 26207.186736474694,
+      "physical": 4296.317481994629
+    },
+    {
+      "checkpoint": "1",
+      "node": "hotwell",
+      "kind": "mass",
+      "scaled": -2731493.1153846155,
+      "physical": -0.05167299314052798
+    },
+    {
+      "checkpoint": "1",
+      "node": "hotwell",
+      "kind": "energy",
+      "scaled": 4077591.668316832,
+      "physical": 19637.90695667267
+    },
+    {
+      "checkpoint": "1",
+      "node": "outlet",
+      "kind": "mass",
+      "scaled": 29796.236821956536,
+      "physical": 0.011503068549245654
+    },
+    {
+      "checkpoint": "1",
+      "node": "outlet",
+      "kind": "energy",
+      "scaled": 21838.14968841409,
+      "physical": 12281.897377967834
+    },
+    {
+      "checkpoint": "1",
+      "node": "pressure",
+      "kind": "mass",
+      "scaled": -380709.69486404833,
+      "physical": -0.03438296762396931
+    },
+    {
+      "checkpoint": "1",
+      "node": "pressure",
+      "kind": "energy",
+      "scaled": 327732.98576512455,
+      "physical": 35130.67970275879
+    },
+    {
+      "checkpoint": "1",
+      "node": "steam",
+      "kind": "mass",
+      "scaled": -27133.841501160692,
+      "physical": -0.009567693587086978
+    },
+    {
+      "checkpoint": "1",
+      "node": "steam",
+      "kind": "energy",
+      "scaled": -30466.422631631933,
+      "physical": -28860.3759765625
+    },
+    {
+      "checkpoint": "1",
+      "node": "stop-out",
+      "kind": "mass",
+      "scaled": 99447.08023379384,
+      "physical": 0.01702204872344737
+    },
+    {
+      "checkpoint": "1",
+      "node": "stop-out",
+      "kind": "energy",
+      "scaled": 141368.51967688484,
+      "physical": 65090.8673286438
+    },
+    {
+      "checkpoint": "1",
+      "node": "suction",
+      "kind": "mass",
+      "scaled": 0,
+      "physical": 0
+    },
+    {
+      "checkpoint": "1",
+      "node": "suction",
+      "kind": "energy",
+      "scaled": 33741.90625,
+      "physical": 411.8885040283203
+    },
+    {
+      "checkpoint": "1",
+      "node": "turbine-inlet",
+      "kind": "mass",
+      "scaled": 23400.949595815502,
+      "physical": 0.0011189558108526398
+    },
+    {
+      "checkpoint": "1",
+      "node": "turbine-inlet",
+      "kind": "energy",
+      "scaled": 604388.5650557621,
+      "physical": 77524.43504333496
+    },
+    {
+      "checkpoint": "1",
+      "node": "rotor",
+      "kind": "torque",
+      "scaled": -714.5720386935596,
+      "physical": -0.047915927365465905
+    }
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "center_maximum_original": 5574005.727722772,
+      "accepted": "d0.1/1",
+      "accepted_maximum_original": 4137598.5445544557,
+      "unavailable_directions": [],
+      "one_sided_directions": [
+        "control-valve",
+        "header:energy",
+        "header:mass",
+        "stop-out:energy",
+        "stop-out:mass"
+      ],
+      "candidates": [
+        {
+          "id": "d3/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 6212489.950495049,
+          "predicted_maximum_original": 6210639.714532003,
+          "relative_prediction_error_original_75": 0.0023937179274571233,
+          "relative_prediction_error_weighted_81": 0.0031700779374938463,
+          "relative_capacity_prediction_error": 3.0925036005892744E-06,
+          "envelope_prediction_error_in_range_units": 0.00023834510784687092,
+          "minimum_retained_capacity_margin_fraction": 0.9420107102324465,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d3/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 5765161.772277228,
+          "predicted_maximum_original": 5764995.923765542,
+          "relative_prediction_error_original_75": 0.000714772990261929,
+          "relative_prediction_error_weighted_81": 0.0009512349119628349,
+          "relative_capacity_prediction_error": 4.510319613087121E-06,
+          "envelope_prediction_error_in_range_units": 2.1465848881828924E-05,
+          "minimum_retained_capacity_margin_fraction": 0.9826066406987827,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d3/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 5637687.821782178,
+          "predicted_maximum_original": 5637669.126403696,
+          "relative_prediction_error_original_75": 0.00023821911340797528,
+          "relative_prediction_error_weighted_81": 0.0003183051179326898,
+          "relative_capacity_prediction_error": 6.087250999134768E-06,
+          "envelope_prediction_error_in_range_units": 2.385601398308606E-06,
+          "minimum_retained_capacity_margin_fraction": 0.9942045421343858,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d1/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 5880299.306930693,
+          "predicted_maximum_original": 5882531.217392876,
+          "relative_prediction_error_original_75": 0.0022351931880722413,
+          "relative_prediction_error_weighted_81": 0.005649189460821799,
+          "relative_capacity_prediction_error": 4.874409722131191E-07,
+          "envelope_prediction_error_in_range_units": 0.00041593854495219494,
+          "minimum_retained_capacity_margin_fraction": 0.5977373014741795,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d1/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 5666410.698019802,
+          "predicted_maximum_original": 5666563.374623803,
+          "relative_prediction_error_original_75": 0.0006628651351542491,
+          "relative_prediction_error_weighted_81": 0.001701462444049655,
+          "relative_capacity_prediction_error": 5.818360912821354E-07,
+          "envelope_prediction_error_in_range_units": 3.7468600091151346E-05,
+          "minimum_retained_capacity_margin_fraction": 0.8793598497176076,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d1/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 5604841.282178218,
+          "predicted_maximum_original": 5604858.276689783,
+          "relative_prediction_error_original_75": 0.00021915513202771668,
+          "relative_prediction_error_weighted_81": 0.0005559849705005718,
+          "relative_capacity_prediction_error": 9.717953334565421E-07,
+          "envelope_prediction_error_in_range_units": 4.164317315329708E-06,
+          "minimum_retained_capacity_margin_fraction": 0.9597920470761615,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d0.3/1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4767017.742574258,
+          "predicted_maximum_original": 4821530.122652162,
+          "relative_prediction_error_original_75": 0.012352590215329641,
+          "relative_prediction_error_weighted_81": 0.0075129692709907095,
+          "relative_capacity_prediction_error": 8.621153266478023E-07,
+          "envelope_prediction_error_in_range_units": 0.00023646048092443262,
+          "minimum_retained_capacity_margin_fraction": 0.5957178340697393,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.3/0.3",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 5343534.178217822,
+          "predicted_maximum_original": 5348263.0462015895,
+          "relative_prediction_error_original_75": 0.003608692284713578,
+          "relative_prediction_error_weighted_81": 0.002278424114443022,
+          "relative_capacity_prediction_error": 3.3036361316241066E-07,
+          "envelope_prediction_error_in_range_units": 2.1176242087345652E-05,
+          "minimum_retained_capacity_margin_fraction": 0.8792099666822779,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.3/0.1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 5498272.975247525,
+          "predicted_maximum_original": 5498758.167215711,
+          "relative_prediction_error_original_75": 0.001147739960842972,
+          "relative_prediction_error_weighted_81": 0.00076570102853194,
+          "relative_capacity_prediction_error": 1.3392158868940352E-07,
+          "envelope_prediction_error_in_range_units": 2.316651603420261E-06,
+          "minimum_retained_capacity_margin_fraction": 0.959752431608822,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.1/1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4137598.5445544557,
+          "predicted_maximum_original": 4210400.2520187665,
+          "relative_prediction_error_original_75": 0.026348127960650204,
+          "relative_prediction_error_weighted_81": 0.010520114979107141,
+          "relative_capacity_prediction_error": 2.386555506781534E-07,
+          "envelope_prediction_error_in_range_units": 0.00025416705936276055,
+          "minimum_retained_capacity_margin_fraction": 0.5955293595034916,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.1/0.3",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 5154698.826732674,
+          "predicted_maximum_original": 5164924.085011571,
+          "relative_prediction_error_original_75": 0.009450346571843826,
+          "relative_prediction_error_weighted_81": 0.003361382609669354,
+          "relative_capacity_prediction_error": 1.3897543656595044E-07,
+          "envelope_prediction_error_in_range_units": 2.2753762338907845E-05,
+          "minimum_retained_capacity_margin_fraction": 0.8785458156492738,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.1/0.1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 5436546.024752475,
+          "predicted_maximum_original": 5437645.1801523715,
+          "relative_prediction_error_original_75": 0.003131275160117437,
+          "relative_prediction_error_weighted_81": 0.0011559330688983023,
+          "relative_capacity_prediction_error": 1.1101032042320107E-07,
+          "envelope_prediction_error_in_range_units": 2.5551024459764945E-06,
+          "minimum_retained_capacity_margin_fraction": 0.9595599582579244,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.03/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3609668.7884615385,
+          "predicted_maximum_original": 3605693.1339169815,
+          "relative_prediction_error_original_75": 0.6777803880869627,
+          "relative_prediction_error_weighted_81": 0.1296787341005913,
+          "relative_capacity_prediction_error": 2.1376932358184773E-07,
+          "envelope_prediction_error_in_range_units": 0.000412723320137194,
+          "minimum_retained_capacity_margin_fraction": 0.5953672436383343,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.03/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 4900802.277227723,
+          "predicted_maximum_original": 4983511.949581035,
+          "relative_prediction_error_original_75": 0.2023937085160021,
+          "relative_prediction_error_weighted_81": 0.036879460487286644,
+          "relative_capacity_prediction_error": 1.2208142739044945E-07,
+          "envelope_prediction_error_in_range_units": 3.717888622769633E-05,
+          "minimum_retained_capacity_margin_fraction": 0.8790993364121478,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.03/0.1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 5368121.346534654,
+          "predicted_maximum_original": 5377174.468342193,
+          "relative_prediction_error_original_75": 0.06670971633997393,
+          "relative_prediction_error_weighted_81": 0.012201847226122586,
+          "relative_capacity_prediction_error": 1.0552184412254449E-07,
+          "envelope_prediction_error_in_range_units": 5.258838769029899E-06,
+          "minimum_retained_capacity_margin_fraction": 0.9597472446808133,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.01/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 8888638.180094786,
+          "predicted_maximum_original": 2613194.3492319495,
+          "relative_prediction_error_original_75": 1.5342592314101806,
+          "relative_prediction_error_weighted_81": 0.31143899681328097,
+          "relative_capacity_prediction_error": 2.1237194537955565E-07,
+          "envelope_prediction_error_in_range_units": 0.00030635561914018136,
+          "minimum_retained_capacity_margin_fraction": 0.5914528617676439,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d0.01/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 4538218.524752475,
+          "predicted_maximum_original": 4685762.314175526,
+          "relative_prediction_error_original_75": 0.44316455697583373,
+          "relative_prediction_error_weighted_81": 0.08803562815209964,
+          "relative_capacity_prediction_error": 1.2150372317701792E-07,
+          "envelope_prediction_error_in_range_units": 2.759773217345958E-05,
+          "minimum_retained_capacity_margin_fraction": 0.8786487539909014,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.01/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 5257903.465346535,
+          "predicted_maximum_original": 5277924.58987369,
+          "relative_prediction_error_original_75": 0.14679247282121385,
+          "relative_prediction_error_weighted_81": 0.028030786064430338,
+          "relative_capacity_prediction_error": 1.0377619638652044E-07,
+          "envelope_prediction_error_in_range_units": 7.046370677951454E-06,
+          "minimum_retained_capacity_margin_fraction": 0.9596928802350293,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.003/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 30052111.436137073,
+          "predicted_maximum_original": 682406.6550700963,
+          "relative_prediction_error_original_75": 4.238711541894739,
+          "relative_prediction_error_weighted_81": 1.1148131018731424,
+          "relative_capacity_prediction_error": 1.233701566577463E-06,
+          "envelope_prediction_error_in_range_units": 0.0009156688767827763,
+          "minimum_retained_capacity_margin_fraction": 0.5886960020308469,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d0.003/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 4441198.366336633,
+          "predicted_maximum_original": 4106526.0059269695,
+          "relative_prediction_error_original_75": 1.418109499040401,
+          "relative_prediction_error_weighted_81": 0.3599416527309123,
+          "relative_capacity_prediction_error": 1.1944778025002114E-06,
+          "envelope_prediction_error_in_range_units": 8.207830406138075E-05,
+          "minimum_retained_capacity_margin_fraction": 0.875867403587355,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.003/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 5025649.485148515,
+          "predicted_maximum_original": 5084845.820457505,
+          "relative_prediction_error_original_75": 0.38418421187615687,
+          "relative_prediction_error_weighted_81": 0.10281689772114319,
+          "relative_capacity_prediction_error": 1.1941326322696501E-06,
+          "envelope_prediction_error_in_range_units": 8.886156360821981E-06,
+          "minimum_retained_capacity_margin_fraction": 0.9585716399257745,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.001/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 14418779.109034268,
+          "predicted_maximum_original": 2085324.0071898834,
+          "relative_prediction_error_original_75": 2.6169436702568016,
+          "relative_prediction_error_weighted_81": 0.5585460066769454,
+          "relative_capacity_prediction_error": 4.883808496314734E-07,
+          "envelope_prediction_error_in_range_units": 0.0016112883119078852,
+          "minimum_retained_capacity_margin_fraction": 0.5897538157573647,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d0.001/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 4843331.105769231,
+          "predicted_maximum_original": 4527401.211562905,
+          "relative_prediction_error_original_75": 0.7206500240433249,
+          "relative_prediction_error_weighted_81": 0.1530173077950409,
+          "relative_capacity_prediction_error": 4.877163726891606E-07,
+          "envelope_prediction_error_in_range_units": 0.00014497015620847922,
+          "minimum_retained_capacity_margin_fraction": 0.8770197786726949,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.001/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 5154232.826732674,
+          "predicted_maximum_original": 5225137.555669484,
+          "relative_prediction_error_original_75": 0.2401603264514413,
+          "relative_prediction_error_weighted_81": 0.05154100097357068,
+          "relative_capacity_prediction_error": 4.874039400830873E-07,
+          "envelope_prediction_error_in_range_units": 1.610584853338573E-05,
+          "minimum_retained_capacity_margin_fraction": 0.9590172661476135,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "center_maximum_original": 4137598.5445544557,
+      "accepted": "d0.3/1",
+      "accepted_maximum_original": 4117946.663366337,
+      "unavailable_directions": [],
+      "one_sided_directions": [
+        "control-valve",
+        "header:energy",
+        "header:mass",
+        "steam:energy",
+        "steam:mass",
+        "stop-out:energy",
+        "stop-out:mass"
+      ],
+      "candidates": [
+        {
+          "id": "d3/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4189258.594059406,
+          "predicted_maximum_original": 4189251.961829028,
+          "relative_prediction_error_original_75": 0.0001880930345696635,
+          "relative_prediction_error_weighted_81": 0.00024709746682080445,
+          "relative_capacity_prediction_error": 1.2579742231413254E-06,
+          "envelope_prediction_error_in_range_units": 5.282586698423267E-07,
+          "minimum_retained_capacity_margin_fraction": 0.9180801319868642,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d3/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4153094.4702970297,
+          "predicted_maximum_original": 4153094.569736827,
+          "relative_prediction_error_original_75": 0.0005306593370732094,
+          "relative_prediction_error_weighted_81": 0.000838476012532834,
+          "relative_capacity_prediction_error": 3.292529572868687E-06,
+          "envelope_prediction_error_in_range_units": 3.863354255372273E-07,
+          "minimum_retained_capacity_margin_fraction": 0.9754242194313942,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d3/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4142763.9504950494,
+          "predicted_maximum_original": 4142763.8862819127,
+          "relative_prediction_error_original_75": 0.0005919658077305818,
+          "relative_prediction_error_weighted_81": 0.0008947985955328974,
+          "relative_capacity_prediction_error": 2.275868179425218E-05,
+          "envelope_prediction_error_in_range_units": 2.3844976438518406E-07,
+          "minimum_retained_capacity_margin_fraction": 0.9918081427342323,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d1/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4175300.405940594,
+          "predicted_maximum_original": 4175317.4578575096,
+          "relative_prediction_error_original_75": 0.0002158613161519675,
+          "relative_prediction_error_weighted_81": 0.0003207213108495547,
+          "relative_capacity_prediction_error": 1.3535200646727318E-06,
+          "envelope_prediction_error_in_range_units": 3.9805731330904743E-07,
+          "minimum_retained_capacity_margin_fraction": 0.595837763221888,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d1/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4148911.594059406,
+          "predicted_maximum_original": 4148914.2185453717,
+          "relative_prediction_error_original_75": 0.0004195501667195801,
+          "relative_prediction_error_weighted_81": 0.0008538242645954901,
+          "relative_capacity_prediction_error": 7.484221808628119E-07,
+          "envelope_prediction_error_in_range_units": 2.2858963397014673E-07,
+          "minimum_retained_capacity_margin_fraction": 0.8787537745287258,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d1/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4141370.084158416,
+          "predicted_maximum_original": 4141370.435884761,
+          "relative_prediction_error_original_75": 0.0006118368151499699,
+          "relative_prediction_error_weighted_81": 0.0011845740377503188,
+          "relative_capacity_prediction_error": 1.465470796116928E-06,
+          "envelope_prediction_error_in_range_units": 4.912356647655139E-07,
+          "minimum_retained_capacity_margin_fraction": 0.9595892356785446,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d0.3/1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4117946.663366337,
+          "predicted_maximum_original": 4119122.7484598975,
+          "relative_prediction_error_original_75": 0.01459961196811652,
+          "relative_prediction_error_weighted_81": 0.00219719753533197,
+          "relative_capacity_prediction_error": 7.112642242397435E-07,
+          "envelope_prediction_error_in_range_units": 3.0133853317930224E-06,
+          "minimum_retained_capacity_margin_fraction": 0.5971091565164753,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.3/0.3",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4131945.6386138615,
+          "predicted_maximum_original": 4132055.805726088,
+          "relative_prediction_error_original_75": 0.0044946160609925295,
+          "relative_prediction_error_weighted_81": 0.001012368159476803,
+          "relative_capacity_prediction_error": 1.6758106852036308E-07,
+          "envelope_prediction_error_in_range_units": 8.544859628495505E-07,
+          "minimum_retained_capacity_margin_fraction": 0.8791422744775117,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.3/0.1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4135737.0495049506,
+          "predicted_maximum_original": 4135750.9649449997,
+          "relative_prediction_error_original_75": 0.001621768303702554,
+          "relative_prediction_error_weighted_81": 0.0010949698203997012,
+          "relative_capacity_prediction_error": 1.170339802010723E-07,
+          "envelope_prediction_error_in_range_units": 4.6166904352893237E-07,
+          "minimum_retained_capacity_margin_fraction": 0.9597137987189833,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.1/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3884448.8168316833,
+          "predicted_maximum_original": 3966058.3056098027,
+          "relative_prediction_error_original_75": 0.7133482806831832,
+          "relative_prediction_error_weighted_81": 0.06784977666447328,
+          "relative_capacity_prediction_error": 1.8969662789774995E-07,
+          "envelope_prediction_error_in_range_units": 5.852088114183584E-05,
+          "minimum_retained_capacity_margin_fraction": 0.5972441708254809,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.1/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 4078826.8663366335,
+          "predicted_maximum_original": 4086136.4728710596,
+          "relative_prediction_error_original_75": 0.21277715505409553,
+          "relative_prediction_error_weighted_81": 0.02234846796643913,
+          "relative_capacity_prediction_error": 1.9248058922032503E-07,
+          "envelope_prediction_error_in_range_units": 5.268627450566743E-06,
+          "minimum_retained_capacity_margin_fraction": 0.8791306807525295,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.1/0.1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4119614.00990099,
+          "predicted_maximum_original": 4120444.52065999,
+          "relative_prediction_error_original_75": 0.07282789784795904,
+          "relative_prediction_error_weighted_81": 0.0071513589990798215,
+          "relative_capacity_prediction_error": 2.0774789403179055E-07,
+          "envelope_prediction_error_in_range_units": 1.5794527210437188E-06,
+          "minimum_retained_capacity_margin_fraction": 0.9597145762489201,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.03/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3230878.9903846155,
+          "predicted_maximum_original": 3378234.9780664155,
+          "relative_prediction_error_original_75": 2.282834858018055,
+          "relative_prediction_error_weighted_81": 0.43664089794068117,
+          "relative_capacity_prediction_error": 1.520732098549715E-07,
+          "envelope_prediction_error_in_range_units": 0.00012480463616143284,
+          "minimum_retained_capacity_margin_fraction": 0.5957416038439851,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.03/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3844832.905940594,
+          "predicted_maximum_original": 3909789.4746080437,
+          "relative_prediction_error_original_75": 0.6819193986542852,
+          "relative_prediction_error_weighted_81": 0.1253196803542365,
+          "relative_capacity_prediction_error": 1.7497256999842146E-07,
+          "envelope_prediction_error_in_range_units": 1.4726279432899252E-05,
+          "minimum_retained_capacity_margin_fraction": 0.8795098253843534,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.03/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 4054443.3514851485,
+          "predicted_maximum_original": 4061662.1879056515,
+          "relative_prediction_error_original_75": 0.22677164480451184,
+          "relative_prediction_error_weighted_81": 0.04204660537267851,
+          "relative_capacity_prediction_error": 1.8201199103548192E-07,
+          "envelope_prediction_error_in_range_units": 4.342575990151722E-06,
+          "minimum_retained_capacity_margin_fraction": 0.959849597261262,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.01/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 11040294.09478673,
+          "predicted_maximum_original": 2067470.002500358,
+          "relative_prediction_error_original_75": 3.9853590990780194,
+          "relative_prediction_error_weighted_81": 1.529500934409666,
+          "relative_capacity_prediction_error": 2.0298150172174637E-07,
+          "envelope_prediction_error_in_range_units": 0.0004327195237736712,
+          "minimum_retained_capacity_margin_fraction": 0.5989194886674727,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d0.01/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3308784.5544554456,
+          "predicted_maximum_original": 3516559.981938226,
+          "relative_prediction_error_original_75": 1.0873152493502103,
+          "relative_prediction_error_weighted_81": 0.41298292792844016,
+          "relative_capacity_prediction_error": 1.828523513606186E-07,
+          "envelope_prediction_error_in_range_units": 3.125461008674238E-05,
+          "minimum_retained_capacity_margin_fraction": 0.879470583050716,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.01/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3906603.118811881,
+          "predicted_maximum_original": 3930585.690349046,
+          "relative_prediction_error_original_75": 0.36320933982419984,
+          "relative_prediction_error_weighted_81": 0.14163070553196502,
+          "relative_capacity_prediction_error": 1.8823414257847432E-07,
+          "envelope_prediction_error_in_range_units": 3.7842756071047937E-06,
+          "minimum_retained_capacity_margin_fraction": 0.9596556074394729,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.003/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 79219080.33653846,
+          "predicted_maximum_original": 949465.4116386524,
+          "relative_prediction_error_original_75": 17.964217235304105,
+          "relative_prediction_error_weighted_81": 3.4727587824716837,
+          "relative_capacity_prediction_error": 8.219561293431937E-07,
+          "envelope_prediction_error_in_range_units": 0.0016371970088155622,
+          "minimum_retained_capacity_margin_fraction": 0.5994938426383563,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d0.003/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 9721226.663461538,
+          "predicted_maximum_original": 3148750.3606153466,
+          "relative_prediction_error_original_75": 5.382522369410622,
+          "relative_prediction_error_weighted_81": 1.0454330271300916,
+          "relative_capacity_prediction_error": 5.256167727336259E-07,
+          "envelope_prediction_error_in_range_units": 0.00014722296664660688,
+          "minimum_retained_capacity_margin_fraction": 0.8795412772555341,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d0.003/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3927291.048076923,
+          "predicted_maximum_original": 3807982.4832414193,
+          "relative_prediction_error_original_75": 1.8053419870928606,
+          "relative_prediction_error_weighted_81": 0.35278774301221155,
+          "relative_capacity_prediction_error": 1.745741910388872E-07,
+          "envelope_prediction_error_in_range_units": 1.6351715155985226E-05,
+          "minimum_retained_capacity_margin_fraction": 0.9594827956059031,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.001/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 13337715.076923076,
+          "predicted_maximum_original": 2230451.713733732,
+          "relative_prediction_error_original_75": 5.735204559045879,
+          "relative_prediction_error_weighted_81": 1.2603142452683576,
+          "relative_capacity_prediction_error": 1.080036927326039E-06,
+          "envelope_prediction_error_in_range_units": 0.002948995074376655,
+          "minimum_retained_capacity_margin_fraction": 0.5984867183229196,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d0.001/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 4017343.653846154,
+          "predicted_maximum_original": 3565454.4953082385,
+          "relative_prediction_error_original_75": 1.6865257484801244,
+          "relative_prediction_error_weighted_81": 0.3429569279417517,
+          "relative_capacity_prediction_error": 3.1781949400363116E-07,
+          "envelope_prediction_error_in_range_units": 0.000265182254203433,
+          "minimum_retained_capacity_margin_fraction": 0.8792450448611907,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.001/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3849681.836633663,
+          "predicted_maximum_original": 3946883.861472383,
+          "relative_prediction_error_original_75": 0.5639414572955072,
+          "relative_prediction_error_weighted_81": 0.1146851096804717,
+          "relative_capacity_prediction_error": 3.741832641836259E-07,
+          "envelope_prediction_error_in_range_units": 2.945437586986636E-05,
+          "minimum_retained_capacity_margin_fraction": 0.959651183674712,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "center_maximum_original": 4117946.663366337,
+      "accepted": "d0.3/1",
+      "accepted_maximum_original": 4077591.668316832,
+      "unavailable_directions": [],
+      "one_sided_directions": [
+        "control-valve",
+        "steam:energy",
+        "steam:mass"
+      ],
+      "candidates": [
+        {
+          "id": "d3/1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4114919.410891089,
+          "predicted_maximum_original": 4114920.20851145,
+          "relative_prediction_error_original_75": 0.0002841021086179251,
+          "relative_prediction_error_weighted_81": 9.539681492908471E-05,
+          "relative_capacity_prediction_error": 3.028297928056768E-07,
+          "envelope_prediction_error_in_range_units": 3.978739228897313E-07,
+          "minimum_retained_capacity_margin_fraction": 0.7265961763465739,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d3/0.3",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4117038.198019802,
+          "predicted_maximum_original": 4117038.7269098707,
+          "relative_prediction_error_original_75": 0.000762762455461133,
+          "relative_prediction_error_weighted_81": 0.0002474374504042992,
+          "relative_capacity_prediction_error": 1.2830276985716216E-06,
+          "envelope_prediction_error_in_range_units": 4.0340412238657255E-07,
+          "minimum_retained_capacity_margin_fraction": 0.9179713309193842,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d3/0.1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4117644.0594059406,
+          "predicted_maximum_original": 4117644.017880848,
+          "relative_prediction_error_original_75": 0.0027838044582276134,
+          "relative_prediction_error_weighted_81": 0.0006402315727598581,
+          "relative_capacity_prediction_error": 3.698293159506201E-06,
+          "envelope_prediction_error_in_range_units": 1.432487024253877E-07,
+          "minimum_retained_capacity_margin_fraction": 0.9726642067999393,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d1/1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4112577.0198019804,
+          "predicted_maximum_original": 4112588.3001598865,
+          "relative_prediction_error_original_75": 0.0008881050510504744,
+          "relative_prediction_error_weighted_81": 0.0006036696180156808,
+          "relative_capacity_prediction_error": 9.299436201518672E-06,
+          "envelope_prediction_error_in_range_units": 4.4547427508093365E-07,
+          "minimum_retained_capacity_margin_fraction": 0.594862091939128,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d1/0.3",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4116337.282178218,
+          "predicted_maximum_original": 4116339.154404402,
+          "relative_prediction_error_original_75": 0.0004457093592993922,
+          "relative_prediction_error_weighted_81": 0.0006652990245247438,
+          "relative_capacity_prediction_error": 1.0328537721652297E-05,
+          "envelope_prediction_error_in_range_units": 5.551832357791487E-07,
+          "minimum_retained_capacity_margin_fraction": 0.8784512231220782,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d1/0.1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4117411.099009901,
+          "predicted_maximum_original": 4117410.8270456917,
+          "relative_prediction_error_original_75": 0.0007948581331509771,
+          "relative_prediction_error_weighted_81": 0.0007321874277680646,
+          "relative_capacity_prediction_error": 1.3532782184487963E-05,
+          "envelope_prediction_error_in_range_units": 1.8421209844758673E-07,
+          "minimum_retained_capacity_margin_fraction": 0.9594846092547583,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.3/1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4077591.668316832,
+          "predicted_maximum_original": 4078730.2825747756,
+          "relative_prediction_error_original_75": 0.05064063011648596,
+          "relative_prediction_error_weighted_81": 0.005300571473532987,
+          "relative_capacity_prediction_error": 3.8835830921499626E-07,
+          "envelope_prediction_error_in_range_units": 4.336143041043841E-06,
+          "minimum_retained_capacity_margin_fraction": 0.5951288128255088,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.3/0.3",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4106074.782178218,
+          "predicted_maximum_original": 4106181.7491288683,
+          "relative_prediction_error_original_75": 0.015541746802698405,
+          "relative_prediction_error_weighted_81": 0.0021481121392581217,
+          "relative_capacity_prediction_error": 2.1655216073434706E-07,
+          "envelope_prediction_error_in_range_units": 1.1684443579709293E-06,
+          "minimum_retained_capacity_margin_fraction": 0.8785292711677698,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.3/0.1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4114012,
+          "predicted_maximum_original": 4114025.0252871807,
+          "relative_prediction_error_original_75": 0.00549034655060151,
+          "relative_prediction_error_weighted_81": 0.0017319742367699821,
+          "relative_capacity_prediction_error": 2.487207509565352E-07,
+          "envelope_prediction_error_in_range_units": 6.759115323115258E-07,
+          "minimum_retained_capacity_margin_fraction": 0.9595025796530748,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.1/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3840761.806930693,
+          "predicted_maximum_original": 3922184.926958454,
+          "relative_prediction_error_original_75": 0.7254969112692734,
+          "relative_prediction_error_weighted_81": 0.09905653667353154,
+          "relative_capacity_prediction_error": 2.835670325266396E-07,
+          "envelope_prediction_error_in_range_units": 6.134641778944226E-05,
+          "minimum_retained_capacity_margin_fraction": 0.5950343887674111,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.1/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 4051941.7475247523,
+          "predicted_maximum_original": 4059218.142443972,
+          "relative_prediction_error_original_75": 0.2159715170470667,
+          "relative_prediction_error_weighted_81": 0.03517279163480438,
+          "relative_capacity_prediction_error": 1.9190525322923572E-07,
+          "envelope_prediction_error_in_range_units": 5.52305354364239E-06,
+          "minimum_retained_capacity_margin_fraction": 0.8783889065692388,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.1/0.1",
+          "eligible": true,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": true,
+          "observed_maximum_original": 4097536.079207921,
+          "predicted_maximum_original": 4098370.489725549,
+          "relative_prediction_error_original_75": 0.07395652422950852,
+          "relative_prediction_error_weighted_81": 0.01069116831405586,
+          "relative_capacity_prediction_error": 1.773290085525418E-07,
+          "envelope_prediction_error_in_range_units": 1.750280592455403E-06,
+          "minimum_retained_capacity_margin_fraction": 0.9594505223116095,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.03/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3145786.096153846,
+          "predicted_maximum_original": 3343851.8221645905,
+          "relative_prediction_error_original_75": 2.062012412924297,
+          "relative_prediction_error_weighted_81": 0.48013213927000276,
+          "relative_capacity_prediction_error": 2.5848843836057857E-07,
+          "envelope_prediction_error_in_range_units": 0.00010089317520987092,
+          "minimum_retained_capacity_margin_fraction": 0.5942827275002932,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.03/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3824877.49009901,
+          "predicted_maximum_original": 3885718.211005813,
+          "relative_prediction_error_original_75": 0.6151656488802391,
+          "relative_prediction_error_weighted_81": 0.13824044569547822,
+          "relative_capacity_prediction_error": 1.6606943368652313E-07,
+          "envelope_prediction_error_in_range_units": 1.2156644826400294E-05,
+          "minimum_retained_capacity_margin_fraction": 0.8782776366051275,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.03/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 4033814.108910891,
+          "predicted_maximum_original": 4040537.179246162,
+          "relative_prediction_error_original_75": 0.2033805629004927,
+          "relative_prediction_error_weighted_81": 0.04684877911141123,
+          "relative_capacity_prediction_error": 1.4820471452604731E-07,
+          "envelope_prediction_error_in_range_units": 5.0165201605255065E-06,
+          "minimum_retained_capacity_margin_fraction": 0.9594389797572814,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.01/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 10648746.786729857,
+          "predicted_maximum_original": 2040030.3843052443,
+          "relative_prediction_error_original_75": 3.820489880076838,
+          "relative_prediction_error_weighted_81": 1.6816766526938045,
+          "relative_capacity_prediction_error": 4.714912932936852E-07,
+          "envelope_prediction_error_in_range_units": 0.00035835143349994316,
+          "minimum_retained_capacity_margin_fraction": 0.5961900746721308,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d0.01/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3293148.193069307,
+          "predicted_maximum_original": 3494571.779648009,
+          "relative_prediction_error_original_75": 1.0377950496813673,
+          "relative_prediction_error_weighted_81": 0.45100778721939466,
+          "relative_capacity_prediction_error": 1.9508001661958904E-07,
+          "envelope_prediction_error_in_range_units": 3.265456172614317E-05,
+          "minimum_retained_capacity_margin_fraction": 0.8786765547825213,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.01/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3887086.6782178218,
+          "predicted_maximum_original": 3910155.0354602276,
+          "relative_prediction_error_original_75": 0.34558369073308226,
+          "relative_prediction_error_weighted_81": 0.15338061731208105,
+          "relative_capacity_prediction_error": 1.452051782805422E-07,
+          "envelope_prediction_error_in_range_units": 5.57128622395768E-06,
+          "minimum_retained_capacity_margin_fraction": 0.9595335601568894,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.003/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 28830699.236760125,
+          "predicted_maximum_original": 424910.8041072672,
+          "relative_prediction_error_original_75": 6.156772942327808,
+          "relative_prediction_error_weighted_81": 3.45217851662769,
+          "relative_capacity_prediction_error": 1.8534903038185457E-06,
+          "envelope_prediction_error_in_range_units": 0.006426717923049084,
+          "minimum_retained_capacity_margin_fraction": 0.5954182417944515,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d0.003/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3306810.6039603963,
+          "predicted_maximum_original": 2999566.1082425397,
+          "relative_prediction_error_original_75": 2.2482760431263533,
+          "relative_prediction_error_weighted_81": 1.1922984415283504,
+          "relative_capacity_prediction_error": 1.4055024754021788E-06,
+          "envelope_prediction_error_in_range_units": 0.0005775768183469992,
+          "minimum_retained_capacity_margin_fraction": 0.8789318245622025,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.003/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3677522.400990099,
+          "predicted_maximum_original": 3745153.144991738,
+          "relative_prediction_error_original_75": 0.5510963093549647,
+          "relative_prediction_error_weighted_81": 0.3083475446105728,
+          "relative_capacity_prediction_error": 1.2488335233572545E-06,
+          "envelope_prediction_error_in_range_units": 6.417795176222423E-05,
+          "minimum_retained_capacity_margin_fraction": 0.9593426866357996,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.001/1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 14048704.836538462,
+          "predicted_maximum_original": 2100923.71931248,
+          "relative_prediction_error_original_75": 5.526601231192468,
+          "relative_prediction_error_weighted_81": 2.018367837547726,
+          "relative_capacity_prediction_error": 1.3870582982562276E-06,
+          "envelope_prediction_error_in_range_units": 0.02537490852659688,
+          "minimum_retained_capacity_margin_fraction": 0.5909226771106884,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": false
+        },
+        {
+          "id": "d0.001/0.3",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 4043065.855769231,
+          "predicted_maximum_original": 3512839.7801501798,
+          "relative_prediction_error_original_75": 1.6545773755294957,
+          "relative_prediction_error_weighted_81": 0.533881620352354,
+          "relative_capacity_prediction_error": 5.501214529591978E-07,
+          "envelope_prediction_error_in_range_units": 0.002284003903041233,
+          "minimum_retained_capacity_margin_fraction": 0.878442984621423,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": false,
+          "reduces_original_maximum": true
+        },
+        {
+          "id": "d0.001/0.1",
+          "eligible": false,
+          "raw_pressures_exact": true,
+          "rotor_reference_changed": false,
+          "guards": {
+            "available": true,
+            "healthy": true,
+            "in_envelope": true,
+            "phase_changes": [],
+            "same_hydraulic_and_cooling_regime": true,
+            "same_mechanical_regime": true
+          },
+          "prediction_conforming": false,
+          "observed_maximum_original": 3812372.2425742573,
+          "predicted_maximum_original": 3916244.368960951,
+          "relative_prediction_error_original_75": 0.5533270590312964,
+          "relative_prediction_error_weighted_81": 0.1748300061300512,
+          "relative_capacity_prediction_error": 3.889107146505006E-07,
+          "envelope_prediction_error_in_range_units": 0.00025378090047869855,
+          "minimum_retained_capacity_margin_fraction": 0.9594742132101987,
+          "observed_winners": [
+            "expansion",
+            "expansion",
+            "expansion"
+          ],
+          "thermal_constraints_conforming": true,
+          "reduces_original_maximum": true
+        }
+      ]
+    }
+  ],
+  "seed_installed": false,
+  "r3_passed": false,
+  "m10_closed": false,
+  "limits": [
+    "Diagnostic search inside a declared neighbourhood; its final point is not a qualified equilibrium",
+    "Phase persistence is observed over three checkpoints only",
+    "No seed installation, hundred-step confirmation or R3 qualification"
+  ]
+}

@@ -1,0 +1,13 @@
+# Codice precedente per le riletture
+
+Ogni contratto di prova vincola gli alberi `src` e `tests` per cui è stato scritto. Prima di una modifica successiva
+quegli alberi vengono archiviati qui, così le prove restano rileggibili. Gli archivi non si sovrascrivono.
+
+| Archivio | Prove | Comando |
+| --- | --- | --- |
+| `src-tests-before-integration59.zip` | 25–58 | `baseline-restore` |
+| `src-tests-after-r3-review62.zip` | qualifica 61, revisione 62 | `baseline-restore-r3` |
+| `src-tests-after-r4-recheck64.zip` | collaudo 63, prova 64 | `baseline-restore-r4` |
+
+I comandi appartengono a `R3Protocol` e ricostruiscono una cartella nuova, fuori dal progetto, verificandone le
+impronte. Le istruzioni complete sono nell'[handoff](../../docs/PROJECT.md#handoff).

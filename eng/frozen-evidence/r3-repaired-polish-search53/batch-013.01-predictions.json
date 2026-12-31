@@ -1,0 +1,30 @@
+{
+  "recovery": [
+    "condensate-pump",
+    "control-out:mass",
+    "control-out:raw-isobaric",
+    "control-valve",
+    "drum:energy",
+    "drum:mass",
+    "exhaust:energy",
+    "exhaust:mass",
+    "feedwater-inventory:energy",
+    "feedwater-inventory:mass",
+    "feedwater-pump",
+    "fuel-temperature-celsius",
+    "hotwell:energy",
+    "hotwell:mass",
+    "neutron-population",
+    "outlet:energy",
+    "outlet:mass",
+    "pressure:energy",
+    "pressure:mass",
+    "steam:energy",
+    "steam:mass",
+    "structure-temperature-celsius",
+    "suction:energy",
+    "suction:mass",
+    "turbine-inlet:energy",
+    "turbine-inlet:iso-specific-internal-energy"
+  ]
+}

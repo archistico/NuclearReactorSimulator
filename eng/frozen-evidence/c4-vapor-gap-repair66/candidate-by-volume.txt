@@ -1,0 +1,45 @@
+volumes with gap 1093; error>0.1%: 135; step>1e-5: 26, of which unavoidable (straight line already above): 26
+P>=0: err=0.004259 errT=0.08553 step=0.0004248
+P>=0.003: err=0.001745 errT=0.08553 step=0.0004248
+P>=0.005: err=0.0007357 errT=0.08553 step=0.0001884
+P>=0.01: err=0.0007357 errT=0.08553 step=0.0001884
+v=0.53738 P=0.3409 gap=101..111 err=0 neighbours=0.000139 step=1.64E-05 bound=1.59E-05
+v=13.257 P=0.01114 gap=101..101 err=0 neighbours=0.000159 step=0.000188 bound=0.000118
+v=16.079 P=0.009072 gap=101..123 err=0 neighbours=0.00016 step=1.24E-05 bound=1.21E-05
+v=29.668 P=0.004736 gap=101..127 err=0 neighbours=0.000166 step=1.15E-05 bound=1.12E-05
+v=31.463 P=0.00445 gap=1070..1708 err=0.00109 neighbours=0.00101 step=4.86E-06 bound=4.86E-06
+v=31.728 P=0.00441 gap=1230..1932 err=0.00145 neighbours=0.00169 step=5.69E-06 bound=5.69E-06
+v=31.996 P=0.004371 gap=1229..2156 err=0.00149 neighbours=0.00167 step=4.91E-06 bound=4.9E-06
+v=32.265 P=0.004333 gap=1229..2380 err=0.00146 neighbours=0.0016 step=4.82E-06 bound=4.26E-06
+v=32.537 P=0.004294 gap=1227..2603 err=0.00166 neighbours=0 step=3.86E-06 bound=3.81E-06
+v=32.811 P=0.004256 gap=1225..2827 err=0.0017 neighbours=0.000176 step=3.92E-06 bound=3.39E-06
+v=34.506 P=0.004035 gap=1216..1279 err=0.00144 neighbours=0.000166 step=3.21E-05 bound=3.14E-05
+v=34.796 P=0.004 gap=1217..1500 err=0.00157 neighbours=0.000283 step=8.98E-06 bound=8.96E-06
+v=35.09 P=0.003964 gap=1216..1721 err=0.00157 neighbours=0.000568 step=6.6E-06 bound=6.59E-06
+v=35.385 P=0.003929 gap=1213..1941 err=0.00168 neighbours=0.00158 step=5.66E-06 bound=5.66E-06
+v=35.683 P=0.003894 gap=1213..2161 err=0.00163 neighbours=0.00143 step=4.85E-06 bound=4.85E-06
+v=35.984 P=0.00386 gap=1212..2382 err=0.00158 neighbours=0.00141 step=4.98E-06 bound=4.22E-06
+v=36.287 P=0.003826 gap=1210..2602 err=0.00166 neighbours=0.00154 step=4.91E-06 bound=3.78E-06
+v=36.593 P=0.003792 gap=1208..2821 err=0.00168 neighbours=0.00147 step=4.12E-06 bound=3.53E-06
+v=38.483 P=0.003595 gap=1200..1255 err=0.000905 neighbours=0.0016 step=3.62E-05 bound=3.58E-05
+v=38.807 P=0.003563 gap=1200..1472 err=0.00148 neighbours=0.00146 step=9.28E-06 bound=9.25E-06
+v=39.134 P=0.003532 gap=1199..1689 err=0.0015 neighbours=0.00146 step=6.75E-06 bound=6.73E-06
+v=39.464 P=0.0035 gap=1197..1906 err=0.00163 neighbours=0.00161 step=5.76E-06 bound=5.76E-06
+v=39.796 P=0.003469 gap=1196..2123 err=0.00161 neighbours=0.0015 step=4.96E-06 bound=4.94E-06
+v=40.132 P=0.003439 gap=1196..2339 err=0.00156 neighbours=0.00146 step=4.29E-06 bound=4.29E-06
+v=40.47 P=0.003408 gap=1194..2556 err=0.00163 neighbours=0.00156 step=4.55E-06 bound=3.83E-06
+v=40.811 P=0.003378 gap=1192..2772 err=0.00169 neighbours=0.00156 step=4.6E-06 bound=3.58E-06
+v=42.918 P=0.003203 gap=1184..1188 err=0 neighbours=0.00166 step=0.000425 bound=0.000324
+v=43.28 P=0.003175 gap=1184..1402 err=0.00134 neighbours=0.00154 step=1.08E-05 bound=1.08E-05
+v=43.645 P=0.003146 gap=1183..1615 err=0.00142 neighbours=0.0015 step=7.23E-06 bound=7.21E-06
+v=44.013 P=0.003119 gap=1181..1829 err=0.00153 neighbours=0.0016 step=6.02E-06 bound=6.01E-06
+v=44.383 P=0.003091 gap=1179..2042 err=0.00161 neighbours=0.00161 step=5.22E-06 bound=5.21E-06
+v=44.757 P=0.003064 gap=1180..2255 err=0.00153 neighbours=0.00152 step=4.94E-06 bound=4.47E-06
+v=45.135 P=0.003037 gap=1178..2468 err=0.00158 neighbours=0.00157 step=5.01E-06 bound=3.96E-06
+v=45.515 P=0.00301 gap=1175..2680 err=0.00174 neighbours=0.00169 step=3.73E-06 bound=3.58E-06
+v=48.269 P=0.002828 gap=1167..1289 err=0.000964 neighbours=0.00168 step=1.69E-05 bound=1.66E-05
+v=48.675 P=0.002803 gap=1167..1499 err=0.0013 neighbours=0.00157 step=8.39E-06 bound=8.37E-06
+v=49.086 P=0.002779 gap=1166..1709 err=0.00141 neighbours=0.00159 step=6.53E-06 bound=6.53E-06
+v=49.499 P=0.002754 gap=1163..1919 err=0.00159 neighbours=0.00176 step=5.71E-06 bound=5.71E-06
+v=49.916 P=0.00273 gap=1163..2128 err=0.00152 neighbours=0.00161 step=4.83E-06 bound=4.83E-06
+v=50.337 P=0.002706 gap=1163..2338 err=0.00152 neighbours=0.00158 step=4.79E-06 bound=4.21E-06

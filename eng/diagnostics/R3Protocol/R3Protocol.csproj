@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <RootNamespace>R3Protocol</RootNamespace>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="../../../src/NuclearReactorSimulator.Simulation/NuclearReactorSimulator.Simulation.csproj" />
+    </ItemGroup>
+</Project>

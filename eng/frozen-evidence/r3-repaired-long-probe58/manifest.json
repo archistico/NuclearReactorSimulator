@@ -1,0 +1,54 @@
+{
+  "schema": "r3-repaired-long-probe58-frozen-v1",
+  "files": [
+    {
+      "file": "00-domain-fixtures.log",
+      "stored": "00-domain-fixtures.log",
+      "bytes": 48,
+      "sha256": "FD205833685E2428354E1536EE75535E96FB045DD0E92B6BAA2EDB77AE3ED559",
+      "stored_sha256": "FD205833685E2428354E1536EE75535E96FB045DD0E92B6BAA2EDB77AE3ED559"
+    },
+    {
+      "file": "batch-001/01-predictions.json",
+      "stored": "batch-001.01-predictions.json",
+      "bytes": 70,
+      "sha256": "8C29C6E450DA7C0EE7B3A7557C7CFE30EC3D0CDBBFAA7A6172E72C6F11034231",
+      "stored_sha256": "8C29C6E450DA7C0EE7B3A7557C7CFE30EC3D0CDBBFAA7A6172E72C6F11034231"
+    },
+    {
+      "file": "batch-001/01-requests.json",
+      "stored": "batch-001.01-requests.json",
+      "bytes": 971,
+      "sha256": "4EBA0047AE75D27A0EA4D67E58F7820F9D39EE962275ED714CD5083980B3A78C",
+      "stored_sha256": "4EBA0047AE75D27A0EA4D67E58F7820F9D39EE962275ED714CD5083980B3A78C"
+    },
+    {
+      "file": "batch-001/02-preexecution.json",
+      "stored": "batch-001.02-preexecution.json",
+      "bytes": 3170,
+      "sha256": "519D8C94D0230B8F6A9C59965AE3A7455CB04996BD85B901FE335583A9C2DC4C",
+      "stored_sha256": "519D8C94D0230B8F6A9C59965AE3A7455CB04996BD85B901FE335583A9C2DC4C"
+    },
+    {
+      "file": "batch-001/03-measurements.jsonl",
+      "stored": "batch-001.03-measurements.jsonl.gz",
+      "bytes": 13940844,
+      "sha256": "FE6DCB6CD7A483A42CD27F7B76751BD875EA3245B98B8757D7F05B5B012AF390",
+      "stored_sha256": "E50AF5B3ED9F33C79DDAFC0BD060C044CE94F3825EFE725C8DF51CA7D0C01A2C"
+    },
+    {
+      "file": "batch-001/execution.log",
+      "stored": "batch-001.execution.log",
+      "bytes": 100,
+      "sha256": "3FE200404647BF6C15AF00A21170E33D3FC147DD39F06FA0E7B959FDDF54CCD5",
+      "stored_sha256": "3FE200404647BF6C15AF00A21170E33D3FC147DD39F06FA0E7B959FDDF54CCD5"
+    },
+    {
+      "file": "04-analysis.json",
+      "stored": "04-analysis.json",
+      "bytes": 30623,
+      "sha256": "D6F59BFC7069D4845022BB1CD083F94C8551F985FEF5DFEAE033388670B4BF31",
+      "stored_sha256": "D6F59BFC7069D4845022BB1CD083F94C8551F985FEF5DFEAE033388670B4BF31"
+    }
+  ]
+}

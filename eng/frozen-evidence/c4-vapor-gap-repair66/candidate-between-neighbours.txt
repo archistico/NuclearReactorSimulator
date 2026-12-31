@@ -1,0 +1,1 @@
+spans 1444 new states 1963665; pressure outside its neighbours 0 (worst 0); temperature outside 0 (worst 0 K)

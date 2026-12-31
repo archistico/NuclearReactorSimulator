@@ -1,0 +1,155 @@
+{
+  "schema": "r3-repaired-confirmation57-v1",
+  "policy": {
+    "runs": 3,
+    "running_steps": 100,
+    "step_seconds": 0.01,
+    "maximum_batches": 3,
+    "maximum_batch_recipes": 1,
+    "maximum_runtime_steps": 312,
+    "independence": "each run is a separate process with a fresh recipe; no state is shared",
+    "recipe": "final point of r3-repaired-final-search56, unchanged",
+    "residual_criterion": 1,
+    "residual_checkpoints": [
+      "seed-step1",
+      "post-seed",
+      "1",
+      "2",
+      "5",
+      "10",
+      "20",
+      "50",
+      "100"
+    ],
+    "every_step": "healthy, that is finite, no trip, breaker closed, no rollback and closed mass and energy; inside the official range of power, pump flow, drum level and governor",
+    "identity": "the first three checkpoints equal those of the parent, and the three runs are identical in every recorded value and state hash",
+    "other_steps": "the residual maximum of every step is reported; outside the sampled checkpoints it does not decide",
+    "ledgers": "mass, energy, torque and cycle power recomputed offline for every step",
+    "non_fluid_conditions": "the recipe changes the initial neutron population, solid temperatures and three biases, unlike the fluid-only family of the original plan; the outcome does not authorize its integration",
+    "outcomes": [
+      "CANDIDATE-CONFIRMED-100-STEPS",
+      "CANDIDATE-NOT-QUALIFIED"
+    ],
+    "domain_center_coordinates": [
+      0.0027650918215746945,
+      0.008687690344155952,
+      0.00017008684223318582,
+      -5.052294042462435E-06,
+      -0.007531711456785678,
+      0.03513354244529081,
+      0.0005891672515494495,
+      -0.027935359715753914,
+      -0.0006717174804720116,
+      -0.00028228620852810415,
+      0.0005914210020026012,
+      -0.027943159879411508,
+      0.003553063671059231,
+      0.0025463725319216923,
+      -0.00029323518797142,
+      0.00018730186932820167,
+      -0.0006041330705266468,
+      -0.0005533952020283506,
+      -0.0007172513925224333,
+      7.392493882063533E-05,
+      8.748029429836883E-05,
+      -6.207527117372875E-05,
+      0.0035620451290296895,
+      0.009988712963624913
+    ],
+    "domain_center_operating": [
+      0.00012533635732937023,
+      -0.028973529378576487,
+      -0.000749586714917073,
+      0.028550612181463337,
+      0.0020498389025159886,
+      0.0005388701667117907
+    ],
+    "domain_fluid_radius": 1E-09,
+    "domain_operating_radius": 1E-09,
+    "tuning": false,
+    "production_changes": 0,
+    "seed_installation": false,
+    "r3_passed": false,
+    "m10_closed": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 962,
+      "tree_sha256": "68092E7A6F2FDFE30C7A32D94B4109E31F06CF88FED1676F9744039066EFADF7"
+    },
+    "tests": {
+      "file_count": 414,
+      "tree_sha256": "C295C3AB2EC4638A85B78BCD682191D4E215A37DD6C68B73A5ED2DA8D0EDF833"
+    }
+  },
+  "output": "artifacts/r3-repaired-confirmation57",
+  "incoming_commit": "unavailable: source archive without git history; identity given by the pinned trees and files",
+  "implementation_files": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "7E32B87057A13A6C15BBF2316F1E71C52487B1434FD977D50F3EC8E9EEE7B4EF"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "57CC81E76A6B8D41E9BCC49AFF7D008A17CD60C834D10681932789D35635E109"
+    },
+    {
+      "path": "eng/contracts/r3-repaired-confirmation57.md",
+      "sha256": "2FDD88F96E9FDAF413FBB57BB4DBF331DA5E33E3912F1B1BCE719F6F30BDAFBE"
+    },
+    {
+      "path": "eng/diagnostics/R3ConfirmationObservation/Program.cs",
+      "sha256": "DC09742B33DBD06584F862D1C1909B7C45F5E1B69B7F8B040DE862D93EDF6BA7"
+    },
+    {
+      "path": "eng/diagnostics/R3ConfirmationObservation/R3ConfirmationObservation.csproj",
+      "sha256": "8C2F431B01D808F1CF05F083C3B3E5391058F35344EC5C5BE5B0E1006714286C"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/AdaptiveRun.cs",
+      "sha256": "35B201F2A5B0FD4395373F394A3495B4F22BA4745DC2BFA5AEA0595D89D1C31E"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Confirmation57.cs",
+      "sha256": "B4C03CFACC0F0A21D507B1B9C65AB22E679290DF2AEDA8B2A6A3263B88A6CCE1"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Numerics.cs",
+      "sha256": "6C078A54B63087CB691274A9840CEBED370B3D903248B9CD8E186493FEB6EF36"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/RecordAudit.cs",
+      "sha256": "DBF9BE12ABA9307742E2757D523D0345F7FC9E062DB3DC0D88CB6ED0772C3377"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/R3Protocol.csproj",
+      "sha256": "3CC5C173CED9CE75E08A3DD52B64E9BBB0F5A7CF2764A5D80BBE14417DDE622F"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/r3-equilibrium-reconstruction-planning1-contract.json",
+      "sha256": "FDDAA218CD81587DF222603ECC7F49381E9DF4E189F4F85F34038B8AA6224E3C"
+    },
+    {
+      "path": "eng/r3-repaired-final-search56-contract.json",
+      "sha256": "A56B653081E340D3B407EC1BF4F7932FEA7D119058922537D65513EA41399C43"
+    },
+    {
+      "path": "eng/r3-repaired-final-search56-returned.json",
+      "sha256": "792822331D4423A2C56FAB96787042789E0E31D2E5AA8E95D41A86E623DBF576"
+    },
+    {
+      "path": "eng/frozen-evidence/r3-repaired-final-search56/manifest.json",
+      "sha256": "5C4A57C5C5F5B60EE4D0E2333E4EB0F3C26C14A20CAE9A0F9983C380841135B3"
+    }
+  ]
+}

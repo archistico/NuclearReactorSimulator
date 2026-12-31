@@ -1,0 +1,103 @@
+{
+  "schema": "r4-materiality-calibration63-v1",
+  "policy": {
+    "subject": "canonical exact-v9",
+    "purpose": "check recorder and judge against archived results before the candidate runs",
+    "relative_tolerance": 1E-09,
+    "slope_relative_tolerance_of_active_trends": 1E-06,
+    "required": [
+      "both runs complete",
+      "load command at step 2785",
+      "3 checkpoints within the P1B tolerances",
+      "360 node rows",
+      "288 path rows",
+      "16 windows",
+      "25 trend labels",
+      "classification HYDRAULIC-MATERIALITY-CONFIRMED"
+    ],
+    "candidate_executed": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 962,
+      "tree_sha256": "F8C38C01F37B4A14AECDE15235F9C6872ED7F56F0AADDB4056A80E28F6C9C074"
+    },
+    "tests": {
+      "file_count": 417,
+      "tree_sha256": "4B9511842E9121ACC6789F70E0A060035CB519D6B0360F388BFA90BD4AA424A8"
+    }
+  },
+  "output": "artifacts/r4-materiality-calibration63",
+  "implementation_files": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "7E32B87057A13A6C15BBF2316F1E71C52487B1434FD977D50F3EC8E9EEE7B4EF"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "57CC81E76A6B8D41E9BCC49AFF7D008A17CD60C834D10681932789D35635E109"
+    },
+    {
+      "path": "eng/contracts/r4-materiality-calibration63.md",
+      "sha256": "79B23AB9F4C50112FC5F501479F7E3C5CC0D6ADE3A45DCDCC4B3DB85FBCD9362"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/R4Materiality/Fixtures.cs",
+      "sha256": "82D256C070B01052DA71DEF6BBA2D9548CE083E4E826BABEBEDCFAC3433ACC66"
+    },
+    {
+      "path": "eng/diagnostics/R4Materiality/Materiality.cs",
+      "sha256": "5781F57F9BDAEF3324E765D333DC34F64C5AF20CE11B5779393ED8B3689AF3B4"
+    },
+    {
+      "path": "eng/diagnostics/R4Materiality/Program.cs",
+      "sha256": "9FD12E11CE8D0836F4A5DBB6C0CB50E7973AA390F4F4A40B21C41E8ACEEE8326"
+    },
+    {
+      "path": "eng/diagnostics/R4Materiality/Protocol.cs",
+      "sha256": "3375D70086F707843664139CB8A41524233B5AA4401C328EE2A6E7F16C363D7B"
+    },
+    {
+      "path": "eng/diagnostics/R4Materiality/Subjects.cs",
+      "sha256": "F7C1530DAFC00F39BB9CEFB0A5D6C1D97F5A6060DD8C4F1DEEF80AADDC35A248"
+    },
+    {
+      "path": "eng/diagnostics/R4Materiality/R4Materiality.csproj",
+      "sha256": "442A88B3080D168E6D017430C8765BB244D94721C988E67AF40266D4C41438D4"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/m10-final-replacement-long-closure-plan1-p1b-contract.json",
+      "sha256": "C764C95F609475FA2A72EFB748E7C69D75929DD03B74D443BFBF380D825515A4"
+    },
+    {
+      "path": "eng/frozen-evidence/ordinary/M10FinalPhysicalReferenceVR2MaterialityDiagnostic1_Attempt5_Artifacts/02-p1b-checkpoint-reproduction.csv",
+      "sha256": "C4ACD0386D162A1F98638A9654F49F828344EE98D1292FAE8D6433E56A749FAA"
+    },
+    {
+      "path": "eng/frozen-evidence/ordinary/M10FinalPhysicalReferenceVR2MaterialityDiagnostic1_Attempt5_Artifacts/03-node-if97-inverse-map.csv",
+      "sha256": "9F36CACB5FBE5981C8AFE6EE3D5547724D0EDBE5E47C7E1EADE459E1083385D8"
+    },
+    {
+      "path": "eng/frozen-evidence/ordinary/M10FinalPhysicalReferenceVR2MaterialityDiagnostic1_Attempt5_Artifacts/04-hydraulic-path-counterfactual.csv",
+      "sha256": "736E4C7449BACD1791FBE244DAB0A773872DA73BD43DE7FD14B54BA3118F7ADD"
+    },
+    {
+      "path": "eng/frozen-evidence/ordinary/M10FinalPhysicalReferenceVR2MaterialityDiagnostic1_Attempt5_Artifacts/05-late-window-materiality.csv",
+      "sha256": "AD25D924DBC2A03DA8010DF42625D9DA147417C6EEC4B275CD28444F6C85412F"
+    },
+    {
+      "path": "eng/frozen-evidence/ordinary/M10FinalReplacementLongClosurePlan1_P1B_LateWindowTrends.csv",
+      "sha256": "C1F7342326800DE4D47CA9D058333F50A867808D17D302B509A8CF0A2DAF291B"
+    }
+  ]
+}

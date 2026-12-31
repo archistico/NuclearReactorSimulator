@@ -1,0 +1,158 @@
+{
+  "schema": "r4-materiality-recheck64-v1",
+  "policy": {
+    "subject": "CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine",
+    "trajectory": "600 s at 5 MWe; preparation up to 60 s, one megawatt of load, 3600 s of observation; 10 ms steps",
+    "stop": "first protection trip, open breaker, hydraulic non-convergence, hydraulic rollback, runtime rejection or preparation timeout",
+    "every_step_limits": [
+      {
+        "quantity": "TransferMismatchKgS",
+        "maximum": 1E-08
+      },
+      {
+        "quantity": "StageOwnershipW",
+        "maximum": 0.001
+      },
+      {
+        "quantity": "MassClosureKg",
+        "maximum": 1E-06
+      },
+      {
+        "quantity": "EnergyClosureJ",
+        "maximum": 0.01
+      },
+      {
+        "quantity": "BalanceMassKgS",
+        "maximum": 1E-08
+      },
+      {
+        "quantity": "BalancePowerW",
+        "maximum": 0.001
+      }
+    ],
+    "zero_counters": [
+      "RollbackSteps",
+      "FallbackCommitViolations",
+      "UnsafeCommitViolations",
+      "UntargetedBranchDisagreementSteps"
+    ],
+    "moisture_drain": {
+      "background": "above zero",
+      "load": "finite and not negative"
+    },
+    "bands": {
+      "confirmed": 1,
+      "not_excluded": 0.1,
+      "flow_floor_kg_s": 0.01,
+      "windows": 4,
+      "persistent": 3
+    },
+    "outcomes": [
+      "R4-PASS-PENDING-REVIEW",
+      "R4-NUMERICAL-FLOOR-REVIEW",
+      "R4-MATERIALITY-BLOCKING",
+      "R4-REFERENCE-GAP",
+      "R4-TRAJECTORY-BLOCKING"
+    ],
+    "reported_only": "load command step, pump flow, 25 slow trends and difference from exact-v9",
+    "processes": 2,
+    "attempts": 1,
+    "production_default_change": false,
+    "r4_passed_before_review": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 962,
+      "tree_sha256": "F8C38C01F37B4A14AECDE15235F9C6872ED7F56F0AADDB4056A80E28F6C9C074"
+    },
+    "tests": {
+      "file_count": 417,
+      "tree_sha256": "4B9511842E9121ACC6789F70E0A060035CB519D6B0360F388BFA90BD4AA424A8"
+    }
+  },
+  "output": "artifacts/r4-materiality-recheck64",
+  "implementation_files": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "7E32B87057A13A6C15BBF2316F1E71C52487B1434FD977D50F3EC8E9EEE7B4EF"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "57CC81E76A6B8D41E9BCC49AFF7D008A17CD60C834D10681932789D35635E109"
+    },
+    {
+      "path": "eng/contracts/r4-materiality-recheck64.md",
+      "sha256": "B60F51B58554DC2C34A57A6F7FF439272F28C7F771857622CEC9355A8428FB58"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/R4Materiality/Fixtures.cs",
+      "sha256": "82D256C070B01052DA71DEF6BBA2D9548CE083E4E826BABEBEDCFAC3433ACC66"
+    },
+    {
+      "path": "eng/diagnostics/R4Materiality/Materiality.cs",
+      "sha256": "5781F57F9BDAEF3324E765D333DC34F64C5AF20CE11B5779393ED8B3689AF3B4"
+    },
+    {
+      "path": "eng/diagnostics/R4Materiality/Program.cs",
+      "sha256": "9FD12E11CE8D0836F4A5DBB6C0CB50E7973AA390F4F4A40B21C41E8ACEEE8326"
+    },
+    {
+      "path": "eng/diagnostics/R4Materiality/Protocol.cs",
+      "sha256": "3375D70086F707843664139CB8A41524233B5AA4401C328EE2A6E7F16C363D7B"
+    },
+    {
+      "path": "eng/diagnostics/R4Materiality/Subjects.cs",
+      "sha256": "F7C1530DAFC00F39BB9CEFB0A5D6C1D97F5A6060DD8C4F1DEEF80AADDC35A248"
+    },
+    {
+      "path": "eng/diagnostics/R4Materiality/R4Materiality.csproj",
+      "sha256": "442A88B3080D168E6D017430C8765BB244D94721C988E67AF40266D4C41438D4"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/r4-materiality-calibration63-contract.json",
+      "sha256": "ED9B7FB466CB32A9C9760B9BC47387E1C1E507D17E9C7405FB51037697829F8B"
+    },
+    {
+      "path": "eng/r4-materiality-calibration63-returned.json",
+      "sha256": "12C030E6E5F46C7A20E00F1CC6310313F1CB0E6A20B807D990D916EEAAB7676A"
+    },
+    {
+      "path": "eng/frozen-evidence/r4-materiality-calibration63/manifest.json",
+      "sha256": "844CE3CD3E880B0A0897D65ACA44C7D22758A9D9F64FB0596240CE20E09064F6"
+    },
+    {
+      "path": "eng/r3-confirmed-candidate-review62-decision.json",
+      "sha256": "E545A21490D6BFA9BA287D181A4F82986F53A6668248213B3516B7BD3CF265FB"
+    },
+    {
+      "path": "eng/contracts/r4-materiality-calibration63.md",
+      "sha256": "79B23AB9F4C50112FC5F501479F7E3C5CC0D6ADE3A45DCDCC4B3DB85FBCD9362"
+    },
+    {
+      "path": "eng/contracts/r4-materiality-recheck64-proposal.md",
+      "sha256": "93443C18176A5A23F229ACB4A6142388A1ECACBF5C9204A504FF2B12BEAEC690"
+    },
+    {
+      "path": "eng/diagnostics/R4Recheck/CorrectedRecheck.cs",
+      "sha256": "E5D81852CD003654D401CE998C474541870CEF9B067C25E4AC343DD38B271343"
+    },
+    {
+      "path": "eng/diagnostics/R4Recheck/Program.cs",
+      "sha256": "0A836E06DCBC904C8C4E85436FEFFB27FF0BD88F61B8939E49579D28C01E2E0D"
+    },
+    {
+      "path": "eng/diagnostics/R4Recheck/R4Recheck.csproj",
+      "sha256": "2A8A3A134029BC7C96FFB9B3BBA715CF15371748C938591031C389BAD863FD08"
+    }
+  ]
+}

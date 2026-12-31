@@ -468,6 +468,63 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
     }
 
     /// <summary>
+    /// M10 Final VR2 R3 opt-in candidate built from the equilibrium confirmed by diagnostic trials 56 to 58. Unlike the
+    /// previous reference-consistent candidate it also moves the authored neutron population, solid temperatures, control
+    /// valve and secondary pump speeds. It stays internal and non-default; canonical exact-v9 is unchanged.
+    /// </summary>
+    internal static IControlRoomRuntimeEngine CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine(
+        TimeSpan runtimeStep)
+    {
+        if (runtimeStep <= TimeSpan.Zero)
+        {
+            throw new ArgumentOutOfRangeException(nameof(runtimeStep));
+        }
+
+        var seedDuration = TimeSpan.FromMilliseconds(20d);
+        if (seedDuration.Ticks % runtimeStep.Ticks != 0)
+        {
+            throw new ArgumentException(
+                "Reference-consistent candidate timestep must divide the versioned 20 ms seed preconditioning duration exactly.",
+                nameof(runtimeStep));
+        }
+
+        var fluidNodeSeeds = new OperationalFluidNodeSeed[]
+        {
+            new OperationalFluidNodeSeed.ConservedInventory("control-out", 2056.0507111726174d, 5311159068.26603d, 4043854.4716810016d, 524.1549199610948d, FluidPhase.SaturatedMixture, 0.9878273231268763d),
+            new OperationalFluidNodeSeed.ConservedInventory("drum", 3918.187799278333d, 5036350448.985293d, 6412985.877955849d, 553.1140106260776d, FluidPhase.SaturatedMixture, 0.04228492313619177d),
+            new OperationalFluidNodeSeed.ConservedInventory("exhaust", 66.05126587086016d, 147855946.2716962d, 8783.887230329403d, 316.442800180614d, FluidPhase.SaturatedMixture, 0.9132869401238544d),
+            new OperationalFluidNodeSeed.ConservedInventory("feedwater-inventory", 9897.555250533629d, 1907380680.4478648d, 20001.547578886697d, 319.175329677182d, FluidPhase.SubcooledLiquid, null),
+            new OperationalFluidNodeSeed.ConservedInventory("header", 3224.50027090318d, 8338915156.415783d, 6247620.264912754d, 551.3874558954631d, FluidPhase.SaturatedMixture, 0.9987595413559053d),
+            new OperationalFluidNodeSeed.ConservedInventory("hotwell", 9897.734244057368d, 1905674487.5414243d, 20001.22451226026d, 319.1332463821621d, FluidPhase.SubcooledLiquid, null),
+            new OperationalFluidNodeSeed.ConservedInventory("outlet", 1380.0330132822696d, 2109371760.9006612d, 6663228.476489856d, 555.6628647387028d, FluidPhase.SaturatedMixture, 0.21409117694342553d),
+            new OperationalFluidNodeSeed.ConservedInventory("pressure", 7505.784988672385d, 9221645962.737183d, 6913471.07525739d, 553.419443408306d, FluidPhase.SubcooledLiquid, null),
+            new OperationalFluidNodeSeed.ConservedInventory("steam", 3304.8292263844737d, 8547422981.075282d, 6395578.971582912d, 552.9336504629719d, FluidPhase.SaturatedMixture, 0.9998654356322181d),
+            new OperationalFluidNodeSeed.ConservedInventory("stop-out", 3130.3219195690635d, 8094518906.671747d, 6073551.198804364d, 549.5322905123234d, FluidPhase.SaturatedMixture, 0.9975161542088296d),
+            new OperationalFluidNodeSeed.ConservedInventory("suction", 7503.402317059631d, 9213691801.718473d, 6413956.272654509d, 553.1138347660869d, FluidPhase.SubcooledLiquid, null),
+            new OperationalFluidNodeSeed.ConservedInventory("turbine-inlet", 1965.853497299008d, 5077833596.14396d, 3869785.405688595d, 521.5523484587669d, FluidPhase.SaturatedMixture, 0.9874543179671843d),
+        };
+
+        return CreateRuntimeEngine(
+            includeEvidenceDerivedElectricalProtections: true,
+            runtimeStep: runtimeStep,
+            deterministicSeedStepCount: checked((int)(seedDuration.Ticks / runtimeStep.Ticks)),
+            useHybridSemiImplicitHydraulics: false,
+            useFourNodeBranchContinuityShadowIntegration: false,
+            useFourNodeBranchContinuityCorrectedCommitOptIn: true,
+            thermodynamicClosureMode: WaterSteamThermodynamicClosureMode.ReferenceConsistentTabulatedInverseDomain,
+            initialFuelTemperatureCelsiusOverride: 306.2516313848165d,
+            initialStructureTemperatureCelsiusOverride: 289.29536949473527d,
+            initialNeutronPopulationOverride: NeutronPopulation.FromRelative(0.3391252378016251d),
+            initialControlValvePercentOpenOverride: 29.28499971263866d,
+            initialCondensatePumpPercentOverride: 41.721623774608865d,
+            initialFeedwaterPumpPercentOverride: 96.85816874153277d,
+            initialFluidNodeSeeds: fluidNodeSeeds,
+            governorIntegralReferenceMode: TurbineGovernorIntegralReferenceMode.SynchronousSpeedWhenParalleled,
+            turbineAdmissionPhasePolicyOverride: TurbineAdmissionPhasePolicy.VaporMassFractionLimitedWithMoistureDrain,
+            turbineMoistureDrainNodeId: "hotwell");
+    }
+
+    /// <summary>
     /// M10 final LR-H1 exact-v9 post-moisture whole-cycle equilibrium candidate. Diagnostic 10 Hotfix 1
     /// validated the explicit moisture-drain ownership but showed that exact-v8 still inherited the pre-drain
     /// secondary mass/energy root. This candidate keeps the exact-v8 governor/admission semantics unchanged and

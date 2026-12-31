@@ -1,0 +1,54 @@
+{
+  "schema": "r3-repaired-suction-pair26-frozen-v1",
+  "files": [
+    {
+      "file": "00-domain-fixtures.log",
+      "stored": "00-domain-fixtures.log",
+      "bytes": 58,
+      "sha256": "E000A21B2EBDBBBEEA75FA4B417A52B632F11051819C178A05CD1DA9E0360298",
+      "stored_sha256": "E000A21B2EBDBBBEEA75FA4B417A52B632F11051819C178A05CD1DA9E0360298"
+    },
+    {
+      "file": "01-predictions.json",
+      "stored": "01-predictions.json",
+      "bytes": 39939,
+      "sha256": "5DC178F71B1A6F5D968954BE3DFADA580F8AB2D0F80E2245008E77194C28B23D",
+      "stored_sha256": "5DC178F71B1A6F5D968954BE3DFADA580F8AB2D0F80E2245008E77194C28B23D"
+    },
+    {
+      "file": "01-requests.json",
+      "stored": "01-requests.json",
+      "bytes": 6617,
+      "sha256": "79C209EDD5B7C188DFD4966004C5DB211FBA337C19CD5F6F2B4EB2FB0A87EFE2",
+      "stored_sha256": "79C209EDD5B7C188DFD4966004C5DB211FBA337C19CD5F6F2B4EB2FB0A87EFE2"
+    },
+    {
+      "file": "02-preexecution.json",
+      "stored": "02-preexecution.json",
+      "bytes": 3187,
+      "sha256": "A65FE5196AFC7D1F9240A39E847FDDE29F32339FA257F7995D0B0BB7CEA602D1",
+      "stored_sha256": "A65FE5196AFC7D1F9240A39E847FDDE29F32339FA257F7995D0B0BB7CEA602D1"
+    },
+    {
+      "file": "03-measurements.jsonl",
+      "stored": "03-measurements.jsonl.gz",
+      "bytes": 424918,
+      "sha256": "345D3C09D48808F63EF2CFFEEE13916B022E52073896FF5D8A8AA179798457F7",
+      "stored_sha256": "16138358FF32BDD9737EA38B987E0CE958BFCD692366258BB54A0C82DA2A0FBA"
+    },
+    {
+      "file": "04-analysis.json",
+      "stored": "04-analysis.json",
+      "bytes": 6403,
+      "sha256": "E1507E45A99B064E03A03ED36B514CADDE00328DBCF87B494F1C2F8FE37892CB",
+      "stored_sha256": "E1507E45A99B064E03A03ED36B514CADDE00328DBCF87B494F1C2F8FE37892CB"
+    },
+    {
+      "file": "execution.log",
+      "stored": "execution.log",
+      "bytes": 96,
+      "sha256": "E864276D203BA6510753F7E7B3FB92904C5A046C1F5393D7DCCAB8667DBE0FDD",
+      "stored_sha256": "E864276D203BA6510753F7E7B3FB92904C5A046C1F5393D7DCCAB8667DBE0FDD"
+    }
+  ]
+}

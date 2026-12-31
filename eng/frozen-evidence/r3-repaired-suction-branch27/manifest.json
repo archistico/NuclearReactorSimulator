@@ -1,0 +1,54 @@
+{
+  "schema": "r3-repaired-suction-branch27-frozen-v1",
+  "files": [
+    {
+      "file": "00-domain-fixtures.log",
+      "stored": "00-domain-fixtures.log",
+      "bytes": 58,
+      "sha256": "E000A21B2EBDBBBEEA75FA4B417A52B632F11051819C178A05CD1DA9E0360298",
+      "stored_sha256": "E000A21B2EBDBBBEEA75FA4B417A52B632F11051819C178A05CD1DA9E0360298"
+    },
+    {
+      "file": "01-predictions.json",
+      "stored": "01-predictions.json",
+      "bytes": 31586,
+      "sha256": "E3CEB876DD9825421F0DE4F687CEEF9FFCB33921DA542215D1AD98E81331E180",
+      "stored_sha256": "E3CEB876DD9825421F0DE4F687CEEF9FFCB33921DA542215D1AD98E81331E180"
+    },
+    {
+      "file": "01-requests.json",
+      "stored": "01-requests.json",
+      "bytes": 4753,
+      "sha256": "DFFA69B24A6AD3534935DEC4520C199DFB077777C2B187E906E9F05ABC6F51CA",
+      "stored_sha256": "DFFA69B24A6AD3534935DEC4520C199DFB077777C2B187E906E9F05ABC6F51CA"
+    },
+    {
+      "file": "02-preexecution.json",
+      "stored": "02-preexecution.json",
+      "bytes": 3188,
+      "sha256": "7658BB5848B5EB9C835824147B39CBB77D975A65DE121E986F555476BB3BE190",
+      "stored_sha256": "7658BB5848B5EB9C835824147B39CBB77D975A65DE121E986F555476BB3BE190"
+    },
+    {
+      "file": "03-measurements.jsonl",
+      "stored": "03-measurements.jsonl.gz",
+      "bytes": 243976,
+      "sha256": "7F663B3BD1C53404F22D7C6B68F02E7B8784E3F4506FD5FBD9E9A210CC8E0EB7",
+      "stored_sha256": "1A422B8D6E54C3E8EED2671988E327B5F9C26FB09879A91C28CD2C3F226173AE"
+    },
+    {
+      "file": "04-analysis.json",
+      "stored": "04-analysis.json",
+      "bytes": 42883,
+      "sha256": "F223CBD7A97F55A23C760DAF9A6EB8D9A21134B073536AEB1F907F6523320479",
+      "stored_sha256": "F223CBD7A97F55A23C760DAF9A6EB8D9A21134B073536AEB1F907F6523320479"
+    },
+    {
+      "file": "execution.log",
+      "stored": "execution.log",
+      "bytes": 95,
+      "sha256": "41EB623F5E985BEC45854A599FBAF6D2F2D5F2044BFCAB00DA1D0793F1E49B47",
+      "stored_sha256": "41EB623F5E985BEC45854A599FBAF6D2F2D5F2044BFCAB00DA1D0793F1E49B47"
+    }
+  ]
+}

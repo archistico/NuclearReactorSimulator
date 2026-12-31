@@ -1,0 +1,6 @@
+{
+  "recovery": [
+    "feedwater-inventory:mass",
+    "outlet:mass"
+  ]
+}

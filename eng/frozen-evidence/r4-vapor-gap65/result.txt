@@ -1,0 +1,36 @@
+R4 stop: energy above dry saturated steam 100.0507 J/kg; resolved=False
+      -1 J/kg C3SaturatedVaporSeamFallback SaturatedMixture 6.4030 MPa
+   -0.06 J/kg C3SaturatedVaporSeamFallback SaturatedMixture 6.4030 MPa
+   -0.04 J/kg UNRESOLVED
+       0 J/kg UNRESOLVED
+    0.04 J/kg UNRESOLVED
+    0.06 J/kg C3SuperheatedVaporSeam SuperheatedVapor 6.4030 MPa
+       1 J/kg C3SuperheatedVaporSeam SuperheatedVapor 6.4030 MPa
+      99 J/kg C3SuperheatedVaporSeam SuperheatedVapor 6.4030 MPa
+     101 J/kg UNRESOLVED
+     200 J/kg UNRESOLVED
+     300 J/kg UNRESOLVED
+    1000 J/kg ImmutableC2Fallback SuperheatedVapor 6.4124 MPa
+    3000 J/kg ImmutableC2Fallback SuperheatedVapor 6.4318 MPa
+m3/kg    unresolved energies above dry saturated steam, J/kg, 1 J/kg steps
+0.025    101..1893 (1793 points)
+0.028    101..4108 (4008 points)
+0.03     101..4472 (4372 points)
+0.03022  101..379 (279 points)
+0.0305   101..1870 (1770 points)
+0.031    101..4379 (4279 points)
+0.032    101..4121 (4021 points)
+0.034    101..3161 (3061 points)
+0.036    101..1648 (1548 points)
+0.038    101..4638 (4538 points)
+0.04     101..2252 (2152 points)
+0.045    101..4365 (4265 points)
+0.05     101..4529 (4429 points)
+0.06     101..641 (541 points)
+0.08     101..176 (76 points)
+0.1      101..3916 (3816 points)
+0.2      101..2674 (2574 points)
+0.5      101..2301 (2201 points)
+1        101..2936 (2836 points)
+5        101..2689 (2589 points)
+10       101..2914 (2814 points)
