@@ -1,0 +1,68 @@
+{
+  "outcome": "R4-TRAJECTORY-BLOCKING",
+  "processes_identical": true,
+  "arrived": false,
+  "limit_violations": [
+    "load RollbackSteps"
+  ],
+  "classification": "NOT-EVALUATED",
+  "formula_classification": "NOT-EVALUATED",
+  "upper_classification": "NOT-EVALUATED",
+  "unresolved_paths": 1,
+  "sign_changes": 0,
+  "windows": [],
+  "load_command_step": 2788,
+  "points": [
+    {
+      "elapsed": 0,
+      "pump": 101.32115166087803,
+      "output_mwe": 5.001509962993388,
+      "level": 0.5051129437552546
+    }
+  ],
+  "active_trends": [],
+  "ends": [
+    {
+      "Kind": "end",
+      "Completed": true,
+      "Failure": null,
+      "Steps": 60000,
+      "LogicalStep": 60000,
+      "Maxima": {
+        "TransferMismatchKgS": 0,
+        "StageOwnershipW": 1.210719347000122E-08,
+        "MassClosureKg": 2.9103830456733704E-11,
+        "EnergyClosureJ": 4.814550979062918E-05,
+        "BalanceMassKgS": 7.105427357601002E-15,
+        "BalancePowerW": 4.257890395820141E-08
+      },
+      "MinimumMoistureDrainKgS": 0.16552173465649567,
+      "RollbackSteps": 0,
+      "FallbackCommitViolations": 0,
+      "UnsafeCommitViolations": 0,
+      "UntargetedBranchDisagreementSteps": 0
+    },
+    {
+      "Kind": "end",
+      "Completed": false,
+      "Failure": "hydraulics not converged",
+      "Steps": 15077,
+      "LogicalStep": 15077,
+      "Maxima": {
+        "TransferMismatchKgS": 0,
+        "StageOwnershipW": 1.1175870895385742E-08,
+        "MassClosureKg": 2.9103830456733704E-11,
+        "EnergyClosureJ": 5.737997707910836E-05,
+        "BalanceMassKgS": 1.4210854715202004E-14,
+        "BalancePowerW": 5.122274160385132E-08
+      },
+      "MinimumMoistureDrainKgS": 0,
+      "RollbackSteps": 1,
+      "FallbackCommitViolations": 0,
+      "UnsafeCommitViolations": 0,
+      "UntargetedBranchDisagreementSteps": 0
+    }
+  ],
+  "r4_passed_before_review": false,
+  "production_default_changed": false
+}

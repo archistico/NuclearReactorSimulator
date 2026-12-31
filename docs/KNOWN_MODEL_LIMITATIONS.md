@@ -5,8 +5,13 @@ Il desktop corrente usa `integrated-operations-desktop-stable@9` e la chiusura
 opzione esplicita, non attiva nel desktop, con questi limiti:
 
 - **Potenza costante:** è qualificata in R3 solo per 120 s a 5 MWe.
-- **Manovre:** non è qualificata. La prima salita verso 6 MWe si è fermata dopo 16,33 s per un vuoto nel vapore
-  appena surriscaldato. Il vuoto è stato riparato, ma la salita non è ancora stata ripetuta.
+- **Manovre:** è qualificata solo una salita da 5 a 6 MWe con un'ora di osservazione (R4). Due salite verso 6 MWe si sono fermate per difetti della chiusura, uno nel vapore e
+  uno nel liquido. Dopo le riparazioni la terza è arrivata in fondo,
+  con giudizio conforme e approvato, ma la portata della pompa principale sta ancora salendo dopo un'ora.
+- **Vapore molto surriscaldato con C4:** la pressione è entro il 5% fino a 30 K sopra la saturazione; oltre, l'errore arriva
+  al 22,7%. In R4 l'impianto resta vicino alla saturazione.
+- **Liquido vicino a 350 °C:** dove la tabella finisce restano salti di pressione fino a 1,5 MPa, lontano dal campo di
+  lavoro dell'impianto, circa 280 °C.
 - **Vapore sotto 0,005 MPa:** la sua tabella ha errori di pressione fino all'1,2% rispetto a IF97.
 
 Lo [stato corrente](PROJECT.md#stato-corrente) e i [passaggi di qualifica](PROJECT.md#che-cosa-manca-per-chiudere-r3)

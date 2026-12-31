@@ -15,6 +15,7 @@ internal static class BaselineCopy
         ["58"] = (Archive, "r3-repaired-long-probe58"),
         ["r3"] = ("eng/baselines/src-tests-after-r3-review62.zip", "r3-confirmed-candidate-qualification61"),
         ["r4"] = ("eng/baselines/src-tests-after-r4-recheck64.zip", "r4-materiality-recheck64"),
+        ["68"] = ("eng/baselines/src-tests-after-r4-recheck68.zip", "r4-materiality-recheck68"),
     };
     private static readonly string[] Trees = ["src", "tests"];
     private static readonly string[] Shared = ["eng", "docs"];

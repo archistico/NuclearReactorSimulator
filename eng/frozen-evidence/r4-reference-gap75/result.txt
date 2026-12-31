@@ -1,0 +1,24 @@
+UNRESOLVED load step 8787 suction: v=0.0013327297402075315 u=1227806.7626215091 SaturatedMixture, plant 6410456.524 Pa
+  exact IF97 SaturatedMixture 6410444.398 Pa at 279.937834 C, quality 2.78222E-06; energy residual 0 J/kg; plant minus IF97 12.126 Pa
+  saturated liquid has this volume at 279.963317 C: 0.02548 K from the solution; scan points every 0.7 K (mixture) and 0.875 K (liquid)
+UNRESOLVED load step 92787 suction: v=0.0013327297402075315 u=1225029.9175813599 SaturatedMixture, plant 6356166.821 Pa
+  exact IF97 SaturatedMixture 6356145.924 Pa at 279.374617 C, quality 6.34433E-05; energy residual 0 J/kg; plant minus IF97 20.897 Pa
+  saturated liquid has this volume at 279.963317 C: 0.5887 K from the solution; scan points every 0.7 K (mixture) and 0.875 K (liquid)
+UNRESOLVED load step 98787 suction: v=0.0013327297402075315 u=1225810.4377534224 SaturatedMixture, plant 6371384.136 Pa
+  exact IF97 SaturatedMixture 6371377.278 Pa at 279.532975 C, quality 4.65473E-05; energy residual 0 J/kg; plant minus IF97 6.8586 Pa
+  saturated liquid has this volume at 279.963317 C: 0.4303 K from the solution; scan points every 0.7 K (mixture) and 0.875 K (liquid)
+UNRESOLVED load step 104787 suction: v=0.0013327297402075315 u=1226568.4919104534 SaturatedMixture, plant 6386219.440 Pa
+  exact IF97 SaturatedMixture 6386193.382 Pa at 279.686740 C, quality 3.00222E-05; energy residual 4.66E-10 J/kg; plant minus IF97 26.058 Pa
+  saturated liquid has this volume at 279.963317 C: 0.2766 K from the solution; scan points every 0.7 K (mixture) and 0.875 K (liquid)
+UNRESOLVED load step 110787 suction: v=0.0013327297402075315 u=1227302.2947767302 SaturatedMixture, plant 6400581.834 Pa
+  exact IF97 SaturatedMixture 6400557.247 Pa at 279.835551 C, quality 1.39167E-05; energy residual 2.33E-10 J/kg; plant minus IF97 24.587 Pa
+  saturated liquid has this volume at 279.963317 C: 0.1278 K from the solution; scan points every 0.7 K (mixture) and 0.875 K (liquid)
+control: 355 states the judge had resolved, largest pressure difference 0.1448 Pa
+path load 60 s MCP: flow 101.37694, IF97 101.64023 kg/s, sign change False, in the last 1,200 s False
+path load 900 s MCP: flow 98.97074, IF97 99.27275 kg/s, sign change False, in the last 1,200 s False
+path load 960 s MCP: flow 99.01867, IF97 99.29175 kg/s, sign change False, in the last 1,200 s False
+path load 1020 s MCP: flow 99.06985, IF97 99.22158 kg/s, sign change False, in the last 1,200 s False
+path load 1080 s MCP: flow 99.12159, IF97 99.12281 kg/s, sign change False, in the last 1,200 s False
+windows 16: largest ratio 0.01039, with 0.01 kg/s added 0.01053, limit 0.1
+unchanged judge on the completed data: HYDRAULIC-MATERIALITY-NOT-DEMONSTRATED; formula HYDRAULIC-MATERIALITY-NOT-DEMONSTRATED; upper HYDRAULIC-MATERIALITY-NOT-DEMONSTRATED
+recorded outcome stays R4-REFERENCE-GAP; diagnosis only

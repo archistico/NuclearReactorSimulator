@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>R4LiquidSeam</RootNamespace>
+    <!-- The closure is internal and visible to this assembly name only. -->
+    <AssemblyName>NuclearReactorSimulator.Simulation.Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="../../../src/NuclearReactorSimulator.Simulation/bin/Release/net10.0/*.dll" />
+    <Compile Include="../../../tests/NuclearReactorSimulator.Simulation.Tests/Physics/Fluids/Reference/IapwsIf97Reference.cs" Link="IapwsIf97Reference.cs" />
+  </ItemGroup>
+</Project>

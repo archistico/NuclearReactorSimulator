@@ -15,7 +15,11 @@ usare oggi; questo indice descrive come trovare e autenticare le evidenze.
 | `r3-h-*/`, `r3-op-*/`, `r3-stage-*/` | Pacchetti delle indagini su inventari, punti operativi e trasporto: dati, esiti e manifest; le tracce dei batch sono compresse. |
 | `r3-repaired-*/` | Diagnosi del punto riparato, modelli, bilanci e proposte fino al criterio originale e alle riserve iniziali. Il checkpoint collega i protocolli correnti; ogni pacchetto conserva ambito, risultati e rifiuti. Un PASS dell'evidenza non promuove le proposte non conformi né qualifica R3. |
 | `r3-confirmed-candidate-*/` | Qualifica e revisione R3 del candidato integrato. Il pacchetto 60 conserva un tentativo non valido per un difetto del test. |
-| `r4-materiality-*/` | Collaudo 63 su Exact-V9 e prova 64 del candidato, non superata. |
+| `r4-materiality-*/` | Collaudo 63 su Exact-V9 e prove 64 e 68 del candidato, non superate. |
+| `r4-liquid-seam69/` | Misura del salto di C4 nel liquido e fattibilità di un raccordo: solo risultato testuale. |
+| `c4-liquid-seam-repair70/`, `r3-seam-equilibrium71/` | Riparazione del liquido di C4 e nuovo punto di equilibrio: risultati testuali, ricetta e passi della conferma, senza ricevuta JSON. |
+| `r5-vapor-scan80/` | Scansione densa del vapore dopo R5: solo risultato testuale. |
+| `r4-reference-gap75/` | Diagnosi degli stati che il giudizio 74 non ha risolto: solo risultato testuale. |
 | `r4-vapor-gap65/`, `c4-vapor-gap-repair66/`, `c4-vapor-gap-repair67/` | Misura del vuoto di C4, riparazione non accettata e riparazione applicata: risultati testuali, impronte SHA-256 e versione candidata, senza ricevuta JSON. |
 
 Le grandi tracce storiche descritte dal manifest non sono incluse espanse

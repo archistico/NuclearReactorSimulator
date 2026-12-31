@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>R5VaporScan</RootNamespace>
+    <!-- The closure is internal and visible to this assembly name only. -->
+    <AssemblyName>NuclearReactorSimulator.Simulation.Tests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/NuclearReactorSimulator.Simulation/NuclearReactorSimulator.Simulation.csproj" />
+    <Compile Include="../R5Reentry/Reference.cs" Link="Reference.cs" />
+    <Compile Include="../R4Judgement76/IapwsIf97Reference.cs" Link="IapwsIf97Reference.cs" />
+  </ItemGroup>
+</Project>

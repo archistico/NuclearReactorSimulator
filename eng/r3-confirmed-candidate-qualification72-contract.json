@@ -1,0 +1,168 @@
+{
+  "schema": "r3-confirmed-candidate-qualification72-v1",
+  "policy": {
+    "candidate": "CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine",
+    "limits_source": "eng/m10-final-vr2-r3-short-exact-v9-equivalent-shadow-composition-requalification2-contract.json",
+    "ranges": [
+      {
+        "quantity": "ElectricalMwe",
+        "low": 4.99,
+        "high": 5.01
+      },
+      {
+        "quantity": "PumpKgS",
+        "low": 99.9,
+        "high": 100.1
+      },
+      {
+        "quantity": "DrumLevel",
+        "low": 0.49,
+        "high": 0.51
+      },
+      {
+        "quantity": "Governor",
+        "low": 29.27,
+        "high": 29.3
+      }
+    ],
+    "limits": [
+      {
+        "quantity": "TransferMismatchKgS",
+        "maximum": 1E-08
+      },
+      {
+        "quantity": "StageOwnershipW",
+        "maximum": 0.001
+      },
+      {
+        "quantity": "MassClosureKg",
+        "maximum": 1E-06
+      },
+      {
+        "quantity": "EnergyClosureJ",
+        "maximum": 0.01
+      },
+      {
+        "quantity": "BalanceMassKgS",
+        "maximum": 1E-08
+      },
+      {
+        "quantity": "BalancePowerW",
+        "maximum": 0.001
+      }
+    ],
+    "zero_counters": [
+      "RollbackSteps",
+      "FallbackCommitViolations",
+      "UnsafeCommitViolations",
+      "UntargetedBranchDisagreementSteps"
+    ],
+    "other_conditions": "finite, no trip, breaker closed, moisture drain above zero",
+    "identity_steps": 128,
+    "health_steps": 12000,
+    "step_seconds": 0.01,
+    "checks": [
+      "composition with exact-v9 inputs equals canonical exact-v9",
+      "composition with closure mode 2 and the declared starting point equals the integrated candidate",
+      "two candidates evolve identically",
+      "every candidate step satisfies every inherited limit",
+      "the same limits reject the previous candidate",
+      "two separate processes write identical evidence"
+    ],
+    "difference_from_requalification2": "the starting point changes together with the closure, as approved by the user; the second check bounds that difference",
+    "residuals": "not limited by this gate, as in Requalification 2",
+    "ordinary_suite_required": true,
+    "attempts": 1,
+    "previous_attempt": "r3-confirmed-candidate-qualification61: PASS on the previous point, before repair 70 changed the closure",
+    "outcomes": [
+      "PASS-R3-QUALIFICATION-PENDING-REVIEW",
+      "R3-QUALIFICATION-BLOCKING"
+    ],
+    "r3_passed_before_review": false,
+    "production_default_change": false,
+    "m10_closed": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 962,
+      "tree_sha256": "D742150A7AAE091C5CE651EB09A1C9DD0EC1A540CEA300F029F87CA08E621C6E"
+    },
+    "tests": {
+      "file_count": 419,
+      "tree_sha256": "DF11BC78F7C4207452DB0AE34DB0F0374DED808033ABF1F9A4521651C6D28A23"
+    }
+  },
+  "output": "artifacts/r3-confirmed-candidate-qualification72",
+  "implementation_files": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "7E32B87057A13A6C15BBF2316F1E71C52487B1434FD977D50F3EC8E9EEE7B4EF"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "57CC81E76A6B8D41E9BCC49AFF7D008A17CD60C834D10681932789D35635E109"
+    },
+    {
+      "path": "eng/contracts/r3-confirmed-candidate-qualification72.md",
+      "sha256": "1850BA1A55A12CBE9BBCC70539263BFFA557B2D5B75780007C06156118AA2F50"
+    },
+    {
+      "path": "tests/NuclearReactorSimulator.Application.Tests/Scenarios/Gameplay/M10R3ConfirmedCandidateQualificationTests.cs",
+      "sha256": "AAB5D2A15ABB108B684382EBF0175C9275CF1826C97BA451E55574DC125A2571"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Qualification72.cs",
+      "sha256": "B7177E21F80A5EC85ECD62CC8511D680C1DC17F66F3763E199F6B371BF2D589F"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/R3Protocol.csproj",
+      "sha256": "3CC5C173CED9CE75E08A3DD52B64E9BBB0F5A7CF2764A5D80BBE14417DDE622F"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/m10-final-vr2-r3-short-exact-v9-equivalent-shadow-composition-requalification2-contract.json",
+      "sha256": "DEF77CDF1283F54D3858C76374FB609F6414608E0607F633FEA42679BD87803E"
+    },
+    {
+      "path": "eng/r3-confirmed-candidate-qualification61-contract.json",
+      "sha256": "E0EBB90CA54DDCF26E36529C71159F66C787894EE945916E9EE41899586915D0"
+    },
+    {
+      "path": "eng/r3-confirmed-candidate-qualification61-returned.json",
+      "sha256": "830A753DF7781EEAC0CF9F2BCDC44B0A06106E5E6BEEF0FB08FC7D038847CD30"
+    },
+    {
+      "path": "eng/contracts/c4-liquid-seam-repair70.md",
+      "sha256": "D2B90834439BA8FD5976AFF944053340AE3290C7B3BC3D9B849FDE96B2F42391"
+    },
+    {
+      "path": "eng/frozen-evidence/c4-liquid-seam-repair70/result.txt",
+      "sha256": "F7D8A84CB38C69F5759F1B1B6D44FB857B8F51D89E4D124F4311F8ECF73A86CB"
+    },
+    {
+      "path": "eng/contracts/r3-seam-equilibrium71.md",
+      "sha256": "5E0F497812DB063CC3A3BA5D8720F287F4EDDE4D0616F319E691FD7CE022070D"
+    },
+    {
+      "path": "eng/frozen-evidence/r3-seam-equilibrium71/point.json",
+      "sha256": "4B7882E78355008780F384A5ACE271577CD29F9935355FF3D294BB4702FEAFBB"
+    },
+    {
+      "path": "eng/frozen-evidence/r3-seam-equilibrium71/result.txt",
+      "sha256": "18037815ACF2252940DCD4B7E0ACC7779F2F41C440958F042D27BBABBB01EBBC"
+    },
+    {
+      "path": "eng/frozen-evidence/r3-seam-equilibrium71/run-1.jsonl.gz",
+      "sha256": "34D86F2628E7DB10930B3C970675A77CA1A8A33F9B4D3A5E40658C49BE50EA46"
+    }
+  ]
+}

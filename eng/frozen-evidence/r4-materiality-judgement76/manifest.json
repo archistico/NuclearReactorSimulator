@@ -1,0 +1,12 @@
+{
+  "schema": "r4-materiality-judgement76-frozen-v1",
+  "files": [
+    {
+      "file": "analysis.json",
+      "stored": "analysis.json",
+      "bytes": 12773,
+      "sha256": "3323AA9B4E080CFC9A2541732E835568AC5CE4F3C09A4AA4D459BF578951A78E",
+      "stored_sha256": "3323AA9B4E080CFC9A2541732E835568AC5CE4F3C09A4AA4D459BF578951A78E"
+    }
+  ]
+}

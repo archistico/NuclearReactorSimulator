@@ -1,4 +1,3 @@
-using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
 using NuclearReactorSimulator.Application.ControlRoom;
@@ -20,15 +19,15 @@ using Xunit;
 namespace NuclearReactorSimulator.Application.Tests.Scenarios.Gameplay;
 
 /// <summary>
-/// Third R3 short qualification, on the integrated candidate of the confirmed equilibrium. Steps, limits and fingerprints are
+/// Fourth R3 short qualification, on the integrated candidate of the confirmed equilibrium. Steps, limits and fingerprints are
 /// those of Requalification 2. That gate changed only the thermodynamic closure; this candidate also declares another
 /// starting point, so one more check shows that closure and starting point are the only differences from exact-v9.
 /// The test writes the evidence of every step before it asserts; the protocol console judges that evidence again.
 /// </summary>
 public sealed class M10R3ConfirmedCandidateQualificationTests
 {
-    private const string OutputVariable = "NRS_R3_QUALIFICATION61_OUTPUT";
-    private const string RecipeEvidence = "eng/frozen-evidence/r3-repaired-confirmation57/batch-001.03-measurements.jsonl.gz";
+    private const string OutputVariable = "NRS_R3_QUALIFICATION72_OUTPUT";
+    private const string RecipeEvidence = "eng/frozen-evidence/r3-seam-equilibrium71/point.json";
     private const int IdentitySteps = 128;
     private const int HealthSteps = 12_000;
     private static readonly TimeSpan RuntimeStep = TimeSpan.FromMilliseconds(10d);
@@ -147,14 +146,9 @@ public sealed class M10R3ConfirmedCandidateQualificationTests
     /// <summary>Reads the starting point from the frozen confirmation, not from the production factory under test.</summary>
     private static StartingPoint Confirmed()
     {
-        using var file = File.OpenRead(Path.Combine(R3HFeasibilityHarness.Root, RecipeEvidence));
-        using var reader = new StreamReader(new GZipStream(file, CompressionMode.Decompress));
-        using var recipe = JsonDocument.Parse(reader.ReadLine()!);
-        // The harness limits its own search to two percent; the declared candidate moves the condensate pump by 2.9 percent.
-        var values = R3HFeasibilityHarness.OperatingPoint.Baseline.Values().Zip(
-            recipe.RootElement.GetProperty("OperatingPointFractions").EnumerateArray().Select(static f => f.GetDouble()),
-            static (value, fraction) => value * (1 + fraction)).ToArray();
-        var nodes = recipe.RootElement.GetProperty("Raw").EnumerateArray().Select(static node => (OperationalFluidNodeSeed)new OperationalFluidNodeSeed.ConservedInventory(
+        using var recipe = JsonDocument.Parse(File.ReadAllText(Path.Combine(R3HFeasibilityHarness.Root, RecipeEvidence)));
+        var values = recipe.RootElement.GetProperty("Operating").EnumerateArray().Select(static v => v.GetDouble()).ToArray();
+        var nodes = recipe.RootElement.GetProperty("Nodes").EnumerateArray().Select(static node => (OperationalFluidNodeSeed)new OperationalFluidNodeSeed.ConservedInventory(
             node.GetProperty("Id").GetString()!, node.GetProperty("Mass").GetDouble(), node.GetProperty("Energy").GetDouble(),
             node.GetProperty("Pressure").GetDouble(), node.GetProperty("Temperature").GetDouble(), Enum.Parse<FluidPhase>(node.GetProperty("Phase").GetString()!),
             node.GetProperty("Quality").ValueKind == JsonValueKind.Null ? null : node.GetProperty("Quality").GetDouble())).ToArray();

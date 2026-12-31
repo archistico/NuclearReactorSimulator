@@ -79,8 +79,14 @@ la percentuale di completamento di questa sequenza.
 | Prova R4 | Prova 64: 600 s a 5 MWe completi; salita fermata dopo 16,33 s dalla chiusura C4. | R4 non superato; effetto dell'errore di pressione sulle portate non valutato. |
 | Riparazione C4 | Prova 66: vuoto chiuso, stati esistenti e record R3 identici. | Tre limiti non conformi; modifica non applicata. |
 | Riparazione C4 applicata | Prova 67: PASS; stati già risolti e record R3 identici. | Tre criteri sostituiti dopo le misure della prova 66, con approvazione. Riguarda solo il vapore vicino alla saturazione; R4 da ripetere. |
+| Seconda prova R4 | Prova 68: 600 s a 5 MWe completi; salita fermata circa 123 s dopo il comando di carico. | R4 non superato; materialità non valutata. Causa: salto di pressione di C4 nel liquido. |
+| Riparazione del liquido | Prova 70: PASS; salto ai confini sotto 0,005 kPa, altri rami identici. | Cambia tre pressioni del punto R3. Vicino a 350 °C resta la vecchia formula. |
+| Nuovo punto e qualifica R3 | Punto 71 e qualifica 72 conformi; Exact-V9 identico. | 120 s a 5 MWe costanti; residui fino a 0,953 su 100 passi. Revisione 73 approvata: R3 PASS. |
+| Terza prova R4 | Prova 74: percorso completo, nessun limite violato, due processi identici. | `R4-REFERENCE-GAP`: 5 portate su 288 senza riferimento IF97. |
+| Giudizio R4 76 | Stessi dati, ricerca IF97 estesa al confine di saturazione: rapporto massimo 0,0104, limite 0,1. | Correzione decisa dopo la misura. La deriva della portata resta senza causa. Revisione 77 approvata: R4 PASS. |
+| Confronto IF97 R5 | Contratto 79: VR2 ripetuto con C4, 12.000 stati fuori dai nodi e 864 visitati in R4. Nessun blocco. | Vapore oltre 30 K di surriscaldamento solo qualitativo, errore fino al 22,7%. Revisione 81 approvata: R5 PASS. |
 
-## Che cosa insegna la prima prova R4
+## Che cosa insegnano le prove R4
 
 Il candidato era rimasto stabile per 120 secondi in R3 e per 600 secondi nel riferimento di R4, sempre a 5 MWe. A
 potenza costante il vapore resta sotto la saturazione e non raggiunge mai la zona difettosa della tabella. È
@@ -89,6 +95,9 @@ bastato iniziare la salita per incontrarla.
 Una prova di stabilità dice quindi qualcosa solo sugli stati che visita. Per questo R4 richiede la salita di carico e
 un'ora di osservazione, e per questo la riparazione è stata verificata su 1.200 volumi, distribuiti su tutta la tabella, non
 soltanto sullo stato che aveva fermato la prova.
+
+La seconda prova ha confermato la lezione. La verifica 67 riguardava solo il vapore; proseguendo, la salita ha portato
+un nodo di liquido vicino a un salto della stessa chiusura, noto dalla prova 42 ma aggirato durante la ricerca.
 
 ## Come leggere l'indagine di equilibrio
 
@@ -135,7 +144,7 @@ identici in binary64. La correzione dichiara il nuovo controllo di identità
 effettiva e conserva codice, contratto e log originali, senza nuove simulazioni.
 
 La radice della prova 56 è stata confermata e qualificata in R3, a potenza costante.
-R4 non è ancora superato. R4, R5, R6 e le prove finali mantengono i propri criteri di ingresso: la chiusura
+R4 è superato per una salita da 5 a 6 MWe e un'ora, R5 per le proprietà dell'acqua. VR3–VR5, R6 e le prove finali mantengono i propri criteri di ingresso: la chiusura
 dei singoli fogli M10.1–M10.9 non equivale alla chiusura finale M10.
 
 ## Riferimenti

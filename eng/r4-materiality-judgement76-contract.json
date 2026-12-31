@@ -1,0 +1,86 @@
+{
+  "schema": "r4-materiality-judgement76-v1",
+  "policy": {
+    "change": "IF97 mixture search continues from the last valid scan point to the saturation boundary",
+    "bands_windows_outcomes": "those of trial 64",
+    "resolved_states": "identical phase and binary64 pressure",
+    "calibration": "analysis identical to the frozen calibration 63",
+    "missing_states": [
+      {
+        "step": 8787,
+        "pascals": 6410444.398
+      },
+      {
+        "step": 92787,
+        "pascals": 6356145.924
+      },
+      {
+        "step": 98787,
+        "pascals": 6371377.278
+      },
+      {
+        "step": 104787,
+        "pascals": 6386193.382
+      },
+      {
+        "step": 110787,
+        "pascals": 6400557.247
+      }
+    ],
+    "missing_state_tolerance_pa": 1,
+    "plant_steps": 0,
+    "attempts": 1,
+    "decided_after_measurement": true,
+    "r4_passed_before_review": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 962,
+      "tree_sha256": "D742150A7AAE091C5CE651EB09A1C9DD0EC1A540CEA300F029F87CA08E621C6E"
+    },
+    "tests": {
+      "file_count": 419,
+      "tree_sha256": "DF11BC78F7C4207452DB0AE34DB0F0374DED808033ABF1F9A4521651C6D28A23"
+    }
+  },
+  "implementation_files": [
+    {
+      "path": "eng/contracts/r4-materiality-judgement76.md",
+      "sha256": "5F7179A6AF66F2B69BE330D2BA4258D9F8FA8C53C288900524C353B2602E6A02"
+    },
+    {
+      "path": "eng/diagnostics/R4Judgement76/IapwsIf97Reference.cs",
+      "sha256": "88FBEF8B371D80ADD441B52EB768A3B9BAF052EDB05C07E285BDA0BA0551B994"
+    },
+    {
+      "path": "eng/diagnostics/R4Judgement76/Judgement.cs",
+      "sha256": "97D163F585122EB319DB7E27E888AD18A6A8C4EF8E48C6613D2DC2225C4F9BF7"
+    },
+    {
+      "path": "eng/diagnostics/R4Judgement76/Program.cs",
+      "sha256": "ABD0A600DC7779F8266255117D40329C0F9989DAC8A6E4882F5D2C27D08573F6"
+    },
+    {
+      "path": "eng/diagnostics/R4Judgement76/R4Judgement76.csproj",
+      "sha256": "976A0D73B5472B62D81399CF9944C562C9FADC42F7D0CCFAAC7313FF72CDC2A7"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/r4-materiality-recheck74-contract.json",
+      "sha256": "D6BDD42F9D2A6D0527599A20049A10A432161117E5A4993E2E9D4C3E2F648A59"
+    },
+    {
+      "path": "eng/r4-materiality-recheck74-returned.json",
+      "sha256": "B88A43B71EE080B80A5DAAE6378B3983E20EC5DA8E9C9750064B94F5462BD63D"
+    },
+    {
+      "path": "eng/r4-materiality-calibration63-returned.json",
+      "sha256": "12C030E6E5F46C7A20E00F1CC6310313F1CB0E6A20B807D990D916EEAAB7676A"
+    },
+    {
+      "path": "eng/frozen-evidence/r4-reference-gap75/result.txt",
+      "sha256": "0719F83255DC98F392187DC98672009F284EF8D2E38A66529CC866C512EEB451"
+    }
+  ]
+}

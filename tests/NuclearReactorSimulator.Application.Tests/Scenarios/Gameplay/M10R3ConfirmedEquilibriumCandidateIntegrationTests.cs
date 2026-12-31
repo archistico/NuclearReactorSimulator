@@ -9,14 +9,14 @@ using Xunit;
 namespace NuclearReactorSimulator.Application.Tests.Scenarios.Gameplay;
 
 /// <summary>
-/// The opt-in candidate built from the equilibrium of diagnostic trials 56 to 58. The ordinary test checks health, official
-/// ranges and residuals; the explicit one requires the exact states of trial 57, which hold on the host that measured them.
+/// The opt-in candidate built from the equilibrium of trial 71. The ordinary test checks health, official
+/// ranges and residuals; the explicit one requires the exact states of trial 71, which hold on the host that measured them.
 /// Neither is the 120 s R3 qualification.
 /// </summary>
 public sealed class M10R3ConfirmedEquilibriumCandidateIntegrationTests
 {
     private const int RunningSteps = 100;
-    private const string Evidence = "eng/frozen-evidence/r3-repaired-confirmation57/batch-001.03-measurements.jsonl.gz";
+    private const string Evidence = "eng/frozen-evidence/r3-seam-equilibrium71/run-1.jsonl.gz";
     private static readonly TimeSpan RuntimeStep = TimeSpan.FromMilliseconds(10d);
 
     [Fact]
@@ -77,10 +77,10 @@ public sealed class M10R3ConfirmedEquilibriumCandidateIntegrationTests
         while (reader.ReadLine() is { } line)
         {
             using var document = JsonDocument.Parse(line);
-            var observations = document.RootElement.TryGetProperty("Observation", out var single)
-                ? [single]
-                : document.RootElement.GetProperty("Observations").EnumerateArray().Skip(1).ToArray();
-            hashes.AddRange(observations.Select(static o => o.GetProperty("StateSha256").GetString()!));
+            if (document.RootElement.GetProperty("Step").GetInt32() >= 0)
+            {
+                hashes.Add(document.RootElement.GetProperty("StateSha256").GetString()!);
+            }
         }
 
         return hashes;

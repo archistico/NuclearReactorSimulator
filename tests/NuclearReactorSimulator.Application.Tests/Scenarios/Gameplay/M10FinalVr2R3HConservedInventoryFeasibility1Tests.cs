@@ -36,7 +36,15 @@ public sealed class M10FinalVr2R3HConservedInventoryFeasibility1Tests
         using var historical = JsonDocument.Parse(File.ReadAllText(historicalPath));
         Assert.Equal("PASS-BASELINE-IDENTITY", historical.RootElement.GetProperty("status").GetString());
         var raw = JsonSerializer.Deserialize<R3HFeasibilityHarness.Node[]>(historical.RootElement.GetProperty("Raw").GetRawText());
-        Assert.Equal(JsonSerializer.Serialize(raw), JsonSerializer.Serialize(baseline.Raw));
+        // Repair 70 replaced the near-saturation liquid formula that answered these three nodes: their inventories are still the
+        // historical ones, while the pressure and temperature derived from them intentionally differ.
+        string[] replaced = ["feedwater-inventory", "hotwell", "suction"];
+        Assert.Equal(raw!.Length, baseline.Raw.Length);
+        foreach (var (then, now) in raw.Zip(baseline.Raw))
+        {
+            Assert.Equal(then, replaced.Contains(now.Id) ? now with { Pressure = then.Pressure, Temperature = then.Temperature } : now);
+        }
+
         var lines = File.ReadAllLines(Path.Combine(R3HFeasibilityHarness.Root, "eng", "frozen-evidence", "r3-dyn-eq-d1", "01-node-residuals.csv"));
         var header = lines[0].Split(',');
         foreach (var observation in historical.RootElement.GetProperty("Observations").EnumerateArray())

@@ -315,6 +315,16 @@ i valori da unire: chiedere insieme «stati identici» e un raccordo più regola
 La prova 66 lo aveva chiesto e non è stata accettata; i criteri della 67 richiedono invece valori compresi fra i due
 confinanti. Un limite cambiato dopo la misura richiede un'approvazione esplicita e la prova precedente si conserva.
 
+La riparazione 70 è di tipo diverso: la formula sostituita dava risposte sbagliate, quindi stati già risolti dovevano
+cambiare. In questo caso si dichiara prima quali rami possono cambiare, si verifica che gli altri restino identici e si
+ripetono le qualifiche che ne dipendono.
+
+## Cercare un equilibrio completo
+
+Un punto è stazionario solo se lo sono anche le grandezze lente fuori dai residui. Il riscaldamento netto di
+combustibile e struttura entra quindi nella ricerca: uno squilibrio di poche centinaia di watt non si vede nei primi
+passi, ma fa derivare il punto entro un secondo.
+
 ## Provare la manovra, non solo il punto
 
 La stabilità a potenza costante non esplora gli stati di una salita di carico. Un candidato qualificato in R3 non è

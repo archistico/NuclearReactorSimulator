@@ -4,6 +4,37 @@ La cronologia registra le modifiche e gli esiti al momento della loro verifica.
 Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 [roadmap](docs/ROADMAP.md) mantengono rispettivamente checkpoint, ripresa e passi futuri.
 
+## 2026-12-31
+
+### Seconda prova R4 e salto di C4 nel liquido
+
+- Prova R4 68: **non superata**. 600 s a 5 MWe completi; salita fermata al passo 15.077, circa 123 s dopo il comando di
+  carico, per mancata convergenza idraulica. Due processi identici; materialità non valutata.
+- Diagnosi 69 sulla sola chiusura: vicino alla saturazione C4 cambia formula per il liquido con un salto di circa
+  170 kPa al volume dell'arresto. L'errore è della formula semplificata.
+- Fattibilità di un raccordo: errore massimo da 424,6 a 7,5 kPa, ma cambiano tre pressioni del punto R3. Non applicato.
+- Con la prova e la diagnosi `src`, `tests`, Exact-V9 e desktop non cambiano.
+
+### Riparazione del liquido e nuova qualifica R3
+
+- Archiviati `src` e `tests` precedenti in `eng/baselines/`; il giudizio 68 si rilegge dalla copia.
+- Riparazione 70 di C4: **PASS**, applicata a `src`. Salto ai confini del raccordo sotto 0,005 kPa; stati degli altri
+  rami identici. Nuovo test permanente `C4LiquidSeamTests`.
+- Punto 71: nuovo equilibrio del candidato, massimo 0,953 su 100 passi in tre processi identici. Sostituisce il punto
+  precedente nel metodo interno, non predefinito.
+- Qualifica R3 72: **conforme** per 120 s a 5 MWe; Exact-V9 identico alla qualifica 61. Revisione 73 approvata: **R3 PASS**.
+- Un test storico non confronta più le pressioni di tre nodi ricavate dalla formula sostituita.
+- Terza prova R4 74: **percorso completo ma non superata**, `R4-REFERENCE-GAP`. La ricerca IF97 del giudizio salta 5 stati
+  quasi saturi; la diagnosi 75 li risolve e trova un rapporto massimo di 0,0104, limite 0,1. Esito non modificato.
+- Giudizio R4 76 sugli stessi dati, con la sola ricerca IF97 corretta: **conforme**. 715 stati già risolti e collaudo su
+  Exact-V9 identici. Revisione 77 approvata: **R4 PASS**.
+- Piano 78 di R5 preparato, nessuna misura eseguita. Rileva che con C4 livello e frazione di vuoto usano ancora le formule
+  di saturazione di Exact-V9.
+- R5, contratto 79: **conforme**, nessuna discrepanza bloccante rispetto a IF97. Livello e vuoto entro lo 0,022%; vapore molto
+  surriscaldato fino al 22,7%, limite 25%. Revisione 81 approvata: **R5 PASS**.
+- Piano 82 di VR3 preparato: iodio e xeno dopo lo spegnimento. Solutore non ancora misurato.
+- Suite ordinaria: 1.428 superati, zero fallimenti.
+
 ## 2026-12-30
 
 ### R3 superato, prima prova R4 e riparazione di C4

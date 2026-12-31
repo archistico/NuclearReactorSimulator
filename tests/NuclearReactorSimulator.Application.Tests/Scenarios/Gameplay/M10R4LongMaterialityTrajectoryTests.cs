@@ -23,7 +23,7 @@ public sealed class M10R4LongMaterialityTrajectoryTests
 {
     private const string OutputVariable = "NRS_R4_OUTPUT";
     private const string ContractVariable = "NRS_R4_CONTRACT_SHA256";
-    private const string CandidateContract = "eng/r4-materiality-recheck68-contract.json";
+    private const string CandidateContract = "eng/r4-materiality-recheck74-contract.json";
     private const int StepsPerSecond = 100;
     private const int SampleSeconds = 60;
     private const int BackgroundSeconds = 600;

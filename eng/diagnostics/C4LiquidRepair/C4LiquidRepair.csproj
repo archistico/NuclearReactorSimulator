@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>C4LiquidRepair</RootNamespace>
+    <!-- The measured closure: the one in src, or -p:After=ResolverCandidate.cs before it is applied. -->
+    <After Condition="'$(After)' == ''">../../../src/NuclearReactorSimulator.Simulation/Physics/Fluids/ReferenceConsistentTabulatedInverseResolver.cs</After>
+    <AssemblyName>NuclearReactorSimulator.Simulation.Tests</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS0436</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="../../../src/NuclearReactorSimulator.Simulation/bin/Release/net10.0/*.dll" />
+    <Compile Include="Program.cs;ResolverBefore.cs" />
+    <Compile Include="$(After)" Link="ResolverAfter.cs" />
+    <Compile Include="../../../tests/NuclearReactorSimulator.Simulation.Tests/Physics/Fluids/Reference/IapwsIf97Reference.cs" Link="IapwsIf97Reference.cs" />
+    <EmbeddedResource Include="../../../src/NuclearReactorSimulator.Simulation/Physics/Fluids/ReferenceData/NRSVR2C4.v1.bin" LogicalName="NuclearReactorSimulator.Simulation.Physics.Fluids.ReferenceData.NRSVR2C4.v1.bin" />
+  </ItemGroup>
+</Project>

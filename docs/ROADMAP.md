@@ -29,32 +29,28 @@ il significato delle verifiche; questa roadmap definisce le consegne future.
 
 NRS-MARKER:R3-H-BOUNDED-SCALED-LOCAL-MODEL-DESIGN1-NEXT
 
-R3 è superato: il nuovo punto con la chiusura C4 è stabile per 120 secondi a 5 MWe costanti. La priorità è ora
-**R4**, cioè verificare che regga anche una salita di carico e un'ora di osservazione. La prima prova si è
-fermata dopo 16,33 secondi di salita per un vuoto nella tabella del vapore di C4, poi riparato. I dettagli sono
-nel [checkpoint](PROJECT.md#r4-ricontrollo-lungo-con-la-salita-di-carico).
+R3 e R4 sono superati con la chiusura C4 riparata: il candidato è stabile per 120 secondi a 5 MWe e completa una salita a
+6 MWe con un'ora di osservazione. Anche **R5**, il confronto della chiusura con lo standard IF97 che Exact-V9 non aveva
+superato, è superato. I dettagli sono nel [checkpoint](PROJECT.md#r4-ricontrollo-lungo-con-la-salita-di-carico).
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | Eseguire la seconda prova R4 del candidato con C4 riparata: [contratto 68](../eng/contracts/r4-materiality-recheck68.md) pronto. | Approvazione dell'avvio; stesso giudizio e stessi limiti della prova 64; Exact-V9 e default invariati. |
-| Se la prova arriva in fondo | Revisione dell'effetto dell'errore di pressione sulle portate. | Esito favorevole e revisionato: solo allora R4 è superato. |
-| Se si ferma o l'effetto è rilevante | Diagnosi della causa e proposta di intervento. | Esito conservato; nessuna soglia cambiata dopo la misura senza una nuova approvazione. |
-| Dopo R4 | Piano di R5. | R4 superato. |
+| Adesso | Eseguire VR3 secondo il [piano 82](../eng/contracts/vr3-iodine-xenon-planning82.md). | Approvazione; caso e soglie di VR0 invariati; impianto non avviato. |
+| Dopo VR3 | Piano di VR4, calore di decadimento, poi decisione VR5. | R6 resta una decisione separata. |
 
 ```mermaid
 flowchart TD
-    R3["R3 superato: 120 s a 5 MWe"] --> P1["Prova R4 64: salita ferma dopo 16,33 s"]
-    P1 --> C["C4 riparata; R3 invariato"]
-    C --> P2["Seconda prova R4: pronta, da approvare"]
-    P2 --> Q{"Percorso completo ed effetto non rilevante?"}
-    Q -->|"no"| D["Diagnosi e nuova proposta"]
-    D --> P2
-    Q -->|"sì"| V["Revisione di R4"]
-    V --> N["Piano di R5"]
+    R3["R3 superato: 120 s a 5 MWe"] --> R4["R4 superato: salita a 6 MWe e un'ora"]
+    R4 --> R5["R5 superato: confronto con IF97"]
+    R5 --> Q{"Nessuna discrepanza bloccante?"}
+    Q -->|"no"| D["Diagnosi e proposta; R3 e R4 da ripetere se cambia src"]
+    D --> R5
+    Q -->|"sì"| V["Revisione di R5"]
+    V --> N["VR3 e decisione R6"]
 ```
 
-Un punto stabile a potenza costante non dimostra che regga una manovra: la prima prova R4 lo ha mostrato. Chiudere
-il vuoto toglie quel blocco, ma non dice che cosa accade nel resto della salita.
+Un punto stabile a potenza costante non dimostra che regga una manovra: le prime due prove R4 si erano fermate per due
+difetti di C4, poi riparati. Resta senza causa la salita continua della portata della pompa principale a 6 MWe.
 
 Rispetto a Exact-V9 il candidato cambia la chiusura termodinamica e il punto iniziale, comprese le condizioni
 non fluide ammesse dall'utente. I [passaggi di R3](PROJECT.md#che-cosa-manca-per-chiudere-r3) e la cronologia della
@@ -68,8 +64,8 @@ non diventa «abbiamo qualificato tutto».
 
 | Fase | Domanda alla quale deve rispondere | Uscita necessaria |
 | --- | --- | --- |
-| R4 | La nuova composizione regge il ricontrollo lungo di materialità equivalente a P1B? | Confronto lungo completo e revisionato. **Prima prova non superata; da ripetere.** Non è ancora la campagna finale di chiusura. |
-| R5 | Il candidato soddisfa il rientro nella valutazione fisica acqua-vapore VR2? | Risultato non bloccante nel dominio e nei criteri dichiarati. |
+| R4 | La nuova composizione regge il ricontrollo lungo di materialità equivalente a P1B? | Confronto lungo completo e revisionato. **Superato** ([revisione 77](../eng/contracts/r4-materiality-review77.md)). Non è ancora la campagna finale di chiusura. |
+| R5 | Il candidato soddisfa il rientro nella valutazione fisica acqua-vapore VR2? | Risultato non bloccante nel dominio e nei criteri dichiarati. **Superato** ([revisione 81](../eng/contracts/r5-vr2-review81.md)). |
 | R6 | È giustificato attivare una nuova versione produttiva? | Decisione esplicita; Exact-V9 e vecchi archivi mantengono il proprio significato. |
 | VR3–VR5 | Quali conclusioni sono sostenute dai riferimenti di xeno, calore di decadimento e dalla valutazione consolidata? | Benchmark e applicabilità espliciti; non introduzione automatica di nuovi modelli nel desktop. |
 | P3-R1/P3-R2 e P4 | Quali componenti richiedono interventi e il ciclo sostiene la manovra breve 5→10→5? | Localizzazione dei responsabili, decisione di riparazione e verifica breve qualificata, prima di una nuova campagna lunga. |

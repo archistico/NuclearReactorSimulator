@@ -6,32 +6,43 @@ le consegne e il [changelog](../CHANGELOG.md) conserva la cronologia.
 
 ## Stato corrente
 
-Checkpoint del **30 dicembre 2026**.
+Checkpoint del **31 dicembre 2026**.
 
 - **Desktop:** usa ancora Exact-V9. Nessuna delle prove descritte qui lo ha cambiato.
-- **R3 superato:** il nuovo punto di equilibrio con la chiusura termodinamica C4 resta stabile per 120 s a
-  5 MWe costanti.
-- **R4 non superato:** nella prima prova la salita verso 6 MWe si è fermata dopo 16,33 s, per un vuoto
-  nella tabella del vapore di C4.
-- **C4 riparata:** il vuoto è chiuso, gli stati già risolti e i risultati di R3 non sono cambiati.
-- **Prossimo passo:** eseguire la seconda prova R4 con C4 riparata. È pronta, ma **l'avvio non è ancora approvato.**
-- **M10 aperto:** restano R4, R5, R6 e le verifiche finali.
+- **C4 riparata anche nel liquido:** il salto di pressione che aveva fermato la seconda prova R4 è chiuso
+  ([riparazione 70](../eng/contracts/c4-liquid-seam-repair70.md)).
+- **R3 superato di nuovo:** la riparazione sposta il punto di equilibrio. Il [nuovo punto](../eng/contracts/r3-seam-equilibrium71.md) ha
+  superato la [qualifica 72](../eng/contracts/r3-confirmed-candidate-qualification72.md), 120 s a 5 MWe costanti. La
+  [revisione 73](../eng/contracts/r3-confirmed-candidate-review73.md) è approvata.
+- **R4 superato:** la terza prova ha completato la salita e un'ora di osservazione. Il
+  [giudizio 76](../eng/contracts/r4-materiality-judgement76.md), con la ricerca IF97 corretta, è favorevole. La
+  [revisione 77](../eng/contracts/r4-materiality-review77.md) è approvata.
+- **R5 superato:** la C4 riparata supera il confronto con IF97 che Exact-V9 aveva fallito. La
+  [revisione 81](../eng/contracts/r5-vr2-review81.md) è approvata.
+- **Prossimo passo:** eseguire VR3, il confronto su iodio e xeno. Il [piano 82](../eng/contracts/vr3-iodine-xenon-planning82.md) è pronto; **l'esecuzione non è ancora approvata.**
+- **M10 aperto:** restano VR3–VR5, R6 e le verifiche finali.
 
 | Ambito | Stato verificato |
 | --- | --- |
 | Desktop ordinario | Exact-V9 e missione v3 invariati; nessun nuovo seed installato o default C4 attivato. |
-| Candidato C4 | Metodo interno non predefinito, punto della prova 56: massimo dei 75 residui **0,366**, criterio ≤1; governor 29,285%. |
-| Qualifica R3 | **PASS** revisionato: 12.000 passi senza violazioni, solo a potenza costante. |
+| Candidato C4 | Metodo interno non predefinito, punto della prova 71: massimo dei residui **0,953** su 100 passi, criterio ≤1; governor 29,285%. |
+| Qualifica R3 | **PASS** revisionato (qualifica 72, revisione 73): 12.000 passi senza violazioni, solo a potenza costante. |
 | Prova R4 64 | **Non superata**: 600 s a 5 MWe completi, salita interrotta. L'effetto dell'errore di pressione sulle portate non è stato valutato. |
-| Chiusura C4 | Riparata nella prova 67. Nel tratto riparato l'errore di pressione rispetto a IF97 è al massimo 0,074% da 0,005 MPa in su. |
-| Suite ordinaria | 1.421 superati, zero fallimenti, 177 espliciti non eseguiti. |
+| Prova R4 68 | **Non superata**: 600 s a 5 MWe completi, salita interrotta al passo 15.077. Effetto sulle portate non valutato. |
+| Prova R4 74 | Percorso completo, 6,0046 MWe finali. Esito originale `R4-REFERENCE-GAP`: riferimento IF97 incompleto. |
+| Giudizio R4 76 | **PASS** revisionato (revisione 77): rapporto massimo 0,0104, limite 0,1; impianto non rieseguito. |
+| Confronto IF97 R5 | **PASS** revisionato (revisione 81): errore massimo 1,5% sugli stati visitati in R4; fino al 22,7% nel vapore molto surriscaldato, limite 25%. |
+| Chiusura C4 | Vapore riparato nella prova 67, liquido nella 70. Nel raccordo del liquido l'errore di pressione rispetto a IF97 è al massimo 9,7 kPa fino a 15 MPa. |
+| Suite ordinaria | 1.428 superati, zero fallimenti, 177 espliciti non eseguiti. |
 
 ### Questioni aperte
 
-- **Salita del candidato:** dopo i primi 16 secondi il suo comportamento è sconosciuto.
+- **Deriva durante la salita:** a 6 MWe la portata della pompa principale passa da 99 a 195 kg/s e sta ancora salendo dopo un'ora. L'errore di pressione non la spiega.
+- **Vapore molto surriscaldato:** oltre 30 K sopra la saturazione C4 sbaglia la pressione fino al 22,7%. L'impianto in R4 non ci arriva; per usarlo serve una tabella più fitta.
+- **Liquido vicino a 350 °C:** dove la tabella finisce restano salti di pressione fino a 1,5 MPa. L'impianto lavora a circa 280 °C.
 - **Vapore sotto 0,005 MPa:** la tabella di C4 ha errori di pressione fino all'1,2%, anche fuori dal tratto riparato.
-- **Test esplicito R1 di C4:** fallisce perché vincola l'impronta di un file modificato in passato. Il confronto
-  delle 1.679 osservazioni storiche, che lo precede, è conforme. Il test non fa parte della suite ordinaria.
+- **Test esplicito R1 di C4:** richiede stati identici alla vecchia chiusura. Dopo la riparazione 70 non è più un
+  criterio applicabile al codice attuale; non fa parte della suite ordinaria.
 
 Specifiche e ricevute sono raccolte nelle [evidenze](#evidenze-e-verifiche).
 
@@ -1393,7 +1404,7 @@ rilevante. Con Exact-V9 la risposta fu sì.
 | [Prova 64 del candidato](../eng/contracts/r4-materiality-recheck64-review.md) | **Non superata**: salita ferma dopo 16,33 s, prima del comando di carico. |
 | [Riparazione 66 di C4](../eng/contracts/c4-vapor-gap-repair66-review.md) | Non accettata: tre limiti incompatibili con i valori già presenti nella tabella. |
 | [Riparazione 67 di C4](../eng/contracts/c4-vapor-gap-repair67-review.md) | PASS con criteri sostitutivi approvati; applicata a `src`. |
-| [Seconda prova, contratto 68](../eng/contracts/r4-materiality-recheck68.md) | **Pronta, non eseguita.** Stesso giudizio e stessi limiti della prova 64. |
+| [Seconda prova, contratto 68](../eng/contracts/r4-materiality-recheck68.md) | **Non superata**: salita ferma al passo 15.077. [Revisione](../eng/contracts/r4-materiality-recheck68-review.md). |
 
 ### Piano e collaudo
 
@@ -1423,17 +1434,43 @@ prima riga della tabella del vapore.
   dell'utente. La prova 66 resta conservata come non accettata.
 - **Ambito:** C4 resta opzionale. La riparazione non dimostra che la salita di R4 arrivi in fondo.
 
+### Seconda prova 68 e salto nel liquido
+
+**Esito: `R4-TRAJECTORY-BLOCKING`.** I 600 s a 5 MWe sono completi. La salita riceve il comando al passo 2.788 e si
+ferma al passo 15.077, in modo identico in due processi. La materialità non è stata valutata.
+
+Il nodo `pressure` si è avvicinato al punto in cui C4 cambia formula per il liquido: da 903 a 57 J/kg. Lì la pressione
+salta da 6,641 a 6,812 MPa, mentre le portate ne richiedono circa 6,78. Il lato errato è la formula semplificata; la
+tabella concorda con IF97 entro 0,5 kPa in quel punto.
+
+Un raccordo lineare a volume costante, provato solo come calcolo, riduce l'errore massimo da 424,6 a 7,5 kPa. Cambia
+però stati già risolti, compresi tre nodi del punto R3.
+
+### Riparazione del liquido e nuovo punto R3
+
+- **[Riparazione 70](../eng/contracts/c4-liquid-seam-repair70.md):** fra il liquido saturo e la prima riga della tabella pressione e
+  temperatura sono interpolate a volume costante. Il salto scende da oltre 1.500 kPa a meno di 0,005 kPa ai confini del raccordo.
+- **[Punto 71](../eng/contracts/r3-seam-equilibrium71.md):** ritrovato con minimi quadrati sui residui misurati, aggiungendo il bilancio termico di
+  combustibile e struttura. Massimo 0,953 su 100 passi, in tre processi identici.
+- **[Qualifica 72](../eng/contracts/r3-confirmed-candidate-qualification72.md):** stessi limiti della 61, nessuna violazione. Exact-V9
+  identico alle impronte della 61.
+
 ## Handoff
 
-La prossima attività è la **seconda prova R4 del candidato**, da eseguire solo dopo l'approvazione.
-Il [contratto 68](../eng/contracts/r4-materiality-recheck68.md) è fissato. Controllo che non avvia l'impianto:
+La prossima attività è **VR3**, secondo il [piano 82](../eng/contracts/vr3-iodine-xenon-planning82.md), da eseguire solo dopo l'approvazione. R5 e R4 si
+rileggono senza avviare l'impianto:
 
 ```powershell
-dotnet eng/diagnostics/R4SecondRun/bin/Release/net10.0/R4SecondRun.dll ready
+dotnet build eng/diagnostics/R5Reentry -c Release
+dotnet eng/diagnostics/R5Reentry/bin/Release/net10.0/NuclearReactorSimulator.Simulation.Tests.dll review
+dotnet build eng/diagnostics/R4Judgement76 -c Release
+dotnet eng/diagnostics/R4Judgement76/bin/Release/net10.0/R4Judgement76.dll review
+dotnet eng/diagnostics/R4ThirdRun/bin/Release/net10.0/R4ThirdRun.dll review
+dotnet build eng/diagnostics/R4ReferenceGap -c Release
+dotnet eng/diagnostics/R4ReferenceGap/bin/Release/net10.0/R4ReferenceGap.dll
 ```
 
-`execute` avvia il candidato e si può usare una volta sola; seguono `freeze`, `review` e la revisione dell'esito.
-Fino ad allora `src` e `tests` non vanno modificati: il contratto li vincola.
+Prima di modificare `src` o `tests` occorre archiviarli: i contratti 72, 74, 76 e 79 li vincolano.
 
 I protocolli sono in C#. Ogni contratto vincola il codice per cui è stato scritto, quindi le riletture usano una
 cartella nuova, fuori dal progetto, ricostruita da un archivio:
@@ -1443,13 +1480,15 @@ cartella nuova, fuori dal progetto, ricostruita da un archivio:
 | 25–58 | `baseline-restore` | `src-tests-before-integration59.zip` |
 | Qualifica 61 e revisione 62 | `baseline-restore-r3` | `src-tests-after-r3-review62.zip` |
 | R4: collaudo 63 e prova 64 | `baseline-restore-r4` | `src-tests-after-r4-recheck64.zip` |
+| Riparazione 67 e prova 68 | `baseline-restore-68` | `src-tests-after-r4-recheck68.zip` |
 
-La riparazione 67 si verifica invece sul codice attuale:
+La riparazione 70 e la qualifica 72 si verificano invece sul codice attuale:
 
 ```powershell
 dotnet build src/NuclearReactorSimulator.Simulation -c Release
-dotnet build eng/diagnostics/C4VaporAcceptance -c Release
-dotnet eng/diagnostics/C4VaporAcceptance/bin/Release/net10.0/NuclearReactorSimulator.Simulation.Tests.dll
+dotnet build eng/diagnostics/C4LiquidRepair -c Release
+dotnet eng/diagnostics/C4LiquidRepair/bin/Release/net10.0/NuclearReactorSimulator.Simulation.Tests.dll
+dotnet eng/diagnostics/R3Protocol/bin/Release/net10.0/R3Protocol.dll qualification72 review
 ```
 
 Esempio per una prova 25–58, dalla radice del progetto:
@@ -1597,12 +1636,18 @@ Nessuna nuova ricerca o prova lunga è attualmente in corso.
 | [Prova R4](../eng/contracts/r4-materiality-recheck64.md) e [revisione](../eng/contracts/r4-materiality-recheck64-review.md) | R4 non superato: vuoto nella chiusura C4 dopo 16,33 s di salita. |
 | [Riparazione C4](../eng/contracts/c4-vapor-gap-repair66.md) ed [esito](../eng/contracts/c4-vapor-gap-repair66-review.md) | Prova 66 non accettata: tre criteri incompatibili con la tabella esistente. |
 | [Riparazione applicata](../eng/contracts/c4-vapor-gap-repair67.md) ed [esito](../eng/contracts/c4-vapor-gap-repair67-review.md) | PASS; stati esistenti e record R3 identici. |
-| [Seconda prova R4](../eng/contracts/r4-materiality-recheck68.md) e [contratto](../eng/r4-materiality-recheck68-contract.json) | Preparata, non eseguita. |
+| [Seconda prova R4](../eng/contracts/r4-materiality-recheck68.md) e [contratto](../eng/r4-materiality-recheck68-contract.json) | [Revisione](../eng/contracts/r4-materiality-recheck68-review.md) e [ricevuta](../eng/r4-materiality-recheck68-returned.json): R4 non superato, salto di pressione di C4 nel liquido. |
+| [Riparazione del liquido](../eng/contracts/c4-liquid-seam-repair70.md) ed [esito](../eng/frozen-evidence/c4-liquid-seam-repair70/result.txt) | PASS; salto chiuso, tre pressioni del punto R3 cambiate. |
+| [Punto 71](../eng/contracts/r3-seam-equilibrium71.md) ed [esito](../eng/frozen-evidence/r3-seam-equilibrium71/result.txt) | Confermato per 100 passi in tre processi identici. |
+| [Qualifica R3 72](../eng/contracts/r3-confirmed-candidate-qualification72.md) e [revisione](../eng/contracts/r3-confirmed-candidate-review73.md) | R3 PASS, approvato. |
+| [Terza prova R4](../eng/contracts/r4-materiality-recheck74.md) e [ricevuta](../eng/r4-materiality-recheck74-returned.json) | `R4-REFERENCE-GAP`. [Revisione](../eng/contracts/r4-materiality-recheck74-review.md) e [diagnosi](../eng/frozen-evidence/r4-reference-gap75/result.txt). |
+| [Giudizio R4 76](../eng/contracts/r4-materiality-judgement76.md) e [ricevuta](../eng/r4-materiality-judgement76-returned.json) | `R4-PASS-PENDING-REVIEW`; [revisione 77](../eng/contracts/r4-materiality-review77.md): R4 PASS. |
+| [R5, contratto 79](../eng/contracts/r5-vr2-reentry79.md) e [ricevuta](../eng/r5-vr2-reentry79-returned.json) | `R5-PASS-PENDING-REVIEW`; [revisione 81](../eng/contracts/r5-vr2-review81.md): R5 PASS. [Scansione del vapore](../eng/frozen-evidence/r5-vapor-scan80/result.txt). |
 | [Sintesi](validation/README.md) e [decisioni](validation/MODEL_DECISIONS.md) | Ambito delle conclusioni e vincoli durevoli. |
 
-Verifiche del 30 dicembre 2026, dopo la riparazione di C4. Compilazione Release: **zero avvisi e zero errori**.
+Verifiche del 31 dicembre 2026, dopo la riparazione 70 di C4. Compilazione Release: **zero avvisi e zero errori**.
 Suite ordinaria completa:
-**1.421 superati, 177 espliciti esclusi, zero fallimenti**.
+**1.428 superati, 177 espliciti esclusi, zero fallimenti**.
 PASS anche le evidenze correnti, incluso Exact-V9.
 
 ### Note di esecuzione delle prove precedenti

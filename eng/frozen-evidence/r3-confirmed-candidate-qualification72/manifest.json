@@ -1,0 +1,103 @@
+{
+  "schema": "r3-confirmed-candidate-qualification72-frozen-v1",
+  "files": [
+    {
+      "file": "00-preexecution.json",
+      "stored": "00-preexecution.json",
+      "bytes": 759,
+      "sha256": "AA8F13B5F2405EEDBE22C38766524D31A746BC60639E4D3949C634AD13F46BB9",
+      "stored_sha256": "AA8F13B5F2405EEDBE22C38766524D31A746BC60639E4D3949C634AD13F46BB9"
+    },
+    {
+      "file": "run-1/01-baseline-equivalence.jsonl",
+      "stored": "run-1.01-baseline-equivalence.jsonl",
+      "bytes": 37524,
+      "sha256": "E21C16AF5648B6AEEA14F3581C8C346857605593D689F49B86C07443C2550F06",
+      "stored_sha256": "E21C16AF5648B6AEEA14F3581C8C346857605593D689F49B86C07443C2550F06"
+    },
+    {
+      "file": "run-1/02-candidate-composition.jsonl",
+      "stored": "run-1.02-candidate-composition.jsonl",
+      "bytes": 37524,
+      "sha256": "8E54AA92DB17DA12C10EBE50FC53ADCB6B3B531C31473BD83DEB98AA8C8D098A",
+      "stored_sha256": "8E54AA92DB17DA12C10EBE50FC53ADCB6B3B531C31473BD83DEB98AA8C8D098A"
+    },
+    {
+      "file": "run-1/03-deterministic-repeat.jsonl",
+      "stored": "run-1.03-deterministic-repeat.jsonl",
+      "bytes": 37524,
+      "sha256": "8E54AA92DB17DA12C10EBE50FC53ADCB6B3B531C31473BD83DEB98AA8C8D098A",
+      "stored_sha256": "8E54AA92DB17DA12C10EBE50FC53ADCB6B3B531C31473BD83DEB98AA8C8D098A"
+    },
+    {
+      "file": "run-1/04-candidate-health.jsonl",
+      "stored": "run-1.04-candidate-health.jsonl.gz",
+      "bytes": 6328903,
+      "sha256": "C5D23D7C17DCFFCA694088A2529908CC2D8716FDF49F4F8E83ABC50486BD8FF8",
+      "stored_sha256": "DC5D4DE7DEB34A6C84A822FCB34B9082F8C4D2ECE388BA8F6F7E0A43C5DA25C3"
+    },
+    {
+      "file": "run-1/05-previous-candidate-control.jsonl",
+      "stored": "run-1.05-previous-candidate-control.jsonl.gz",
+      "bytes": 6338201,
+      "sha256": "0C7E7C1194FB49D4E72BDBEBD713A1F39FB8870A2F59AE022BFA572179554BDF",
+      "stored_sha256": "43C12455CE5044A4D33C9AD3EDC973BA597FAF637DA0091ACC051E8A1A3709DE"
+    },
+    {
+      "file": "run-1/execution.log",
+      "stored": "run-1.execution.log",
+      "bytes": 534,
+      "sha256": "160442CC07854A02DE8331FEFA4EC69B549F773E345DDD5D9B88F48CEA7AE0D6",
+      "stored_sha256": "160442CC07854A02DE8331FEFA4EC69B549F773E345DDD5D9B88F48CEA7AE0D6"
+    },
+    {
+      "file": "run-2/01-baseline-equivalence.jsonl",
+      "stored": "run-2.01-baseline-equivalence.jsonl",
+      "bytes": 37524,
+      "sha256": "E21C16AF5648B6AEEA14F3581C8C346857605593D689F49B86C07443C2550F06",
+      "stored_sha256": "E21C16AF5648B6AEEA14F3581C8C346857605593D689F49B86C07443C2550F06"
+    },
+    {
+      "file": "run-2/02-candidate-composition.jsonl",
+      "stored": "run-2.02-candidate-composition.jsonl",
+      "bytes": 37524,
+      "sha256": "8E54AA92DB17DA12C10EBE50FC53ADCB6B3B531C31473BD83DEB98AA8C8D098A",
+      "stored_sha256": "8E54AA92DB17DA12C10EBE50FC53ADCB6B3B531C31473BD83DEB98AA8C8D098A"
+    },
+    {
+      "file": "run-2/03-deterministic-repeat.jsonl",
+      "stored": "run-2.03-deterministic-repeat.jsonl",
+      "bytes": 37524,
+      "sha256": "8E54AA92DB17DA12C10EBE50FC53ADCB6B3B531C31473BD83DEB98AA8C8D098A",
+      "stored_sha256": "8E54AA92DB17DA12C10EBE50FC53ADCB6B3B531C31473BD83DEB98AA8C8D098A"
+    },
+    {
+      "file": "run-2/04-candidate-health.jsonl",
+      "stored": "run-2.04-candidate-health.jsonl.gz",
+      "bytes": 6328903,
+      "sha256": "C5D23D7C17DCFFCA694088A2529908CC2D8716FDF49F4F8E83ABC50486BD8FF8",
+      "stored_sha256": "DC5D4DE7DEB34A6C84A822FCB34B9082F8C4D2ECE388BA8F6F7E0A43C5DA25C3"
+    },
+    {
+      "file": "run-2/05-previous-candidate-control.jsonl",
+      "stored": "run-2.05-previous-candidate-control.jsonl.gz",
+      "bytes": 6338201,
+      "sha256": "0C7E7C1194FB49D4E72BDBEBD713A1F39FB8870A2F59AE022BFA572179554BDF",
+      "stored_sha256": "43C12455CE5044A4D33C9AD3EDC973BA597FAF637DA0091ACC051E8A1A3709DE"
+    },
+    {
+      "file": "run-2/execution.log",
+      "stored": "run-2.execution.log",
+      "bytes": 534,
+      "sha256": "74A966A8D3679ACAAFE204FC9E541A4BCBF8FE6E3C55F08E0494829F2F4512DF",
+      "stored_sha256": "74A966A8D3679ACAAFE204FC9E541A4BCBF8FE6E3C55F08E0494829F2F4512DF"
+    },
+    {
+      "file": "06-analysis.json",
+      "stored": "06-analysis.json",
+      "bytes": 2643,
+      "sha256": "1932B9FEC23DFD8F6EEDAE55E345ABC519B1BF12A9F9FD336A81DCED329EFCD1",
+      "stored_sha256": "1932B9FEC23DFD8F6EEDAE55E345ABC519B1BF12A9F9FD336A81DCED329EFCD1"
+    }
+  ]
+}

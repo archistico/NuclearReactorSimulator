@@ -1,0 +1,22 @@
+states compared 4828000; replaced 958; still on the old formula 337; changed elsewhere 0; lost 0; wrong phase 0
+before: branch pair, crossings, largest jump
+  energy 2-4      3000  3.076E-05 kPa  2.48E-08 K  at v=0.001213978 u=998438.8
+  energy 3-4      3064  1519 kPa  2.22 K  at v=0.001696545 u=1625440.2
+  energy HOLE       59  0 kPa  0 K  at v=0.001732308 u=1642096.3
+  volume 2-4      3038  3.076E-05 kPa  2.48E-08 K  at v=0.001210036 u=989239.6
+  volume 3-4      1185  748.2 kPa  1.11 K  at v=0.001717854 u=1633692.9
+after: branch pair, crossings, largest jump
+  energy 2-8      3000  4.658E-05 kPa  5.23E-08 K  at v=0.001286665 u=1148546.9
+  energy 3-4       101  1519 kPa  2.22 K  at v=0.001696545 u=1625440.2
+  energy 3-8      3000  0.00467 kPa  5.24E-06 K  at v=0.00128928 u=1156396.0
+  energy HOLE       59  0 kPa  0 K  at v=0.001732308 u=1642096.3
+  volume 2-8      3036  4.657E-05 kPa  5.23E-08 K  at v=0.001286773 u=1148746.9
+  volume 3-4         6  748.2 kPa  1.11 K  at v=0.001717854 u=1633692.9
+  volume 3-8      1184  0.004665 kPa  5.22E-06 K  at v=0.001287241 u=1151920.3
+volumes still using the old formula within 12 kJ/kg of saturation: 139 of 3000, from 0.00169623 m3/kg, never below 347.76 C
+IF97 up to 0.1 MPa, 508 states: before 4.22 kPa 22.48 % 0.00333 K; after 3.08 kPa 22.63 % 0.000114 K
+IF97 up to 1 MPa, 7272 states: before 110.38 kPa 11.06 % 0.0674 K; after 3.53 kPa 3.12 % 0.000237 K
+IF97 up to 15 MPa, 34382 states: before 456.04 kPa 14.33 % 0.526 K; after 9.73 kPa 0.16 % 0.00205 K
+IF97 up to 100 MPa, 4556 states: before 702.35 kPa 4.05 % 1.1 K; after 702.35 kPa 4.05 % 1.1 K
+R4 stop volume, 100 J/kg below: 6.6320 -> 6.7949 MPa (path 8); allocated bytes 0
+PASS-C4-LIQUID-REPAIR

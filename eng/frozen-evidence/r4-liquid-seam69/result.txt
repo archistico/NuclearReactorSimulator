@@ -1,0 +1,61 @@
+Closure at the last accepted state, and jumps along energy at constant volume (+-400 J/kg, 0.1 J/kg steps)
+control-out         C2MixturePrefix/SaturatedMixture 4849410.2 Pa (recorded 4849410.2)
+drum                C2MixturePrefix/SaturatedMixture 6234100.8 Pa (recorded 6234100.8)
+exhaust             C2MixturePrefix/SaturatedMixture 10154.1 Pa (recorded 10154.1)
+feedwater-inventory C2MixturePrefix/SaturatedMixture 10109.4 Pa (recorded 10109.4)
+header              C2MixturePrefix/SaturatedMixture 5975895.9 Pa (recorded 5975895.9)
+hotwell             C2NearBoundaryLiquidPrefix/SubcooledLiquid 50159.6 Pa (recorded 50159.6)
+    at   -172.5 J/kg: C2MixturePrefix/SaturatedMixture -> C2NearBoundaryLiquidPrefix/SubcooledLiquid; pressure 10044 -> 10049 Pa (5); temperature 0.0000 K
+    at    261.2 J/kg: C2NearBoundaryLiquidPrefix/SubcooledLiquid -> C2LiquidTablePrefix/SubcooledLiquid; pressure 110872 -> 114233 Pa (3360); temperature 0.0035 K
+outlet              C2MixturePrefix/SaturatedMixture 6507651.2 Pa (recorded 6507651.2)
+pressure            C2LiquidTablePrefix/SubcooledLiquid 6832728.0 Pa (recorded 6832728.0)
+    at    -56.6 J/kg: C2NearBoundaryLiquidPrefix/SubcooledLiquid -> C2LiquidTablePrefix/SubcooledLiquid; pressure 6641919 -> 6811246 Pa (169327); temperature 0.1458 K
+steam               C2MixturePrefix/SaturatedMixture 6208165.1 Pa (recorded 6208165.1)
+stop-out            C2MixturePrefix/SaturatedMixture 5696098.3 Pa (recorded 5696098.3)
+suction             C2MixturePrefix/SaturatedMixture 6328343.5 Pa (recorded 6328343.5)
+turbine-inlet       ImmutableC2Fallback/SuperheatedVapor 4604473.2 Pa (recorded 4604473.2)
+Node pressure at its stop volume: C4 against IAPWS-IF97 region 1
+  -400 J/kg C2NearBoundaryLiquidPrefix/SubcooledLiquid     C4 6.5636 IF97 6.6813 MPa error -117.8 kPa
+  -300 J/kg C2NearBoundaryLiquidPrefix/SubcooledLiquid     C4 6.5864 IF97 6.7190 MPa error -132.6 kPa
+  -200 J/kg C2NearBoundaryLiquidPrefix/SubcooledLiquid     C4 6.6092 IF97 6.7568 MPa error -147.5 kPa
+  -100 J/kg C2NearBoundaryLiquidPrefix/SubcooledLiquid     C4 6.6320 IF97 6.7945 MPa error -162.4 kPa
+   -60 J/kg C2NearBoundaryLiquidPrefix/SubcooledLiquid     C4 6.6412 IF97 6.8096 MPa error -168.4 kPa
+   -56 J/kg C2LiquidTablePrefix/SubcooledLiquid            C4 6.8115 IF97 6.8111 MPa error 0.4 kPa
+   -30 J/kg C2LiquidTablePrefix/SubcooledLiquid            C4 6.8213 IF97 6.8209 MPa error 0.5 kPa
+     0 J/kg C2LiquidTablePrefix/SubcooledLiquid            C4 6.8327 IF97 6.8322 MPa error 0.5 kPa
+    50 J/kg C2LiquidTablePrefix/SubcooledLiquid            C4 6.8517 IF97 6.8510 MPa error 0.7 kPa
+   100 J/kg C2LiquidTablePrefix/SubcooledLiquid            C4 6.8707 IF97 6.8699 MPa error 0.8 kPa
+   200 J/kg C2LiquidTablePrefix/SubcooledLiquid            C4 6.9086 IF97 6.9076 MPa error 1.0 kPa
+   400 J/kg C2LiquidTablePrefix/SubcooledLiquid            C4 6.9845 IF97 6.9831 MPa error 1.5 kPa
+Same formula change at other liquid volumes: jump, and IF97 error on each side
+v=0.0010100 u=192500: 0.7580 -> 0.7846 MPa, jump 26.6 kPa; errors -26.5 / 0.1 kPa
+v=0.0010500 u=456540: 1.3643 -> 1.5351 MPa, jump 170.8 kPa; errors -170.3 / 0.5 kPa
+v=0.0011000 u=669995: 1.5021 -> 1.7252 MPa, jump 223.1 kPa; errors -222.6 / 0.5 kPa
+v=0.0011500 u=832500: 1.6983 -> 1.7934 MPa, jump 95.1 kPa; errors -94.9 / 0.2 kPa
+v=0.0012000 u=967445: 3.2591 -> 3.5611 MPa, jump 302.0 kPa; errors -299.2 / 2.8 kPa
+v=0.0012500 u=1079505: 4.5882 -> 4.9315 MPa, jump 343.2 kPa; errors -343.0 / 0.3 kPa
+v=0.0013000 u=1172840: 5.4636 -> 5.4964 MPa, jump 32.8 kPa; errors -32.8 / 0.0 kPa
+v=0.0013250 u=1216950: 6.5512 -> 6.7928 MPa, jump 241.6 kPa; errors -241.4 / 0.2 kPa
+v=0.0013317 u=1227380: 6.6411 -> 6.8117 MPa, jump 170.6 kPa; errors -170.2 / 0.4 kPa
+v=0.0013400 u=1241875: 7.1571 -> 7.5105 MPa, jump 353.4 kPa; errors -348.5 / 4.9 kPa
+v=0.0013600 u=1272720: 7.7630 -> 8.1294 MPa, jump 366.4 kPa; errors -360.9 / 5.5 kPa
+v=0.0014000 u=1327210: 8.4895 -> 8.5122 MPa, jump 22.8 kPa; errors -22.7 / 0.0 kPa
+Distance of the pressure node from the change along the recorded load rise
+step    900 C2LiquidTablePrefix/SubcooledLiquid            nearest change -834.4 J/kg
+step   1800 C2LiquidTablePrefix/SubcooledLiquid            nearest change -850.9 J/kg
+step   2700 C2LiquidTablePrefix/SubcooledLiquid            nearest change -896.6 J/kg
+step   2787 C2LiquidTablePrefix/SubcooledLiquid            nearest change -902.6 J/kg
+step   8787 C2LiquidTablePrefix/SubcooledLiquid            nearest change -1026.9 J/kg
+step  14787 C2LiquidTablePrefix/SubcooledLiquid            nearest change -74.9 J/kg
+step  15077 C2LiquidTablePrefix/SubcooledLiquid            nearest change -56.7 J/kg
+Feasibility of a constant-volume bridge over the near-saturation liquid formula, error against IF97
+699 states: worst error now 424.6 kPa (13.48 %), bridged 7.5 kPa (3.43 %)
+Nodes of the 5 MWe equilibrium (first and last minute) that use that formula today
+   0 s feedwater-inventory C2NearBoundaryLiquidPrefix/SubcooledLiquid     20001.5 Pa, IF97 20226.3, would become 20393.5 Pa
+   0 s hotwell             C2NearBoundaryLiquidPrefix/SubcooledLiquid     20001.2 Pa, IF97 20259.7, would become 20328.7 Pa
+   0 s pressure            C2LiquidTablePrefix/SubcooledLiquid            6913471.1 Pa, IF97 6911018.8, unchanged
+   0 s suction             C2NearBoundaryLiquidPrefix/SubcooledLiquid     6413956.3 Pa, IF97 6414510.7, would become 6414649.8 Pa
+ 600 s feedwater-inventory C2NearBoundaryLiquidPrefix/SubcooledLiquid     20001.6 Pa, IF97 20226.3, would become 20393.5 Pa
+ 600 s hotwell             C2NearBoundaryLiquidPrefix/SubcooledLiquid     20001.2 Pa, IF97 20259.7, would become 20328.7 Pa
+ 600 s pressure            C2LiquidTablePrefix/SubcooledLiquid            6913471.1 Pa, IF97 6911018.9, unchanged
+ 600 s suction             C2NearBoundaryLiquidPrefix/SubcooledLiquid     6413956.3 Pa, IF97 6414510.7, would become 6414649.8 Pa

@@ -23,6 +23,7 @@ internal sealed class ReferenceConsistentTabulatedInverseResolver
     private const double MinimumBoundaryEnergyMarginJoulesPerKilogram = 0.05d;
     private const double MaximumBoundaryEnergyMarginJoulesPerKilogram = 100d;
     private const double MaximumVaporRowGapKelvins = 6.1d;
+    private const double MaximumLiquidRowGapKelvins = 3.1d;
 
     private static readonly Lazy<PayloadData> ProcessPayload = new(
         LoadPayload,
@@ -141,6 +142,12 @@ internal sealed class ReferenceConsistentTabulatedInverseResolver
             return true;
         }
 
+        if (TryResolveLiquidSeam(specificVolume, specificEnergy, out state))
+        {
+            path = ResolutionPath.LiquidSeamBridge;
+            return true;
+        }
+
         if (TryResolveNearBoundaryLiquid(specificVolume, specificEnergy, out state))
         {
             path = ResolutionPath.C2NearBoundaryLiquidPrefix;
@@ -193,6 +200,71 @@ internal sealed class ReferenceConsistentTabulatedInverseResolver
         }
 
         return TryResolveNearBoundaryVapor(specificVolume, specificEnergy, out state);
+    }
+
+    /// <summary>
+    /// Liquid between saturation and the first liquid row, where pressure and temperature are interpolated in energy at constant
+    /// volume. Both ends are the answers of the neighbouring branches, so the pressure no longer jumps where the table begins.
+    /// Below the volume of saturated liquid at the first node two saturation states share one volume: the older formula stays.
+    /// </summary>
+    private bool TryResolveLiquidSeam(double specificVolume, double specificEnergy, out ResolvedState state)
+    {
+        state = default;
+        var nodes = _payload.PrefixSaturation;
+        if (specificVolume < nodes[0].LiquidSpecificVolume || specificVolume >= nodes[^1].LiquidSpecificVolume)
+        {
+            return false;
+        }
+
+        var lower = 0;
+        var upper = nodes.Length - 1;
+        while (upper - lower > 1)
+        {
+            var middle = (lower + upper) / 2;
+            if (nodes[middle].LiquidSpecificVolume <= specificVolume)
+            {
+                lower = middle;
+            }
+            else
+            {
+                upper = middle;
+            }
+        }
+
+        var boundary = Interpolate(
+            nodes[lower],
+            nodes[upper],
+            (specificVolume - nodes[lower].LiquidSpecificVolume) / (nodes[upper].LiquidSpecificVolume - nodes[lower].LiquidSpecificVolume));
+        if (specificEnergy < boundary.LiquidSpecificEnergy)
+        {
+            return false;
+        }
+
+        foreach (var row in _payload.LiquidRows)
+        {
+            if (row.TemperatureKelvins <= boundary.TemperatureKelvins
+                || !TryInterpolateAtSpecificVolume(row, specificVolume, out var first))
+            {
+                continue;
+            }
+
+            if (row.TemperatureKelvins - boundary.TemperatureKelvins > MaximumLiquidRowGapKelvins
+                || specificEnergy > first.SpecificEnergy
+                || first.SpecificEnergy <= boundary.LiquidSpecificEnergy)
+            {
+                return false;
+            }
+
+            var fraction = (specificEnergy - boundary.LiquidSpecificEnergy) / (first.SpecificEnergy - boundary.LiquidSpecificEnergy);
+            state = new ResolvedState(
+                FluidPhase.SubcooledLiquid,
+                Lerp(boundary.TemperatureKelvins, first.TemperatureKelvins, fraction) - 273.15d,
+                Lerp(boundary.PressureMegapascals, first.PressureMegapascals, fraction),
+                null);
+            return true;
+        }
+
+        return false;
     }
 
     private bool TryResolveNearBoundaryLiquid(double specificVolume, double specificEnergy, out ResolvedState state)
@@ -1053,6 +1125,7 @@ internal sealed class ReferenceConsistentTabulatedInverseResolver
         ImmutableC2Fallback = 5,
         C3SaturatedVaporSeamFallback = 6,
         VaporGapBridge = 7,
+        LiquidSeamBridge = 8,
     }
 
     private sealed class PayloadData(
