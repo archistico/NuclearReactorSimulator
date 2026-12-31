@@ -20,6 +20,9 @@ usare oggi; questo indice descrive come trovare e autenticare le evidenze.
 | `c4-liquid-seam-repair70/`, `r3-seam-equilibrium71/` | Riparazione del liquido di C4 e nuovo punto di equilibrio: risultati testuali, ricetta e passi della conferma, senza ricevuta JSON. |
 | `vr1-point-kinetics-archive90/` | Numeri della prova VR1 rieseguita: dieci file originali, controllati da `eng/diagnostics/vr1_archive90.py`. |
 | `p3r1-drift-owner92/` | P3-R1, causa della deriva: analisi `INCONCLUSIVE` e tre corse di un'ora a 6 MWe, uguale e con 5 kg in più o in meno. |
+| `p3r1-drift-confirm94/` | Prova integrativa di P3-R1: causa confermata; un minuto con 5 kg in più e due corse di un'ora con 10 kg in più o in meno. |
+| `r3-balanced-equilibrium98/` | Ricerca del punto a 5 MWe con il nuovo ricircolo: **non confermato**; punto, registro della ricerca e 100 passi. |
+| `r3-balanced-equilibrium100/` | Seconda ricerca, con scarto di 1 kPa: **non confermato**, residuo 9,56. |
 | `vr3-rate-gap-scan84/` | Scansione dopo VR3 delle velocità quasi uguali: solo risultato testuale. |
 | `r5-vapor-scan80/` | Scansione densa del vapore dopo R5: solo risultato testuale. |
 | `r4-reference-gap75/` | Diagnosi degli stati che il giudizio 74 non ha risolto: solo risultato testuale. |

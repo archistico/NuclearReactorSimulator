@@ -36,8 +36,8 @@ aveva fallito. VR3, su iodio e xeno, è accettato come non bloccante; VR4, sul c
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | Completare P3-R1, per ora `INCONCLUSIVE`, con la prova 94 proposta dalla [revisione 93](../eng/contracts/p3r1-drift-owner-review93.md); da approvare. | Causa della deriva identificata e provata, oppure esito inconcludente. |
-| Dopo P3-R1 | P3-R2: decidere se riparare. | Una riparazione richiede nuove prove R3, R4 e R5. |
+| Adesso | P3-R2: riprendere la ricerca del punto a 5 MWe con il nuovo ricircolo, come propone la [revisione 100](../eng/contracts/r3-balanced-equilibrium100-review.md); da approvare. Due tentativi non sono confermati. | Nuova legge opzionale, nuovo punto a 5 MWe e R3 superato di nuovo. |
+| Poi | Ripetere R4 e R5 sul candidato riparato. | La portata a 6 MWe si stabilizza e i limiti restano rispettati. |
 | Dopo P3-R2 | Decisione R6. | Spostata qui dalla [decisione 89](../eng/contracts/vr5-consolidated-decision89.md). |
 
 ```mermaid
@@ -55,7 +55,7 @@ flowchart TD
 ```
 
 Un punto stabile a potenza costante non dimostra che regga una manovra: le prime due prove R4 si erano fermate per due
-difetti di C4, poi riparati. Resta senza causa la salita continua della portata della pompa principale a 6 MWe.
+difetti di C4, poi riparati. La salita continua della portata della pompa principale a 6 MWe ha ora una causa confermata, ma non è riparata.
 
 Rispetto a Exact-V9 il candidato cambia la chiusura termodinamica e il punto iniziale, comprese le condizioni
 non fluide ammesse dall'utente. I [passaggi di R3](PROJECT.md#che-cosa-manca-per-chiudere-r3) e la cronologia della

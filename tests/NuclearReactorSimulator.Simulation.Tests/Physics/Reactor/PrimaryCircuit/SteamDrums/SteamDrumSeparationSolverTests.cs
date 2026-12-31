@@ -145,6 +145,76 @@ public sealed class SteamDrumSeparationSolverTests
         Assert.True(drum.LiquidRecirculationInventoryLimited);
     }
 
+    [Theory]
+    [InlineData(-0.2d)]
+    [InlineData(0d)]
+    [InlineData(0.001d)]
+    [InlineData(0.2d)]
+    public void Solve_PressureBalancedCirculation_AddsTheDrumToSuctionPressureReturn(double suctionMinusDrumMegapascals)
+    {
+        var (result, circulation) = SolvePressureBalanced(suctionMinusDrumMegapascals);
+        var drum = result.Snapshot.GetDrum("drum-a");
+        var pumpDemand = circulation.GetLoop("loop").Pumps.Sum(static pump => Math.Max(0d, pump.MassFlowRate.KilogramsPerSecond));
+
+        Assert.True(pumpDemand > 2d);
+        Assert.Equal(pumpDemand + ((1_000d - (suctionMinusDrumMegapascals * 1e6d)) * 1e-5d), drum.RecirculatedLiquidMassFlowRate.KilogramsPerSecond, 9);
+        Assert.Equal(drum.RequestedLiquidRecirculationMassFlowRate, drum.RecirculatedLiquidMassFlowRate);
+        Assert.False(drum.LiquidRecirculationInventoryLimited);
+        Assert.Equal(drum.RecirculatedLiquidMassFlowRate.KilogramsPerSecond, result.SourceTerms.FluidNodeBalances["suction"].NetMassFlowRate.KilogramsPerSecond, 12);
+        Assert.Equal(0d, result.SourceTerms.FluidNodeBalances.Values.Sum(static balance => balance.NetMassFlowRate.KilogramsPerSecond), 9);
+        Assert.Equal(0d, result.SourceTerms.FluidNodeBalances.Values.Sum(static balance => balance.NetEnergyRate.Watts), 3);
+        Assert.Equal(Power.Zero, result.SourceTerms.ExternalPower);
+    }
+
+    [Fact]
+    public void Solve_PressureBalancedCirculation_NeverReversesWhenSuctionPressureIsFarAboveTheDrum()
+    {
+        var (result, _) = SolvePressureBalanced(1_000d);
+
+        Assert.Equal(MassFlowRate.Zero, result.Snapshot.GetDrum("drum-a").RecirculatedLiquidMassFlowRate);
+    }
+
+    [Fact]
+    public void Solve_PressureBalancedCirculation_LeavesReturnLiquidAbovePumpDemandInTheDrum()
+    {
+        var (result, circulation) = SolvePressureBalanced(0.001d, pumpSpeedPercent: 10d);
+        var drum = result.Snapshot.GetDrum("drum-a");
+        var pumpDemand = circulation.GetLoop("loop").Pumps.Sum(static pump => Math.Max(0d, pump.MassFlowRate.KilogramsPerSecond));
+
+        Assert.True((drum.IncomingReturnMassFlowRate - drum.SeparatedSteamMassFlowRate).KilogramsPerSecond > pumpDemand);
+        Assert.Equal(pumpDemand, drum.RecirculatedLiquidMassFlowRate.KilogramsPerSecond, 9);
+    }
+
+    [Fact]
+    public void Solve_PressureBalancedCirculation_KeepsTheSeparableLiquidLimit()
+    {
+        var (capped, _) = SolvePressureBalanced(0d, interval: TimeSpan.FromDays(1));
+        var limited = capped.Snapshot.GetDrum("drum-a");
+        Assert.True(limited.LiquidRecirculationInventoryLimited);
+        Assert.Equal(limited.MaximumInventorySupportedLiquidRecirculationMassFlowRate, limited.RecirculatedLiquidMassFlowRate);
+
+        var fixture = CreateFixture(FluidPhase.SuperheatedVapor, null, SteamDrumLiquidRecirculationMode.PressureBalancedCirculation);
+        var dry = fixture.Solver.Solve(fixture.State, TimeSpan.FromMilliseconds(10)).Snapshot.GetDrum("drum-a");
+        Assert.Equal(MassFlowRate.Zero, dry.RecirculatedLiquidMassFlowRate);
+        Assert.True(dry.LiquidRecirculationInventoryLimited);
+    }
+
+    private static (SteamDrumStepResult Result, MainCirculationSystemSnapshot Circulation) SolvePressureBalanced(
+        double suctionMinusDrumMegapascals,
+        double pumpSpeedPercent = 100d,
+        TimeSpan? interval = null)
+    {
+        var drumPressure = new SimplifiedWaterSteamThermodynamicModel().GetSaturationProperties(Temperature.FromDegreesCelsius(280d)).Pressure.Megapascals;
+        var fixture = CreateFixture(
+            FluidPhase.SaturatedMixture,
+            0.25d,
+            SteamDrumLiquidRecirculationMode.PressureBalancedCirculation,
+            pumpSpeedPercent: pumpSpeedPercent,
+            suctionPressureMegapascals: drumPressure + suctionMinusDrumMegapascals);
+        var circulation = new MainCirculationSystemSolver(fixture.Solver.Definition.MainCirculationSystem).Solve(fixture.State);
+        return (fixture.Solver.Solve(fixture.State, circulation, interval ?? TimeSpan.FromMilliseconds(10)), circulation);
+    }
+
     [Fact]
     public void Solve_CurrentSteamSource_WithoutReturnEnergySurplusOrStoredVaporProducesNoSteam()
     {
@@ -279,7 +349,8 @@ public sealed class SteamDrumSeparationSolverTests
         SteamDrumLiquidRecirculationMode liquidRecirculationMode = SteamDrumLiquidRecirculationMode.LegacyReturnSplit,
         double? steamSourceResistancePascalSecondsSquaredPerKilogramSquared = null,
         double outletSpecificEnergyKilojoulesPerKilogram = 625d,
-        double pumpSpeedPercent = 100d)
+        double pumpSpeedPercent = 100d,
+        double? suctionPressureMegapascals = null)
     {
         var thermodynamics = new SimplifiedWaterSteamThermodynamicModel();
         var saturation = thermodynamics.GetSaturationProperties(Temperature.FromDegreesCelsius(280d));
@@ -336,7 +407,7 @@ public sealed class SteamDrumSeparationSolverTests
             plant,
             new[]
             {
-                SimpleFluid("suction", 6.0d, 270d),
+                SimpleFluid("suction", suctionPressureMegapascals ?? 6.0d, 270d),
                 SimpleFluid("pressure", 7.4d, 272d),
                 SimpleFluid("outlet", 7.0d, 285d, specificEnergyKilojoulesPerKilogram: outletSpecificEnergyKilojoulesPerKilogram),
                 drumState,

@@ -1,0 +1,4 @@
+three processes identical=True; checkpoints 102 complete=True; healthy=True; official ranges=True
+maximum residual at the deciding checkpoints 9.56345 (limit 1); at every step 13.6105; solids 0.1555 W (limit 2)
+MWe 5.0000000..5.0000000; pump 100.04999..100.04999 kg/s; level 0.5000000..0.5000000; governor 29.284998..29.284999 %
+CANDIDATE-NOT-QUALIFIED

@@ -1,0 +1,38 @@
+# ADR 0216 — Drum-to-suction recirculation follows the pressure difference in the opt-in C4 candidate
+
+## Status
+
+Proposed (2027-01-01). The mode exists and is tested, but no plant uses it: trials 98 (without the offset) and 100 (with it) did not confirm
+a 5 MWe equilibrium within the residual limit.
+
+## Context
+
+ADR 0082 returns to the suction header exactly the liquid that the main circulation pump removes. The mass of that rigid,
+liquid-full node is therefore locked: when it warms, its pressure rises and nothing brings it back to the drum pressure.
+Contracts 92 and 94 measured the effect at 6 MWe: pump flow grows from 99 to 195 kg/s in one hour.
+
+The same mode also returns liquid above the pump demand when the channel return is larger. The suction node could not give it back.
+
+## Decision
+
+`SteamDrumLiquidRecirculationMode.PressureBalancedCirculation`:
+
+```text
+F_liquid = max(0, F_MCP + k * (p_drum + 1000 Pa - p_suction)),  k = 1e-5 kg/(s Pa)
+```
+
+- The 1 kPa offset keeps the balanced suction liquid. Without it the balance falls on the boiling boundary (trial 98).
+- The separable-liquid limit of ADR 0093 is unchanged.
+- Return liquid above the pump demand stays in the drum.
+- Only the confirmed C4 candidate is meant to use the mode. Exact-v9, the desktop default and ADR 0082 are unchanged.
+
+A purely pressure-driven pipe was rejected by the calculations of design 96: with saturated drum liquid it is unstable at low
+resistance and makes steam before the pump at high resistance; one static head alone circulates water with the pumps stopped.
+
+## Consequences
+
+- The suction pressure follows the drum in about two seconds; the pump flow no longer depends on the heating of that node.
+- Compared with ADR 0082 the drum balance changes only by the inventory exchanged with the suction node.
+- The offset leaves a small loop circulation, about 3 kg/s, when the pumps are stopped and their path stays open.
+- `k` is a modelling gain, not a measured conductance. The flow never reverses, so a heated suction node with stopped pumps keeps its liquid.
+- The 5 MWe equilibrium and the R3, R4 and R5 evidence must be obtained again for the candidate.

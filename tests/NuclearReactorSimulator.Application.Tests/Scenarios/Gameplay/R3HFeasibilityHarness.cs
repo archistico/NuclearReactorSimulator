@@ -249,7 +249,11 @@ new("control-out", 2050.381218833311d, 5265414775.165846d, 3994187.8856824953d, 
     private static IntegratedAutomaticOperationRuntimeEngine CreateSeedEngine(IReadOnlyCollection<OperationalFluidNodeSeed> fluidNodeSeeds, int deterministicSeedStepCount) =>
         CreateSeedEngine(fluidNodeSeeds, deterministicSeedStepCount, OperatingPoint.Baseline);
 
-    private static IntegratedAutomaticOperationRuntimeEngine CreateSeedEngine(IReadOnlyCollection<OperationalFluidNodeSeed> fluidNodeSeeds, int deterministicSeedStepCount, OperatingPoint operatingPoint)
+    private static IntegratedAutomaticOperationRuntimeEngine CreateSeedEngine(IReadOnlyCollection<OperationalFluidNodeSeed> fluidNodeSeeds, int deterministicSeedStepCount, OperatingPoint operatingPoint) =>
+        CreateSeedEngine(fluidNodeSeeds, deterministicSeedStepCount, operatingPoint, SteamDrumLiquidRecirculationMode.CirculationDemandBalanced);
+
+    internal static IntegratedAutomaticOperationRuntimeEngine CreateSeedEngine(IReadOnlyCollection<OperationalFluidNodeSeed> fluidNodeSeeds, int deterministicSeedStepCount, OperatingPoint operatingPoint,
+        SteamDrumLiquidRecirculationMode recirculationMode)
     {
         return Assert.IsType<IntegratedAutomaticOperationRuntimeEngine>(
             ColdShutdownInitialConditionFactory.CreateRuntimeEngineForOperationalSeed(
@@ -298,7 +302,7 @@ new("control-out", 2050.381218833311d, 5265414775.165846d, 3994187.8856824953d, 
                 secondaryValveTravelRate: ActuatorTravelRate.FromFractionPerSecond(0.5d),
                 secondaryPumpTravelRate: ActuatorTravelRate.FromFractionPerSecond(0.25d),
                 governorFullLoadSpeedReferenceRiseRpm: 1.5d,
-                steamDrumLiquidRecirculationMode: SteamDrumLiquidRecirculationMode.CirculationDemandBalanced,
+                steamDrumLiquidRecirculationMode: recirculationMode,
                 steamDrumSteamSourceResistancePascalSecondsSquaredPerKilogramSquared: 100d,
                 includeCoreThermalCoupling: true,
                 primaryOperationalFlowDisplayLagSeconds: 0.5d,

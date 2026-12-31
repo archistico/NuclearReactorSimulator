@@ -15,6 +15,18 @@ namespace NuclearReactorSimulator.Simulation.Physics.Reactor.PrimaryCircuit.Stea
 /// </summary>
 public sealed class SteamDrumSeparationSolver
 {
+    /// <summary>
+    /// Lumped communication between drum and suction header (ADR 0216). It is a modelling gain, not a measured conductance: with the
+    /// stiffness of the full suction node the pressure returns in about two seconds, far slower than the 10 ms step.
+    /// </summary>
+    internal const double PressureBalanceKilogramsPerSecondPerPascal = 1e-5d;
+
+    /// <summary>
+    /// Suction pressure above the drum at balance. Without it the balance falls exactly on the boiling boundary, because the returned
+    /// liquid is saturated at drum pressure (trial 98).
+    /// </summary>
+    internal const double PressureBalanceSuctionOffsetPascals = 1_000d;
+
     private readonly SteamDrumSystemDefinition _definition;
     private readonly MainCirculationSystemSolver _circulationSolver;
     private readonly SimplifiedWaterSteamThermodynamicModel _thermodynamicModel = new();
@@ -111,6 +123,7 @@ public sealed class SteamDrumSeparationSolver
             var liquidRecirculation = ResolveLiquidRecirculation(
                 drum,
                 loopSnapshot,
+                drumState.Pressure,
                 incoming,
                 steamFlow,
                 separableLiquidInventory,
@@ -462,6 +475,7 @@ public sealed class SteamDrumSeparationSolver
     private static LiquidRecirculationResolution ResolveLiquidRecirculation(
         SteamDrumDefinition drum,
         MainCirculationLoopSnapshot loop,
+        Pressure drumPressure,
         MassFlowRate incomingReturnFlow,
         MassFlowRate separatedSteamFlow,
         Mass separableLiquidInventory,
@@ -473,7 +487,8 @@ public sealed class SteamDrumSeparationSolver
             return new LiquidRecirculationResolution(legacyFlow, legacyFlow, legacyFlow, false);
         }
 
-        if (drum.LiquidRecirculationMode != SteamDrumLiquidRecirculationMode.CirculationDemandBalanced)
+        if (drum.LiquidRecirculationMode is not (SteamDrumLiquidRecirculationMode.CirculationDemandBalanced
+            or SteamDrumLiquidRecirculationMode.PressureBalancedCirculation))
         {
             throw new InvalidOperationException(
                 $"Steam drum '{drum.Id}' uses unsupported liquid-recirculation mode '{drum.LiquidRecirculationMode}'.");
@@ -483,9 +498,16 @@ public sealed class SteamDrumSeparationSolver
         var incomingLiquidFlow = MassFlowRate.FromKilogramsPerSecond(Math.Max(
             0d,
             incomingReturnFlow.KilogramsPerSecond - separatedSteamFlow.KilogramsPerSecond));
-        var requestedFlow = MassFlowRate.FromKilogramsPerSecond(Math.Max(
-            pumpDemandFlow.KilogramsPerSecond,
-            incomingLiquidFlow.KilogramsPerSecond));
+        // The pressure-balanced law leaves return liquid above the pump demand in the drum: the rigid suction node could not give it back.
+        var requestedFlow = MassFlowRate.FromKilogramsPerSecond(
+            drum.LiquidRecirculationMode == SteamDrumLiquidRecirculationMode.PressureBalancedCirculation
+                ? Math.Max(
+                    0d,
+                    pumpDemandFlow.KilogramsPerSecond
+                        + (PressureBalanceKilogramsPerSecondPerPascal * (drumPressure.Pascals + PressureBalanceSuctionOffsetPascals - loop.SuctionHeaderPressure.Pascals)))
+                : Math.Max(
+                    pumpDemandFlow.KilogramsPerSecond,
+                    incomingLiquidFlow.KilogramsPerSecond));
 
         if (separableLiquidInventory == Mass.Zero)
         {

@@ -4,6 +4,15 @@ La cronologia registra le modifiche e gli esiti al momento della loro verifica.
 Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 [roadmap](docs/ROADMAP.md) mantengono rispettivamente checkpoint, ripresa e passi futuri.
 
+## 2027-01-01
+
+### Riparazione del ricircolo, primo tentativo
+
+- Archiviati `src` e `tests` precedenti; aggiunta la modalità opzionale `PressureBalancedCirculation` con le sue prove.
+- Punto 98 a 5 MWe: **non confermato**, residuo 969,5 contro 1. L'equilibrio cade sul confine di ebollizione. R3 non ripetuto.
+- Scarto di 1 kPa aggiunto alla legge. Punto 100: **non confermato**, residuo 9,56 contro 1. R3 non ripetuto.
+- Nessun impianto usa la nuova legge; candidato C4, Exact-V9 e desktop invariati.
+
 ## 2026-12-31
 
 ### Seconda prova R4 e salto di C4 nel liquido
@@ -43,6 +52,9 @@ Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 - Piano 91 per P3-R1: ipotesi della massa bloccata nel nodo di aspirazione, da verificare.
 - P3-R1 92: `INCONCLUSIVE`. Dati della prova 74 e ripetizione confermano; nella prova causale lo scarto di massa resta entro
   3,4e-5 kg invece di 1e-6. Limite non modificato; la revisione 93 propone una prova integrativa.
+- Prova integrativa 94: **causa confermata**. Con ±10 kg lo scarto resta per un'ora e la portata cambia di +14,4 e −17,0 kg/s.
+  Revisione 95 approvata: `COHERENT-SLOW-REDISTRIBUTION`.
+- Documento 96 per P3-R2: con un modello ridotto propone una correzione del ricircolo legata alla pressione; nessuna modifica a `src`.
 - CI `ordinary-ci`: riprodotto in locale il fallimento presente dall'11 novembre. La conversione dei fine riga cambiava
   l'impronta di un file verificato da un test; `.gitattributes` ora la disattiva per tutto il repository.
 - Suite ordinaria: 1.428 superati, zero fallimenti.

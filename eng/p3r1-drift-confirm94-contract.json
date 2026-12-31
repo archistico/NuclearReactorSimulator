@@ -1,0 +1,64 @@
+{
+  "schema": "p3r1-drift-confirm94-v1",
+  "policy": {
+    "origin": "5 kg more, first minute: both minutes identical to run more of 92; steps replaced by the corrected solution account for the suction mass change within 1%",
+    "causal": "10 kg more and 10 kg less, one hour: between 0.999 and 1.001 of the offset at every minute; final flow at least 4 kg/s higher with more, lower with less; reference is run same of 92",
+    "rule_0082": "reported, not decisive: suction mass change of every step is recirculation minus applied pump flow",
+    "outcomes": [
+      "CAUSE-CONFIRMED-PENDING-REVIEW",
+      "INCONCLUSIVE"
+    ],
+    "plant_runs": 3,
+    "attempts": 1
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 962,
+      "tree_sha256": "D742150A7AAE091C5CE651EB09A1C9DD0EC1A540CEA300F029F87CA08E621C6E"
+    },
+    "tests": {
+      "file_count": 419,
+      "tree_sha256": "DF11BC78F7C4207452DB0AE34DB0F0374DED808033ABF1F9A4521651C6D28A23"
+    }
+  },
+  "implementation_files": [
+    {
+      "path": "eng/contracts/p3r1-drift-confirm94.md",
+      "sha256": "96E35F7DD6C46783A66745244EF22FECF738751DA7CAC42E9BC9E422CFD65D44"
+    },
+    {
+      "path": "eng/contracts/p3r1-drift-owner-review93.md",
+      "sha256": "C21EC53A4B47BD6FE2756656D62C0FF86F125DD863214C7EEF0175267E68CDF2"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/P3DriftConfirm/Judgement.cs",
+      "sha256": "300E743C66C403170D95C80D74FBB7D6A63C087CA9A18DA10A32D26EBC3F69DA"
+    },
+    {
+      "path": "eng/diagnostics/P3DriftConfirm/Plant.cs",
+      "sha256": "E28F03D8D9F12697CACFDB677B00DC37A2B466DD9C859A9609BE1897373FF465"
+    },
+    {
+      "path": "eng/diagnostics/P3DriftConfirm/Program.cs",
+      "sha256": "9612ABD9E508D05DD715E16F034C0D8B17BF326B0C0BCA968EF52B238B644B41"
+    },
+    {
+      "path": "eng/diagnostics/P3DriftConfirm/P3DriftConfirm.csproj",
+      "sha256": "0438E57590882D3B43978BF97C4C1B5447154454D7ACF10A2FEA95F0F2C7591B"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/p3r1-drift-owner92-returned.json",
+      "sha256": "8C49241E0D2CAF864B24A32235EA00FDFFE89244D6624E50418A4ABAFF0E4211"
+    }
+  ]
+}

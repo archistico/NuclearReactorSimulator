@@ -1,0 +1,62 @@
+{
+  "outcome": "CAUSE-CONFIRMED-PENDING-REVIEW",
+  "origin": {
+    "pass": true,
+    "repeated": true,
+    "change_kg": -3.446788286964875E-05,
+    "in_corrected_steps_kg": -3.446788286964875E-05,
+    "steps": 4
+  },
+  "causal": {
+    "pass": true,
+    "smallest_share": 1,
+    "largest_share": 1.0001587565391674,
+    "final_flow_kg_s": [
+      194.99912317984476,
+      209.38798493066983,
+      177.97876941870956
+    ]
+  },
+  "ends": [
+    {
+      "Kind": "end",
+      "Completed": true,
+      "Failure": "",
+      "Steps": 6000,
+      "LogicalStep": 8787,
+      "LargestShownMismatchKgS": 0,
+      "CorrectedSteps": 4,
+      "ChangedSteps": 4,
+      "CorrectedChangeKg": -3.446788286964875E-05,
+      "PlainAbsoluteChangeKg": 0,
+      "LargestStepChangeKg": 8.677235200593714E-06
+    },
+    {
+      "Kind": "end",
+      "Completed": true,
+      "Failure": "",
+      "Steps": 360000,
+      "LogicalStep": 362787,
+      "LargestShownMismatchKgS": 0,
+      "CorrectedSteps": 6,
+      "ChangedSteps": 6,
+      "CorrectedChangeKg": 0.00029743811410298804,
+      "PlainAbsoluteChangeKg": 0,
+      "LargestStepChangeKg": 4.994656137569109E-05
+    },
+    {
+      "Kind": "end",
+      "Completed": true,
+      "Failure": "",
+      "Steps": 360000,
+      "LogicalStep": 362787,
+      "LargestShownMismatchKgS": 0,
+      "CorrectedSteps": 0,
+      "ChangedSteps": 0,
+      "CorrectedChangeKg": 0,
+      "PlainAbsoluteChangeKg": 0,
+      "LargestStepChangeKg": 0
+    }
+  ],
+  "production_default_changed": false
+}

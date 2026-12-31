@@ -1,0 +1,120 @@
+{
+  "Operating": [
+    29.275302155968927,
+    41.73187972499414,
+    96.89244483922838,
+    0.33911462411052,
+    306.2744617340996,
+    289.3187290991454
+  ],
+  "Nodes": [
+    {
+      "Id": "control-out",
+      "Mass": 2056.721005811575,
+      "Energy": 5313045404.62961,
+      "Pressure": 4045348.0785988816,
+      "Temperature": 524.1768089473247,
+      "Phase": "SaturatedMixture",
+      "Quality": 0.9878796055274001
+    },
+    {
+      "Id": "drum",
+      "Mass": 3918.023433029615,
+      "Energy": 5036759135.452038,
+      "Pressure": 6415585.709582921,
+      "Temperature": 553.1409485578537,
+      "Phase": "SaturatedMixture",
+      "Quality": 0.042305674194547734
+    },
+    {
+      "Id": "exhaust",
+      "Mass": 66.05124315988725,
+      "Energy": 147855483.66501966,
+      "Pressure": 8783.856366339209,
+      "Temperature": 316.4427325516939,
+      "Phase": "SaturatedMixture",
+      "Quality": 0.9132842200979581
+    },
+    {
+      "Id": "feedwater-inventory",
+      "Mass": 9897.589297173006,
+      "Energy": 1906957435.5200002,
+      "Pressure": 17934.350620964953,
+      "Temperature": 319.16520250529805,
+      "Phase": "SubcooledLiquid",
+      "Quality": null
+    },
+    {
+      "Id": "header",
+      "Mass": 3225.8110442858856,
+      "Energy": 8342470706.946333,
+      "Pressure": 6250235.276518922,
+      "Temperature": 551.4150250967997,
+      "Phase": "SaturatedMixture",
+      "Quality": 0.9988132635746823
+    },
+    {
+      "Id": "hotwell",
+      "Mass": 9897.767632176141,
+      "Energy": 1905251591.148487,
+      "Pressure": 17830.064780757675,
+      "Temperature": 319.12312342699636,
+      "Phase": "SubcooledLiquid",
+      "Quality": null
+    },
+    {
+      "Id": "outlet",
+      "Mass": 1379.786023972222,
+      "Energy": 2109363856.930413,
+      "Pressure": 6665585.839159437,
+      "Temperature": 555.686464035511,
+      "Phase": "SaturatedMixture",
+      "Quality": 0.21422343771313018
+    },
+    {
+      "Id": "pressure",
+      "Mass": 7505.301134862843,
+      "Energy": 9222080665.087616,
+      "Pressure": 6915585.772759152,
+      "Temperature": 553.4462672943542,
+      "Phase": "SubcooledLiquid",
+      "Quality": null
+    },
+    {
+      "Id": "steam",
+      "Mass": 3306.1436739053265,
+      "Energy": 8550981240.743035,
+      "Pressure": 6398180.153205905,
+      "Temperature": 552.9606023826145,
+      "Phase": "SaturatedMixture",
+      "Quality": 0.9999175356564279
+    },
+    {
+      "Id": "stop-out",
+      "Mass": 3131.6116477593964,
+      "Energy": 8098065122.641903,
+      "Pressure": 6076182.977511502,
+      "Temperature": 549.5606895774603,
+      "Phase": "SaturatedMixture",
+      "Quality": 0.9975804171779157
+    },
+    {
+      "Id": "suction",
+      "Mass": 7502.895659648403,
+      "Energy": 9214103386.307856,
+      "Pressure": 6415585.6911952095,
+      "Temperature": 553.140948367331,
+      "Phase": "SaturatedMixture",
+      "Quality": 6.44649732811616E-08
+    },
+    {
+      "Id": "turbine-inlet",
+      "Mass": 1966.5442159527888,
+      "Energy": 5079768412.432998,
+      "Pressure": 3871297.326789894,
+      "Temperature": 521.5753831207752,
+      "Phase": "SaturatedMixture",
+      "Quality": 0.9875063616170329
+    }
+  ]
+}

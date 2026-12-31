@@ -258,3 +258,4 @@ This short list is a discovery aid rather than a substitute for `ARCHITECTURE.md
 
 - [ADR-0212](0212-implement-selected-c4-as-opt-in-mode2-with-hash-anchored-embedded-reference-payload.md) — Implement selected C4 as opt-in mode 2 with a hash-anchored embedded reference payload.
 - [ADR-0213](0213-requalify-production-mode2-against-independent-if97-and-frozen-topology-before-exact-v9-composition.md) — Requalify production mode 2 against independent IF97 and frozen topology before exact-v9 composition.
+- [ADR-0216](0216-pressure-balanced-drum-to-suction-recirculation.md) — Drum-to-suction recirculation follows the pressure difference in the opt-in C4 candidate

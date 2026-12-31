@@ -25,8 +25,9 @@ Checkpoint del **31 dicembre 2026**.
   [revisione 88](../eng/contracts/vr4-decay-heat-review88.md) è approvata.
 - **VR5 deciso:** Exact-V9 non è adatto a cercare la causa della deriva; si usa il candidato C4 e R6 viene dopo. La
   [decisione 89](../eng/contracts/vr5-consolidated-decision89.md) è approvata. I numeri di VR1 sono ora archiviati e concordi.
-- **P3-R1, causa della deriva:** eseguito, esito `INCONCLUSIVE`. Quattro parti su cinque confermano; una supera un limite di precisione fissato prima della misura ([revisione 93](../eng/contracts/p3r1-drift-owner-review93.md)).
-- **Prossimo passo:** approvare la revisione 93 e la prova integrativa 94 che propone.
+- **P3-R1, causa della deriva:** causa confermata dalla prova integrativa 94, dopo un primo giudizio `INCONCLUSIVE` (92). Esito approvato:
+  `COHERENT-SLOW-REDISTRIBUTION`, nella [revisione 95](../eng/contracts/p3r1-drift-confirm-review95.md).
+- **Prossimo passo:** decidere se riprendere la ricerca del punto a 5 MWe, come propone la [revisione 100](../eng/contracts/r3-balanced-equilibrium100-review.md). Due tentativi con il nuovo ricircolo non sono confermati (residuo 969,5 e poi 9,56, limite 1); R3 non è stato ripetuto.
 - **M10 aperto:** restano P3, R6 e le verifiche finali.
 
 | Ambito | Stato verificato |
@@ -47,7 +48,7 @@ Checkpoint del **31 dicembre 2026**.
 
 ### Questioni aperte
 
-- **Deriva durante la salita:** a 6 MWe la portata della pompa principale passa da 99 a 195 kg/s e sta ancora salendo dopo un'ora. L'errore di pressione non la spiega. Ipotesi sostenuta dai dati ma non ancora provata: la massa del nodo di aspirazione è bloccata e la pressione sale scaldandosi ([revisione 93](../eng/contracts/p3r1-drift-owner-review93.md)).
+- **Deriva durante la salita:** a 6 MWe la portata della pompa principale passa da 99 a 195 kg/s e sta ancora salendo dopo un'ora. L'errore di pressione non la spiega. Causa confermata: la massa del nodo di aspirazione è bloccata dal ricircolo e la pressione sale scaldandosi ([revisione 95](../eng/contracts/p3r1-drift-confirm-review95.md)). Non è riparata: la nuova legge è in `src` ma nessun impianto la usa.
 - **Vapore molto surriscaldato:** oltre 30 K sopra la saturazione C4 sbaglia la pressione fino al 22,7%. L'impianto in R4 non ci arriva; per usarlo serve una tabella più fitta.
 - **Xeno a bassa potenza:** quando xeno e iodio spariscono quasi alla stessa velocità il solutore perde cifre. Riguarda solo gli scenari sullo xeno; correzione rimandata alla prossima modifica di `src`.
 - **Calore di decadimento:** assente in tutti gli impianti. Dopo uno spegnimento il calore è sottostimato; il modello va definito in M12.5.
@@ -1469,11 +1470,14 @@ però stati già risolti, compresi tre nodi del punto R3.
 
 ## Handoff
 
-P3-R1 è stato eseguito con esito `INCONCLUSIVE`; la prossima attività è la prova integrativa 94 descritta nella
-[revisione 93](../eng/contracts/p3r1-drift-owner-review93.md), non ancora approvata. P3-R1, VR4, VR3, R5 e R4 si
-rileggono senza avviare l'impianto:
+La causa della deriva è confermata; la riparazione del ricircolo non ha ancora un punto confermato a 5 MWe. La prossima attività è
+decidere la proposta della [revisione 100](../eng/contracts/r3-balanced-equilibrium100-review.md). P3-R1, VR4, VR3, R5 e R4 si
+rileggono dalla cartella ricostruita con `baseline-restore-94`, perché `src` e `tests` sono cambiati,
+senza avviare l'impianto:
 
 ```powershell
+dotnet build eng/diagnostics/P3DriftConfirm -c Release
+dotnet eng/diagnostics/P3DriftConfirm/bin/Release/net10.0/NuclearReactorSimulator.Application.Tests.dll review
 dotnet build eng/diagnostics/P3DriftOwner -c Release
 dotnet eng/diagnostics/P3DriftOwner/bin/Release/net10.0/NuclearReactorSimulator.Application.Tests.dll review
 dotnet build eng/diagnostics/Vr4DecayHeat -c Release
@@ -1489,7 +1493,7 @@ dotnet build eng/diagnostics/R4ReferenceGap -c Release
 dotnet eng/diagnostics/R4ReferenceGap/bin/Release/net10.0/R4ReferenceGap.dll
 ```
 
-Prima di modificare `src` o `tests` occorre archiviarli: i contratti 72, 74, 76, 79, 83, 87 e 92 li vincolano.
+Prima di modificare `src` o `tests` occorre archiviarli: ogni nuovo contratto li vincola. Lo stato precedente alla riparazione 97 è già archiviato.
 
 I protocolli sono in C#. Ogni contratto vincola il codice per cui è stato scritto, quindi le riletture usano una
 cartella nuova, fuori dal progetto, ricostruita da un archivio:
@@ -1500,6 +1504,7 @@ cartella nuova, fuori dal progetto, ricostruita da un archivio:
 | Qualifica 61 e revisione 62 | `baseline-restore-r3` | `src-tests-after-r3-review62.zip` |
 | R4: collaudo 63 e prova 64 | `baseline-restore-r4` | `src-tests-after-r4-recheck64.zip` |
 | Riparazione 67 e prova 68 | `baseline-restore-68` | `src-tests-after-r4-recheck68.zip` |
+| 72, 74, 76, 79, 83, 87, 92 e 94 | `baseline-restore-94` | `src-tests-after-p3r1-94.zip` |
 
 La riparazione 70 e la qualifica 72 si verificano invece sul codice attuale:
 
