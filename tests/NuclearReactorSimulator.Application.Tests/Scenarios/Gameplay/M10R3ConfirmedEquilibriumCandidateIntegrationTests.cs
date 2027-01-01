@@ -9,14 +9,14 @@ using Xunit;
 namespace NuclearReactorSimulator.Application.Tests.Scenarios.Gameplay;
 
 /// <summary>
-/// The opt-in candidate built from the equilibrium of trial 71. The ordinary test checks health, official
-/// ranges and residuals; the explicit one requires the exact states of trial 71, which hold on the host that measured them.
+/// The opt-in candidate built from the equilibrium of trial 103. The ordinary test checks health, official
+/// ranges and residuals; the explicit one requires the exact states of trial 103, which hold on the host that measured them.
 /// Neither is the 120 s R3 qualification.
 /// </summary>
 public sealed class M10R3ConfirmedEquilibriumCandidateIntegrationTests
 {
     private const int RunningSteps = 100;
-    private const string Evidence = "eng/frozen-evidence/r3-seam-equilibrium71/run-1.jsonl.gz";
+    private const string Evidence = "eng/frozen-evidence/r3-balanced-equilibrium103/run-1.jsonl.gz";
     private static readonly TimeSpan RuntimeStep = TimeSpan.FromMilliseconds(10d);
 
     [Fact]

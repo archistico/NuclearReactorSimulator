@@ -27,13 +27,14 @@ Checkpoint del **31 dicembre 2026**.
   [decisione 89](../eng/contracts/vr5-consolidated-decision89.md) è approvata. I numeri di VR1 sono ora archiviati e concordi.
 - **P3-R1, causa della deriva:** causa confermata dalla prova integrativa 94, dopo un primo giudizio `INCONCLUSIVE` (92). Esito approvato:
   `COHERENT-SLOW-REDISTRIBUTION`, nella [revisione 95](../eng/contracts/p3r1-drift-confirm-review95.md).
-- **Prossimo passo:** decidere se riprendere la ricerca del punto a 5 MWe, come propone la [revisione 100](../eng/contracts/r3-balanced-equilibrium100-review.md). Due tentativi con il nuovo ricircolo non sono confermati (residuo 969,5 e poi 9,56, limite 1); R3 non è stato ripetuto.
+- **R3 ripetuto con il ricircolo riparato:** punto 103 confermato, residuo 0,0049 su un limite di 1; qualifica 104 senza violazioni in 12.000 passi. Revisione da approvare.
+- **Prossimo passo:** decidere la [revisione 104](../eng/contracts/r3-confirmed-candidate-review104.md) e le regole della nuova prova R4. R6 si decide dopo P4.
 - **M10 aperto:** restano P3, R6 e le verifiche finali.
 
 | Ambito | Stato verificato |
 | --- | --- |
 | Desktop ordinario | Exact-V9 e missione v3 invariati; nessun nuovo seed installato o default C4 attivato. |
-| Candidato C4 | Metodo interno non predefinito, punto della prova 71: massimo dei residui **0,953** su 100 passi, criterio ≤1; governor 29,285%. |
+| Candidato C4 | Metodo interno non predefinito, ricircolo riparato e punto 103: massimo dei residui **0,0049** su 100 passi, criterio ≤1; governor 29,285%. |
 | Qualifica R3 | **PASS** revisionato (qualifica 72, revisione 73): 12.000 passi senza violazioni, solo a potenza costante. |
 | Prova R4 64 | **Non superata**: 600 s a 5 MWe completi, salita interrotta. L'effetto dell'errore di pressione sulle portate non è stato valutato. |
 | Prova R4 68 | **Non superata**: 600 s a 5 MWe completi, salita interrotta al passo 15.077. Effetto sulle portate non valutato. |
@@ -44,11 +45,13 @@ Checkpoint del **31 dicembre 2026**.
 | Iodio e xeno VR3 | `VR3-BOUNDED-PENDING-REVIEW`: errore 1,3e-9 sul caso pubblicato; 0,024% vicino a velocità uguali, 0,29% nel punto peggiore trovato dopo. |
 | Calore di decadimento VR4 | `REFERENCE-GAP-NO-CANONICAL-PRODUCTION-CONFIG`: potenza zero in Exact-V9, nel candidato e nelle altre 18 condizioni iniziali. |
 | Chiusura C4 | Vapore riparato nella prova 67, liquido nella 70. Nel raccordo del liquido l'errore di pressione rispetto a IF97 è al massimo 9,7 kPa fino a 15 MPa. |
-| Suite ordinaria | 1.428 superati, zero fallimenti, 177 espliciti non eseguiti. |
+| Qualifica R3 con il nuovo ricircolo | `PASS-R3-QUALIFICATION-PENDING-REVIEW` (qualifica 104): 12.000 passi senza violazioni. |
+| Suite ordinaria | 1.438 superati, zero fallimenti, 177 espliciti non eseguiti. |
 
 ### Questioni aperte
 
-- **Deriva durante la salita:** a 6 MWe la portata della pompa principale passa da 99 a 195 kg/s e sta ancora salendo dopo un'ora. L'errore di pressione non la spiega. Causa confermata: la massa del nodo di aspirazione è bloccata dal ricircolo e la pressione sale scaldandosi ([revisione 95](../eng/contracts/p3r1-drift-confirm-review95.md)). Non è riparata: la nuova legge è in `src` ma nessun impianto la usa.
+- **Deriva durante la salita:** a 6 MWe la portata della pompa principale passa da 99 a 195 kg/s e sta ancora salendo dopo un'ora. L'errore di pressione non la spiega. Causa confermata: la massa del nodo di aspirazione è bloccata dal ricircolo e la pressione sale scaldandosi ([revisione 95](../eng/contracts/p3r1-drift-confirm-review95.md)). Il candidato usa ora il ricircolo riparato, ma l'effetto a 6 MWe non è ancora misurato.
+- **Gradini di pressione di C4:** riparati con la [precisione 102](../eng/contracts/c4-mixture-precision102-review.md), da 0,003 a 0,000002 Pa.
 - **Vapore molto surriscaldato:** oltre 30 K sopra la saturazione C4 sbaglia la pressione fino al 22,7%. L'impianto in R4 non ci arriva; per usarlo serve una tabella più fitta.
 - **Xeno a bassa potenza:** quando xeno e iodio spariscono quasi alla stessa velocità il solutore perde cifre. Riguarda solo gli scenari sullo xeno; correzione rimandata alla prossima modifica di `src`.
 - **Calore di decadimento:** assente in tutti gli impianti. Dopo uno spegnimento il calore è sottostimato; il modello va definito in M12.5.
@@ -1471,7 +1474,7 @@ però stati già risolti, compresi tre nodi del punto R3.
 ## Handoff
 
 La causa della deriva è confermata; la riparazione del ricircolo non ha ancora un punto confermato a 5 MWe. La prossima attività è
-decidere la proposta della [revisione 100](../eng/contracts/r3-balanced-equilibrium100-review.md). P3-R1, VR4, VR3, R5 e R4 si
+decidere la [revisione 104](../eng/contracts/r3-confirmed-candidate-review104.md). P3-R1, VR4, VR3, R5 e R4 si
 rileggono dalla cartella ricostruita con `baseline-restore-94`, perché `src` e `tests` sono cambiati,
 senza avviare l'impianto:
 

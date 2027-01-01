@@ -468,7 +468,8 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
     }
 
     /// <summary>
-    /// M10 Final VR2 R3 opt-in candidate built from the equilibrium confirmed by trial 71, for the closure after liquid-seam repair 70. Unlike the
+    /// M10 Final VR2 R3 opt-in candidate built from the equilibrium confirmed by trial 103, with the pressure-balanced
+    /// recirculation of ADR 0216 and the closure after mixture-precision repair 102. Unlike the
     /// previous reference-consistent candidate it also moves the authored neutron population, solid temperatures, control
     /// valve and secondary pump speeds. It stays internal and non-default; canonical exact-v9 is unchanged.
     /// </summary>
@@ -490,18 +491,18 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
 
         var fluidNodeSeeds = new OperationalFluidNodeSeed[]
         {
-            new OperationalFluidNodeSeed.ConservedInventory("control-out", 2056.0394929130193d, 5311130468.970773d, 4043833.2096090647d, 524.1546083629131d, FluidPhase.SaturatedMixture, 0.9878274074394398d),
-            new OperationalFluidNodeSeed.ConservedInventory("drum", 3918.1881943639196d, 5036349466.09962d, 6412979.6278005475d, 553.1139458656311d, FluidPhase.SaturatedMixture, 0.042284873274733036d),
-            new OperationalFluidNodeSeed.ConservedInventory("exhaust", 66.0512662258611d, 147855952.62784982d, 8783.887653659442d, 316.44280110821126d, FluidPhase.SaturatedMixture, 0.9132869768303383d),
-            new OperationalFluidNodeSeed.ConservedInventory("feedwater-inventory", 9897.554543982895d, 1907376938.3406925d, 20135.980367504533d, 319.1755806030493d, FluidPhase.SubcooledLiquid, null),
-            new OperationalFluidNodeSeed.ConservedInventory("header", 3224.4965336810674d, 8338905982.220535d, 6247614.042681842d, 551.3873902965431d, FluidPhase.SaturatedMixture, 0.99875961408704d),
-            new OperationalFluidNodeSeed.ConservedInventory("hotwell", 9897.734348225453d, 1905670902.237248d, 20265.723190662826d, 319.1334962936262d, FluidPhase.SubcooledLiquid, null),
-            new OperationalFluidNodeSeed.ConservedInventory("outlet", 1380.0340236494278d, 2109372289.775852d, 6663222.977988414d, 555.6628096938133d, FluidPhase.SaturatedMixture, 0.21409078592707395d),
-            new OperationalFluidNodeSeed.ConservedInventory("pressure", 7505.786153246707d, 9221644923.363983d, 6913466.326700211d, 553.4193791493685d, FluidPhase.SubcooledLiquid, null),
-            new OperationalFluidNodeSeed.ConservedInventory("steam", 3304.825456080844d, 8547413722.397156d, 6395572.723310625d, 552.933585722036d, FluidPhase.SaturatedMixture, 0.9998655049058387d),
-            new OperationalFluidNodeSeed.ConservedInventory("stop-out", 3130.3181551363796d, 8094509725.042716d, 6073545.006803024d, 549.5322236955166d, FluidPhase.SaturatedMixture, 0.9975162461617595d),
-            new OperationalFluidNodeSeed.ConservedInventory("suction", 7503.396749023405d, 9213682414.717619d, 6413953.024387928d, 553.1141222905039d, FluidPhase.SubcooledLiquid, null),
-            new OperationalFluidNodeSeed.ConservedInventory("turbine-inlet", 1965.8422073725771d, 5077804787.819461d, 3869764.175825399d, 521.552025014162d, FluidPhase.SaturatedMixture, 0.9874544085934595d),
+            new OperationalFluidNodeSeed.ConservedInventory("control-out", 2056.02358111927d, 5311089264.25399d, 4043802.246003201d, 524.154154587603d, FluidPhase.SaturatedMixture, 0.9878273206454273d),
+            new OperationalFluidNodeSeed.ConservedInventory("drum", 3918.1887923893237d, 5036347979.752947d, 6412970.169852126d, 553.113847867912d, FluidPhase.SaturatedMixture, 0.04228479781908617d),
+            new OperationalFluidNodeSeed.ConservedInventory("exhaust", 66.05126672219595d, 147855961.89502528d, 8783.88827124997d, 316.4428024614705d, FluidPhase.SaturatedMixture, 0.9132870306792278d),
+            new OperationalFluidNodeSeed.ConservedInventory("feedwater-inventory", 9897.552588512845d, 1907378483.3768687d, 19716.497833413658d, 319.17561291780345d, FluidPhase.SubcooledLiquid, null),
+            new OperationalFluidNodeSeed.ConservedInventory("header", 3224.491384684194d, 8338892634.370647d, 6247604.5606477d, 551.3872903305974d, FluidPhase.SaturatedMixture, 0.9987595481999522d),
+            new OperationalFluidNodeSeed.ConservedInventory("hotwell", 9897.733541727435d, 1905672668.2290733d, 20121.03315954212d, 319.1335379494776d, FluidPhase.SubcooledLiquid, null),
+            new OperationalFluidNodeSeed.ConservedInventory("outlet", 1380.0504019876603d, 2109391208.3582106d, 6663220.169852606d, 555.6627815818765d, FluidPhase.SaturatedMixture, 0.214087566720046d),
+            new OperationalFluidNodeSeed.ConservedInventory("pressure", 7505.788082783614d, 9221643433.030092d, 6913470.169853706d, 553.4192827166663d, FluidPhase.SubcooledLiquid, null),
+            new OperationalFluidNodeSeed.ConservedInventory("steam", 3304.82029014311d, 8547400335.402313d, 6395563.263622276d, 552.933487706289d, FluidPhase.SaturatedMixture, 0.999865438197995d),
+            new OperationalFluidNodeSeed.ConservedInventory("stop-out", 3130.313042951749d, 8094496395.871647d, 6073535.498321817d, 549.5321210911538d, FluidPhase.SaturatedMixture, 0.9975161651488132d),
+            new OperationalFluidNodeSeed.ConservedInventory("suction", 7503.398868503914d, 9213681027.412651d, 6413970.169856134d, 553.1140273305697d, FluidPhase.SubcooledLiquid, null),
+            new OperationalFluidNodeSeed.ConservedInventory("turbine-inlet", 1965.8261369837187d, 5077763158.999654d, 3869733.183677666d, 521.5515528376395d, FluidPhase.SaturatedMixture, 0.987454329334234d),
         };
 
         return CreateRuntimeEngine(
@@ -512,16 +513,17 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
             useFourNodeBranchContinuityShadowIntegration: false,
             useFourNodeBranchContinuityCorrectedCommitOptIn: true,
             thermodynamicClosureMode: WaterSteamThermodynamicClosureMode.ReferenceConsistentTabulatedInverseDomain,
-            initialFuelTemperatureCelsiusOverride: 306.25157883986157d,
-            initialStructureTemperatureCelsiusOverride: 289.29531519531537d,
-            initialNeutronPopulationOverride: NeutronPopulation.FromRelative(0.3391252734771107d),
-            initialControlValvePercentOpenOverride: 29.284888335749734d,
-            initialCondensatePumpPercentOverride: 41.70602971395029d,
-            initialFeedwaterPumpPercentOverride: 96.85713103471826d,
+            initialFuelTemperatureCelsiusOverride: 306.2515500474949d,
+            initialStructureTemperatureCelsiusOverride: 289.29528685759817d,
+            initialNeutronPopulationOverride: NeutronPopulation.FromRelative(0.33912526379508634d),
+            initialControlValvePercentOpenOverride: 29.2847358899146d,
+            initialCondensatePumpPercentOverride: 41.67307607997244d,
+            initialFeedwaterPumpPercentOverride: 96.8601549683092d,
             initialFluidNodeSeeds: fluidNodeSeeds,
             governorIntegralReferenceMode: TurbineGovernorIntegralReferenceMode.SynchronousSpeedWhenParalleled,
             turbineAdmissionPhasePolicyOverride: TurbineAdmissionPhasePolicy.VaporMassFractionLimitedWithMoistureDrain,
-            turbineMoistureDrainNodeId: "hotwell");
+            turbineMoistureDrainNodeId: "hotwell",
+            steamDrumLiquidRecirculationMode: SteamDrumLiquidRecirculationMode.PressureBalancedCirculation);
     }
 
     /// <summary>
@@ -612,7 +614,8 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
         IReadOnlyCollection<OperationalFluidNodeSeed>? initialFluidNodeSeeds = null,
         TurbineGovernorIntegralReferenceMode governorIntegralReferenceMode = TurbineGovernorIntegralReferenceMode.EffectiveDroopSetpoint,
         TurbineAdmissionPhasePolicy? turbineAdmissionPhasePolicyOverride = null,
-        string? turbineMoistureDrainNodeId = null)
+        string? turbineMoistureDrainNodeId = null,
+        SteamDrumLiquidRecirculationMode steamDrumLiquidRecirculationMode = SteamDrumLiquidRecirculationMode.CirculationDemandBalanced)
         => ColdShutdownInitialConditionFactory.CreateRuntimeEngineForOperationalSeed(
             initialNeutronPopulationOverride ?? GenerationReadySeed,
             mainCirculationRunning: true,
@@ -660,7 +663,7 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
             turbineStopValveTravelRate: ActuatorTravelRate.FromFractionPerSecond(0.5d),
             secondaryPumpTravelRate: ActuatorTravelRate.FromFractionPerSecond(0.25d),
             governorFullLoadSpeedReferenceRiseRpm: 1.5d,
-            steamDrumLiquidRecirculationMode: SteamDrumLiquidRecirculationMode.CirculationDemandBalanced,
+            steamDrumLiquidRecirculationMode: steamDrumLiquidRecirculationMode,
             steamDrumSteamSourceResistancePascalSecondsSquaredPerKilogramSquared: 100d,
             includeCoreThermalCoupling: true,
             primaryOperationalFlowDisplayLagSeconds: 0.5d,

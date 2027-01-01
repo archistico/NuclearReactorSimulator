@@ -1,0 +1,14 @@
+{
+ "control-out": 100,
+ "drum": 10,
+ "exhaust": 1000,
+ "feedwater-inventory": 10,
+ "header": 100,
+ "hotwell": 10,
+ "outlet": 10,
+ "pressure": 10,
+ "steam": 100,
+ "stop-out": 100,
+ "suction": 10,
+ "turbine-inlet": 100
+}

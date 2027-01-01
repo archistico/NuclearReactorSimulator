@@ -6,12 +6,15 @@ Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 
 ## 2027-01-01
 
-### Riparazione del ricircolo, primo tentativo
+### Riparazione del ricircolo
 
 - Archiviati `src` e `tests` precedenti; aggiunta la modalità opzionale `PressureBalancedCirculation` con le sue prove.
 - Punto 98 a 5 MWe: **non confermato**, residuo 969,5 contro 1. L'equilibrio cade sul confine di ebollizione. R3 non ripetuto.
 - Scarto di 1 kPa aggiunto alla legge. Punto 100: **non confermato**, residuo 9,56 contro 1. R3 non ripetuto.
-- Nessun impianto usa la nuova legge; candidato C4, Exact-V9 e desktop invariati.
+- Punto 101: **non confermato**, residuo 7,99. Un gradino di pressione di C4 nella miscela vale da solo 3–5 volte il limite.
+- Precisione di C4 nella miscela affinata: gradini da 0,003 a 0,000002 Pa. Un test storico ammette ora una parte su un miliardo.
+- Punto 103: **confermato**, residuo 0,0049. Il candidato C4 adotta il punto e il nuovo ricircolo.
+- Qualifica R3 104: 12.000 passi senza violazioni, in attesa di revisione. Exact-V9 e desktop invariati; R6 si deciderà dopo P4.
 
 ## 2026-12-31
 

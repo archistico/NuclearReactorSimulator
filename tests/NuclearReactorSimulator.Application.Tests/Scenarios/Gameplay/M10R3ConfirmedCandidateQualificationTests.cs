@@ -21,13 +21,13 @@ namespace NuclearReactorSimulator.Application.Tests.Scenarios.Gameplay;
 /// <summary>
 /// Fourth R3 short qualification, on the integrated candidate of the confirmed equilibrium. Steps, limits and fingerprints are
 /// those of Requalification 2. That gate changed only the thermodynamic closure; this candidate also declares another
-/// starting point, so one more check shows that closure and starting point are the only differences from exact-v9.
+/// starting point and the pressure-balanced recirculation, so one more check shows that these are the only differences from exact-v9.
 /// The test writes the evidence of every step before it asserts; the protocol console judges that evidence again.
 /// </summary>
 public sealed class M10R3ConfirmedCandidateQualificationTests
 {
-    private const string OutputVariable = "NRS_R3_QUALIFICATION72_OUTPUT";
-    private const string RecipeEvidence = "eng/frozen-evidence/r3-seam-equilibrium71/point.json";
+    private const string OutputVariable = "NRS_R3_QUALIFICATION104_OUTPUT";
+    private const string RecipeEvidence = "eng/frozen-evidence/r3-balanced-equilibrium103/point.json";
     private const int IdentitySteps = 128;
     private const int HealthSteps = 12_000;
     private static readonly TimeSpan RuntimeStep = TimeSpan.FromMilliseconds(10d);
@@ -52,13 +52,13 @@ public sealed class M10R3ConfirmedCandidateQualificationTests
     public void Composition_WithExactV9InputsEqualsCanonicalExactV9() =>
         AssertIdentity("01-baseline-equivalence.jsonl",
             Engine(new DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory().CreateRuntimeEngine()),
-            Compose(WaterSteamThermodynamicClosureMode.CorrelationConsistentInverseDomain, ExactV9()));
+            Compose(WaterSteamThermodynamicClosureMode.CorrelationConsistentInverseDomain, SteamDrumLiquidRecirculationMode.CirculationDemandBalanced, ExactV9()));
 
     [Fact(Explicit = true)]
     public void Composition_WithDeclaredInputsEqualsIntegratedCandidate() =>
         AssertIdentity("02-candidate-composition.jsonl",
             Candidate(),
-            Compose(WaterSteamThermodynamicClosureMode.ReferenceConsistentTabulatedInverseDomain, Confirmed()));
+            Compose(WaterSteamThermodynamicClosureMode.ReferenceConsistentTabulatedInverseDomain, SteamDrumLiquidRecirculationMode.PressureBalancedCirculation, Confirmed()));
 
     [Fact(Explicit = true)]
     public void Candidate_RepeatsDeterministically() =>
@@ -173,7 +173,7 @@ public sealed class M10R3ConfirmedCandidateQualificationTests
         ]);
 
     /// <summary>Every other setting is the literal exact-v9 composition of Requalification 2.</summary>
-    private static IntegratedAutomaticOperationRuntimeEngine Compose(WaterSteamThermodynamicClosureMode closureMode, StartingPoint start)
+    private static IntegratedAutomaticOperationRuntimeEngine Compose(WaterSteamThermodynamicClosureMode closureMode, SteamDrumLiquidRecirculationMode recirculationMode, StartingPoint start)
     {
         return Assert.IsType<IntegratedAutomaticOperationRuntimeEngine>(
             ColdShutdownInitialConditionFactory.CreateRuntimeEngineForOperationalSeed(
@@ -222,7 +222,7 @@ public sealed class M10R3ConfirmedCandidateQualificationTests
                 secondaryValveTravelRate: ActuatorTravelRate.FromFractionPerSecond(0.5d),
                 secondaryPumpTravelRate: ActuatorTravelRate.FromFractionPerSecond(0.25d),
                 governorFullLoadSpeedReferenceRiseRpm: 1.5d,
-                steamDrumLiquidRecirculationMode: SteamDrumLiquidRecirculationMode.CirculationDemandBalanced,
+                steamDrumLiquidRecirculationMode: recirculationMode,
                 steamDrumSteamSourceResistancePascalSecondsSquaredPerKilogramSquared: 100d,
                 includeCoreThermalCoupling: true,
                 primaryOperationalFlowDisplayLagSeconds: 0.5d,

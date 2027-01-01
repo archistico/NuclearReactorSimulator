@@ -105,7 +105,7 @@ dm_drum/dt = F_return + F_feedwater - F_MCP - F_steam
 
 The liquid recirculation target remains the canonical loop suction header and its flow is the sum of positive committed MCP flows for that loop. This is still a staged internal transfer: `PlantNetworkOrchestrator` remains the only inventory integrator.
 
-The opt-in mode `PressureBalancedCirculation`, not yet used by any plant, returns `F_MCP + k (p_drum - p_suction)`, never negative and with the same separable-liquid limit ([ADR 0216](adr/0216-pressure-balanced-drum-to-suction-recirculation.md)).
+The opt-in mode `PressureBalancedCirculation`, used only by the internal C4 candidate, returns `F_MCP + k (p_drum + 1000 Pa - p_suction)`, never negative and with the same separable-liquid limit ([ADR 0216](adr/0216-pressure-balanced-drum-to-suction-recirculation.md)).
 
 `LegacyReturnSplit` remains available only as an explicit compatibility seam for historical profiles. It is not the preferred current physical closure.
 

@@ -771,13 +771,8 @@ internal sealed class ReferenceConsistentTabulatedInverseResolver
                 return false;
             }
 
+            // No early stop: a tolerance here made the pressure answer in steps of a few millipascals (repair 102).
             resolved = middle;
-            if (IsMixtureEnergyRoot(middleResidual, targetEnergy))
-            {
-                state = ToMixtureState(resolved, specificVolume);
-                return true;
-            }
-
             if (HasSignChange(lowerResidual, middleResidual))
             {
                 upper = middle;

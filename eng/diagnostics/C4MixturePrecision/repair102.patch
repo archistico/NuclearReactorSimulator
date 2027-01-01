@@ -1,0 +1,72 @@
+diff --git a/src/NuclearReactorSimulator.Simulation/Physics/Fluids/ReferenceConsistentTabulatedInverseResolver.cs b/src/NuclearReactorSimulator.Simulation/Physics/Fluids/ReferenceConsistentTabulatedInverseResolver.cs
+index 96e27ff..1e9d694 100644
+--- a/src/NuclearReactorSimulator.Simulation/Physics/Fluids/ReferenceConsistentTabulatedInverseResolver.cs
++++ b/src/NuclearReactorSimulator.Simulation/Physics/Fluids/ReferenceConsistentTabulatedInverseResolver.cs
+@@ -771,13 +771,8 @@ internal sealed class ReferenceConsistentTabulatedInverseResolver
+                 return false;
+             }
+ 
++            // No early stop: a tolerance here made the pressure answer in steps of a few millipascals (repair 102).
+             resolved = middle;
+-            if (IsMixtureEnergyRoot(middleResidual, targetEnergy))
+-            {
+-                state = ToMixtureState(resolved, specificVolume);
+-                return true;
+-            }
+-
+             if (HasSignChange(lowerResidual, middleResidual))
+             {
+                 upper = middle;
+diff --git a/tests/NuclearReactorSimulator.Application.Tests/Scenarios/Gameplay/M10FinalVr2R3HConservedInventoryFeasibility1Tests.cs b/tests/NuclearReactorSimulator.Application.Tests/Scenarios/Gameplay/M10FinalVr2R3HConservedInventoryFeasibility1Tests.cs
+index 6896879..fdabea8 100644
+--- a/tests/NuclearReactorSimulator.Application.Tests/Scenarios/Gameplay/M10FinalVr2R3HConservedInventoryFeasibility1Tests.cs
++++ b/tests/NuclearReactorSimulator.Application.Tests/Scenarios/Gameplay/M10FinalVr2R3HConservedInventoryFeasibility1Tests.cs
+@@ -42,6 +42,16 @@ public sealed class M10FinalVr2R3HConservedInventoryFeasibility1Tests
+         Assert.Equal(raw!.Length, baseline.Raw.Length);
+         foreach (var (then, now) in raw.Zip(baseline.Raw))
+         {
++            if (now.Phase == "SaturatedMixture")
++            {
++                // Repair 102 lets the mixture search finish: the same inventories answer within one part in a billion.
++                Assert.InRange(Math.Abs((now.Pressure / then.Pressure) - 1d), 0d, 1e-9d);
++                Assert.InRange(Math.Abs((now.Temperature / then.Temperature) - 1d), 0d, 1e-9d);
++                Assert.InRange(Math.Abs(now.Quality!.Value - then.Quality!.Value), 0d, 1e-9d);
++                Assert.Equal(then, now with { Pressure = then.Pressure, Temperature = then.Temperature, Quality = then.Quality });
++                continue;
++            }
++
+             Assert.Equal(then, replaced.Contains(now.Id) ? now with { Pressure = then.Pressure, Temperature = then.Temperature } : now);
+         }
+ 
+diff --git a/tests/NuclearReactorSimulator.Simulation.Tests/Physics/Fluids/C4MixturePrecisionTests.cs b/tests/NuclearReactorSimulator.Simulation.Tests/Physics/Fluids/C4MixturePrecisionTests.cs
+new file mode 100644
+index 0000000..b07e667
+--- /dev/null
++++ b/tests/NuclearReactorSimulator.Simulation.Tests/Physics/Fluids/C4MixturePrecisionTests.cs
+@@ -0,0 +1,26 @@
++using NuclearReactorSimulator.Domain.Physics.Fluids;
++using NuclearReactorSimulator.Simulation.Physics.Fluids;
++using Xunit;
++
++namespace NuclearReactorSimulator.Simulation.Tests.Physics.Fluids;
++
++/// <summary>The C4 mixture pressure once answered in steps of 0.003 Pa, coarser than the residual limit of the R3 starting point.</summary>
++public sealed class C4MixturePrecisionTests
++{
++    [Theory]
++    [InlineData(0.0025522d, 1_285_400d)]
++    [InlineData(0.0302d, 2_586_300d)]
++    [InlineData(0.0509d, 2_583_000d)]
++    public void MixturePressure_FollowsTinyEnergyChangesWithoutSteps(double specificVolume, double specificEnergy)
++    {
++        ReferenceConsistentTabulatedInverseResolver resolver = new();
++        double? previous = null;
++        for (var i = -2_000; i <= 2_000; i++)
++        {
++            Assert.True(resolver.TryResolve(specificVolume, specificEnergy * (1d + (i * 1e-13d)), out var state));
++            Assert.Equal(FluidPhase.SaturatedMixture, state.Phase);
++            Assert.True(previous is null || Math.Abs(state.PressureMegapascals - previous.Value) * 1e6d <= 3e-5d);
++            previous = state.PressureMegapascals;
++        }
++    }
++}

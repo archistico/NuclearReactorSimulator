@@ -7,10 +7,10 @@ using Harness = NuclearReactorSimulator.Application.Tests.Scenarios.Gameplay.R3H
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 const int LastStep = 100;
 int[] sampled = [-1, 0, 1, 2, 5, 10, 20, 50, 100];
-string output = Path.Combine(Harness.Root, "artifacts", "r3-balanced-equilibrium100");
+string output = Path.Combine(Harness.Root, "artifacts", "r3-balanced-equilibrium103");
 switch (args)
 {
-    case ["search"]:
+    case ["resume"]:
         Find();
         return 0;
     case ["confirm", "1" or "2" or "3"]:
@@ -19,7 +19,7 @@ switch (args)
     case ["judge"]:
         return Judge() ? 0 : 1;
     default:
-        Console.Error.WriteLine("Usage: search | confirm <1|2|3> | judge");
+        Console.Error.WriteLine("Usage: resume | confirm <1|2|3> | judge");
         return 2;
 }
 
@@ -33,23 +33,19 @@ void Find()
         trace.Append(line).Append('\n');
     }
 
-    // The start is point 71, confirmed with the previous recirculation.
-    using JsonDocument previous = JsonDocument.Parse(File.ReadAllText(Path.Combine(Harness.Root, "eng", "frozen-evidence", "r3-seam-equilibrium71", "point.json")));
+    // Point 101, reached by the search of the earlier trials.
+    using JsonDocument previous = JsonDocument.Parse(File.ReadAllText(Path.Combine(Harness.Root, "eng", "frozen-evidence", "r3-balanced-equilibrium101", "point.json")));
     double[] point = ReadPoint(previous).Values;
-    Search first = new(plant, [1], Log);
-    Log($"point 71 with the new recirculation: maximum {Search.Maximum(first.Residuals(point, true)):G6}");
-    foreach (double step in new[] { 1e-7, 1e-6, 1e-7, 1e-8 })
-    {
-        point = first.Run(point, step, 8);
-    }
-
-    point = first.Polish(point, 20, 1_000, 1, 0.5);
     Search window = new(plant, [.. sampled.Where(s => s > 0)], Log);
-    for (int seed = 2; seed < 8; seed++)
+    System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew();
+    TimeSpan limit = TimeSpan.FromMinutes(27);
+    point = new Descent(window, Log).Run(point, 40, () => clock.Elapsed > limit);
+    for (int seed = 2; seed < 8 && clock.Elapsed < limit; seed++)
     {
         point = window.Polish(point, 12, 1_200, seed, 0.5);
     }
 
+    Log($"elapsed {clock.Elapsed.TotalMinutes:F1} min");
     Directory.CreateDirectory(output);
     var nodes = plant.Seeds(Point.From(point)).Select(s => new
     {

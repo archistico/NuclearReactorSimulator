@@ -23,6 +23,9 @@ usare oggi; questo indice descrive come trovare e autenticare le evidenze.
 | `p3r1-drift-confirm94/` | Prova integrativa di P3-R1: causa confermata; un minuto con 5 kg in più e due corse di un'ora con 10 kg in più o in meno. |
 | `r3-balanced-equilibrium98/` | Ricerca del punto a 5 MWe con il nuovo ricircolo: **non confermato**; punto, registro della ricerca e 100 passi. |
 | `r3-balanced-equilibrium100/` | Seconda ricerca, con scarto di 1 kPa: **non confermato**, residuo 9,56. |
+| `r3-balanced-equilibrium101/` | Terza ricerca, con metodo migliorato: **non confermato**, residuo 7,99. |
+| `r3-balanced-equilibrium103/` | Ricerca con C4 più preciso: **confermato**, residuo 0,0049. Punto del candidato. |
+| `r3-confirmed-candidate-qualification104/` | Qualifica R3 con il nuovo ricircolo: conforme, in attesa di revisione. |
 | `vr3-rate-gap-scan84/` | Scansione dopo VR3 delle velocità quasi uguali: solo risultato testuale. |
 | `r5-vapor-scan80/` | Scansione densa del vapore dopo R5: solo risultato testuale. |
 | `r4-reference-gap75/` | Diagnosi degli stati che il giudizio 74 non ha risolto: solo risultato testuale. |

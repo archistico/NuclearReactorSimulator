@@ -1,7 +1,7 @@
 # Revisione 100: punto quasi stazionario, non confermato
 
 **Esito: `CANDIDATE-NOT-QUALIFIED`.** La ricerca unica prevista dal [contratto 100](r3-balanced-equilibrium100.md) è finita e il lavoro si è
-fermato. R3 non è stato ripetuto. In attesa di decisione dell'utente. Dati in `eng/frozen-evidence/r3-balanced-equilibrium100`.
+fermato. R3 non è stato ripetuto. Proposta approvata dall'utente il 1° gennaio 2027. Dati in `eng/frozen-evidence/r3-balanced-equilibrium100`.
 
 | Controllo | Prova 98 | Prova 100 | Limite |
 | --- | ---: | ---: | ---: |

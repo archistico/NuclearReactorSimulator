@@ -42,6 +42,16 @@ public sealed class M10FinalVr2R3HConservedInventoryFeasibility1Tests
         Assert.Equal(raw!.Length, baseline.Raw.Length);
         foreach (var (then, now) in raw.Zip(baseline.Raw))
         {
+            if (now.Phase == "SaturatedMixture")
+            {
+                // Repair 102 lets the mixture search finish: the same inventories answer within one part in a billion.
+                Assert.InRange(Math.Abs((now.Pressure / then.Pressure) - 1d), 0d, 1e-9d);
+                Assert.InRange(Math.Abs((now.Temperature / then.Temperature) - 1d), 0d, 1e-9d);
+                Assert.InRange(Math.Abs(now.Quality!.Value - then.Quality!.Value), 0d, 1e-9d);
+                Assert.Equal(then, now with { Pressure = then.Pressure, Temperature = then.Temperature, Quality = then.Quality });
+                continue;
+            }
+
             Assert.Equal(then, replaced.Contains(now.Id) ? now with { Pressure = then.Pressure, Temperature = then.Temperature } : now);
         }
 

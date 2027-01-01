@@ -116,7 +116,7 @@ internal sealed class Search(Plant plant, int[] steps, Action<string> log)
         return best;
     }
 
-    private double[][] Derivatives(double[] at, double relativeStep, int rows) =>
+    internal double[][] Derivatives(double[] at, double relativeStep, int rows) =>
     [
         .. Enumerable.Range(0, at.Length).AsParallel().AsOrdered().Select(j =>
         {
@@ -127,7 +127,7 @@ internal sealed class Search(Plant plant, int[] steps, Action<string> log)
     ];
 
     /// <summary>Householder least squares on unit columns, with the damping rows appended.</summary>
-    private static double[] LeastSquares(double[][] columns, double[] residuals, double damping)
+    internal static double[] LeastSquares(double[][] columns, double[] residuals, double damping)
     {
         int n = columns.Length, rows = residuals.Length, m = rows + n;
         double[] scale = [.. columns.Select(c => Math.Max(Math.Sqrt(c.Sum(x => x * x)), 1e-300))];
