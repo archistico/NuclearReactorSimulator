@@ -43,7 +43,7 @@ usare oggi; questo indice descrive come trovare e autenticare le evidenze.
 | `p4-load-manoeuvre121/` | P4 con la rampa comune e ripresa intermedia: conforme, revisione 123 approvata. |
 | `p4-visited-states121/` | Studio degli stati di P4 121 contro IF97: solo risultato testuale. |
 | `r5-vr2-reentry122/` | R5 sugli stati della prova 120: conforme, revisione 123 approvata. |
-| `m10-final-campaign124/` | Campagna lunga finale P5 sulla versione 10: conforme, revisione 125 in attesa. Le registrazioni identiche sono conservate una volta sola. |
+| `m10-final-campaign124/` | Campagna lunga finale P5 sulla versione 10: conforme, revisione 125 approvata. Le registrazioni identiche sono conservate una volta sola. |
 | `p5-visited-states124/` | Studio degli stati delle tratte lunghe di P5 contro IF97: solo risultato testuale. |
 | `vr3-rate-gap-scan84/` | Scansione dopo VR3 delle velocità quasi uguali: solo risultato testuale. |
 | `r5-vapor-scan80/` | Scansione densa del vapore dopo R5: solo risultato testuale. |

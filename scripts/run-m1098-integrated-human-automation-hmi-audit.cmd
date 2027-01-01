@@ -5,6 +5,9 @@ cd /d "%ROOT%"
 if errorlevel 1 exit /b 1
 if not exist "NuclearReactorSimulator.sln" exit /b 1
 
+set "M10985_REUSE="
+if /I "%~1"=="--historical-reuse" set "M10985_REUSE=-HistoricalReuse"
+
 set "APPLICATION_PROJECT=tests\NuclearReactorSimulator.Application.Tests\NuclearReactorSimulator.Application.Tests.csproj"
 set "APP_PROJECT=tests\NuclearReactorSimulator.App.Tests\NuclearReactorSimulator.App.Tests.csproj"
 
@@ -32,7 +35,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "eng\validate-m10983-degrade
 if errorlevel 1 exit /b 1
 powershell -NoProfile -ExecutionPolicy Bypass -File "eng\validate-m10984-replay-checkpoint-same-seed-integrity.ps1" -RepositoryRoot "%CD%"
 if errorlevel 1 exit /b 1
-powershell -NoProfile -ExecutionPolicy Bypass -File "eng\validate-m10985-integrated-hmi-closure-contract.ps1" -RepositoryRoot "%CD%"
+powershell -NoProfile -ExecutionPolicy Bypass -File "eng\validate-m10985-integrated-hmi-closure-contract.ps1" -RepositoryRoot "%CD%" %M10985_REUSE%
 if errorlevel 1 exit /b 1
 
 dotnet test --project "%APPLICATION_PROJECT%" --no-build -- --filter-class "NuclearReactorSimulator.Application.Tests.ControlRoom.Automation.M10984ReplayCheckpointSameSeedIntegrityTests" --parallel none

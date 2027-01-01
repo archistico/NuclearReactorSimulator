@@ -1,0 +1,140 @@
+{
+  "schema": "m10-final-closure-v1",
+  "m10Closed": false,
+  "next": null,
+  "long": {
+    "contract": "m10-final-campaign124",
+    "outcome": "PASS",
+    "review": "eng/contracts/m10-final-campaign125-review.md"
+  },
+  "cumulative": {
+    "outcome": "PASS",
+    "executedOn": "2027-01-01",
+    "routes": "scripts/run-m10-final-validation.cmd plus the scheduled long gates, run as separate parts; timed parts alone",
+    "parts": [
+      {
+        "name": "run-reference-plant-scale-audit",
+        "exitCode": 0,
+        "seconds": 5
+      },
+      {
+        "name": "ordinary-App",
+        "exitCode": 0,
+        "seconds": 8
+      },
+      {
+        "name": "ordinary-Domain",
+        "exitCode": 0,
+        "seconds": 2
+      },
+      {
+        "name": "ordinary-Infrastructure",
+        "exitCode": 0,
+        "seconds": 3
+      },
+      {
+        "name": "run-m10972-domain-definition-invariant-closure-audit",
+        "exitCode": 0,
+        "seconds": 15
+      },
+      {
+        "name": "ordinary-Simulation",
+        "exitCode": 0,
+        "seconds": 3
+      },
+      {
+        "name": "run-m1095-command-consequence-closure-audit",
+        "exitCode": 0,
+        "seconds": 16
+      },
+      {
+        "name": "run-m1097-mission-performance-closure-audit",
+        "exitCode": 0,
+        "seconds": 24
+      },
+      {
+        "name": "ordinary-Application",
+        "exitCode": 0,
+        "seconds": 24
+      },
+      {
+        "name": "run-m1096-replay-checkpoint-closure-audit",
+        "exitCode": 0,
+        "seconds": 9
+      },
+      {
+        "name": "run-m10983-degraded-fault-protection-takeover-audit",
+        "exitCode": 0,
+        "seconds": 31
+      },
+      {
+        "name": "run-m10973-desktop-host-session-integrity-audit",
+        "exitCode": 0,
+        "seconds": 17
+      },
+      {
+        "name": "run-m10974-mission-performance-timeline-audit",
+        "exitCode": 0,
+        "seconds": 16
+      },
+      {
+        "name": "run-i5-thermodynamic-repair-replay-protection-off-design-requalification-stage3-audit",
+        "exitCode": 0,
+        "seconds": 59
+      },
+      {
+        "name": "run-m10982-healthy-assistance-authority-matrix-audit",
+        "exitCode": 0,
+        "seconds": 63
+      },
+      {
+        "name": "run-m1098-integrated-human-automation-hmi-audit",
+        "exitCode": 0,
+        "seconds": 74
+      },
+      {
+        "name": "run-i5-repaired-v4-300s-reference-requalification-audit",
+        "exitCode": 0,
+        "seconds": 82
+      },
+      {
+        "name": "run-m10984-replay-checkpoint-same-seed-integrity-audit",
+        "exitCode": 0,
+        "seconds": 82
+      },
+      {
+        "name": "ci-current-evidence",
+        "exitCode": 0,
+        "seconds": 201
+      },
+      {
+        "name": "run-gameplay-long-tests",
+        "exitCode": 0,
+        "seconds": 200
+      },
+      {
+        "name": "run-i5-thermodynamic-repair-requalification-stage1-audit",
+        "exitCode": 0,
+        "seconds": 20
+      },
+      {
+        "name": "envelope-timed",
+        "exitCode": 0,
+        "seconds": 110
+      },
+      {
+        "name": "run-i5-thermodynamic-repair-performance-cost-operational-soak-requalification-stage4-audit",
+        "exitCode": 0,
+        "seconds": 20
+      }
+    ]
+  },
+  "ordinaryCi": {
+    "run": 53209179959,
+    "commit": "5fd743d",
+    "conclusion": "success"
+  },
+  "hmiVersion10": {
+    "acceptedOn": null
+  }
+}

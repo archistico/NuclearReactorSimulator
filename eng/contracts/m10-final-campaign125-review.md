@@ -1,6 +1,6 @@
 # Revisione 125: campagna lunga finale P5
 
-**In attesa di decisione dell'utente.** La campagna del [contratto 124](m10-final-campaign124.md) è stata eseguita una sola volta il 1° gennaio 2027. Il programma dà `P5-PASS-PENDING-REVIEW`: nessun
+**Approvata dall'utente: P5 superato**, con le 96 pressioni nuove del pozzo caldo e i limiti qui sotto accettati come dichiarati e non bloccanti. La campagna del [contratto 124](m10-final-campaign124.md) è stata eseguita una sola volta il 1° gennaio 2027. Il programma dà `P5-PASS-PENDING-REVIEW`: nessun
 criterio mancato e nessuna soglia cambiata. Le due esecuzioni sono identiche e la [revisione non in linea](../frozen-evidence/m10-final-campaign124/) dà lo stesso risultato. Durata reale: 45 minuti.
 
 ## Esito

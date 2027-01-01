@@ -88,7 +88,7 @@ Exact regression values are frozen in `../eng/frozen-evidence/ordinary/I3_Valida
 - That steam accumulates with every 5→6→5 MWe manoeuvre: in campaign 124 the turbine inlet pressure at 5 MWe rose by 0.038 MPa a cycle without slowing down, and the admission valve at 6 MWe went from 57.3% to 62.2% in four cycles. Four consecutive cycles are tested; a hand extrapolation puts the fully open valve at about 14 (review 125).
 - After a manoeuvre the drum level returns to its 0.5 setpoint with a time constant of about 28 hours (hand estimate, review 125).
 - After a scram followed by manual control the steam in the channels collapses and the drum empties within about nine minutes of the scram, with the main pump still running. No protection watches a low drum level (review 125).
-- Repeated descents give more hotwell pressures above the 25% band of R5: 111 in four cycles, up to 36.3% and 3.65 kPa; 96 of them are new and await a decision (review 125).
+- Repeated descents give more hotwell pressures above the 25% band of R5: 111 in four cycles, up to 36.3% and 3.65 kPa; accepted as a declared limit (review 125).
 - After a rise to 6 MWe the C4 candidate needs about 70 minutes to settle; the admission valve is fully open for part of that time, so the margin at 6 MWe is small (document 112).
 
 ## Numerical coupling

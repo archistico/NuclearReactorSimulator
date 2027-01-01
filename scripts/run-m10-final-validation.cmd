@@ -26,7 +26,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-powershell -NoProfile -ExecutionPolicy Bypass -File "eng\validate-m10985-integrated-hmi-closure-contract.ps1" -RepositoryRoot "%CD%"
+powershell -NoProfile -ExecutionPolicy Bypass -File "eng\validate-m10985-integrated-hmi-closure-contract.ps1" -RepositoryRoot "%CD%" -HistoricalReuse
 if errorlevel 1 exit /b 1
 powershell -NoProfile -ExecutionPolicy Bypass -File "eng\validate-m10-final-vv-matrix.ps1" -RepositoryRoot "%CD%"
 if errorlevel 1 exit /b 1
@@ -99,7 +99,7 @@ set "NRS_M10_FINAL_M1098_MATRICES_PASSED=1"
 >> "%REPORT_DIR%\00-progress.txt" echo m1098-matrices=PASS
 
 echo [10/11] M10.9.8 integrated HMI automated closure preflight rerun...
-call scripts\run-m1098-integrated-human-automation-hmi-audit.cmd
+call scripts\run-m1098-integrated-human-automation-hmi-audit.cmd --historical-reuse
 if errorlevel 1 exit /b 1
 set "NRS_M10_FINAL_M1098_PASSED=1"
 >> "%REPORT_DIR%\00-progress.txt" echo m1098-hmi=PASS

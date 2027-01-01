@@ -36,8 +36,8 @@ aveva fallito. VR3, su iodio e xeno, è accettato come non bloccante; VR4, sul c
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | Decidere sulla [revisione 125](../eng/contracts/m10-final-campaign125-review.md): P5 eseguito, nessun criterio mancato. | Decisione esplicita, comprese le pressioni nuove del pozzo caldo. |
-| Poi | P6, chiusura di M10. | Matrice di verifica aggiornata, CI verde e accettazione dell'interfaccia. |
+| Adesso | P6: provare l'interfaccia della versione 10 ([documento 126](../eng/contracts/m10-closure126.md)). | Accettazione dell'utente. |
+| Poi | Chiudere M10. | `run-m10-final-closure-audit.cmd` superato. |
 | Dopo | M11; fra i primi lavori la legge di portata della turbina. | Da pianificare dopo la chiusura di M10. |
 
 ```mermaid
