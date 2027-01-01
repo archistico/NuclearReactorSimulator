@@ -11,6 +11,8 @@ public sealed class PowerManoeuvringChecklistEvaluator
     private const double LowLoadMaximumMWe = 10d;
     private const double IncreasedLoadMinimumMWe = 9.5d;
     private const double IncreasedLoadMaximumMWe = 100d;
+    private const double DeclaredFieldTopMinimumMWe = 5.9d;
+    private const double DeclaredFieldTopMaximumMWe = 6.1d;
     private const double ReducedLoadMaximumMWe = 5.5d;
     private const double UnloadedToleranceMWe = 0.001d;
     private const double ShutdownPowerMaximumMWth = 0.1d;
@@ -42,6 +44,7 @@ public sealed class PowerManoeuvringChecklistEvaluator
             PowerManoeuvringCheckCondition.GeneratorBreakersClosed => EvaluateBreakers(snapshot, check, expectedClosed: true),
             PowerManoeuvringCheckCondition.StableLowLoadParallelOperation => EvaluateStableLowLoad(snapshot, check),
             PowerManoeuvringCheckCondition.IncreasedElectricalLoadEstablished => EvaluateLoadBand(snapshot, check, IncreasedLoadMinimumMWe, IncreasedLoadMaximumMWe, "Increased"),
+            PowerManoeuvringCheckCondition.DeclaredFieldTopLoadEstablished => EvaluateLoadBand(snapshot, check, DeclaredFieldTopMinimumMWe, DeclaredFieldTopMaximumMWe, "Declared-field top"),
             PowerManoeuvringCheckCondition.ReducedElectricalLoadEstablished => EvaluateLoadBand(snapshot, check, 0d, ReducedLoadMaximumMWe, "Reduced"),
             PowerManoeuvringCheckCondition.TemperatureFeedbackObservable => EvaluateTemperatureFeedback(snapshot, check),
             PowerManoeuvringCheckCondition.VoidFeedbackObservable => EvaluateVoidFeedback(snapshot, check),

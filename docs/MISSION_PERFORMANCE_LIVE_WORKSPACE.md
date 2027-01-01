@@ -47,10 +47,10 @@ The normal desktop startup does **not** infer a challenge pack from the current 
 For deterministic/manual validation an exact pack may be supplied explicitly at startup:
 
 ```bat
-dotnet run --project src\NuclearReactorSimulator.App\NuclearReactorSimulator.App.csproj -- --mission-pack=bounded-demand-following-5-10-5@1
+dotnet run --project src\NuclearReactorSimulator.App\NuclearReactorSimulator.App.csproj -- --mission-pack=bounded-demand-following-5-6-5@1
 ```
 
-Only exact IDs from `InitialOperationalChallengePack.All` are accepted. Unknown or duplicate `--mission-pack` selections fail closed. A normal startup has a live MISSION shell but presents `NO ACTIVE MISSION` until a caller binds a pack explicitly.
+Only exact IDs from `InitialOperationalChallengePack.All` and `ProductionOperationalChallengePack.All` are accepted. Unknown or duplicate `--mission-pack` selections fail closed. A normal startup has a live MISSION shell but presents `NO ACTIVE MISSION` until a caller binds a pack explicitly.
 
 A user-facing challenge launcher is not introduced by 7.3.
 

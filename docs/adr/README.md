@@ -262,3 +262,4 @@ This short list is a discovery aid rather than a substitute for `ARCHITECTURE.md
 - [ADR-0217](0217-requested-power-governor-in-the-c4-candidate.md) — The paralleled governor follows the requested power in the opt-in C4 candidate
 - [ADR-0218](0218-saturation-driven-condenser-in-the-c4-candidate.md) — The condenser of the opt-in C4 candidate is driven by the saturation temperature
 - [ADR-0219](0219-pump-stop-and-common-load-ramp-in-the-c4-candidate.md) — Calm pump stop and common load ramp in the opt-in C4 candidate
+- [ADR-0220](0220-exact-v10-desktop-production-activation.md) — Exact-v10 becomes the desktop default

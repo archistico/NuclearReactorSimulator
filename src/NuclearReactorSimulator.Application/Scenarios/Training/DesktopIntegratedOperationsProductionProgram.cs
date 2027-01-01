@@ -4,14 +4,15 @@ namespace NuclearReactorSimulator.Application.Scenarios.Training;
 
 /// <summary>
 /// Current production-facing desktop program selector. Historical scenario identities remain immutable: H.30 exact-v3,
-/// I.5 exact-v4 and the M10 Final exact-v9 activation-candidate scenario remain replayable. After the separate activation
-/// decision, a distinct exact-v9 production scenario is authoritative. Exact-v2 remains fail-closed rollback/reference.
+/// I.5 exact-v4, the M10 Final exact-v9 activation candidate and the exact-v9 production scenario remain replayable. The
+/// exact-v10 production scenario is authoritative. Exact-v2 remains fail-closed rollback/reference.
 /// </summary>
 public static class DesktopIntegratedOperationsProductionProgram
 {
     private const string H30ProductionScenarioId = "integrated-normal-operations-training-h30-rq1-production";
     private const string I5RepairedProductionScenarioId = "integrated-normal-operations-training-i5-repaired-v4-production";
     private const string M10FinalExactV9ProductionScenarioId = "integrated-normal-operations-training-m10-final-v9-production";
+    private const string ExactV10ProductionScenarioId = "integrated-normal-operations-training-r6-v10-production";
 
     public static ScenarioDefinition CorrectedProductionScenario { get; } = new(
         H30ProductionScenarioId,
@@ -58,6 +59,21 @@ public static class DesktopIntegratedOperationsProductionProgram
         DesktopIntegratedOperationsProgram.TrainingPlan.Objectives,
         DesktopIntegratedOperationsProgram.TrainingPlan.Penalties);
 
+    public static ScenarioDefinition ExactV10ProductionScenario { get; } = new(
+        ExactV10ProductionScenarioId,
+        "Integrated Normal Operations Training — Exact-v10 Production",
+        "Authoritative desktop production scenario using exact initial-condition version 10: the reference-consistent water/steam closure at its confirmed 5 MWe equilibrium, with a declared field of 5 to 6 MWe and a coordinated 0.1 MWe load command. Exact versions 2 to 9 and their scenarios remain immutable and replayable.",
+        DesktopSustainedGenerationReferenceConsistentInitialConditionFactory.Reference,
+        DesktopIntegratedOperationsProgram.Scenario.Objectives,
+        DesktopIntegratedOperationsProgram.Scenario.AllowedOperatorActions);
+
+    public static ScenarioTrainingPlan ExactV10ProductionTrainingPlan { get; } = new(
+        ExactV10ProductionScenarioId,
+        DesktopIntegratedOperationsProgram.TrainingPlan.Checkpoints,
+        DesktopIntegratedOperationsProgram.TrainingPlan.Criteria,
+        DesktopIntegratedOperationsProgram.TrainingPlan.Objectives,
+        DesktopIntegratedOperationsProgram.TrainingPlan.Penalties);
+
     public static ScenarioDefinition Scenario
         => ResolveScenario(DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy);
 
@@ -76,6 +92,8 @@ public static class DesktopIntegratedOperationsProductionProgram
                 => RepairedProductionScenario,
             DesktopHydraulicProductionPolicy.M10FinalExactV9QualifiedCandidate
                 => M10FinalExactV9ProductionScenario,
+            DesktopHydraulicProductionPolicy.ReferenceConsistentExactV10
+                => ExactV10ProductionScenario,
             _ => throw new ArgumentOutOfRangeException(nameof(requestedPolicy)),
         };
     }
@@ -89,7 +107,8 @@ public static class DesktopIntegratedOperationsProductionProgram
             || string.Equals(scenarioId, DesktopIntegratedOperationsI5RepairedActivationCandidateProgram.Scenario.ScenarioId, StringComparison.Ordinal)
             || string.Equals(scenarioId, RepairedProductionScenario.ScenarioId, StringComparison.Ordinal)
             || string.Equals(scenarioId, DesktopIntegratedOperationsM10FinalV9ActivationCandidateProgram.Scenario.ScenarioId, StringComparison.Ordinal)
-            || string.Equals(scenarioId, M10FinalExactV9ProductionScenario.ScenarioId, StringComparison.Ordinal);
+            || string.Equals(scenarioId, M10FinalExactV9ProductionScenario.ScenarioId, StringComparison.Ordinal)
+            || string.Equals(scenarioId, ExactV10ProductionScenario.ScenarioId, StringComparison.Ordinal);
     }
 
     public static ScenarioTrainingPlan ResolveTrainingPlan(string scenarioId)
@@ -123,13 +142,23 @@ public static class DesktopIntegratedOperationsProductionProgram
         {
             return M10FinalExactV9ProductionTrainingPlan;
         }
+        if (string.Equals(scenarioId, ExactV10ProductionScenario.ScenarioId, StringComparison.Ordinal))
+        {
+            return ExactV10ProductionTrainingPlan;
+        }
 
         throw new KeyNotFoundException($"Scenario '{scenarioId}' is not a registered desktop production-training identity.");
     }
 
-    public static PowerManoeuvringGuidancePlan ProcedureGuidance
-        => DesktopIntegratedOperationsProgram.ProcedureGuidance;
+    /// <summary>Guidance of the named scenario: exact-v10 cannot exceed 6 MWe, so its increased-load step differs.</summary>
+    public static PowerManoeuvringGuidancePlan ResolveProcedureGuidance(string scenarioId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(scenarioId);
+        return string.Equals(scenarioId, ExactV10ProductionScenario.ScenarioId, StringComparison.Ordinal)
+            ? DesktopFineLoadOperationsGuidance.Plan
+            : DesktopIntegratedOperationsProgram.ProcedureGuidance;
+    }
 
-    public static ITrainingCheckpointEvaluator CreateCheckpointEvaluator()
-        => DesktopIntegratedOperationsProgram.CreateCheckpointEvaluator();
+    public static ITrainingCheckpointEvaluator CreateCheckpointEvaluator(string scenarioId)
+        => new PowerManoeuvringTrainingCheckpointEvaluator(ResolveProcedureGuidance(scenarioId));
 }

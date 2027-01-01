@@ -153,6 +153,7 @@ internal static class CompositionRoot
             new DesktopSustainedGenerationH29ActivationCandidateInitialConditionFactory(),
             new DesktopSustainedGenerationI5RepairedActivationCandidateInitialConditionFactory(),
             new DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory(),
+            new DesktopSustainedGenerationReferenceConsistentInitialConditionFactory(),
             new GridSynchronizationSustainedInitialConditionFactory(),
             new GridSynchronizationCorrectedInitialConditionFactory(),
             new SecondaryTransientInitialConditionFactory(),
@@ -164,7 +165,7 @@ internal static class CompositionRoot
         => new(
             session,
             DesktopIntegratedOperationsProductionProgram.ResolveTrainingPlan(session.Scenario.ScenarioId),
-            DesktopIntegratedOperationsProductionProgram.CreateCheckpointEvaluator(),
+            DesktopIntegratedOperationsProductionProgram.CreateCheckpointEvaluator(session.Scenario.ScenarioId),
             TrainingGuidanceMode.Guided);
 
     private static MainWindowViewModel CreateMainWindowViewModel(
@@ -181,7 +182,7 @@ internal static class CompositionRoot
             descriptor,
             session.SnapshotSource,
             session.CommandDispatcher,
-            powerManoeuvringGuidance: isDesktopTraining ? DesktopIntegratedOperationsProductionProgram.ProcedureGuidance : null,
+            powerManoeuvringGuidance: isDesktopTraining ? DesktopIntegratedOperationsProductionProgram.ResolveProcedureGuidance(session.Scenario.ScenarioId) : null,
             trainingTracker: trainingTracker,
             scenarioRecorder: recorder,
             plantControlAuthorityDispatcher: session.PlantControlAuthority,

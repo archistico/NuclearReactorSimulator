@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (2027-01-01) for the opt-in C4 candidate. Repeated qualification (trials 118 to 122) passed; review 123 is pending.
+Accepted (2027-01-01) for the opt-in C4 candidate. Repeated qualification (trials 118 to 122) passed; review 123 is approved. Active in the desktop through exact-v10 (ADR 0220).
 
 ## Context
 

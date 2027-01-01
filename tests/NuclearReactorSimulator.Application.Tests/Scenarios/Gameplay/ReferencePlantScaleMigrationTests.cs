@@ -46,10 +46,10 @@ public sealed class ReferencePlantScaleMigrationTests
 
     [Fact(Explicit = true)]
     [Trait("Category", "ReferencePlantScaleAudit")]
-    public void CurrentProduction_LoadCommandsClampAtTenMegawattsAndSignedHmiRangeTracksDefinition()
+    public void ExactV9_LoadCommandsClampAtTenMegawattsAndSignedHmiRangeTracksDefinition()
     {
         var productionDecision = DesktopHydraulicProductionPolicySelector.Resolve(
-            DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy);
+            DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy);
         var engine = Assert.IsType<IntegratedAutomaticOperationRuntimeEngine>(
             DesktopHydraulicProductionPolicySelector.CreateFactory(productionDecision).CreateRuntimeEngine());
         var initial = engine.CreatePresentationSnapshot(ControlRoomRunState.Paused);

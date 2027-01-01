@@ -116,8 +116,8 @@ public sealed class FourNodeH30ProductionPolicyRereviewAuditTests
         Assert.Equal(DesktopSustainedGenerationInitialConditionFactory.Reference, killDecision.InitialCondition);
         Assert.Equal(2, killDecision.InitialCondition.Version);
 
-        Assert.Equal(DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario, DesktopIntegratedOperationsProductionProgram.Scenario);
-        Assert.Equal(9, DesktopIntegratedOperationsProductionProgram.Scenario.InitialCondition.Version);
+        Assert.Equal(DesktopIntegratedOperationsProductionProgram.ExactV10ProductionScenario, DesktopIntegratedOperationsProductionProgram.Scenario);
+        Assert.Equal(10, DesktopIntegratedOperationsProductionProgram.Scenario.InitialCondition.Version);
         Assert.Equal(4, DesktopIntegratedOperationsProductionProgram.RepairedProductionScenario.InitialCondition.Version);
         Assert.Equal(3, DesktopIntegratedOperationsProductionProgram.CorrectedProductionScenario.InitialCondition.Version);
         Assert.Equal(

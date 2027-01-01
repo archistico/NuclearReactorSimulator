@@ -21,6 +21,9 @@ namespace NuclearReactorSimulator.App.ViewModels;
 
 public sealed class MainWindowViewModel : INotifyPropertyChanged
 {
+    private const string OnGridDirectLoadPath = "5 ON GRID                 GENERATOR LOAD RAISE → CONTROL ROD WITHDRAW/HOLD → STABILIZE → REPEAT IN SMALL INCREMENTS";
+    private const string OnGridRampLoadPath = "5 ON GRID                 GENERATOR LOAD RAISE/LOWER → REACTOR FOLLOWS THE LOAD → WAIT FOR THE TARGET → VERIFY OUTPUT";
+
     private static readonly string StartupToPowerCommandPath = BuildStartupToPowerCommandPath();
 
     private readonly IControlRoomSnapshotSource _snapshotSource;
@@ -773,6 +776,8 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
             OnPropertyChanged(nameof(SelectedGeneratorRotorId));
             OnPropertyChanged(nameof(SelectedTurbineSpeedReferenceText));
             OnPropertyChanged(nameof(SelectedGeneratorLoadReferenceText));
+            OnPropertyChanged(nameof(SelectedGeneratorLoadTargetText));
+            OnPropertyChanged(nameof(GeneratorSetpointStepSummaryText));
             OnPropertyChanged(nameof(BreakerCloseCommandState));
             OnPropertyChanged(nameof(TurbineSpeedCommandState));
             OnPropertyChanged(nameof(GeneratorLoadCommandState));
@@ -822,8 +827,28 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
         ? "—"
         : $"{SelectedGenerator.RequestedElectricalPower.ValueText} {SelectedGenerator.RequestedElectricalPower.Unit}".Trim();
 
-    public string GeneratorSetpointStepSummaryText => FormattableString.Invariant(
-        $"SPEED ± changes the speed reference by {ControlRoomRuntimeCommandPolicy.Default.TurbineSpeedSetpointIncrementRpm:0} rpm per accepted press · LOAD ± changes requested electrical load by {ControlRoomRuntimeCommandPolicy.Default.GeneratorLoadSetpointIncrementWatts / 1_000_000d:0.#} MWe per accepted press.");
+    /// <summary>Where the last load commands are heading, and the highest load this plant version accepts.</summary>
+    public string SelectedGeneratorLoadTargetText => SelectedGenerator?.LoadCommand is not { } command
+        ? "—"
+        : command.TargetLoadMegawatts is { } target
+            ? FormattableString.Invariant($"{target:0.0} MWe · MAX {command.MaximumLoadMegawatts:0.#}")
+            : FormattableString.Invariant($"NO RAMP · MAX {command.MaximumLoadMegawatts:0.#} MWe");
+
+    public string GeneratorSetpointStepSummaryText
+    {
+        get
+        {
+            if (SelectedGenerator?.LoadCommand is not { } command)
+            {
+                return "SPEED ± and LOAD ± increments are not published by this runtime.";
+            }
+
+            var speed = FormattableString.Invariant($"SPEED ± changes the speed reference by {command.SpeedIncrementRpm:0} rpm per accepted press");
+            return command.RampMegawattsPerMinute is { } ramp
+                ? speed + FormattableString.Invariant($" · LOAD ± moves the load target by {command.LoadIncrementMegawatts:0.#} MWe per accepted press, up to {command.MaximumLoadMegawatts:0.#} MWe. Reactor and turbine reach the target together at {ramp:0.#} MWe per minute; outside MANUAL authority the press also selects SUPERVISORY AUTOMATIC.")
+                : speed + FormattableString.Invariant($" · LOAD ± changes requested electrical load by {command.LoadIncrementMegawatts:0.#} MWe per accepted press.");
+        }
+    }
 
     public string TrainingPenaltyRuleText =>
         "Scoring penalties are triggered only by accepted manual operator commands listed by the scenario; automatic protection trips do not subtract those command penalties by themselves.";
@@ -1136,7 +1161,9 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
     {
         TrainingGuidanceMode.Hidden => "Procedure guidance is hidden. The startup-to-power command map is intentionally suppressed.",
         TrainingGuidanceMode.ChecklistOnly => "Checklist-only assistance is active. The step-by-step startup-to-power command map is intentionally suppressed.",
-        _ => StartupToPowerCommandPath,
+        _ => SelectedGenerator?.LoadCommand?.RampMegawattsPerMinute is null
+            ? StartupToPowerCommandPath
+            : StartupToPowerCommandPath.Replace(OnGridDirectLoadPath, OnGridRampLoadPath, StringComparison.Ordinal),
     };
 
     public string CommandStatus
@@ -1392,7 +1419,7 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
                $"2 FIRST CRITICALITY      {criticality}{Environment.NewLine}" +
                $"3 STEAM / TURBINE ROLL   {heatUp}{Environment.NewLine}" +
                $"4 SYNCHRONIZE / LOAD     {synchronization}{Environment.NewLine}" +
-               "5 ON GRID                 GENERATOR LOAD RAISE → CONTROL ROD WITHDRAW/HOLD → STABILIZE → REPEAT IN SMALL INCREMENTS";
+               OnGridDirectLoadPath;
     }
 
     private static string BuildProtectionSummary(ControlRoomSnapshot snapshot)
@@ -1855,6 +1882,8 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(GeneratorGridSchematic));
         OnPropertyChanged(nameof(InstrumentationProtectionSchematic));
         OnPropertyChanged(nameof(GeneratorPowerPathDiagnosticText));
+        // A load ramp changes the authority inside the runtime, without a request from the operator.
+        OnPropertyChanged(nameof(ControlAuthorityText));
         OnPropertyChanged(nameof(SelectedMimicElementId));
         OnPropertyChanged(nameof(SelectedMimicElement));
         OnPropertyChanged(nameof(SelectedMimicTitle));
@@ -1895,6 +1924,8 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
         OnPropertyChanged(nameof(SelectedGeneratorRotorId));
         OnPropertyChanged(nameof(SelectedTurbineSpeedReferenceText));
         OnPropertyChanged(nameof(SelectedGeneratorLoadReferenceText));
+        OnPropertyChanged(nameof(SelectedGeneratorLoadTargetText));
+        OnPropertyChanged(nameof(GeneratorSetpointStepSummaryText));
         OnPropertyChanged(nameof(TurbineSpeedCommandState));
         OnPropertyChanged(nameof(GeneratorLoadCommandState));
         OnPropertyChanged(nameof(TurbineTripCommandState));

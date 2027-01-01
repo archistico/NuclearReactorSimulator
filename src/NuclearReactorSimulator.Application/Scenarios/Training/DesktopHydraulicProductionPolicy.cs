@@ -3,8 +3,8 @@ namespace NuclearReactorSimulator.Application.Scenarios.Training;
 /// <summary>
 /// Deployment-level desktop production selection. Exact v2 remains the explicit fail-closed rollback/reference,
 /// exact v3 remains the historical H.29/H.30 corrected-commit production identity, exact v4 remains the historical
-/// I.5 repaired production identity, and M10 Final promotes the qualified exact v9 whole-cycle equilibrium to the
-/// authoritative desktop default after the separate activation-candidate gate passed. Exact v2 remains fail-closed.
+/// I.5 repaired production identity, exact v9 remains the historical M10 Final production identity, and exact v10, on the
+/// reference-consistent water/steam closure, is the authoritative desktop default (ADR 0220).
 /// </summary>
 public enum DesktopHydraulicProductionPolicy
 {
@@ -12,6 +12,7 @@ public enum DesktopHydraulicProductionPolicy
     H29FourNodeCorrectedCommitCandidate = 1,
     I5RepairedFourNodeCorrectedCommit = 2,
     M10FinalExactV9QualifiedCandidate = 3,
+    ReferenceConsistentExactV10 = 4,
 }
 
 /// <summary>
@@ -25,14 +26,14 @@ public sealed record DesktopHydraulicProductionPolicyDecision(
     bool ExplicitKillApplied);
 
 /// <summary>
-/// Versioned desktop production selector. M10 Final exact v9 is authoritative after its qualification and separate
-/// activation-candidate wiring gate. Exact v4 remains explicitly selectable as the historical I.5 production identity,
-/// exact v3 remains historical H.30, and exact v2 remains the fail-closed rollback/reference identity.
+/// Versioned desktop production selector. Exact v10 is authoritative. Exact v9, v4 and v3 remain explicitly selectable as
+/// the historical M10 Final, I.5 and H.30 production identities, and exact v2 remains the fail-closed rollback/reference
+/// identity. Undoing the v10 activation means returning <see cref="AuthoritativeDefaultPolicy"/> to exact v9.
 /// </summary>
 public static class DesktopHydraulicProductionPolicySelector
 {
     public static DesktopHydraulicProductionPolicy AuthoritativeDefaultPolicy
-        => DesktopHydraulicProductionPolicy.M10FinalExactV9QualifiedCandidate;
+        => DesktopHydraulicProductionPolicy.ReferenceConsistentExactV10;
 
     public static DesktopHydraulicProductionPolicy ExplicitRollbackPolicy
         => DesktopHydraulicProductionPolicy.ExplicitCommittedState;
@@ -68,6 +69,8 @@ public static class DesktopHydraulicProductionPolicySelector
                 => DesktopSustainedGenerationI5RepairedActivationCandidateInitialConditionFactory.Reference,
             DesktopHydraulicProductionPolicy.M10FinalExactV9QualifiedCandidate
                 => DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory.Reference,
+            DesktopHydraulicProductionPolicy.ReferenceConsistentExactV10
+                => DesktopSustainedGenerationReferenceConsistentInitialConditionFactory.Reference,
             _ => throw new ArgumentOutOfRangeException(nameof(requestedPolicy)),
         };
 
@@ -91,6 +94,8 @@ public static class DesktopHydraulicProductionPolicySelector
                 => new DesktopSustainedGenerationI5RepairedActivationCandidateInitialConditionFactory(),
             DesktopHydraulicProductionPolicy.M10FinalExactV9QualifiedCandidate
                 => new DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory(),
+            DesktopHydraulicProductionPolicy.ReferenceConsistentExactV10
+                => new DesktopSustainedGenerationReferenceConsistentInitialConditionFactory(),
             _ => throw new ArgumentOutOfRangeException(nameof(decision), "Unknown effective desktop production policy."),
         };
     }

@@ -25,7 +25,11 @@ Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 - Piano R6 114: il candidato si ferma con un errore dopo gli scatti e lo scarico a zero, per un difetto del condensatore presente anche in Exact-V9. Proposte tre riparazioni prima dell'attivazione.
 - Fase A di R6, documento 115: condensatore di C4 riparato (ADR 0218), Exact-V9 invariato. Trovata la causa del blocco con la pompa ferma; proposti legge lineare, SCRAM automatico e obiettivo di carico a 0,2 MWe al minuto.
 - Documento 116: applicate le due proposte al solo candidato C4 (ADR 0219). Le undici azioni del desktop finiscono senza errori. Preparato il contratto 117 della fase B, non eseguito.
-- Fase B di R6, contratto 117: prova dei comandi 118, R3 119, R4 120, P4 121 e R5 122 eseguite una volta ciascuna sul candidato C4, nessun criterio mancato. Revisione 123 in attesa; desktop invariato.
+- Fase B di R6, contratto 117: prova dei comandi 118, R3 119, R4 120, P4 121 e R5 122 eseguite una volta ciascuna sul candidato C4, nessun criterio mancato. Revisione 123 approvata, con le 15 pressioni del pozzo caldo.
+- Fase C di R6: **la versione 10 (C4) è il nuovo impianto predefinito del desktop** (ADR 0220). `LOAD` sposta un obiettivo di 0,1 MWe, fino a 6 MWe. Exact-V9 e le sessioni precedenti restano leggibili.
+- Nuova missione `bounded-demand-following-5-6-5@1`: si completa solo raggiungendo davvero 6 MWe. In prova completata a 1.180 s.
+- Sala controllo: incrementi, limite e obiettivo di carico letti dall'impianto caricato; corretta la scritta dell'autorità, che non si aggiornava quando il carico passava in supervisione.
+- Nuovo controllo `run-r6-v10-production-audit.cmd` nella CI; quello di Exact-V9 resta come storico.
 - Qualifica R3 104: 12.000 passi senza violazioni, revisione approvata. Exact-V9 e desktop invariati; R6 si deciderà dopo P4.
 
 ## 2026-12-31

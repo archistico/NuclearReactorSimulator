@@ -62,7 +62,7 @@ Il desktop ordinario si apre con un impianto caldo, il gruppo prossimo a 3000 gi
 
 Il progetto contiene anche scenari di preparazione, prima criticità, riscaldamento, sincronizzazione e guasto. Ognuno possiede condizioni iniziali e azioni consentite proprie. La presenza di uno scenario nel progetto non implica che esista un pulsante grafico generale per lanciarlo: il desktop espone una composizione ordinaria e l'associazione esplicita dei pacchetti missione descritta nel capitolo 12.
 
-Le identità esatte, come il suffisso `@9`, servono a conservare il significato di una sessione. Un archivio nato con una versione precedente non viene trasformato automaticamente nella versione più recente. Questo è particolarmente importante quando confronti due prove: una differenza può derivare dall'impianto iniziale, non dalla tua manovra.
+Le identità esatte, come il suffisso `@10`, servono a conservare il significato di una sessione. Un archivio nato con una versione precedente non viene trasformato automaticamente nella versione più recente. Questo è particolarmente importante quando confronti due prove: una differenza può derivare dall'impianto iniziale, non dalla tua manovra.
 
 ## 1.3 Tempo della simulazione e tempo di lettura
 
@@ -451,15 +451,15 @@ La tabella riassume i volumi al punto iniziale del desktop. Le masse sono calcol
 
 | Volume del modello | Componente | Volume | Contenuto al punto iniziale | Massa |
 | --- | --- | ---: | --- | ---: |
-| `suction` | Collettore di aspirazione | 10 m³ (10 000 L) | Liquido a 280 °C, 6,42 MPa | ≈ 7,5 t |
-| `pressure` | Collettore di mandata | 10 m³ | Liquido a 280 °C, 6,92 MPa | ≈ 7,5 t |
-| `outlet` | Uscita dei canali e ritorno | 10 m³ | Miscela a 282,5 °C, titolo ≈ 0,22 | ≈ 1,4 t |
-| `drum` | Corpo cilindrico | 10 m³ | Metà liquido e metà vapore, 6,42 MPa | ≈ 3,9 t |
+| `suction` | Collettore di aspirazione | 10 m³ (10 000 L) | Liquido a 280 °C, 6,41 MPa | ≈ 7,5 t |
+| `pressure` | Collettore di mandata | 10 m³ | Liquido a 280 °C, 6,91 MPa | ≈ 7,5 t |
+| `outlet` | Uscita dei canali e ritorno | 10 m³ | Miscela a 282,5 °C, titolo ≈ 0,21 | ≈ 1,4 t |
+| `drum` | Corpo cilindrico | 10 m³ | Metà liquido e metà vapore, 6,41 MPa | ≈ 3,9 t |
 | `steam`, `header` | Partenza della linea e collettore del vapore | 100 m³ ciascuno | Vapore saturo a 6,40 e 6,25 MPa | ≈ 3,3 e 3,2 t |
-| `stop-out`, `control-out`, `turbine-inlet` | Tratti fra le valvole e ingresso turbina | 100 m³ ciascuno | Vapore umido da 6,07 a 3,82 MPa | da ≈ 3,1 a ≈ 2,0 t |
-| `exhaust` | Spazio vapore del condensatore | 1000 m³ | Vapore a 8,4 kPa, ≈ 42 °C | ≈ 67 kg |
-| `hotwell` | Vasca del condensato | 10 m³ | Liquido a ≈ 47 °C | ≈ 9,9 t |
-| `feedwater-inventory` | Volume intermedio di alimentazione | 10 m³ | Liquido a ≈ 47 °C | ≈ 9,9 t |
+| `stop-out`, `control-out`, `turbine-inlet` | Tratti fra le valvole e ingresso turbina | 100 m³ ciascuno | Vapore umido da 6,07 a 3,87 MPa | da ≈ 3,1 a ≈ 2,0 t |
+| `exhaust` | Spazio vapore del condensatore | 1000 m³ | Vapore a 8,8 kPa, ≈ 43 °C | ≈ 66 kg |
+| `hotwell` | Vasca del condensato | 10 m³ | Liquido a ≈ 46 °C | ≈ 9,9 t |
+| `feedwater-inventory` | Volume intermedio di alimentazione | 10 m³ | Liquido a ≈ 46 °C | ≈ 9,9 t |
 
 La terza figura segue la pressione lungo l'intero giro dell'acqua. La scala è logaritmica; le frecce viola indicano le pompe, che sono gli unici punti in cui la pressione sale.
 
@@ -649,7 +649,7 @@ Nel profilo operativo attuale la portata di riferimento è vicina a 100 kg/s. È
 
 **Semplificazioni e scelte.** Non sono rappresentati motori, alimentazione elettrica, inerzia meccanica della girante, cavitazione o il comportamento di più pompe che si dividono la portata.
 
-**Se si guasta o si blocca.** Gli scenari di guasto possono fermare la pompa o ridurne la capacità a una frazione. Con la pompa ferma la spinta si annulla e la portata cala. Il calore del nocciolo resta nei canali, il titolo sale e le temperature di combustibile e strutture crescono. La circolazione naturale non è qualificata nel modello, come ricorda il capitolo 16. Poiché nel profilo desktop non c'è uno SCRAM per bassa portata, la reazione corretta è ridurre subito la sorgente di calore.
+**Se si guasta o si blocca.** Gli scenari di guasto possono fermare la pompa o ridurne la capacità a una frazione. Con la pompa ferma la spinta si annulla e la portata cala. Il calore del nocciolo resta nei canali, il titolo sale e le temperature di combustibile e strutture crescono. La circolazione naturale non è qualificata nel modello, come ricorda il capitolo 16. Nella versione 10 il reattore si spegne da solo quando la velocità della pompa scende al 5%; il corpo cilindrico può comunque riempirsi del tutto. In Exact-V9 e nelle versioni precedenti questo SCRAM non c'è: lì la reazione corretta è ridurre subito la sorgente di calore.
 
 ## 5.8 Collettore di mandata
 
@@ -823,9 +823,9 @@ flowchart TD
     T -. "lavoro meccanico" .-> R["Albero"]
 ```
 
-Non devi sommare indiscriminatamente tutte le portate visibili. `ADMISSION FLOW`, la portata dello stadio e il drenaggio possono riferirsi a confini diversi dello stesso processo. Nel riferimento iniziale Exact-V9 l'ammissione totale è circa 13,34 kg/s, mentre circa 0,31 kg/s seguono il drenaggio; sono osservazioni del punto iniziale, non valori da imporre manualmente a ogni prova.
+Non devi sommare indiscriminatamente tutte le portate visibili. `ADMISSION FLOW`, la portata dello stadio e il drenaggio possono riferirsi a confini diversi dello stesso processo. Nel punto iniziale della versione 10 l'ammissione totale è circa 13,19 kg/s, mentre circa 0,17 kg/s seguono il drenaggio; in Exact-V9 erano 13,34 e 0,31. Sono osservazioni del punto iniziale, non valori da imporre manualmente a ogni prova.
 
-La figura mostra la stessa divisione con le portate del punto iniziale. Lo spessore di ogni nastro è proporzionale alla portata: arancione per il vapore, blu per il liquido.
+La figura mostra la stessa divisione con le portate del punto iniziale di Exact-V9. Lo spessore di ogni nastro è proporzionale alla portata: arancione per il vapore, blu per il liquido.
 
 ![Diagramma a nastri: circa 13,34 kg/s di ammissione si dividono in circa 13,03 kg/s di vapore agli stadi, che producono lavoro e scaricano al condensatore, e circa 0,31 kg/s di liquido drenato verso la vasca del condensato](figure/18-turbina-portate.svg)
 
@@ -840,8 +840,8 @@ Se la pressione del condensatore aumenta, il salto utile di espansione si riduce
 | Caratteristica | Nel modello |
 | --- | --- |
 | Ingresso | ≈ 3,82 MPa, 247,6 °C, titolo ≈ 0,977 |
-| Scarico | ≈ 8,4 kPa, ≈ 42 °C, titolo ≈ 0,87 |
-| Portate | 13,34 kg/s di ammissione; 13,03 kg/s di vapore agli stadi; 0,31 kg/s di drenaggio |
+| Scarico | ≈ 8,8 kPa, ≈ 43 °C, titolo ≈ 0,91 |
+| Portate | 13,19 kg/s di ammissione; 13,03 kg/s di vapore agli stadi; 0,17 kg/s di drenaggio |
 | Rendimento degli stadi | 86% |
 | Potenza all'albero | ≈ 5,6 MW: 5,1 MW al generatore e 0,5 MW di perdite |
 | Volume allo scarico | Quasi 200 m³ di vapore al secondo |
@@ -911,7 +911,7 @@ Il vapore arriva occupando quasi 200 m³ ogni secondo, tocca i tubi freddi e div
 | Caratteristica | Nel modello |
 | --- | --- |
 | Spazio vapore | 1000 m³, cioè un cubo di 10 m di lato, con ≈ 67 kg di vapore |
-| Pressione e temperatura | ≈ 8,4 kPa assoluti, ≈ 42 °C |
+| Pressione e temperatura | ≈ 8,8 kPa assoluti, ≈ 43 °C |
 | Acqua di raffreddamento | 20 °C |
 | Limiti | 40 MW di capacità installata, 1,225 MW/K di conduttanza, 20 kg/s di condensazione |
 | Calore rimosso al punto iniziale | ≈ 27 MW |
@@ -1026,7 +1026,7 @@ L'acqua introdotta modifica anche il bilancio energetico. Portare più massa nel
 
 Il generatore converte lavoro meccanico in scambio elettrico. Il modello attuale considera il segno di quello scambio: positivo quando esporta verso la rete, negativo quando importa e motorizza il gruppo. La richiesta normale dell'operatore rimane non negativa; una potenza misurata negativa nasce dalla dinamica del gruppo collegato.
 
-La targa elettrica del riferimento attuale è 10 MWe e l'efficienza semplificata è 98%. Il punto di avvio ordinario richiede 5 MWe. La calibrazione neutronica da 100 MWth del nocciolo e la targa elettrica da 10 MWe sono due definizioni diverse: confrontarle senza passare dai bilanci del ciclo non fornisce un rendimento della centrale.
+La targa elettrica del riferimento attuale è 10 MWe e l'efficienza semplificata è 98%. Il punto di avvio ordinario richiede 5 MWe e i comandi non superano 6 MWe: la targa descrive la macchina, non il carico che questo ciclo sa sostenere. La calibrazione neutronica da 100 MWth del nocciolo e la targa elettrica da 10 MWe sono due definizioni diverse: confrontarle senza passare dai bilanci del ciclo non fornisce un rendimento della centrale.
 
 `REQUESTED LOAD · MODEL` mostra l'intenzione di carico; `GRID EXCHANGE · MEASURED` mostra lo scambio calcolato. Se si allontanano, cerca il motivo nel bilancio di potenza, nella velocità, nella fase o nello stato dell'interruttore. Il carico richiesto non permette di esportare indefinitamente energia che la turbina non fornisce: può comparire una risposta transitoria del rotore e delle protezioni.
 
@@ -1157,10 +1157,11 @@ I valori seguenti appartengono alla configurazione educativa descritta. Quelli i
 | Tensione di riferimento | 400 kV | Grandezza modellata per generatore e rete, senza ricostruzione completa dei trasformatori |
 | Targa del generatore | 10 MWe | Limite di scala del componente attuale |
 | Richiesta elettrica iniziale | 5 MWe | Partenza del desktop ordinario in parallelo |
+| Carico massimo richiedibile | 6 MWe | Limite del comando nella versione 10; il campo verificato è 5–6 MWe |
 | Efficienza semplificata del generatore | 98% | Conversione del modello, distinta dal rendimento dell'intero ciclo |
-| Portata principale iniziale | circa 100 kg/s | Riferimento del ricircolo del profilo Exact-V9 |
-| Pressioni iniziali del circuito caldo | circa 6,4–6,7 MPa | Valori di nodi diversi, non una pressione unica imposta ovunque |
-| Pressione iniziale dello scarico | circa 8,4 kPa assoluti | Punto di partenza del volume di scarico/condensazione |
+| Portata principale iniziale | circa 100 kg/s | Riferimento del ricircolo nella versione 10 e in Exact-V9 |
+| Pressioni iniziali del circuito caldo | circa 6,4–6,9 MPa | Valori di nodi diversi, non una pressione unica imposta ovunque |
+| Pressione iniziale dello scarico | circa 8,8 kPa assoluti | Punto di partenza del volume di scarico/condensazione; 8,4 kPa in Exact-V9 |
 | Livello iniziale del corpo cilindrico | circa 50% | Indicatore normalizzato del modello aggregato |
 | Calibrazione neutronica | 100 MWth a popolazione relativa 1 | Fattore di conversione; non è la potenza iniziale del desktop |
 | Inerzia del rotore | 1000 kg·m² | Proprietà della macchina educativa |
@@ -1182,6 +1183,7 @@ La tabella raccoglie i valori definiti per il profilo dotato delle protezioni se
 | Livello molto basso | Scatto coordinato al 10% o meno | Livello almeno al 20% |
 | Alta contropressione del condensatore | Avvertimento a 20 kPa assoluti | L'allarme segue la propria logica |
 | Contropressione molto alta | Scatto turbina e generatore da 30 kPa assoluti | Pressione non superiore a 20 kPa |
+| Pompa principale ferma (solo versione 10) | SCRAM quando la velocità scende al 5% | Velocità almeno al 50% |
 | Sovravelocità del rotore | Scatto turbina e generatore da 3300 giri/min | Velocità non superiore a 3150 giri/min |
 | Sovrafrequenza del generatore | Scatto generatore da 53 Hz | Frequenza non superiore a 51,5 Hz |
 | Sincronizzazione: frequenza | Scarto non superiore a 0,2 Hz | Consenso alla chiusura, non soglia di reset |
@@ -1200,15 +1202,23 @@ Le protezioni elettriche temporizzate sono illustrate nel capitolo 7. La loro ab
 
 ## 6.4 Quanto cambia una pressione del pulsante
 
-La politica ordinaria dei comandi aumenta o riduce il riferimento di velocità di **10 giri/min per richiesta accettata**. Il carico elettrico richiesto cambia invece di **5 MWe per richiesta accettata**, entro i limiti consentiti. Per una macchina con targa da 10 MWe è una variazione importante: il passaggio da 5 a 10 MWe raddoppia la richiesta iniziale.
+Una pressione di `SPEED` cambia il riferimento di velocità di **10 giri/min**. Una pressione di `LOAD` sposta un **obiettivo di carico di 0,1 MWe**, fra 0 e **6 MWe**. L'obiettivo si legge in `LOAD TARGET · COMMAND`, con il massimo accanto.
 
-La figura mette le due regole su scala. In alto il carico, in basso il riferimento di velocità; ogni freccia arancione è una richiesta accettata.
+Il carico non salta all'obiettivo. Reattore e turbina lo raggiungono insieme, a 0,2 MWe al minuto: ogni pressione richiede quindi 30 secondi. Dieci pressioni di seguito, da 5 a 6 MWe, richiedono cinque minuti.
 
-![Barra del carico da 0 a 10 MWe: dalla richiesta iniziale di 5 MWe un solo LOAD RAISE arriva alla targa di 10 MWe; scala della velocità da 2950 a 3320 giri/min con passi da 10 e soglia di scatto a 3300](figure/20-quanto-vale-un-comando.svg)
+![In alto il carico da 4 a 7 MWe: ogni LOAD RAISE sposta l'obiettivo di 0,1 MWe, dieci pressioni portano da 5 a 6 MWe, il massimo; in basso il riferimento di velocità da 2950 a 3320 giri/min con passi da 10 e soglia di scatto a 3300](figure/20-quanto-vale-un-comando.svg)
 
-Le due scale raccontano due situazioni opposte. Per il carico basta una pressione per passare da metà targa a piena targa: prevedi una risposta ampia. Per la velocità ogni pressione sposta il riferimento di poco, e fra il valore nominale e lo scatto ci sono trenta passi. In entrambi i casi osserva la risposta prima di premere ancora.
+Tieni separati tre numeri:
 
-Per questo, nelle istruzioni che seguono, «una richiesta alla volta» non significa «una variazione fisica piccola». Prima di premere devi conoscere sia l'incremento sia il margine dell'impianto. La possibilità di inviare una richiesta di 10 MWe non dimostra che quel punto sia sostenibile per tutta la durata desiderata o che ogni rampa sia già qualificata.
+- `LOAD TARGET` è dove vuoi arrivare e cambia subito;
+- `REQUESTED LOAD` è la richiesta del momento e avanza lentamente;
+- `GRID EXCHANGE` è la potenza misurata e arriva per ultima. Nelle prove entrava entro 0,1 MWe dal traguardo circa un minuto dopo la richiesta, ma si assestava entro 0,05 MWe solo dopo nove o dieci minuti.
+
+Il comando agisce anche sull'automazione: se non sei in `MANUAL`, `LOAD` porta l'autorità a `SUPERVISORY` e il reattore segue il carico. In `MANUAL` si muove soltanto il carico e la potenza del reattore resta compito tuo. Uno scatto, l'apertura dell'interruttore o una tua nuova scelta di autorità fermano la rampa dove si trova.
+
+Il campo verificato è **5–6 MWe**. Puoi scendere sotto 5 MWe, per esempio per un arresto normale: le prove dicono che il programma regge, non che i valori siano accurati.
+
+Le sessioni salvate con Exact-V9 o con versioni precedenti mantengono il comando di allora: 5 MWe per pressione, subito, fino a 10 MWe. La riga sotto i riferimenti descrive sempre la versione caricata.
 
 <a id="capitolo-7"></a>
 
@@ -1397,11 +1407,11 @@ Dopo la chiusura osserva subito lo scambio elettrico e la coppia. L'allineamento
 
 ## 8.7 Aumento del carico
 
-Il desktop ordinario parte già in questa parte del percorso, con richiesta di 5 MWe. Un solo `LOAD RAISE` può portarla a 10 MWe: devi prevedere una variazione significativa del carico, non un'aggiustatina di pochi punti percentuali.
+Il desktop ordinario parte già in questa parte del percorso, con richiesta di 5 MWe. Ogni `LOAD RAISE` sposta l'obiettivo di 0,1 MWe, fino a 6 MWe, e la potenza del reattore segue il carico.
 
 Prima del comando osserva la tendenza della pressione e del livello del corpo cilindrico, il margine del condensatore e la potenza meccanica disponibile. Dopo il comando confronta `REQUESTED LOAD` con lo scambio misurato e cerca la risposta di velocità e ammissione. Se il ciclo non sostiene la nuova richiesta, continuare a insistere sul carico non aumenta la sorgente termica.
 
-La presenza di un esercizio 5→10→5 indica un profilo di domanda e un contenuto addestrativo. Non autorizza a considerare già dimostrata qualsiasi permanenza a 10 MWe, in ogni modalità fisica e per ogni durata. I limiti di qualifica del modello restano espliciti e l'eventuale automazione del reattore dipende dall'autorità attiva.
+Il campo verificato va da 5 a 6 MWe, con una salita di 0,2 MWe al minuto. Gli esercizi storici 5→10→5 indicano un profilo di domanda su versioni precedenti: non dimostrano che 10 MWe siano sostenibili. Durante la salita la portata principale si avvicina al limite provato e la valvola di regolazione resta a lungo tutta aperta; osservale entrambe.
 
 ## 8.8 Riduzione del carico
 
@@ -1543,7 +1553,7 @@ Nel condensatore collega `PRESSURE · MEASURED`, `VACUUM · MEASURED` e `HOTWELL
 
 ## 9.12 `GRID` — generatore e rete
 
-Questa vista consente di separare `SPEED REFERENCE`, `REQUESTED LOAD` e scambio misurato. Usa `SPEED RAISE` e `SPEED LOWER` conoscendo l'incremento di 10 giri/min; usa `LOAD RAISE` e `LOAD LOWER` conoscendo quello di 5 MWe. La lettura dopo il passo applicabile conferma che cosa sia stato memorizzato, mentre la risposta del gruppo richiede un'osservazione più ampia.
+Questa vista consente di separare `SPEED REFERENCE`, `REQUESTED LOAD` e scambio misurato. Usa `SPEED RAISE` e `SPEED LOWER` conoscendo l'incremento di 10 giri/min; usa `LOAD RAISE` e `LOAD LOWER` conoscendo quello di 0,1 MWe. `LOAD TARGET · COMMAND` mostra dove porta la rampa e il massimo di 6 MWe. La lettura dopo il passo applicabile conferma che cosa sia stato memorizzato, mentre la risposta del gruppo richiede un'osservazione più ampia.
 
 Prima di `CLOSE BREAKER` verifica frequenza, tensione, fase e `SYNC READY`. Dopo il comando verifica l'interruttore effettivamente chiuso. Se leggi uno scambio negativo, ricorda che il modello rappresenta importazione e motorizzazione: non è necessariamente una richiesta manuale negativa nascosta.
 
@@ -1726,10 +1736,21 @@ Queste penalità riguardano il comando manuale accettato, non ogni intervento au
 Il desktop ordinario può essere usato senza una missione associata. Per aprire esplicitamente il pacchetto corrente di inseguimento della domanda, dalla radice del repository usa:
 
 ```powershell
-dotnet run --project src/NuclearReactorSimulator.App -- --mission-pack=bounded-demand-following-5-10-5@3
+dotnet run --project src/NuclearReactorSimulator.App -- --mission-pack=bounded-demand-following-5-6-5@1
 ```
 
-Il pacchetto `@3` è associato al profilo produttivo Exact-V9. `@2` conserva il precedente collegamento al profilo `@4`; `@1` appartiene al riferimento storico precedente. Le identità restano distinte per poter rieseguire le rispettive sessioni. Non eliminare il suffisso e non aspettarti che un archivio vecchio venga automaticamente reinterpretato come missione nuova.
+La missione usa la versione 10 e chiede di salire da 5 a 6 MWe e tornare a 5. La domanda cambia di 0,1 MWe ogni 30 secondi, cioè di una pressione di `LOAD`:
+
+| Tempo dall'inizio | Domanda |
+| --- | --- |
+| da 60 a 330 s | sale da 5 a 6 MWe |
+| fino a 900 s | resta a 6 MWe |
+| da 900 a 1.170 s | scende a 5 MWe |
+| da 1.080 a 1.500 s | finestra prevista per il completamento |
+
+Per completarla l'uscita misurata deve arrivare davvero fra 5,9 e 6,1 MWe e poi tornare fra 4,9 e 5,1. Salire e scendere senza raggiungere i 6 MWe non basta. In tempo reale dura circa venti minuti.
+
+La missione precedente `bounded-demand-following-5-10-5` resta disponibile. Il pacchetto `@3` è associato al profilo produttivo Exact-V9. `@2` conserva il precedente collegamento al profilo `@4`; `@1` appartiene al riferimento storico precedente. Le identità restano distinte per poter rieseguire le rispettive sessioni. Non eliminare il suffisso e non aspettarti che un archivio vecchio venga automaticamente reinterpretato come missione nuova.
 
 L'interfaccia non possiede ancora un launcher generale di tutti i challenge né un iniettore manuale universale di guasti. Un pacchetto sconosciuto o incompatibile deve essere rifiutato esplicitamente. Questo evita di mostrare una missione apparentemente valida su uno stato iniziale differente da quello per cui è stata definita.
 
@@ -1979,9 +2000,9 @@ L'ispirazione a un reattore a canali aiuta a comprendere ricircolo, ebollizione 
 
 ## 16.2 Accuratezza termodinamica e coerenza numerica
 
-La chiusura ordinaria Exact-V9 usa proprietà acqua-vapore semplificate con correzioni di coerenza interna. Le verifiche indipendenti hanno rilevato discrepanze significative rispetto al riferimento IAPWS-IF97, anche nella classificazione di pressione e fase in parte del dominio caldo. I valori di quel dominio restano risultati del modello educativo e non devono essere presentati come proprietà industriali qualificate.
+Dalla versione 10 il desktop ricava pressione, temperatura e fase dell'acqua da tabelle costruite sul riferimento IAPWS-IF97. Il confronto indipendente non ha trovato discrepanze bloccanti negli stati visitati. Restano due limiti dichiarati: il vapore molto surriscaldato è solo qualitativo, e durante la discesa da 6 a 5 MWe la pressione della vasca del condensato può superare il riferimento fino al 32% (3,6 kPa), con un effetto calcolato sulla portata sotto l'1%.
 
-Il progetto contiene anche una chiusura reference-consistent distinta, implementata e verificata nei propri confronti mirati. La sua presenza non cambia automaticamente il desktop ordinario e non dimostra che il punto iniziale precedente sia un equilibrio della variante. L'integrazione completa e l'inizializzazione sono problemi separati dall'accuratezza locale della proprietà.
+Exact-V9 e le versioni precedenti usano invece proprietà semplificate, con discrepanze significative anche nella classificazione di pressione e fase del circuito caldo. Le sessioni salvate con quelle versioni continuano a usarle.
 
 Questa distinzione spiega perché un bilancio che si chiude e un replay riproducibile siano necessari ma non sufficienti per una pretesa di fedeltà fisica. La riproducibilità dice che stai osservando lo stesso modello; non trasforma quel modello in una tabella di riferimento per un impianto reale.
 
@@ -2009,7 +2030,7 @@ L'interfaccia espone una tensione di riferimento da 400 kV perché quella è la 
 
 Il punto desktop attuale è stato verificato nei propri percorsi di regressione e attivazione. Questo non qualifica qualsiasi nuova rampa, durata o sostituzione termodinamica. La lettura deve restare legata alle condizioni effettivamente provate.
 
-Un nuovo punto di equilibrio con la chiusura termodinamica C4 è stato trovato e qualificato (R3) per 120 secondi a 5 MWe costanti. È un'opzione interna: il desktop usa ancora Exact-V9 e con il nuovo punto è qualificata solo una salita da 5 a 6 MWe con un'ora di osservazione (R4). Due prove di salita verso 6 MWe si sono interrotte per difetti della nuova chiusura: entrambi sono stati riparati e la terza prova è arrivata in fondo, con un giudizio conforme e approvato. Il comportamento del desktop non è cambiato. Lo [stato corrente del progetto](../PROJECT.md#stato-corrente) distingue il lavoro ancora necessario dalle funzioni già disponibili nel desktop.
+La versione 10 è stata provata a 5 MWe costanti, in una salita a 6 MWe con un'ora di osservazione e in una manovra completa 5→6→5 MWe. Dopo la manovra l'impianto torna stabile a 5 MWe, ma non identico alla partenza. Dopo una salita servono circa 70 minuti perché anche le pressioni si fermino. Sopra 6 MWe o con rampe più rapide non c'è alcuna prova. Lo [stato corrente del progetto](../PROJECT.md#stato-corrente) distingue il lavoro ancora necessario dalle funzioni già disponibili.
 
 Per lo studio operativo la lezione è concreta: guarda le tendenze degli accumuli e non giudicare un equilibrio dal solo fatto che per qualche istante rimangano fermi giri e potenza. Il significato dell'esperimento dipende anche dalla sua durata simulata.
 
@@ -2036,7 +2057,7 @@ Le schede seguenti condensano verifiche già spiegate. Sono il punto in cui un e
 - [ ] Ho identificato scenario, obiettivo e stato iniziale effettivo.
 - [ ] Ho controllato circolazione, livello e pressioni, comprese le tendenze.
 - [ ] Conosco l'autorità effettiva e gli eventuali blocchi.
-- [ ] So quanto cambia la richiesta: un `LOAD RAISE` ordinario vale 5 MWe.
+- [ ] So quanto cambia la richiesta: un `LOAD RAISE` ordinario sposta l'obiettivo di 0,1 MWe, al massimo fino a 6.
 - [ ] Ho scelto almeno un indicatore a monte e uno a valle da osservare dopo il comando.
 
 La verifica finale è confrontare richiesta e risultato prima di aggiungere un'altra manovra. Una richiesta accettata è l'inizio dell'osservazione, non la sua conclusione.

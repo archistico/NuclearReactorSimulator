@@ -125,5 +125,20 @@ The closure milestone must now prove, with the concrete packs:
 
 The six M10.9.6.4 `@1` packs remain immutable historical identities. Integrated live validation later exposed that the historical power-manoeuvring seed behind `bounded-demand-following-5-10-5@1` can leave the supported simplified water/steam envelope around STEP 610–615. Exact-version compatibility therefore forbids silently retargeting @1.
 
-`bounded-demand-following-5-10-5@2` preserves the authored challenge conditions, demand profile `bounded-demand-5-10-5@1`, scoring policy `demand-following@1` and observational ownership, but composes them over `integrated-normal-operations-training-i5-repaired-v4-production` / `integrated-operations-desktop-stable@4`. New live integrated validation uses @2; @1 remains replayable and may reproduce historical runtime behavior.
+`bounded-demand-following-5-10-5@2` preserves the authored challenge conditions, demand profile `bounded-demand-5-10-5@1`, scoring policy `demand-following@1` and observational ownership, but composes them over `integrated-normal-operations-training-i5-repaired-v4-production` / `integrated-operations-desktop-stable@4`. At that time new live integrated validation used @2; @1 remains replayable and may reproduce historical runtime behavior.
+
+## Current desktop mission: `bounded-demand-following-5-6-5@1`
+
+It runs on `integrated-operations-desktop-stable@10` (ADR 0220), inside the declared 5 to 6 MWe field. The demand changes by 0.1 MWe every 30 s, the worth and the duration of one load command.
+
+```text
+0 s            5 MWe
+60-330 s       5.1 to 6.0 MWe, ten steps
+330-900 s      6 MWe
+900-1,170 s    5.9 to 5.0 MWe, ten steps
+```
+
+- Completion requires both load actions, an output that reached 5.9 to 6.1 MWe, and then 4.9 to 5.1 MWe. The 6 MWe condition is latched: reaching it once is enough.
+- The target window is 1,080 to 1,500 s after activation. Scoring is `demand-following@1`; an unexpected trip fails the challenge.
+- `bounded-demand-following-5-10-5@3` on exact-v9 stays available and unchanged.
 

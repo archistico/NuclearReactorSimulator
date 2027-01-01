@@ -1,6 +1,6 @@
 # Revisione 123: prove della fase B di R6
 
-**In attesa di decisione dell'utente.** Le cinque prove del [contratto 117](r6-phase-b117.md) sono state eseguite una sola volta ciascuna, nell'ordine previsto, in due processi identici (R5: due calcoli identici).
+**Approvata dall'utente il 1° gennaio 2027**, compresa l'estensione dell'eccezione alle 15 pressioni del pozzo caldo e l'avvio della fase C. Le cinque prove del [contratto 117](r6-phase-b117.md) sono state eseguite una sola volta ciascuna, nell'ordine previsto, in due processi identici (R5: due calcoli identici).
 Nessun criterio mancato e nessuna soglia cambiata. Le revisioni non in linea danno gli stessi risultati.
 
 | Prova | Esito | Evidenze |
@@ -62,4 +62,4 @@ non è stato ripetuto.
 ## Passo successivo
 
 Con l'approvazione si passa alla fase C del [piano 114](r6-activation-planning114.md): versione 10 nel desktop, missione 5→6→5, interfaccia, manuale e audit. Exact-V9 resta selezionabile e una sola riga
-riporta a esso. Finora il desktop non è cambiato.
+riporta a esso. Al momento della revisione il desktop non era cambiato.

@@ -73,7 +73,7 @@ public sealed class ProfileCompatibilityLegacyRetirementInventoryAuditTests
         AssertProfile(profiles, "pre-synchronization-grid-loading", 2, "SUPPORTED-CURRENT", "RETAIN");
 
         Assert.Equal(
-            DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory.Reference,
+            DesktopSustainedGenerationReferenceConsistentInitialConditionFactory.Reference,
             DesktopHydraulicProductionPolicySelector.Resolve(
                 DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy).InitialCondition);
         Assert.Equal(

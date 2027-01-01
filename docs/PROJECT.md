@@ -6,9 +6,9 @@ le consegne e il [changelog](../CHANGELOG.md) conserva la cronologia.
 
 ## Stato corrente
 
-Checkpoint del **31 dicembre 2026**.
+Checkpoint del **1° gennaio 2027**.
 
-- **Desktop:** usa ancora Exact-V9. Nessuna delle prove descritte qui lo ha cambiato.
+- **Desktop:** usa la versione 10, l'impianto C4, con campo dichiarato 5–6 MWe ([ADR 0220](adr/0220-exact-v10-desktop-production-activation.md)). Exact-V9 resta selezionabile. Nelle prove qui sotto «candidato» indica lo stesso impianto prima dell'attivazione.
 - **C4 riparata anche nel liquido:** il salto di pressione che aveva fermato la seconda prova R4 è chiuso
   ([riparazione 70](../eng/contracts/c4-liquid-seam-repair70.md)).
 - **R3 superato di nuovo:** la riparazione sposta il punto di equilibrio. Il [nuovo punto](../eng/contracts/r3-seam-equilibrium71.md) ha
@@ -35,13 +35,14 @@ Checkpoint del **31 dicembre 2026**.
 - **P4 superato:** manovra 5→6→5 MWe senza criteri mancati, due processi e ripresa identici (approvata la [revisione 113](../eng/contracts/p4-load-manoeuvre113-review.md)).
 - **Condensatore riparato nel candidato:** dopo gli scatti e lo scarico a zero non si ferma più ([documento 115](../eng/contracts/r6-phase-a115.md)).
 - **Pompa e comando di carico riparati nel candidato:** SCRAM automatico a pompa ferma; un solo obiettivo fino a 6 MWe per reattore e turbina ([documento 116](../eng/contracts/r6-phase-a116.md)).
-- **Fase B di R6 eseguita:** comandi, R3, R4, P4 e R5 conformi, una esecuzione ciascuna ([revisione 123](../eng/contracts/r6-phase-b123-review.md)), in attesa di approvazione.
-- **Prossimo passo:** approvare la revisione 123 e la fase C, l'attivazione nel desktop.
-- **M10 aperto:** restano P3, R6 e le verifiche finali.
+- **Fase B di R6 eseguita:** comandi, R3, R4, P4 e R5 conformi, una esecuzione ciascuna ([revisione 123](../eng/contracts/r6-phase-b123-review.md)), approvata.
+- **Fase C di R6 eseguita:** versione 10 predefinita, missione 5→6→5 completata in prova, interfaccia e manuale aggiornati; sessioni v4 e v9 precedenti rilette identiche.
+- **Prossimo passo:** confermare l'esito dell'attivazione e preparare P5, la campagna lunga finale.
+- **M10 aperto:** restano P5 e P6.
 
 | Ambito | Stato verificato |
 | --- | --- |
-| Desktop ordinario | Exact-V9 e missione v3 invariati; nessun nuovo seed installato o default C4 attivato. |
+| Desktop ordinario | Versione 10 predefinita, missione `bounded-demand-following-5-6-5@1`; Exact-V9 e missione v3 invariati e selezionabili. |
 | Candidato C4 | Metodo interno non predefinito, ricircolo riparato e punto 103: massimo dei residui **0,0049** su 100 passi, criterio ≤1; governor 29,285%. |
 | Qualifica R3 | **PASS** revisionato (qualifica 72, revisione 73): 12.000 passi senza violazioni, solo a potenza costante. |
 | Prova R4 64 | **Non superata**: 600 s a 5 MWe completi, salita interrotta. L'effetto dell'errore di pressione sulle portate non è stato valutato. |
@@ -57,7 +58,7 @@ Checkpoint del **31 dicembre 2026**.
 | Prova R4 105 | **PASS** revisionato (revisione 105): pompa fra 98,76 e 104,96 kg/s, 0,14 kg/s di variazione negli ultimi 30 minuti; effetto dell'errore di pressione fino allo 0,70%. |
 | Confronto IF97 R5 106 | **PASS** revisionato (revisione 106): zero righe bloccanti su 27.414; stati visitati entro 1,45%. |
 | Manovra P4 113 | **PASS** revisionato (revisione 113): angolo massimo 0,365 rad, 6,000 e 5,000 MWe finali, pressione ferma a entrambe le potenze. |
-| Suite ordinaria | 1.442 superati, zero fallimenti, 178 espliciti non eseguiti. |
+| Suite ordinaria | 1.467 superati, zero fallimenti, 182 espliciti non eseguiti. |
 
 ### Questioni aperte
 
@@ -91,7 +92,7 @@ non bastavano a rispondere. La sequenza completata è questa:
 | 1. Rendere predittivo il modello accoppiato | Isolare la direzione massa/energia di suction e verificare nuove proposte con tutte le soglie dichiarate. | Completato per un passo attorno al punto 19: prova 26 spiega lo scarto, prova 27 conforme. |
 | 2. Dichiarare la ricerca e trovare una radice | Motivare famiglia, incognite, limiti, budget e arresti; ottenere massimo assoluto dei **75 residui originali ≤1**, senza compensazioni fra nodi o checkpoint. | Radice osservata nella prova 56: massimo 0,366, nella fascia ufficiale, su tre checkpoint. |
 | 3. Confermare la ricetta congelata | Tre ricette fresche indipendenti, identità ripetibile e **100 passi Running** ciascuna, cioè 1 s a 10 ms; residui e inviluppo verificati lungo la traiettoria prevista dal contratto. | Superato nella prova 57: tre esecuzioni identiche, massimo 0,378 ai passi campionati, ogni passo negli intervalli ufficiali. |
-| 4. Integrare un candidato esplicito | Contratto d'integrazione coerente con la famiglia scelta, vettore congelato, 12 nodi risolti con fasi previste, due passi preparatori invariati da 10 ms, controllo breve di 100 passi e regressioni ordinarie. | Completato: metodo interno separato, 100 passi identici alla prova 57, suite ordinaria senza errori. Il desktop usa ancora Exact-V9. |
+| 4. Integrare un candidato esplicito | Contratto d'integrazione coerente con la famiglia scelta, vettore congelato, 12 nodi risolti con fasi previste, due passi preparatori invariati da 10 ms, controllo breve di 100 passi e regressioni ordinarie. | Completato: metodo interno separato, 100 passi identici alla prova 57, suite ordinaria senza errori. Allora il desktop usava Exact-V9. |
 | 5. Eseguire la qualifica R3 completa | Equivalenza canonical Exact-V9/baseline di confronto per **128 passi**, ripetizione deterministica del candidato per **128 passi**, poi **120 s / 12.000 passi** con inviluppo, ownership e conservazione conformi a ogni passo. | Conforme nella qualifica 61: 128/128, 128/128 e 12.000 passi senza violazioni. |
 | 6. Revisionare l'esito restituito | Provenienza e artefatti completi, classificazione e revisione esplicita del PASS R3. | Completato nella revisione 62: R3 PASS. Non attiva C4 e non chiude M10. |
 
@@ -1488,9 +1489,9 @@ però stati già risolti, compresi tre nodi del punto R3.
 
 ## Handoff
 
-La causa della deriva è confermata; la riparazione del ricircolo è confermata a 5 MWe e nella manovra 5→6→5. La prossima attività è
-approvare la [revisione 123](../eng/contracts/r6-phase-b123-review.md) e la fase C. Le prove da 118 a 122 si rileggono dal repository; se `src` e
-`tests` cambiano, dalla cartella ricostruita con `baseline-restore-122`. La prova P4 113 si
+La causa della deriva è confermata; la riparazione del ricircolo è confermata a 5 MWe e nella manovra 5→6→5. La versione 10 è attiva. La prossima attività è
+preparare P5, con criteri fissati prima della prova. Con l'attivazione `src` e `tests` sono cambiati: le prove da 118 a 122 si rileggono
+dalla cartella ricostruita con `baseline-restore-122`. La prova P4 113 si
 rilegge dalla cartella ricostruita con `baseline-restore-113`. P3-R1, VR4, VR3, R5 e R4 si
 rileggono dalla cartella ricostruita con `baseline-restore-94`, perché `src` e `tests` sono cambiati,
 senza avviare l'impianto:

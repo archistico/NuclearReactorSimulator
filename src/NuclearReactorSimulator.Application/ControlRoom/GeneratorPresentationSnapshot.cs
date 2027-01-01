@@ -26,6 +26,11 @@ public sealed record GeneratorPresentationSnapshot(
 {
     [JsonIgnore]
     public ControlRoomValueSnapshot RequestedElectricalPower { get; init; } = ControlRoomValueSnapshot.Unavailable("MWe");
+
+    /// <summary>What a load or speed command does here; null when the runtime publishes no command policy.</summary>
+    [JsonIgnore]
+    public GeneratorLoadCommandPresentation? LoadCommand { get; init; }
+
     // Fingerprint-v1 compatibility: these legacy computed properties intentionally preserve
     // their M10.7 serialization semantics. The breaker-aware operator presentation lives in
     // JsonIgnored Display* properties below so replay/archive fingerprints remain stable.

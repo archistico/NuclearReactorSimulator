@@ -36,9 +36,9 @@ aveva fallito. VR3, su iodio e xeno, è accettato come non bloccante; VR4, sul c
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | Approvare la [revisione 123](../eng/contracts/r6-phase-b123-review.md): prova dei comandi, R3, R4, P4 e R5 conformi sul candidato C4. | Decisione esplicita, compresi gli stati del pozzo caldo. |
-| Poi | Fase C: attivazione R6 con versione 10, missione 5→6→5, interfaccia, manuale e audit. | Attivazione con approvazione separata; Exact-V9 resta selezionabile. |
-| Dopo R6 | P5, campagna lunga finale, poi P6, chiusura di M10. | Criteri fissati prima della prova. |
+| Adesso | Confermare l'attivazione della versione 10 e preparare il contratto di P5, la campagna lunga finale. | Criteri e durata approvati prima della prova. |
+| Poi | Eseguire P5 sulla versione 10. | Risultati conformi e revisionati. |
+| Dopo | P6, chiusura di M10. | Matrice di verifica aggiornata e accettazione dell'interfaccia. |
 
 ```mermaid
 flowchart TD
@@ -51,7 +51,9 @@ flowchart TD
     V --> N["VR3 e VR4 non bloccanti"]
     N --> F["VR5: Exact-V9 bloccato, si prosegue con C4"]
     F --> T["P3-R1: causa della deriva"]
-    T --> U["P3-R2, R4 e R5 ripetuti, P4, poi decisione R6"]
+    T --> U["P3-R2, R4 e R5 ripetuti, P4"]
+    U --> R6["R6: versione 10 nel desktop"]
+    R6 --> P5["P5: campagna lunga finale"]
 ```
 
 Un punto stabile a potenza costante non dimostra che regga una manovra: le prime due prove R4 si erano fermate per due
@@ -71,9 +73,9 @@ non diventa «abbiamo qualificato tutto».
 | --- | --- | --- |
 | R4 | La nuova composizione regge il ricontrollo lungo di materialità equivalente a P1B? | Confronto lungo completo e revisionato. **Superato** ([revisione 77](../eng/contracts/r4-materiality-review77.md)). Non è ancora la campagna finale di chiusura. |
 | R5 | Il candidato soddisfa il rientro nella valutazione fisica acqua-vapore VR2? | Risultato non bloccante nel dominio e nei criteri dichiarati. **Superato** ([revisione 81](../eng/contracts/r5-vr2-review81.md)). |
-| R6 | È giustificato attivare una nuova versione produttiva? | Decisione esplicita; Exact-V9 e vecchi archivi mantengono il proprio significato. |
+| R6 | È giustificato attivare una nuova versione produttiva? | **Attivata** la versione 10 ([ADR 0220](adr/0220-exact-v10-desktop-production-activation.md)); Exact-V9 e vecchi archivi mantengono il proprio significato. |
 | VR3–VR5 | Quali conclusioni sono sostenute dai riferimenti di xeno, calore di decadimento e dalla valutazione consolidata? | Benchmark e applicabilità espliciti; non introduzione automatica di nuovi modelli nel desktop. |
-| P3-R1/P3-R2 e P4 | Quali componenti richiedono interventi e il ciclo sostiene la manovra breve 5→10→5? | Localizzazione dei responsabili, decisione di riparazione e verifica breve qualificata, prima di una nuova campagna lunga. |
+| P3-R1/P3-R2 e P4 | Quali componenti richiedono interventi e il ciclo sostiene una manovra breve? Campo scelto: 5→6→5. | Localizzazione dei responsabili, decisione di riparazione e verifica breve qualificata, prima di una nuova campagna lunga. |
 | P5 | Il candidato supera la campagna lunga finale sul carico congelato? | Baseline della prova, artefatti completi e risultati conformi. |
 | P6 | Tutte le evidenze richieste consentono di chiudere M10? | Chiusura esplicita, matrice di verifica aggiornata e accettazione HMI applicabile. |
 

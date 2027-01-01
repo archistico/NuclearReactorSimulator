@@ -23,7 +23,9 @@ public static class ControlRoomSnapshotProjector
         long logicalStep,
         ControlRoomRunState runState,
         IntegratedAutomaticOperationSnapshot snapshot,
-        TurbineSecondaryControlInputs? requestedSecondaryInputs = null)
+        TurbineSecondaryControlInputs? requestedSecondaryInputs = null,
+        ControlRoomRuntimeCommandPolicy? commandPolicy = null,
+        (string GeneratorId, double Watts)? loadTarget = null)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         if (logicalStep < 0)
@@ -48,7 +50,7 @@ public static class ControlRoomSnapshotProjector
             ProjectReactorCore(snapshot),
             ProjectPrimaryCircuit(snapshot),
             ProjectTurbineSecondary(snapshot, requestedSecondaryInputs),
-            ProjectElectrical(snapshot),
+            ProjectElectrical(snapshot, commandPolicy, loadTarget),
             ProjectAlarmEvents(logicalStep, alarms),
             protectionReset: ProjectProtectionReset(protection));
     }
@@ -618,7 +620,10 @@ public static class ControlRoomSnapshotProjector
         };
     }
 
-    private static ElectricalPanelSnapshot ProjectElectrical(IntegratedAutomaticOperationSnapshot snapshot)
+    private static ElectricalPanelSnapshot ProjectElectrical(
+        IntegratedAutomaticOperationSnapshot snapshot,
+        ControlRoomRuntimeCommandPolicy? commandPolicy,
+        (string GeneratorId, double Watts)? loadTarget)
     {
         var measuredFrame = snapshot.NextMeasuredSignals;
         var protectedControl = snapshot.Control.ProtectedControl;
@@ -675,6 +680,16 @@ public static class ControlRoomSnapshotProjector
                     definition.MaximumSynchronizationVoltageDifference.Kilovolts)
                 {
                     RequestedElectricalPower = Value(generator.RequestedElectricalPower.Megawatts, "MWe", "0.0"),
+                    LoadCommand = commandPolicy is null
+                        ? null
+                        : new GeneratorLoadCommandPresentation(
+                            commandPolicy.TurbineSpeedSetpointIncrementRpm,
+                            commandPolicy.GeneratorLoadSetpointIncrementWatts / 1_000_000d,
+                            Math.Min(commandPolicy.CoordinatedLoad?.MaximumLoadWatts ?? double.PositiveInfinity, definition.MaximumElectricalPower.Watts) / 1_000_000d,
+                            commandPolicy.CoordinatedLoad?.LoadWattsPerMinute / 1_000_000d,
+                            loadTarget is { } target && string.Equals(target.GeneratorId, generator.GeneratorId, StringComparison.Ordinal)
+                                ? target.Watts / 1_000_000d
+                                : null),
                 };
             })
             .ToArray();

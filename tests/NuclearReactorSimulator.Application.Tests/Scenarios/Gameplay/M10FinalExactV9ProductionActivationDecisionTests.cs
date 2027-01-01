@@ -41,7 +41,7 @@ public sealed class M10FinalExactV9ProductionActivationDecisionTests
     {
         Assert.Equal(
             DesktopHydraulicProductionPolicy.M10FinalExactV9QualifiedCandidate,
-            DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy);
+            DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy);
         Assert.Equal(
             DesktopHydraulicProductionPolicy.I5RepairedFourNodeCorrectedCommit,
             DesktopHydraulicProductionPolicySelector.I5RepairedProductionPolicy);
@@ -50,13 +50,13 @@ public sealed class M10FinalExactV9ProductionActivationDecisionTests
             DesktopHydraulicProductionPolicySelector.ExplicitRollbackPolicy);
 
         var current = DesktopHydraulicProductionPolicySelector.Resolve(
-            DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy);
+            DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy);
         var historicalV4 = DesktopHydraulicProductionPolicySelector.Resolve(
             DesktopHydraulicProductionPolicySelector.I5RepairedProductionPolicy);
         var historicalV3 = DesktopHydraulicProductionPolicySelector.Resolve(
             DesktopHydraulicProductionPolicySelector.H29ActivationCandidatePolicy);
         var rollback = DesktopHydraulicProductionPolicySelector.Resolve(
-            DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy,
+            DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy,
             explicitKillRequested: true);
 
         Assert.Equal(DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory.Reference, current.InitialCondition);
@@ -71,13 +71,13 @@ public sealed class M10FinalExactV9ProductionActivationDecisionTests
 
         Assert.Equal(
             DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario,
-            DesktopIntegratedOperationsProductionProgram.Scenario);
+            DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario);
         Assert.Equal(
             "integrated-normal-operations-training-m10-final-v9-production",
-            DesktopIntegratedOperationsProductionProgram.Scenario.ScenarioId);
+            DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario.ScenarioId);
         Assert.Equal(
             DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory.Reference,
-            DesktopIntegratedOperationsProductionProgram.Scenario.InitialCondition);
+            DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario.InitialCondition);
 
         Assert.Equal(
             "integrated-normal-operations-training-m10-final-v9-activation-candidate",
@@ -87,7 +87,7 @@ public sealed class M10FinalExactV9ProductionActivationDecisionTests
             DesktopIntegratedOperationsM10FinalV9ActivationCandidateProgram.Scenario.InitialCondition);
         Assert.NotEqual(
             DesktopIntegratedOperationsM10FinalV9ActivationCandidateProgram.Scenario.ScenarioId,
-            DesktopIntegratedOperationsProductionProgram.Scenario.ScenarioId);
+            DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario.ScenarioId);
 
         var historicalPackV1 = InitialOperationalChallengePack.BoundedDemandFollowing;
         var historicalPackV2 = ProductionOperationalChallengePack.BoundedDemandFollowingV2;
@@ -115,11 +115,11 @@ public sealed class M10FinalExactV9ProductionActivationDecisionTests
         ResetReportDirectory();
 
         var current = DesktopHydraulicProductionPolicySelector.Resolve(
-            DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy);
+            DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy);
         var historicalV4 = DesktopHydraulicProductionPolicySelector.Resolve(
             DesktopHydraulicProductionPolicySelector.I5RepairedProductionPolicy);
         var rollback = DesktopHydraulicProductionPolicySelector.Resolve(
-            DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy,
+            DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy,
             explicitKillRequested: true);
 
         Assert.Equal(DesktopHydraulicProductionPolicy.M10FinalExactV9QualifiedCandidate, current.EffectivePolicy);
@@ -322,7 +322,7 @@ public sealed class M10FinalExactV9ProductionActivationDecisionTests
             ? Assert.IsType<IntegratedAutomaticOperationRuntimeEngine>(
                 DesktopHydraulicProductionPolicySelector.CreateFactory(
                     DesktopHydraulicProductionPolicySelector.Resolve(
-                        DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy)).CreateRuntimeEngine())
+                        DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy)).CreateRuntimeEngine())
             : Assert.IsType<IntegratedAutomaticOperationRuntimeEngine>(
                 new DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory().CreateRuntimeEngine());
 
@@ -1010,7 +1010,7 @@ public sealed class M10FinalExactV9ProductionActivationDecisionTests
         File.WriteAllLines(Path.Combine(directory, "02-selector-matrix.csv"), new[]
         {
             "role,policy,initial_condition,scenario,authoritative",
-            $"authoritative,{current.EffectivePolicy},{Ref(current.InitialCondition)},{DesktopIntegratedOperationsProductionProgram.Scenario.ScenarioId},true",
+            $"authoritative,{current.EffectivePolicy},{Ref(current.InitialCondition)},{DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario.ScenarioId},true",
             $"historical-i5,{historicalV4.EffectivePolicy},{Ref(historicalV4.InitialCondition)},{DesktopIntegratedOperationsProductionProgram.RepairedProductionScenario.ScenarioId},false",
             $"fail-closed-kill,{rollback.EffectivePolicy},{Ref(rollback.InitialCondition)},{DesktopIntegratedOperationsProgram.Scenario.ScenarioId},false",
         }, Utf8WithoutBom);

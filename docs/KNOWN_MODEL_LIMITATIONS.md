@@ -83,7 +83,7 @@ Exact regression values are frozen in `../eng/frozen-evidence/ordinary/I3_Valida
 - Except in the opt-in C4 candidate (ADR 0218), the condenser computes condensation from the steam temperature instead of the saturation temperature. After a trip the superheated exhaust steam keeps condensing below the lowest pressure possible with 20 °C cooling water (2.3 kPa): exact-v9 reaches about 41 Pa (document 114).
 - Natural circulation is not modelled. With the main circulation pump stopped the C4 candidate trips the reactor and uses a linear flow law below 40 kg/s, a numerical choice; the steam drum can then fill completely (ADR 0219, document 116). Exact-v9 has neither the trip nor the law.
 - During the descent of P4 113 the hotwell water reaches the boiling boundary near 47 °C and the C4 closure gives up to 14.3 kPa where IAPWS-IF97 gives 10.8 kPa. The calculated effect on the condensate flow is below 1% (review 113).
-- P4 121 repeats the manoeuvre with the common ramp of 0.2 MWe per minute. The main circulation pump reaches 104.4 kg/s against a limit of 105, so faster ramps are not qualified; electrical power settles within 0.05 MWe of 6 MWe only 570 s after the requested load arrives. 15 hotwell pressures exceed the 25% band of R5 during the descent, up to 32.3% (review 123, decision pending).
+- P4 121 repeats the manoeuvre with the common ramp of 0.2 MWe per minute. The main circulation pump reaches 104.4 kg/s against a limit of 105, so faster ramps are not qualified; electrical power settles within 0.05 MWe of 6 MWe only 570 s after the requested load arrives. 15 hotwell pressures exceed the 25% band of R5 during the descent, up to 32.3% (accepted, review 123).
 - The turbine flow is the smaller of the stage law and the flow of the admission valves. After a load reduction the steam between valve and turbine keeps its pressure (about 5.2 MPa instead of 3.9), so the valve does not return to its earlier position. Exact-v9 uses the same law (document 112).
 - After a rise to 6 MWe the C4 candidate needs about 70 minutes to settle; the admission valve is fully open for part of that time, so the margin at 6 MWe is small (document 112).
 
@@ -158,13 +158,13 @@ These validated boundaries are not reasons to change physics, challenge/scoring 
 
 ## VR2 physical-reference thermodynamic inverse-closure limitation
 
-Independent IAPWS-IF97 assessment of the authoritative exact-v9 water/steam closure is `MODEL-DISCREPANCY-BLOCKING`, and the returned Materiality Diagnostic 1 adjudication classifies the discrepancy `HYDRAULIC-MATERIALITY-CONFIRMED` on the exact-v9/P1B path.
+Since ADR 0220 the desktop default is exact-v10 on the reference-consistent closure, which passed this comparison (R5, reviews 81, 106 and 122). "The C4 candidate" in this page is exact-v10. The rest of this section concerns exact-v9, still selectable and used by its archives.
+
+Independent IAPWS-IF97 assessment of the exact-v9 water/steam closure is `MODEL-DISCREPANCY-BLOCKING`, and the returned Materiality Diagnostic 1 adjudication classifies the discrepancy `HYDRAULIC-MATERIALITY-CONFIRMED` on the exact-v9/P1B path.
 
 The limitation is not confined to absolute compressed-liquid pressure magnitude. The same conserved `(v,u)` inventories are classified differently at the hot primary boundary: all 72 sampled `pressure` states are production `SubcooledLiquid` but IF97 Region-4 `SaturatedMixture`, with the same reinterpretation in 55 of 72 `suction` samples. Current exact-v9 thermodynamic pressure/phase outputs in this domain therefore remain educational reduced-model behavior and must not be described as IF97-qualified.
 
-Il percorso di riparazione C4 è stato implementato come opzione distinta e
-verificato nei confronti locali R1/R2; questo non risolve la qualifica integrata
-R3 e non sostituisce il profilo Exact-V9. La discrepanza del percorso ordinario
-rispetto a IF97 resta un limite dichiarato. Un'eventuale nuova versione
-produttiva richiede i successivi gate di selezione e qualifica; non riscrive
+La chiusura C4 sostituisce quella di Exact-V9 soltanto nella versione 10. La discrepanza
+di Exact-V9 rispetto a IF97 resta un limite dichiarato delle sue sessioni. La nuova
+versione non riscrive
 la semantica storica di `CorrelationConsistentInverseDomain` o di Exact-V9.

@@ -107,6 +107,7 @@ public sealed class MainWindowXamlContractTests
         Assert.Contains("{Binding SelectedTurbineSpeedReferenceText}", textBindings);
         Assert.Contains("{Binding SelectedGeneratorLoadReferenceText}", textBindings);
         Assert.Contains("{Binding GeneratorSetpointStepSummaryText}", textBindings);
+        Assert.Contains("{Binding SelectedGeneratorLoadTargetText}", textBindings);
         Assert.Contains("{Binding TrainingPenaltyRuleText}", textBindings);
 
         var labels = document.Descendants()

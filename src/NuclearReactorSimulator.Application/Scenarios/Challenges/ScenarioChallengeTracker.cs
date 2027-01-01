@@ -237,6 +237,13 @@ public sealed class ScenarioChallengeTracker : IDisposable
 
     private ChallengeConditionObservation Observe(ChallengeConditionDefinition condition, ControlRoomSnapshot snapshot)
     {
+        if (condition.IsLatched
+            && _observations.TryGetValue(condition.ConditionId, out var reached)
+            && reached.IsSatisfied)
+        {
+            return reached;
+        }
+
         var observation = _evaluator.Evaluate(condition, snapshot, _evidence.AcceptedOperatorActions)
             ?? throw new InvalidOperationException($"Challenge evaluator returned null for condition '{condition.ConditionId}'.");
         if (!string.Equals(observation.ConditionId, condition.ConditionId, StringComparison.Ordinal))

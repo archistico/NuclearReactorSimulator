@@ -44,6 +44,8 @@ public sealed class StandardOperationalChallengeConditionEvaluator : IChallengeC
             "demand:stable-low-load-start" => ManoeuvringChecks(snapshot, "low-load", "protection-clear", "mcp-running", "breakers-closed"),
             "demand:raise-and-lower-actions-observed" => ActionsObserved(acceptedOperatorActions, ControlRoomCommandKind.GeneratorLoadRaise, ControlRoomCommandKind.GeneratorLoadLower),
             "demand:return-to-five-mwe-stable" => StableElectricalOutput(snapshot, 4.5d, 5.5d, requireNoTrip: true),
+            "demand:six-mwe-reached" => StableElectricalOutput(snapshot, 5.9d, 6.1d, requireNoTrip: true),
+            "demand:return-from-six-to-five-mwe-stable" => StableElectricalOutput(snapshot, 4.9d, 5.1d, requireNoTrip: true),
             "demand:unexpected-trip" => Flag(snapshot.AnyTripActive, snapshot.AnyTripActive ? "A canonical protection trip is active during normal demand-following." : "No canonical protection trip is active."),
 
             "stabilize:load-raise-observed" => ActionObserved(acceptedOperatorActions, ControlRoomCommandKind.GeneratorLoadRaise),

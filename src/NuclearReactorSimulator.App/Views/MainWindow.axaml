@@ -993,7 +993,7 @@
                     <TextBlock FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding SelectedGeneratorSynchronizationText}" />
                     <TextBlock FontSize="11" Foreground="#9CB2BC" TextWrapping="Wrap" Text="{Binding SelectedGeneratorSynchronizationDetailText}" />
                     <TextBlock FontSize="11" Foreground="#9CB2BC" TextWrapping="Wrap" Text="{Binding SelectedBreakerId}" />
-                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
                       <StackPanel Spacing="1">
                         <TextBlock FontSize="9.5" Foreground="#7F9BA6" Text="SPEED REFERENCE · MODEL" />
                         <TextBlock FontFamily="{StaticResource DataFont}" FontWeight="SemiBold" Text="{Binding SelectedTurbineSpeedReferenceText}" />
@@ -1001,6 +1001,10 @@
                       <StackPanel Grid.Column="1" Spacing="1">
                         <TextBlock FontSize="9.5" Foreground="#7F9BA6" Text="REQUESTED LOAD · MODEL" />
                         <TextBlock FontFamily="{StaticResource DataFont}" FontWeight="SemiBold" Text="{Binding SelectedGeneratorLoadReferenceText}" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="2" Spacing="1">
+                        <TextBlock FontSize="9.5" Foreground="#7F9BA6" Text="LOAD TARGET · COMMAND" />
+                        <TextBlock FontFamily="{StaticResource DataFont}" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding SelectedGeneratorLoadTargetText}" />
                       </StackPanel>
                     </Grid>
                     <TextBlock FontSize="10" Foreground="#7F9BA6" TextWrapping="Wrap" Text="{Binding GeneratorSetpointStepSummaryText}" />

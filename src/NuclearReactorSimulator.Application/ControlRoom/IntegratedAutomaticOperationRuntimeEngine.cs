@@ -143,7 +143,9 @@ public sealed class IntegratedAutomaticOperationRuntimeEngine :
             _logicalStep,
             runState,
             _lastSnapshot,
-            _persistentInputs.TurbineSecondaryInputs);
+            _persistentInputs.TurbineSecondaryInputs,
+            _policy,
+            _loadTarget);
 
     public ControlRoomSnapshot Step(ControlRoomRunState runState)
     {
@@ -164,7 +166,9 @@ public sealed class IntegratedAutomaticOperationRuntimeEngine :
             _logicalStep,
             runState,
             _lastSnapshot,
-            _persistentInputs.TurbineSecondaryInputs);
+            _persistentInputs.TurbineSecondaryInputs,
+            _policy,
+            _loadTarget);
     }
 
     public PlantControlAuthorityPresentationSnapshot CreateAutomationSnapshot()

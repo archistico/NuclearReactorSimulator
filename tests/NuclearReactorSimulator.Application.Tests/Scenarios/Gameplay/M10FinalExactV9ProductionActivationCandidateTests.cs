@@ -27,13 +27,13 @@ public sealed class M10FinalExactV9ProductionActivationCandidateTests
     {
         Assert.Equal(
             DesktopHydraulicProductionPolicy.M10FinalExactV9QualifiedCandidate,
-            DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy);
+            DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy);
         Assert.Equal(
             DesktopHydraulicProductionPolicy.M10FinalExactV9QualifiedCandidate,
             DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy);
 
         var authoritative = DesktopHydraulicProductionPolicySelector.Resolve(
-            DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy);
+            DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy);
         var historicalV4 = DesktopHydraulicProductionPolicySelector.Resolve(
             DesktopHydraulicProductionPolicySelector.I5RepairedProductionPolicy);
         var killed = DesktopHydraulicProductionPolicySelector.Resolve(
@@ -52,13 +52,13 @@ public sealed class M10FinalExactV9ProductionActivationCandidateTests
             DesktopHydraulicProductionPolicySelector.CreateFactory(authoritative));
         Assert.Equal(
             DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario,
-            DesktopIntegratedOperationsProductionProgram.Scenario);
+            DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario);
         Assert.Equal(
             DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory.Reference,
             DesktopIntegratedOperationsM10FinalV9ActivationCandidateProgram.Scenario.InitialCondition);
         Assert.NotEqual(
             DesktopIntegratedOperationsM10FinalV9ActivationCandidateProgram.Scenario.ScenarioId,
-            DesktopIntegratedOperationsProductionProgram.Scenario.ScenarioId);
+            DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario.ScenarioId);
     }
 
     [Fact(Explicit = true)]

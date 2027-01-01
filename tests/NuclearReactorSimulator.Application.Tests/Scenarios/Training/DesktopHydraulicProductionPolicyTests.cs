@@ -9,11 +9,11 @@ namespace NuclearReactorSimulator.Application.Tests.Scenarios.Training;
 public sealed class DesktopHydraulicProductionPolicyTests
 {
     [Fact]
-    public void ExactV9_IsAuthoritativeWhileHistoricalV4V3AndV2FailClosedRemainExplicitlySelectable()
+    public void ExactV9V4V3AndV2FailClosedRemainExplicitlySelectable()
     {
         Assert.Equal(
             DesktopHydraulicProductionPolicy.M10FinalExactV9QualifiedCandidate,
-            DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy);
+            DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy);
         Assert.Equal(
             DesktopHydraulicProductionPolicy.ExplicitCommittedState,
             DesktopHydraulicProductionPolicySelector.ExplicitRollbackPolicy);
@@ -24,20 +24,20 @@ public sealed class DesktopHydraulicProductionPolicyTests
             DesktopHydraulicProductionPolicy.H29FourNodeCorrectedCommitCandidate,
             DesktopHydraulicProductionPolicySelector.H29ActivationCandidatePolicy);
 
-        var authoritative = DesktopHydraulicProductionPolicySelector.Resolve(
-            DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy);
+        var historicalV9 = DesktopHydraulicProductionPolicySelector.Resolve(
+            DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy);
         var historicalV4 = DesktopHydraulicProductionPolicySelector.Resolve(
             DesktopHydraulicProductionPolicySelector.I5RepairedProductionPolicy);
         var historicalV3 = DesktopHydraulicProductionPolicySelector.Resolve(
             DesktopHydraulicProductionPolicySelector.H29ActivationCandidatePolicy);
         var killed = DesktopHydraulicProductionPolicySelector.Resolve(
-            DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy,
+            DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy,
             explicitKillRequested: true);
 
-        Assert.Equal(DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory.Reference, authoritative.InitialCondition);
-        Assert.Equal(new InitialConditionReference("integrated-operations-desktop-stable", 9), authoritative.InitialCondition);
-        Assert.Equal(DesktopHydraulicProductionPolicy.M10FinalExactV9QualifiedCandidate, authoritative.EffectivePolicy);
-        Assert.False(authoritative.ExplicitKillApplied);
+        Assert.Equal(DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory.Reference, historicalV9.InitialCondition);
+        Assert.Equal(new InitialConditionReference("integrated-operations-desktop-stable", 9), historicalV9.InitialCondition);
+        Assert.Equal(DesktopHydraulicProductionPolicy.M10FinalExactV9QualifiedCandidate, historicalV9.EffectivePolicy);
+        Assert.False(historicalV9.ExplicitKillApplied);
 
         Assert.Equal(DesktopSustainedGenerationI5RepairedActivationCandidateInitialConditionFactory.Reference, historicalV4.InitialCondition);
         Assert.Equal(new InitialConditionReference("integrated-operations-desktop-stable", 4), historicalV4.InitialCondition);
@@ -53,20 +53,17 @@ public sealed class DesktopHydraulicProductionPolicyTests
 
         Assert.Equal(
             DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario,
-            DesktopIntegratedOperationsProductionProgram.Scenario);
-        Assert.Equal(
-            DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario,
             DesktopIntegratedOperationsProductionProgram.ResolveScenario(
-                DesktopHydraulicProductionPolicySelector.AuthoritativeDefaultPolicy));
+                DesktopHydraulicProductionPolicySelector.M10FinalQualifiedCandidatePolicy));
         Assert.Equal(
             DesktopIntegratedOperationsProductionProgram.RepairedProductionScenario,
             DesktopIntegratedOperationsProductionProgram.ResolveScenario(
                 DesktopHydraulicProductionPolicySelector.I5RepairedProductionPolicy));
 
         Assert.Equal(
-            DesktopIntegratedOperationsProductionProgram.Scenario.ScenarioId,
+            DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario.ScenarioId,
             DesktopIntegratedOperationsProductionProgram.ResolveTrainingPlan(
-                DesktopIntegratedOperationsProductionProgram.Scenario.ScenarioId).ScenarioId);
+                DesktopIntegratedOperationsProductionProgram.M10FinalExactV9ProductionScenario.ScenarioId).ScenarioId);
         Assert.Equal(
             DesktopIntegratedOperationsM10FinalV9ActivationCandidateProgram.Scenario.ScenarioId,
             DesktopIntegratedOperationsProductionProgram.ResolveTrainingPlan(

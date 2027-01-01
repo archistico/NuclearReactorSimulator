@@ -16,4 +16,5 @@ public enum PowerManoeuvringCheckCondition
     GeneratorBreakersOpen = 11,
     ReactorShutdownEstablished = 12,
     PostShutdownCoolingEstablished = 13,
+    DeclaredFieldTopLoadEstablished = 14,
 }
