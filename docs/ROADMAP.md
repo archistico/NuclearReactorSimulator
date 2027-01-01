@@ -36,7 +36,7 @@ aveva fallito. VR3, su iodio e xeno, è accettato come non bloccante; VR4, sul c
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | Confermare l'attivazione della versione 10 e preparare il contratto di P5, la campagna lunga finale. | Criteri e durata approvati prima della prova. |
+| Adesso | Approvare il [contratto 124](../eng/contracts/m10-final-campaign124.md) di P5, la campagna lunga finale. | Criteri e durata approvati prima della prova. |
 | Poi | Eseguire P5 sulla versione 10. | Risultati conformi e revisionati. |
 | Dopo | P6, chiusura di M10. | Matrice di verifica aggiornata e accettazione dell'interfaccia. |
 
