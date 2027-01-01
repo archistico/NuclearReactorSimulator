@@ -1,0 +1,483 @@
+{
+  "status": "P5-CAMPAIGN-124-EVIDENCE",
+  "outcome": "P5-PASS-PENDING-REVIEW",
+  "failures": [],
+  "long_legs_run": true,
+  "legs": [
+    {
+      "leg": "mission",
+      "simulated_seconds": 3600,
+      "failure": null,
+      "wall_seconds": [
+        162.2515811,
+        160.3483642
+      ],
+      "peak_memory_bytes": [
+        133468160,
+        134623232
+      ],
+      "maximum_phase_radians": 0.3773401385884494,
+      "frequency_hz": [
+        49.99857414958472,
+        50.001457101353175
+      ],
+      "pump_kg_s": [
+        98.38380824108933,
+        104.38121391573314
+      ],
+      "drum_level": [
+        0.4999999999999103,
+        0.5325852693246665
+      ],
+      "minimum_exhaust_pa": 8744.392938408244,
+      "largest_conservation_fraction": 0.005328986264885316,
+      "valve_percent": [
+        29.284735889052143,
+        100
+      ],
+      "seconds_with_suction_steam": 2384,
+      "maximum_suction_steam_fraction": 0.0014014407671401326,
+      "detail": {
+        "terminal_step": 118001,
+        "score": 99.91693162350012,
+        "peak_mwe": 5.962407536770021,
+        "lifecycle_rows": 3,
+        "recent_rows": 22,
+        "late_to_early_wall": [
+          1.1406865456085833,
+          1.1279403730661912
+        ]
+      }
+    },
+    {
+      "leg": "degraded",
+      "simulated_seconds": 900,
+      "failure": null,
+      "wall_seconds": [
+        42.4922294,
+        42.6259893
+      ],
+      "peak_memory_bytes": [
+        113221632,
+        113360896
+      ],
+      "maximum_phase_radians": 6.749267811301252E-11,
+      "frequency_hz": [
+        49.99999999999801,
+        50.00000000000544
+      ],
+      "pump_kg_s": [
+        100.04998750623186,
+        100.04998750794473
+      ],
+      "drum_level": [
+        0.4999999999999103,
+        0.5000000000858222
+      ],
+      "minimum_exhaust_pa": 8783.888271190272,
+      "largest_conservation_fraction": 0.004045913752634078,
+      "valve_percent": [
+        29.284735878456615,
+        29.284735889849568
+      ],
+      "seconds_with_suction_steam": 0,
+      "maximum_suction_steam_fraction": 0,
+      "detail": {
+        "degraded_step": 30001,
+        "recovered_step": 60001,
+        "final_power_mwe": [
+          5.000000000007958,
+          5.000000000008589
+        ],
+        "power_mwe": [
+          4.999999999992909,
+          5.0000000000337055
+        ]
+      }
+    },
+    {
+      "leg": "protection",
+      "simulated_seconds": 900,
+      "failure": null,
+      "wall_seconds": [
+        37.7085344,
+        38.0839041
+      ],
+      "peak_memory_bytes": [
+        111255552,
+        110956544
+      ],
+      "maximum_phase_radians": 6.749267811301252E-11,
+      "frequency_hz": [
+        13.807876555726883,
+        55.00905427197317
+      ],
+      "pump_kg_s": [
+        87.49475015987228,
+        114.14442889043276
+      ],
+      "drum_level": [
+        0,
+        0.682158935348953
+      ],
+      "minimum_exhaust_pa": 2339.214766776897,
+      "largest_conservation_fraction": 0.0051654744311235845,
+      "valve_percent": [
+        29.2847358864617,
+        100
+      ],
+      "seconds_with_suction_steam": 593,
+      "maximum_suction_steam_fraction": 0.008009078841230083,
+      "detail": {
+        "protection": [
+          "{\u0022Kind\u0022:\u0022protection\u0022,\u0022LogicalStep\u0022:0,\u0022Scram\u0022:false,\u0022TurbineTrip\u0022:false,\u0022GeneratorTrip\u0022:false,\u0022BreakerClosed\u0022:true}",
+          "{\u0022Kind\u0022:\u0022protection\u0022,\u0022LogicalStep\u0022:30001,\u0022Scram\u0022:true,\u0022TurbineTrip\u0022:false,\u0022GeneratorTrip\u0022:false,\u0022BreakerClosed\u0022:true}",
+          "{\u0022Kind\u0022:\u0022protection\u0022,\u0022LogicalStep\u0022:62207,\u0022Scram\u0022:true,\u0022TurbineTrip\u0022:false,\u0022GeneratorTrip\u0022:true,\u0022BreakerClosed\u0022:false}",
+          "{\u0022Kind\u0022:\u0022protection\u0022,\u0022LogicalStep\u0022:62717,\u0022Scram\u0022:true,\u0022TurbineTrip\u0022:true,\u0022GeneratorTrip\u0022:true,\u0022BreakerClosed\u0022:false}"
+        ],
+        "final_thermal_mw": 1.3413045535835004,
+        "pump_kg_s": [
+          87.49475015987228,
+          114.14442889043276
+        ],
+        "drum_level": [
+          0,
+          0.682158935348953
+        ]
+      }
+    },
+    {
+      "leg": "save",
+      "simulated_seconds": 120,
+      "failure": null,
+      "wall_seconds": [
+        23.5451471,
+        23.7991288
+      ],
+      "peak_memory_bytes": [
+        692142080,
+        693698560
+      ],
+      "maximum_phase_radians": 0.2790126688379697,
+      "frequency_hz": [
+        49.99857414958604,
+        50.000455592433234
+      ],
+      "pump_kg_s": [
+        99.81994226106866,
+        100.8842347268295
+      ],
+      "drum_level": [
+        0.4999999999999103,
+        0.5045431220345101
+      ],
+      "minimum_exhaust_pa": 8783.88827124598,
+      "largest_conservation_fraction": 0.004132265166845173,
+      "valve_percent": [
+        29.2847358896055,
+        45.94762968367639
+      ],
+      "seconds_with_suction_steam": 30,
+      "maximum_suction_steam_fraction": 2.2031597151965154E-05,
+      "detail": {
+        "frames": 12001,
+        "file_bytes": 2445253,
+        "full_to_half": 1.9957143510069766,
+        "final_request_mwe": 5.3666666666666325
+      }
+    },
+    {
+      "leg": "five",
+      "simulated_seconds": 28800,
+      "failure": null,
+      "wall_seconds": [
+        1630.9924396,
+        1635.4525862
+      ],
+      "peak_memory_bytes": [
+        132939776,
+        138108928
+      ],
+      "maximum_phase_radians": 6.749267811301252E-11,
+      "frequency_hz": [
+        49.99999999999801,
+        50.00000000000544
+      ],
+      "pump_kg_s": [
+        100.04998750623186,
+        100.04998750864846
+      ],
+      "drum_level": [
+        0.4999999887147018,
+        0.5000000000858222
+      ],
+      "minimum_exhaust_pa": 8783.88827118103,
+      "largest_conservation_fraction": 0.004449468571692706,
+      "valve_percent": [
+        29.284735445803655,
+        29.284735889849568
+      ],
+      "seconds_with_suction_steam": 0,
+      "maximum_suction_steam_fraction": 0,
+      "detail": [
+        {
+          "window": "whole hold",
+          "seconds": 28800,
+          "power_mwe": [
+            4.999999999992909,
+            5.0000000000337055
+          ],
+          "pressure_change_mpa": 6.19132842771819E-08,
+          "level_change": 1.137111999005569E-08,
+          "last_pressure_mpa": 6.4129702317694335,
+          "last_level": 0.4999999887147018,
+          "last_valve_percent": 29.284735445803655,
+          "last_pump_kg_s": 100.04998750816999
+        }
+      ]
+    },
+    {
+      "leg": "six",
+      "simulated_seconds": 29101,
+      "failure": null,
+      "wall_seconds": [
+        1619.5008664,
+        1638.5575545
+      ],
+      "peak_memory_bytes": [
+        133734400,
+        138473472
+      ],
+      "maximum_phase_radians": 0.37734013865399874,
+      "frequency_hz": [
+        49.998574149586666,
+        50.00095375523369
+      ],
+      "pump_kg_s": [
+        98.38380824075763,
+        104.3812139162543
+      ],
+      "drum_level": [
+        0.4767891255425528,
+        0.5221904494480663
+      ],
+      "minimum_exhaust_pa": 8783.888271899885,
+      "largest_conservation_fraction": 0.00624803290776299,
+      "valve_percent": [
+        29.33267294837775,
+        100
+      ],
+      "seconds_with_suction_steam": 1361,
+      "maximum_suction_steam_fraction": 0.0014014407671131452,
+      "detail": [
+        {
+          "window": "after 5,400 s",
+          "seconds": 23400,
+          "power_mwe": [
+            5.9999202082572785,
+            6.0000029057523365
+          ],
+          "pressure_change_mpa": 0.0008432276068290889,
+          "level_change": 0.004741874463827345,
+          "last_pressure_mpa": 6.645030225194274,
+          "last_level": 0.48172734570953074,
+          "last_valve_percent": 57.40018564547742,
+          "last_pump_kg_s": 100.05136381105066
+        }
+      ]
+    },
+    {
+      "leg": "cycles",
+      "simulated_seconds": 46208,
+      "failure": null,
+      "wall_seconds": [
+        2485.0508155,
+        2520.5512042
+      ],
+      "peak_memory_bytes": [
+        150601728,
+        144035840
+      ],
+      "maximum_phase_radians": 0.37734013789645715,
+      "frequency_hz": [
+        49.998574149542286,
+        50.00120981808382
+      ],
+      "pump_kg_s": [
+        98.3838082434642,
+        104.38121391358679
+      ],
+      "drum_level": [
+        0.4767891255435224,
+        0.5221904493962711
+      ],
+      "minimum_exhaust_pa": 8743.18146322733,
+      "largest_conservation_fraction": 0.006114731309736499,
+      "valve_percent": [
+        29.284735883415696,
+        100
+      ],
+      "seconds_with_suction_steam": 7949,
+      "maximum_suction_steam_fraction": 0.001401440767705854,
+      "detail": {
+        "windows": [
+          {
+            "window": "top-1",
+            "seconds": 1200,
+            "power_mwe": [
+              5.99870622330291,
+              5.999919999088403
+            ],
+            "pressure_change_mpa": 0.0011901465295665048,
+            "level_change": 0.00017738227375890814,
+            "last_pressure_mpa": 6.644194784145537,
+            "last_level": 0.47698604209610956,
+            "last_valve_percent": 57.33564834956244,
+            "last_pump_kg_s": 100.05153012443124
+          },
+          {
+            "window": "after-1",
+            "seconds": 1200,
+            "power_mwe": [
+              4.999994597903723,
+              5.000003535691996
+            ],
+            "pressure_change_mpa": 5.161744620796327E-05,
+            "level_change": 0.00013738961483833467,
+            "last_pressure_mpa": 6.565889930190131,
+            "last_level": 0.48894791808553706,
+            "last_valve_percent": 45.53243678565655,
+            "last_pump_kg_s": 100.05064411364592
+          },
+          {
+            "window": "top-2",
+            "seconds": 1200,
+            "power_mwe": [
+              5.999995496125794,
+              6.000002516255595
+            ],
+            "pressure_change_mpa": 4.5496841497794094E-05,
+            "level_change": 0.00025219030244300056,
+            "last_pressure_mpa": 6.645004444768842,
+            "last_level": 0.4788021541042619,
+            "last_valve_percent": 58.785757304147914,
+            "last_pump_kg_s": 100.05131512398127
+          },
+          {
+            "window": "after-2",
+            "seconds": 1200,
+            "power_mwe": [
+              4.999994236339497,
+              5.000003162393537
+            ],
+            "pressure_change_mpa": 5.477262237896241E-05,
+            "level_change": 0.00011637487126064938,
+            "last_pressure_mpa": 6.565899152253909,
+            "last_level": 0.4907320251763057,
+            "last_valve_percent": 46.59802779671743,
+            "last_pump_kg_s": 100.04889129350576
+          },
+          {
+            "window": "top-3",
+            "seconds": 1200,
+            "power_mwe": [
+              6.000000127509597,
+              6.000000522760821
+            ],
+            "pressure_change_mpa": 5.051738480688073E-05,
+            "level_change": 0.00023090287769478302,
+            "last_pressure_mpa": 6.64500945482925,
+            "last_level": 0.48048710595884714,
+            "last_valve_percent": 60.434104710736506,
+            "last_pump_kg_s": 100.04903331403612
+          },
+          {
+            "window": "after-3",
+            "seconds": 1200,
+            "power_mwe": [
+              4.999994230816847,
+              5.000003138870332
+            ],
+            "pressure_change_mpa": 5.398532937483935E-05,
+            "level_change": 9.714600465748902E-05,
+            "last_pressure_mpa": 6.565899300672259,
+            "last_level": 0.49232427836666365,
+            "last_valve_percent": 47.74158020956237,
+            "last_pump_kg_s": 100.05030006516367
+          },
+          {
+            "window": "top-4",
+            "seconds": 1200,
+            "power_mwe": [
+              6.000000140216497,
+              6.0000005713296956
+            ],
+            "pressure_change_mpa": 5.025140649994597E-05,
+            "level_change": 0.00021298093557026165,
+            "last_pressure_mpa": 6.645005843107647,
+            "last_level": 0.48199124919942254,
+            "last_valve_percent": 62.22807054127865,
+            "last_pump_kg_s": 100.04986838306273
+          },
+          {
+            "window": "after-4",
+            "seconds": 1200,
+            "power_mwe": [
+              4.999994185058146,
+              5.0000030609469635
+            ],
+            "pressure_change_mpa": 5.410693998175731E-05,
+            "level_change": 7.978858193435912E-05,
+            "last_pressure_mpa": 6.565899329056794,
+            "last_level": 0.49374475334229173,
+            "last_valve_percent": 48.97227467028138,
+            "last_pump_kg_s": 100.04883919318517
+          }
+        ],
+        "arrivals": [
+          {
+            "arrival": "top",
+            "pressure_mpa": [
+              6.644194784145537,
+              6.645004444768842,
+              6.64500945482925,
+              6.645005843107647
+            ],
+            "level": [
+              0.47698604209610956,
+              0.4788021541042619,
+              0.48048710595884714,
+              0.48199124919942254
+            ],
+            "cycles_2_4_pressure_change_mpa": 5.010060407428796E-06,
+            "cycles_2_4_level_change": 0.0031890950951606323
+          },
+          {
+            "arrival": "after",
+            "pressure_mpa": [
+              6.565889930190131,
+              6.565899152253909,
+              6.565899300672259,
+              6.565899329056794
+            ],
+            "level": [
+              0.48894791808553706,
+              0.4907320251763057,
+              0.49232427836666365,
+              0.49374475334229173
+            ],
+            "cycles_2_4_pressure_change_mpa": 1.7680288522115006E-07,
+            "cycles_2_4_level_change": 0.0030127281659860228
+          }
+        ],
+        "highest_pump_by_raise_kg_s": [
+          104.38088166092356,
+          100.16268988596416,
+          100.1645684428673,
+          100.16325106734179
+        ]
+      }
+    }
+  ],
+  "m10_closed": false
+}

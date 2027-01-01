@@ -94,6 +94,7 @@ la percentuale di completamento di questa sequenza.
 | R3, R4 e R5 con il comando di carico riparato | Qualifica 109, prove 110 e 111 conformi; sincronismo mai perso. | 5–6 MWe, comandi da 0,1 MWe. Nell'ora osservata la pressione non è ancora ferma; si ferma dopo circa 70 minuti. Revisioni approvate. |
 | Manovra P4 | Prova 113: 5→6→5 MWe, nessun criterio mancato, ripresa identica. | Il ritorno a 5 MWe è stabile ma diverso dalla partenza; 11 pressioni del pozzo caldo oltre il 25% da IF97, accettate. Revisione 113 approvata. |
 | Fase B di R6 | Prove da 118 a 122: comandi, R3, R4, P4 e R5 conformi con la rampa comune. | 5–6 MWe, 0,2 MWe al minuto. Sotto 5 MWe e dopo gli scatti solo tenuta del programma. 15 pressioni del pozzo caldo oltre il 25% da IF97. Revisione 123 approvata, stati compresi. |
+| Campagna lunga 124 (P5) | Soste di 8 ore a 5 e 6 MWe, quattro manovre, missione, guasto, SCRAM e salvataggio; nessun criterio mancato, due esecuzioni identiche. Revisione 125 in attesa. | Fino a quattro manovre consecutive; non prova accuratezza fuori da 5–6 MWe. |
 | Attivazione della versione 10 | Nuova partenza del desktop sana per 120 s e identica all'impianto qualificato; missione 5→6→5 completata a 1.180 s; archivi v4 e v9 creati prima dell'attivazione riletti identici. | Verifica il passaggio nel desktop, non nuova fisica. |
 
 ## Che cosa insegnano le prove R4

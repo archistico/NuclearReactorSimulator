@@ -1,0 +1,227 @@
+{
+  "schema": "m10-final-campaign124-v1",
+  "policy": {
+    "plant": "authoritative default policy of the desktop, integrated-operations-desktop-stable@10",
+    "step_seconds": 0.01,
+    "legs": {
+      "mission": {
+        "seconds": 3600,
+        "pack": "bounded-demand-following-5-6-5@1",
+        "completed_between_seconds": [
+          1080,
+          1500
+        ],
+        "lifecycle_rows": 32,
+        "recent_rows": 100,
+        "duplicate_rows": 0,
+        "timing_window_seconds": 300,
+        "compared_windows_start_seconds": [
+          1500,
+          2700
+        ],
+        "windows": 3,
+        "maximum_median_ratio": 2
+      },
+      "degraded": {
+        "seconds": 900,
+        "power_measurement_missing_seconds": [
+          300,
+          600
+        ],
+        "authority_within_steps": 1,
+        "final_seconds": 60,
+        "power_tolerance_mwe": 0.05
+      },
+      "protection": {
+        "seconds": 900,
+        "scram_seconds": 300,
+        "rods_seconds": 330,
+        "manual_seconds": 600,
+        "authority_within_steps": 1
+      },
+      "save": {
+        "seconds": 120,
+        "raise_seconds": 10,
+        "checkpoint_seconds": 60,
+        "maximum_full_to_half_size": 2.25,
+        "rule": "the file replayed whole and resumed from the checkpoint gives the same frames, actions, intents, events and checkpoints"
+      },
+      "five": {
+        "seconds": 28800
+      },
+      "six": {
+        "seconds": 29100,
+        "judged_from_seconds_after_arrival": 5400
+      },
+      "cycles": {
+        "before_seconds": 600,
+        "cycles": 4,
+        "hold_seconds": 5400,
+        "final_window_seconds": 1200,
+        "compared_cycles": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "ramp": {
+      "presses": 10,
+      "seconds": 300,
+      "tolerance_seconds": 2
+    },
+    "steadiness": {
+      "power_tolerance_mwe": 0.05,
+      "drum_pressure_change_mpa": 0.05,
+      "drum_level_change": 0.005,
+      "change": "highest minus lowest value of the seconds"
+    },
+    "every_step": {
+      "zero_counters": [
+        "NonFiniteSteps",
+        "UnconvergedSteps",
+        "RollbackRequiredSteps",
+        "RollbackSteps",
+        "FallbackCommitViolations",
+        "UnsafeCommitViolations",
+        "UntargetedBranchDisagreementSteps"
+      ],
+      "conservation": [
+        {
+          "quantity": "TransferMismatchKgS",
+          "maximum": 1E-08
+        },
+        {
+          "quantity": "StageOwnershipW",
+          "maximum": 0.001
+        },
+        {
+          "quantity": "MassClosureKg",
+          "maximum": 1E-06
+        },
+        {
+          "quantity": "EnergyClosureJ",
+          "maximum": 0.01
+        },
+        {
+          "quantity": "BalanceMassKgS",
+          "maximum": 1E-08
+        },
+        {
+          "quantity": "BalancePowerW",
+          "maximum": 0.001
+        }
+      ],
+      "minimum_exhaust_pa": 2315.907,
+      "trips_or_open_breaker": "none; in the protection leg only after the scram",
+      "except_protection": {
+        "maximum_phase_radians": 1.571,
+        "frequency_hz": [
+          49.9,
+          50.1
+        ],
+        "pump_kg_s": [
+          95,
+          105
+        ],
+        "drum_level": [
+          0.45,
+          0.55
+        ]
+      }
+    },
+    "speed": "each leg takes less wall time than simulated time, in both runs",
+    "repeat": "two runs write identical records; wall times and memory are kept apart",
+    "order": "short legs first; the long ones start only if they all pass",
+    "reported_only": "valve position, steam at the pump suction, score, memory, wall times, difference between the first cycle and the others",
+    "attempts": 1,
+    "outcomes": [
+      "P5-PASS-PENDING-REVIEW",
+      "P5-BLOCKING"
+    ],
+    "m10_closed": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 967,
+      "tree_sha256": "CCE7345476EF0E60301C629A063BF05BB5C321E8FF79E62A3C01AC305A718463"
+    },
+    "tests": {
+      "file_count": 425,
+      "tree_sha256": "5ED5D6ED16AB68C6416B4F106FE5D72C38DEF2E83ABF16DE713BF13E90C5F093"
+    }
+  },
+  "output": "artifacts/m10-final-campaign124",
+  "implementation_files": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "7E32B87057A13A6C15BBF2316F1E71C52487B1434FD977D50F3EC8E9EEE7B4EF"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "57CC81E76A6B8D41E9BCC49AFF7D008A17CD60C834D10681932789D35635E109"
+    },
+    {
+      "path": "eng/contracts/m10-final-campaign124.md",
+      "sha256": "1E5B7D66BCE3903F3869B1A536CE1403526632C26ED2E85E8A1D99F729AB876B"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/P5Campaign/Fixtures.cs",
+      "sha256": "A852C129DE95945448CCE3DB32FF81011FED197958F3D82DB38E13C2E667EBCB"
+    },
+    {
+      "path": "eng/diagnostics/P5Campaign/Judge.cs",
+      "sha256": "6B4A0E5627B86BF72735629F075CEC52AAC329DD183BB1EE78B8B31D12B78D54"
+    },
+    {
+      "path": "eng/diagnostics/P5Campaign/P5Campaign.csproj",
+      "sha256": "E8E990DAF09656018DF6D7A67507B63780A28723367E2745DC16B918F52DC3C5"
+    },
+    {
+      "path": "eng/diagnostics/P5Campaign/Program.cs",
+      "sha256": "3CD613841767F8A55F73C0D66DB03B11B2229DB8668A5B278382DBD38EACB878"
+    },
+    {
+      "path": "eng/diagnostics/P5Campaign/Protocol.cs",
+      "sha256": "2899B484A4100E86C8E8077D52B91F935FE6A6EC64B9DF7AAE55C55B3FBC46D6"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/m10-final-vr2-r3-short-exact-v9-equivalent-shadow-composition-requalification2-contract.json",
+      "sha256": "DEF77CDF1283F54D3858C76374FB609F6414608E0607F633FEA42679BD87803E"
+    },
+    {
+      "path": "eng/contracts/r6-phase-b123-review.md",
+      "sha256": "1136146B9506A0949F38EA7D77813397DBF3FB334D87AEED6954D104AE32D970"
+    },
+    {
+      "path": "eng/p4-load-manoeuvre121-contract.json",
+      "sha256": "8642EEE01F59EA137B2E5ED98BC32F00F099947BD302DA10D8CBD6971F1EBB95"
+    },
+    {
+      "path": "eng/p4-load-manoeuvre121-returned.json",
+      "sha256": "A96FE97BF66EE79DF802E6ED43AC74E98428E3ECB0EA2331146AC6A7834CF773"
+    },
+    {
+      "path": "eng/r6-operator-commands118-contract.json",
+      "sha256": "F19012226D27B9C55E8A428419B1252CA025F636502383A5FF076B9F0821B1F1"
+    },
+    {
+      "path": "eng/r6-operator-commands118-returned.json",
+      "sha256": "CE2A9AEA2612DD1E08E3ED4B51C4B7C9BD0508DAB66355AA9CB628A39FE50F89"
+    },
+    {
+      "path": "docs/adr/0220-exact-v10-desktop-production-activation.md",
+      "sha256": "A929E7BC43F5BA313395ECF485DB5122BA8A64507554A264F1E6D39ABAABE7EB"
+    }
+  ]
+}

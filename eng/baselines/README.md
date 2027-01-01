@@ -15,6 +15,7 @@ quegli alberi vengono archiviati qui, così le prove restano rileggibili. Gli ar
 | `src-tests-after-r5-111.zip` | contratti 109, 110 e 111 | `baseline-restore-111` |
 | `src-tests-after-p4-113.zip` | contratto 113 | `baseline-restore-113` |
 | `src-tests-after-r5-122.zip` | contratti da 118 a 122 | `baseline-restore-122` |
+| `src-tests-after-p5-124.zip` | contratto 124 | `baseline-restore-124` |
 
 I comandi appartengono a `R3Protocol` e ricostruiscono una cartella nuova, fuori dal progetto, verificandone le
 impronte. Le istruzioni complete sono nell'[handoff](../../docs/PROJECT.md#handoff).

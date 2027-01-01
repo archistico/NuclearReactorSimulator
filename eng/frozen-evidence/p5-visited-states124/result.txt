@@ -1,0 +1,27 @@
+IF97 self-check 2.81E-09
+
+five: minutes 481; rows 15873; faults 0; above the R5 limits 0
+  worst feedwater-inventory pressure: 0.008333 at five 720 s feedwater-inventory
+  worst hotwell pressure: 0.003447 at five 14520 s hotwell
+  worst pressure pressure: 0.0003547 at five 1200 s pressure
+  worst level drum fraction: 0.0002171 at five 24480 s drum
+  worst exhaust pressure: 0.0001586 at five 9780 s exhaust
+
+six: minutes 486; rows 16440; faults 0; above the R5 limits 0
+  worst hotwell pressure: 0.01324 at six 480 s hotwell
+  worst feedwater-inventory pressure: 0.008333 at six 0 s feedwater-inventory
+  worst pressure pressure: 0.0005255 at six 3240 s pressure
+  worst turbine-inlet pressure: 0.0004911 at six 300 s turbine-inlet
+  worst level drum fraction: 0.0002232 at six 29100 s drum
+
+cycles: minutes 771; rows 26195; faults 0; above the R5 limits 111
+  worst hotwell pressure: 0.3634 at cycles 31020 s hotwell
+  worst feedwater-inventory pressure: 0.008333 at cycles 600 s feedwater-inventory
+  worst pressure pressure: 0.0005255 at cycles 3840 s pressure
+  worst turbine-inlet pressure: 0.0004911 at cycles 900 s turbine-inlet
+  worst level drum fraction: 0.0002232 at cycles 40500 s drum
+  hotwell pressure in lower-1: 1 states, worst 25.8 %, IF97 11765.9, closure 14801.5, largest difference 3035.6 (cycles 6600 s hotwell)
+  hotwell pressure in after-1: 14 states, worst 32.3 %, IF97 11006.5, closure 14566.9, largest difference 3560.4 (cycles 6960 s hotwell)
+  hotwell pressure in after-2: 16 states, worst 34.6 %, IF97 10277.6, closure 13829.5, largest difference 3551.8 (cycles 19140 s hotwell)
+  hotwell pressure in after-3: 30 states, worst 36.3 %, IF97 10037.6, closure 13685.7, largest difference 3648.1 (cycles 31020 s hotwell)
+  hotwell pressure in after-4: 50 states, worst 35.7 %, IF97 9831.8, closure 13339.3, largest difference 3507.5 (cycles 43260 s hotwell)

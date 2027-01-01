@@ -30,7 +30,8 @@ Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 - Nuova missione `bounded-demand-following-5-6-5@1`: si completa solo raggiungendo davvero 6 MWe. In prova completata a 1.180 s.
 - Sala controllo: incrementi, limite e obiettivo di carico letti dall'impianto caricato; corretta la scritta dell'autorità, che non si aggiornava quando il carico passava in supervisione.
 - Nuovo controllo `run-r6-v10-production-audit.cmd` nella CI; quello di Exact-V9 resta come storico.
-- Attivazione confermata. Proposto il contratto 124 di P5: soste di 8 ore a 5 e 6 MWe, quattro manovre 5→6→5, missione, guasto, protezione e salvataggio. Non ancora eseguito.
+- Attivazione confermata. Proposto il contratto 124 di P5: soste di 8 ore a 5 e 6 MWe, quattro manovre 5→6→5, missione, guasto, protezione e salvataggio.
+- **P5 eseguito, nessun criterio mancato** (revisione 125, in attesa). Nuovi limiti dichiarati: accumulo di vapore davanti alla turbina a ogni manovra e svuotamento del corpo cilindrico dopo lo SCRAM in manuale.
 - Qualifica R3 104: 12.000 passi senza violazioni, revisione approvata. Exact-V9 e desktop invariati; R6 si deciderà dopo P4.
 
 ## 2026-12-31

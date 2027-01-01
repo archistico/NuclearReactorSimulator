@@ -22,6 +22,7 @@ internal static class BaselineCopy
         ["111"] = ("eng/baselines/src-tests-after-r5-111.zip", "r5-vr2-reentry111"),
         ["113"] = ("eng/baselines/src-tests-after-p4-113.zip", "p4-load-manoeuvre113"),
         ["122"] = ("eng/baselines/src-tests-after-r5-122.zip", "r5-vr2-reentry122"),
+        ["124"] = ("eng/baselines/src-tests-after-p5-124.zip", "m10-final-campaign124"),
     };
     private static readonly string[] Trees = ["src", "tests"];
     private static readonly string[] Shared = ["eng", "docs"];

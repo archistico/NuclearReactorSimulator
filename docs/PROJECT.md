@@ -38,8 +38,9 @@ Checkpoint del **1° gennaio 2027**.
 - **Fase B di R6 eseguita:** comandi, R3, R4, P4 e R5 conformi, una esecuzione ciascuna ([revisione 123](../eng/contracts/r6-phase-b123-review.md)), approvata.
 - **Fase C di R6 eseguita:** versione 10 predefinita, missione 5→6→5 completata in prova, interfaccia e manuale aggiornati; sessioni v4 e v9 precedenti rilette identiche.
 - **Attivazione confermata** dall'utente il 1° gennaio 2027.
-- **Prossimo passo:** approvare il [contratto 124](../eng/contracts/m10-final-campaign124.md) di P5, la campagna lunga finale: sette tratte, circa 30 ore simulate. Nulla è ancora stato eseguito.
-- **M10 aperto:** restano P5 e P6.
+- **P5 eseguito:** sette tratte, circa 30 ore simulate, nessun criterio mancato ([revisione 125](../eng/contracts/m10-final-campaign125-review.md)), in attesa di approvazione. Ogni manovra lascia però un po' di vapore in più davanti alla turbina: provate quattro manovre consecutive.
+- **Prossimo passo:** decidere sulla revisione 125, comprese le 96 pressioni nuove del pozzo caldo; poi P6.
+- **M10 aperto:** resta P6, dopo l'approvazione di P5.
 
 | Ambito | Stato verificato |
 | --- | --- |
@@ -1491,7 +1492,7 @@ però stati già risolti, compresi tre nodi del punto R3.
 ## Handoff
 
 La causa della deriva è confermata; la riparazione del ricircolo è confermata a 5 MWe e nella manovra 5→6→5. La versione 10 è attiva. La prossima attività è
-approvare il [contratto 124](../eng/contracts/m10-final-campaign124.md) di P5. Con l'attivazione `src` e `tests` sono cambiati: le prove da 118 a 122 si rileggono
+decidere sulla [revisione 125](../eng/contracts/m10-final-campaign125-review.md) di P5. Il contratto 124 si rilegge dal repository; se `src` e `tests` cambiano, con `baseline-restore-124`. Con l'attivazione `src` e `tests` sono cambiati: le prove da 118 a 122 si rileggono
 dalla cartella ricostruita con `baseline-restore-122`. La prova P4 113 si
 rilegge dalla cartella ricostruita con `baseline-restore-113`. P3-R1, VR4, VR3, R5 e R4 si
 rileggono dalla cartella ricostruita con `baseline-restore-94`, perché `src` e `tests` sono cambiati,

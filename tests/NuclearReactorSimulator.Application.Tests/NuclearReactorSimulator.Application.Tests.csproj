@@ -12,5 +12,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\NuclearReactorSimulator.Application\NuclearReactorSimulator.Application.csproj" />
+    <ProjectReference Include="..\..\src\NuclearReactorSimulator.Infrastructure\NuclearReactorSimulator.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

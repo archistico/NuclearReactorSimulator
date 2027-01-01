@@ -85,6 +85,10 @@ Exact regression values are frozen in `../eng/frozen-evidence/ordinary/I3_Valida
 - During the descent of P4 113 the hotwell water reaches the boiling boundary near 47 °C and the C4 closure gives up to 14.3 kPa where IAPWS-IF97 gives 10.8 kPa. The calculated effect on the condensate flow is below 1% (review 113).
 - P4 121 repeats the manoeuvre with the common ramp of 0.2 MWe per minute. The main circulation pump reaches 104.4 kg/s against a limit of 105, so faster ramps are not qualified; electrical power settles within 0.05 MWe of 6 MWe only 570 s after the requested load arrives. 15 hotwell pressures exceed the 25% band of R5 during the descent, up to 32.3% (accepted, review 123).
 - The turbine flow is the smaller of the stage law and the flow of the admission valves. After a load reduction the steam between valve and turbine keeps its pressure (about 5.2 MPa instead of 3.9), so the valve does not return to its earlier position. Exact-v9 uses the same law (document 112).
+- That steam accumulates with every 5→6→5 MWe manoeuvre: in campaign 124 the turbine inlet pressure at 5 MWe rose by 0.038 MPa a cycle without slowing down, and the admission valve at 6 MWe went from 57.3% to 62.2% in four cycles. Four consecutive cycles are tested; a hand extrapolation puts the fully open valve at about 14 (review 125).
+- After a manoeuvre the drum level returns to its 0.5 setpoint with a time constant of about 28 hours (hand estimate, review 125).
+- After a scram followed by manual control the steam in the channels collapses and the drum empties within about nine minutes of the scram, with the main pump still running. No protection watches a low drum level (review 125).
+- Repeated descents give more hotwell pressures above the 25% band of R5: 111 in four cycles, up to 36.3% and 3.65 kPa; 96 of them are new and await a decision (review 125).
 - After a rise to 6 MWe the C4 candidate needs about 70 minutes to settle; the admission valve is fully open for part of that time, so the margin at 6 MWe is small (document 112).
 
 ## Numerical coupling

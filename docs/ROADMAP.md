@@ -36,9 +36,9 @@ aveva fallito. VR3, su iodio e xeno, è accettato come non bloccante; VR4, sul c
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | Approvare il [contratto 124](../eng/contracts/m10-final-campaign124.md) di P5, la campagna lunga finale. | Criteri e durata approvati prima della prova. |
-| Poi | Eseguire P5 sulla versione 10. | Risultati conformi e revisionati. |
-| Dopo | P6, chiusura di M10. | Matrice di verifica aggiornata e accettazione dell'interfaccia. |
+| Adesso | Decidere sulla [revisione 125](../eng/contracts/m10-final-campaign125-review.md): P5 eseguito, nessun criterio mancato. | Decisione esplicita, comprese le pressioni nuove del pozzo caldo. |
+| Poi | P6, chiusura di M10. | Matrice di verifica aggiornata, CI verde e accettazione dell'interfaccia. |
+| Dopo | M11; fra i primi lavori la legge di portata della turbina. | Da pianificare dopo la chiusura di M10. |
 
 ```mermaid
 flowchart TD
