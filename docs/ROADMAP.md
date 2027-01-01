@@ -36,9 +36,9 @@ aveva fallito. VR3, su iodio e xeno, è accettato come non bloccante; VR4, sul c
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | P6: provare l'interfaccia della versione 10 ([documento 126](../eng/contracts/m10-closure126.md)). | Accettazione dell'utente. |
-| Poi | Chiudere M10. | `run-m10-final-closure-audit.cmd` superato. |
-| Dopo | M11; fra i primi lavori la legge di portata della turbina. | Da pianificare dopo la chiusura di M10. |
+| Adesso | M10 chiuso ([documento 126](../eng/contracts/m10-closure126.md)). Adottare i piani di M11, senza cambiare il programma. | Piani coerenti e approvati. |
+| Poi | M11.1: che cosa si supporta e come si distribuisce. | Criteri approvati prima di ogni modifica. |
+| Dopo | Resto di M11; decidere dove inserire la legge di portata della turbina. | Da pianificare con M11. |
 
 ```mermaid
 flowchart TD
@@ -53,7 +53,8 @@ flowchart TD
     F --> T["P3-R1: causa della deriva"]
     T --> U["P3-R2, R4 e R5 ripetuti, P4"]
     U --> R6["R6: versione 10 nel desktop"]
-    R6 --> P5["P5: campagna lunga finale"]
+    R6 --> P5["P5: superato"]
+    P5 --> P6["P6: M10 chiuso"]
 ```
 
 Un punto stabile a potenza costante non dimostra che regga una manovra: le prime due prove R4 si erano fermate per due
@@ -76,8 +77,8 @@ non diventa «abbiamo qualificato tutto».
 | R6 | È giustificato attivare una nuova versione produttiva? | **Attivata** la versione 10 ([ADR 0220](adr/0220-exact-v10-desktop-production-activation.md)); Exact-V9 e vecchi archivi mantengono il proprio significato. |
 | VR3–VR5 | Quali conclusioni sono sostenute dai riferimenti di xeno, calore di decadimento e dalla valutazione consolidata? | Benchmark e applicabilità espliciti; non introduzione automatica di nuovi modelli nel desktop. |
 | P3-R1/P3-R2 e P4 | Quali componenti richiedono interventi e il ciclo sostiene una manovra breve? Campo scelto: 5→6→5. | Localizzazione dei responsabili, decisione di riparazione e verifica breve qualificata, prima di una nuova campagna lunga. |
-| P5 | Il candidato supera la campagna lunga finale sul carico congelato? | Baseline della prova, artefatti completi e risultati conformi. |
-| P6 | Tutte le evidenze richieste consentono di chiudere M10? | Chiusura esplicita, matrice di verifica aggiornata e accettazione HMI applicabile. |
+| P5 | Il candidato supera la campagna lunga finale sul carico congelato? | **Superato** ([revisione 125](../eng/contracts/m10-final-campaign125-review.md)). Baseline della prova, artefatti completi e risultati conformi. |
+| P6 | Tutte le evidenze richieste consentono di chiudere M10? | **M10 chiuso** il 2 gennaio 2027. Chiusura esplicita, matrice di verifica aggiornata e accettazione HMI applicabile. |
 
 Questa sequenza deriva dal
 [percorso di riparazione e qualifica](../eng/contracts/m10/M10_FINAL_VR2_ENGINEERING_REPAIR_PLANNING1.md)

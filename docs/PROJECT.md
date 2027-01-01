@@ -39,9 +39,9 @@ Checkpoint del **1° gennaio 2027**.
 - **Fase C di R6 eseguita:** versione 10 predefinita, missione 5→6→5 completata in prova, interfaccia e manuale aggiornati; sessioni v4 e v9 precedenti rilette identiche.
 - **Attivazione confermata** dall'utente il 1° gennaio 2027.
 - **P5 eseguito:** sette tratte, circa 30 ore simulate, nessun criterio mancato ([revisione 125](../eng/contracts/m10-final-campaign125-review.md)), approvata. Ogni manovra lascia però un po' di vapore in più davanti alla turbina: provate quattro manovre consecutive.
-- **P6 in corso:** verifica cumulativa 23 su 23, CI verde e causa della prova settimanale trovata ([documento 126](../eng/contracts/m10-closure126.md)).
-- **Prossimo passo:** prova dell'interfaccia della versione 10 da parte dell'utente, sette punti.
-- **M10 aperto:** manca solo l'accettazione dell'interfaccia.
+- **P6 concluso:** interfaccia accettata, verifica cumulativa 23 su 23, CI verde e causa della prova settimanale trovata ([documento 126](../eng/contracts/m10-closure126.md)).
+- **Prossimo passo:** adottare i piani di M11 e definire M11.1.
+- **M10 chiuso** il 2 gennaio 2027.
 
 | Ambito | Stato verificato |
 | --- | --- |
@@ -1493,7 +1493,7 @@ però stati già risolti, compresi tre nodi del punto R3.
 ## Handoff
 
 La causa della deriva è confermata; la riparazione del ricircolo è confermata a 5 MWe e nella manovra 5→6→5. La versione 10 è attiva. La prossima attività è
-completare P6 con la prova dell'interfaccia del [documento 126](../eng/contracts/m10-closure126.md). Il contratto 124 si rilegge dal repository; se `src` e `tests` cambiano, con `baseline-restore-124`. Con l'attivazione `src` e `tests` sono cambiati: le prove da 118 a 122 si rileggono
+preparare M11, dopo la [chiusura di M10](../eng/contracts/m10-closure126.md). Il contratto 124 si rilegge dal repository; se `src` e `tests` cambiano, con `baseline-restore-124`. Con l'attivazione `src` e `tests` sono cambiati: le prove da 118 a 122 si rileggono
 dalla cartella ricostruita con `baseline-restore-122`. La prova P4 113 si
 rilegge dalla cartella ricostruita con `baseline-restore-113`. P3-R1, VR4, VR3, R5 e R4 si
 rileggono dalla cartella ricostruita con `baseline-restore-94`, perché `src` e `tests` sono cambiati,

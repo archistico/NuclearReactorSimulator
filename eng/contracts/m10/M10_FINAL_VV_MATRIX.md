@@ -1,6 +1,7 @@
 # M10 Final V&V Matrix
 
-Status: **FROZEN-PRE-LONG**.
+Status: **FINAL-M10-CLOSED** (2 gennaio 2027). `LONG-SOAK-01` è `PASSED-P5-124`; le altre 26 righe non sono cambiate. Vedi la [chiusura di M10](../m10-closure126.md).
+Il testo che segue descrive lo stato precedente alla chiusura, conservato in `eng/frozen-evidence/m10-final-vv-matrix-pre-long.json`.
 
 The machine-readable authority is `eng/m10-final-vv-matrix.json`. It contains 27 phenomenon/model rows and separates verification, model assessment, integral qualification and user/HMI acceptance. M10.9.8.5 manual acceptance is recorded as accepted; `LONG-SOAK-01` intentionally remains pending.
 

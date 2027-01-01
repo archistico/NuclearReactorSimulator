@@ -1,7 +1,7 @@
 {
   "schema": "m10-final-closure-v1",
-  "m10Closed": false,
-  "next": null,
+  "m10Closed": true,
+  "next": "M11.1",
   "long": {
     "contract": "m10-final-campaign124",
     "outcome": "PASS",
@@ -130,11 +130,14 @@
     ]
   },
   "ordinaryCi": {
-    "run": 53209179959,
-    "commit": "5fd743d",
+    "run": 53212817990,
+    "commit": "e55fb19",
     "conclusion": "success"
   },
   "hmiVersion10": {
-    "acceptedOn": null
-  }
+    "acceptedOn": "2027-01-02",
+    "acceptanceText": "interfaccia della versione 10 accettata, chiudi M10",
+    "checklist": "eng/contracts/m10-closure126.md"
+  },
+  "closedOn": "2027-01-02"
 }

@@ -1,6 +1,14 @@
 # Documento 126: P6, chiusura di M10
 
-**In corso.** P6 è stato avviato dall'utente, dopo l'approvazione della [revisione 125](m10-final-campaign125-review.md). Non cambia il simulatore: `src` e `tests` restano quelli provati in P5.
+**M10 chiuso il 2 gennaio 2027** (`m10-closed=True`, `next=M11.1`), su decisione dell'utente. P6 è seguito all'approvazione della [revisione 125](m10-final-campaign125-review.md). Non cambia il simulatore: `src` e `tests` restano quelli provati in P5.
+
+## Che cosa M10 garantisce
+
+- La versione 10 del desktop è qualificata nel campo **5–6 MWe**, con rampe di 0,2 MWe al minuto e fino a quattro manovre complete consecutive.
+- Missione, guasti, SCRAM, salvataggio e ripresa funzionano e danno risultati ripetibili. Exact-V9 e le vecchie sessioni restano leggibili.
+- È un simulatore didattico: le semplificazioni sono nei [limiti noti](../../docs/KNOWN_MODEL_LIMITATIONS.md).
+
+Lavori rimandati a dopo M10: legge di portata della turbina, protezione per livello basso, solutore iodio-xeno, tabella del vapore più densa, calore di decadimento, circolazione naturale.
 
 ## Condizioni per chiudere
 
@@ -8,12 +16,12 @@
 | --- | --- |
 | P5 superato e revisionato | fatto |
 | Verifica cumulativa ripetuta sul programma attuale | fatto: 23 parti su 23 |
-| CI ordinaria verde su GitHub | fatto sul commit `5fd743d`, con `src` e `tests` attuali |
+| CI ordinaria verde su GitHub | fatto sul commit `e55fb19`, con `src` e `tests` attuali |
 | Prova settimanale `scheduled-long-gates` chiarita | fatto: causa riprodotta |
-| Interfaccia della versione 10 accettata dall'utente | **manca** |
+| Interfaccia della versione 10 accettata dall'utente | fatto il 2 gennaio 2027 |
 
-Solo quando sono tutte soddisfatte: `LONG-SOAK-01` passa a superato nella matrice di verifica, si scrive il documento di chiusura (`m10-closed=True`, `next=M11.1`) e un controllo finale confronta `src` e
-`tests` con quelli di P5. Nessun'altra riga della matrice cambia. Aggiornarla prima impedirebbe di ripetere la verifica cumulativa, che la richiede ancora nello stato precedente.
+Con tutte le condizioni soddisfatte, `LONG-SOAK-01` è passato a superato nella matrice di verifica; nessun'altra riga è cambiata. `scripts/run-m10-final-closure-audit.cmd` lo controlla e confronta `src` e
+`tests` con quelli di P5: vale per lo stato di chiusura e smetterà di passare quando M11 cambierà il codice. La verifica cumulativa di M10 richiede la matrice precedente alla chiusura e non si ripete più così com'è.
 
 ## Verifica cumulativa
 
@@ -31,7 +39,7 @@ Il testo dell'errore di GitHub non è stato letto, perché richiede l'accesso; l
 
 ## Prova dell'interfaccia
 
-Le 12 verifiche di M10.9.8.5 sono già state accettate il 22 agosto 2026. Da allora l'interfaccia è cambiata solo nel comando di carico, quindi si prova quello e ciò che gli sta intorno.
+Le 12 verifiche di M10.9.8.5 sono già state accettate il 22 agosto 2026. Da allora l'interfaccia è cambiata solo nel comando di carico, quindi si è provato quello e ciò che gli sta intorno. Esito dell'utente: **interfaccia della versione 10 accettata**.
 
 Avvio, dalla cartella del progetto:
 
@@ -46,5 +54,3 @@ dotnet run -c Release --project src\NuclearReactorSimulator.App -- --mission-pac
 5. **Salvataggio:** in F8 salva durante una salita, continua, poi ricarica. Obiettivo di carico e missione tornano quelli salvati.
 6. **Arresto:** premi SCRAM. È la segnalazione più evidente, non si annulla da sola e il programma continua.
 7. **Leggibilità:** apri le pagine da F1 a F8, anche con la finestra piccola. Nessun testo tagliato o sovrapposto, nessuna lista che lampeggia.
-
-Se tutto va bene basta rispondere: **interfaccia della versione 10 accettata**. Altrimenti indica il numero e che cosa hai visto.

@@ -1,8 +1,8 @@
 {
   "schema": "m10-final-vv-matrix-v1",
-  "status": "FROZEN-PRE-LONG",
+  "status": "FINAL-M10-CLOSED",
   "generated_from": "M10.9.8.5 VALIDATED + Pre-M11 Nuclear Code V&V Review Draft 3",
-  "baseline_status": "M10.9.8.5 VALIDATED; M10.9.8 CLOSED; M10 remains OPEN pending final cumulative and long gates.",
+  "baseline_status": "M10.9.8.5 VALIDATED; M10.9.8 CLOSED; M10 CLOSED on 2027-01-02 after campaign 124 (P5) and closure 126 (P6).",
   "purpose": "Trace each major model/phenomenon to exact owner evidence, acceptance criteria, qualified range and known limitation before the final cumulative and long pre-M11 gates.",
   "evidence_classes": {
     "Verification": "Implemented equations/software contracts/invariants are verified; no external physical validation implied.",
@@ -1736,11 +1736,11 @@
       "phenomenon": "Hour-scale integrated stability, drift, evidence growth and deterministic sentinels",
       "owner": "Final M10 pre-M11 gate",
       "evidence_class": "Integral system qualification",
-      "qualification_label": "PENDING",
-      "claim": "PENDING — mandatory pre-M11 evidence gap.",
+      "qualification_label": "QUALIFIED",
+      "claim": "QUALIFIED — campaign 124 passed on integrated-operations-desktop-stable@10 in the declared 5–6 MWe field.",
       "reference_type": "Scheduled-long operational soak + frozen acceptance criteria",
-      "exact_scope_or_range": "Frozen in M10 Final Long Validation contract after M10.9.8.5 acceptance; execution remains pending.",
-      "known_limit": "Long acceptance run not yet executed; M10 cannot close before it passes.",
+      "exact_scope_or_range": "Contract m10-final-campaign124, version 10: 8 h holds at 5 and 6 MWe, four 5→6→5 MWe manoeuvres, mission, fault, scram and save/resume; two identical executions.",
+      "known_limit": "At most four consecutive manoeuvres; steam accumulates before the turbine at each one. Hotwell pressure up to 36.3% from IAPWS-IF97 during descents. See review 125.",
       "evidence_references": [
         {
           "type": "document",
@@ -1749,6 +1749,14 @@
         {
           "type": "external-review-artifact",
           "path": "PRE_M11_NUCLEAR_CODE_VV_REVIEW_DRAFT.md"
+        },
+        {
+          "type": "document",
+          "path": "eng/contracts/m10-final-campaign124.md"
+        },
+        {
+          "type": "document",
+          "path": "eng/contracts/m10-final-campaign125-review.md"
         }
       ],
       "final_gate_tiers": [
@@ -1765,8 +1773,8 @@
         "Drift/slope/operational-window ceilings must be frozen before the acceptance run and may not be widened after observing results.",
         "Deterministic replay/checkpoint sentinels must match exactly."
       ],
-      "pre_m11_action": "BLOCKING: execute frozen final operational long validation after cumulative gate passes.",
-      "closure_status": "PENDING-LONG-GATE",
+      "pre_m11_action": "Completed: campaign 124 passed, review 125 approved.",
+      "closure_status": "PASSED-P5-124",
       "final_long_required_routes": [
         "scripts/run-m10-final-long-validation.cmd"
       ]

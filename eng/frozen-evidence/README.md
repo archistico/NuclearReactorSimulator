@@ -44,6 +44,7 @@ usare oggi; questo indice descrive come trovare e autenticare le evidenze.
 | `p4-visited-states121/` | Studio degli stati di P4 121 contro IF97: solo risultato testuale. |
 | `r5-vr2-reentry122/` | R5 sugli stati della prova 120: conforme, revisione 123 approvata. |
 | `m10-final-campaign124/` | Campagna lunga finale P5 sulla versione 10: conforme, revisione 125 approvata. Le registrazioni identiche sono conservate una volta sola. |
+| `m10-final-vv-matrix-pre-long.json` | Matrice di verifica prima della chiusura di M10; serve al controllo finale. |
 | `p5-visited-states124/` | Studio degli stati delle tratte lunghe di P5 contro IF97: solo risultato testuale. |
 | `vr3-rate-gap-scan84/` | Scansione dopo VR3 delle velocità quasi uguali: solo risultato testuale. |
 | `r5-vapor-scan80/` | Scansione densa del vapore dopo R5: solo risultato testuale. |

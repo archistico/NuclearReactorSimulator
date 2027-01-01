@@ -4,6 +4,10 @@ La cronologia registra le modifiche e gli esiti al momento della loro verifica.
 Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 [roadmap](docs/ROADMAP.md) mantengono rispettivamente checkpoint, ripresa e passi futuri.
 
+## 2027-01-02
+
+- **M10 chiuso** (documento 126): interfaccia della versione 10 accettata dall'utente, `LONG-SOAK-01` superato, controllo finale conforme. Simulatore e test invariati.
+
 ## 2027-01-01
 
 ### Riparazione del ricircolo
