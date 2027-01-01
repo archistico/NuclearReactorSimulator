@@ -50,7 +50,8 @@ public sealed class PumpFlowSolver
             pump.Pipe.FromNodeId,
             pump.Pipe.ToNodeId,
             QuadraticHydraulicResistance.FromPascalSecondsSquaredPerKilogramSquared(effectiveResistanceValue),
-            pump.Pipe.EnergyTransportMode);
+            pump.Pipe.EnergyTransportMode,
+            pump.Pipe.LinearFlowLimit);
         var hydraulicFlow = _pipeFlowSolver.Solve(
             effectivePipe,
             fromNode,
@@ -124,7 +125,7 @@ public sealed class PumpFlowSolver
         var flow = massFlowRate.KilogramsPerSecond;
         var pascals = pump.InternalResistance.PascalSecondsSquaredPerKilogramSquared
             * flow
-            * Math.Abs(flow);
+            * Math.Max(Math.Abs(flow), pump.Pipe.LinearFlowLimit?.KilogramsPerSecond ?? 0d);
         return PressureDifference.FromPascals(pascals);
     }
 

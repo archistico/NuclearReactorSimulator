@@ -299,6 +299,39 @@ public sealed class CondenserSystemSolverTests
         Assert.Equal(Power.Zero, condenser.HeatRejectionPower);
     }
 
+    /// <summary>Steam at 280 C whose saturation temperature is 100 C, as the fixed model states; the coolant decides who still condenses.</summary>
+    [Theory]
+    [InlineData(CondenserDrivingTemperatureMode.SteamSpaceTemperature, FluidPhase.SuperheatedVapor, 100d, 180d)]
+    [InlineData(CondenserDrivingTemperatureMode.SaturationAtSteamSpacePressure, FluidPhase.SuperheatedVapor, 100d, 0d)]
+    [InlineData(CondenserDrivingTemperatureMode.SaturationAtSteamSpacePressure, FluidPhase.SuperheatedVapor, 99d, 1d)]
+    [InlineData(CondenserDrivingTemperatureMode.SteamSpaceTemperature, FluidPhase.SaturatedMixture, 100d, 180d)]
+    [InlineData(CondenserDrivingTemperatureMode.SaturationAtSteamSpacePressure, FluidPhase.SaturatedMixture, 100d, 180d)]
+    public void Step_SaturationDrivingTemperatureStopsSuperheatedSteamAtTheCoolantSaturationPressure(
+        CondenserDrivingTemperatureMode mode, FluidPhase phase, double coolantCelsius, double expectedKelvins)
+    {
+        var fixture = CreateFixture(
+            Power.FromMegawatts(1_000d),
+            new FixedSaturationPreservingThermodynamicModel(SpecificEnergy.FromKilojoulesPerKilogram(400d)),
+            ThermalConductance.FromMegawattsPerKelvin(0.01d),
+            Temperature.FromDegreesCelsius(coolantCelsius),
+            exhaustPhase: phase,
+            drivingTemperatureMode: mode);
+        var result = new CondenserSystemSolver(fixture.Definition, fixture.ThermodynamicModel).Step(
+            fixture.PlantState, fixture.TurbineState, fixture.Inputs, TimeSpan.FromSeconds(1d));
+        var condenser = Assert.Single(result.Snapshot.Condensers);
+
+        Assert.Equal(expectedKelvins, condenser.SteamToCoolingTemperatureDifference.Kelvins, 9);
+        Assert.Equal(expectedKelvins * 0.01d, condenser.HeatRejectionPower.Megawatts, 9);
+        Assert.InRange(Math.Abs(result.Snapshot.ThermofluidAudit.BalancePowerResidualWatts), 0d, 1e-6d);
+    }
+
+    [Fact]
+    public void Constructor_SaturationDrivingTemperatureRequiresSaturationPropertyProvider()
+    {
+        var fixture = CreateFixture(Power.Zero, new PreservingThermodynamicModel(), drivingTemperatureMode: CondenserDrivingTemperatureMode.SaturationAtSteamSpacePressure);
+        Assert.Throws<ArgumentException>(() => new CondenserSystemSolver(fixture.Definition, fixture.ThermodynamicModel));
+    }
+
     [Fact]
     public void Step_NoCoolingCapacityProducesNoCondensation()
     {
@@ -467,7 +500,9 @@ public sealed class CondenserSystemSolverTests
         FluidPhase headerPhase = FluidPhase.SuperheatedVapor,
         VaporQuality? headerVaporQuality = null,
         bool isolateMainSteamFlows = false,
-        double exhaustMassKilograms = 10_000d)
+        double exhaustMassKilograms = 10_000d,
+        FluidPhase exhaustPhase = FluidPhase.SaturatedMixture,
+        CondenserDrivingTemperatureMode drivingTemperatureMode = CondenserDrivingTemperatureMode.SteamSpaceTemperature)
     {
         FluidNodeDefinition Node(string id) => new(id, Volume.FromCubicMetres(10d));
         PipeDefinition Pipe(string id, string from, string to) => new(
@@ -544,9 +579,9 @@ public sealed class CondenserSystemSolverTests
                 Fluid(
                     "exhaust",
                     exhaustPressureMegapascals,
-                    FluidPhase.SaturatedMixture,
+                    exhaustPhase,
                     2_000d,
-                    VaporQuality.FromPercent(90d),
+                    exhaustPhase == FluidPhase.SaturatedMixture ? VaporQuality.FromPercent(90d) : null,
                     exhaustTemperatureCelsius),
                 Fluid("hotwell", 0.1d, FluidPhase.SubcooledLiquid, 500d),
             },
@@ -623,7 +658,8 @@ public sealed class CondenserSystemSolverTests
                     "condenser", "stage", "exhaust", "hotwell", "cooling",
                     MassFlowRate.FromKilogramsPerSecond(10d),
                     overallHeatTransferConductance,
-                    condensateEnergyMode),
+                    condensateEnergyMode,
+                    drivingTemperatureMode: drivingTemperatureMode),
             },
             new[]
             {

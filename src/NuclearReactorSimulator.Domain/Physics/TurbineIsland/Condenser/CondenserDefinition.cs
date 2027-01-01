@@ -17,7 +17,8 @@ public sealed class CondenserDefinition
         MassFlowRate maximumCondensationMassFlowRate,
         ThermalConductance? overallHeatTransferConductance = null,
         CondenserCondensateEnergyMode condensateEnergyMode = CondenserCondensateEnergyMode.LegacyHotwellSpecificInternalEnergy,
-        FluidEnergyTransportMode energyTransportMode = FluidEnergyTransportMode.SpecificInternalEnergy)
+        FluidEnergyTransportMode energyTransportMode = FluidEnergyTransportMode.SpecificInternalEnergy,
+        CondenserDrivingTemperatureMode drivingTemperatureMode = CondenserDrivingTemperatureMode.SteamSpaceTemperature)
     {
         if (string.IsNullOrWhiteSpace(id))
         {
@@ -75,6 +76,11 @@ public sealed class CondenserDefinition
             throw new ArgumentOutOfRangeException(nameof(energyTransportMode), energyTransportMode, "Unsupported condenser energy-transport mode.");
         }
 
+        if (!Enum.IsDefined(drivingTemperatureMode))
+        {
+            throw new ArgumentOutOfRangeException(nameof(drivingTemperatureMode), drivingTemperatureMode, "Unsupported condenser driving-temperature mode.");
+        }
+
         Id = id.Trim();
         TurbineStageGroupId = turbineStageGroupId.Trim();
         SteamSpaceNodeId = steamSpaceNodeId.Trim();
@@ -84,6 +90,7 @@ public sealed class CondenserDefinition
         OverallHeatTransferConductance = overallHeatTransferConductance;
         CondensateEnergyMode = condensateEnergyMode;
         EnergyTransportMode = energyTransportMode;
+        DrivingTemperatureMode = drivingTemperatureMode;
     }
 
     public string Id { get; }
@@ -112,4 +119,6 @@ public sealed class CondenserDefinition
     public CondenserCondensateEnergyMode CondensateEnergyMode { get; }
 
     public FluidEnergyTransportMode EnergyTransportMode { get; }
+
+    public CondenserDrivingTemperatureMode DrivingTemperatureMode { get; }
 }

@@ -1,0 +1,43 @@
+C4, main pump stopped at 0 s
+     1 s wall   1.1 | channel 0.59 return 88.91 | outlet 6.623 MPa 282.1 C SaturatedMixture 0.231 | fuel 306 C thermal 33.9 MW electrical 5.00 | scram True turbine trip False
+     5 s wall   1.5 | channel 0.25 return 65.72 | outlet 6.548 MPa 281.3 C SaturatedMixture 0.314 | fuel 306 C thermal 33.0 MW electrical 5.00 | scram True turbine trip False
+    10 s wall   2.1 | channel 0.14 return 46.11 | outlet 6.499 MPa 280.8 C SaturatedMixture 0.450 | fuel 305 C thermal 31.8 MW electrical 5.00 | scram True turbine trip False
+    20 s wall   2.9 | channel 0.06 return 23.10 | outlet 6.460 MPa 280.5 C SaturatedMixture 0.879 | fuel 303 C thermal 29.9 MW electrical 5.00 | scram True turbine trip False
+    30 s wall   3.5 | channel -3.03 return 30.16 | outlet 6.428 MPa 281.0 C SuperheatedVapor  | fuel 303 C thermal 28.3 MW electrical 4.91 | scram True turbine trip False
+    60 s wall   5.1 | channel 26.82 return 19.88 | outlet 6.348 MPa 279.3 C SaturatedMixture 0.912 | fuel 298 C thermal 24.1 MW electrical 4.99 | scram True turbine trip False
+   120 s wall   7.4 | channel 61.72 return 52.42 | outlet 6.111 MPa 276.8 C SaturatedMixture 0.271 | fuel 290 C thermal 17.5 MW electrical 4.94 | scram True turbine trip False
+   180 s wall   9.8 | channel 73.13 return 68.57 | outlet 5.786 MPa 273.2 C SaturatedMixture 0.172 | fuel 283 C thermal 12.7 MW electrical 4.89 | scram True turbine trip False
+   240 s wall  12.1 | channel 51.95 return 53.80 | outlet 5.521 MPa 270.2 C SaturatedMixture 0.143 | fuel 277 C thermal 9.2 MW electrical 4.95 | scram True turbine trip False
+   300 s wall  14.4 | channel -7.19 return -1.35 | outlet 6.061 MPa 276.2 C SaturatedMixture 0.235 | fuel 280 C thermal 6.7 MW electrical 0.00 | scram True turbine trip False
+   360 s wall  16.9 | channel -3.18 return 0.78 | outlet 6.551 MPa 281.4 C SaturatedMixture 0.339 | fuel 284 C thermal 4.8 MW electrical 0.00 | scram True turbine trip False
+   420 s wall  19.4 | channel -2.00 return 0.13 | outlet 6.889 MPa 284.8 C SaturatedMixture 0.426 | fuel 287 C thermal 3.5 MW electrical 0.00 | scram True turbine trip False
+   480 s wall  21.9 | channel -1.19 return 0.11 | outlet 7.149 MPa 287.3 C SaturatedMixture 0.516 | fuel 289 C thermal 2.5 MW electrical 0.00 | scram True turbine trip False
+   540 s wall  24.4 | channel -0.76 return 0.16 | outlet 7.337 MPa 289.0 C SaturatedMixture 0.591 | fuel 290 C thermal 1.8 MW electrical 0.00 | scram True turbine trip False
+   600 s wall  26.9 | channel -0.51 return 0.09 | outlet 7.471 MPa 290.3 C SaturatedMixture 0.650 | fuel 291 C thermal 1.3 MW electrical 0.00 | scram True turbine trip False
+   660 s wall  29.5 | channel -0.34 return 0.11 | outlet 7.566 MPa 291.1 C SaturatedMixture 0.695 | fuel 292 C thermal 1.0 MW electrical 0.00 | scram True turbine trip False
+   720 s wall  32.1 | channel -0.17 return 0.43 | outlet 7.621 MPa 291.6 C SaturatedMixture 0.726 | fuel 292 C thermal 0.7 MW electrical 0.00 | scram True turbine trip False
+   780 s wall  34.9 | channel -0.11 return -0.11 | outlet 7.647 MPa 291.9 C SaturatedMixture 0.749 | fuel 292 C thermal 0.5 MW electrical 0.00 | scram True turbine trip False
+   840 s wall  37.7 | channel 0.28 return 0.38 | outlet 7.655 MPa 291.9 C SaturatedMixture 0.763 | fuel 292 C thermal 0.4 MW electrical 0.00 | scram True turbine trip False
+   900 s wall  40.5 | channel 0.28 return 0.45 | outlet 7.651 MPa 291.9 C SaturatedMixture 0.758 | fuel 292 C thermal 0.3 MW electrical 0.00 | scram True turbine trip False
+
+C4, main pump stopped at 0 s, scram at 5 s
+     1 s wall   1.1 | channel 0.59 return 88.91 | outlet 6.623 MPa 282.1 C SaturatedMixture 0.231 | fuel 306 C thermal 33.9 MW electrical 5.00 | scram True turbine trip False
+     5 s wall   1.5 | channel 0.25 return 65.72 | outlet 6.548 MPa 281.3 C SaturatedMixture 0.314 | fuel 306 C thermal 33.0 MW electrical 5.00 | scram True turbine trip False
+    10 s wall   2.1 | channel 0.14 return 46.11 | outlet 6.499 MPa 280.8 C SaturatedMixture 0.450 | fuel 305 C thermal 31.8 MW electrical 5.00 | scram True turbine trip False
+    20 s wall   2.9 | channel 0.06 return 23.10 | outlet 6.460 MPa 280.5 C SaturatedMixture 0.879 | fuel 303 C thermal 29.9 MW electrical 5.00 | scram True turbine trip False
+    30 s wall   3.5 | channel -3.03 return 30.16 | outlet 6.428 MPa 281.0 C SuperheatedVapor  | fuel 303 C thermal 28.3 MW electrical 4.91 | scram True turbine trip False
+    60 s wall   5.0 | channel 26.82 return 19.88 | outlet 6.348 MPa 279.3 C SaturatedMixture 0.912 | fuel 298 C thermal 24.1 MW electrical 4.99 | scram True turbine trip False
+   120 s wall   7.4 | channel 61.72 return 52.42 | outlet 6.111 MPa 276.8 C SaturatedMixture 0.271 | fuel 290 C thermal 17.5 MW electrical 4.94 | scram True turbine trip False
+   180 s wall   9.8 | channel 73.13 return 68.57 | outlet 5.786 MPa 273.2 C SaturatedMixture 0.172 | fuel 283 C thermal 12.7 MW electrical 4.89 | scram True turbine trip False
+   240 s wall  12.1 | channel 51.95 return 53.80 | outlet 5.521 MPa 270.2 C SaturatedMixture 0.143 | fuel 277 C thermal 9.2 MW electrical 4.95 | scram True turbine trip False
+   300 s wall  14.4 | channel -7.19 return -1.35 | outlet 6.061 MPa 276.2 C SaturatedMixture 0.235 | fuel 280 C thermal 6.7 MW electrical 0.00 | scram True turbine trip False
+   360 s wall  16.9 | channel -3.18 return 0.78 | outlet 6.551 MPa 281.4 C SaturatedMixture 0.339 | fuel 284 C thermal 4.8 MW electrical 0.00 | scram True turbine trip False
+   420 s wall  19.4 | channel -2.00 return 0.13 | outlet 6.889 MPa 284.8 C SaturatedMixture 0.426 | fuel 287 C thermal 3.5 MW electrical 0.00 | scram True turbine trip False
+   480 s wall  22.0 | channel -1.19 return 0.11 | outlet 7.149 MPa 287.3 C SaturatedMixture 0.516 | fuel 289 C thermal 2.5 MW electrical 0.00 | scram True turbine trip False
+   540 s wall  24.6 | channel -0.76 return 0.16 | outlet 7.337 MPa 289.0 C SaturatedMixture 0.591 | fuel 290 C thermal 1.8 MW electrical 0.00 | scram True turbine trip False
+   600 s wall  27.1 | channel -0.51 return 0.09 | outlet 7.471 MPa 290.3 C SaturatedMixture 0.650 | fuel 291 C thermal 1.3 MW electrical 0.00 | scram True turbine trip False
+   660 s wall  29.7 | channel -0.34 return 0.11 | outlet 7.566 MPa 291.1 C SaturatedMixture 0.695 | fuel 292 C thermal 1.0 MW electrical 0.00 | scram True turbine trip False
+   720 s wall  32.3 | channel -0.17 return 0.43 | outlet 7.621 MPa 291.6 C SaturatedMixture 0.726 | fuel 292 C thermal 0.7 MW electrical 0.00 | scram True turbine trip False
+   780 s wall  35.1 | channel -0.11 return -0.11 | outlet 7.647 MPa 291.9 C SaturatedMixture 0.749 | fuel 292 C thermal 0.5 MW electrical 0.00 | scram True turbine trip False
+   840 s wall  37.9 | channel 0.28 return 0.38 | outlet 7.655 MPa 291.9 C SaturatedMixture 0.763 | fuel 292 C thermal 0.4 MW electrical 0.00 | scram True turbine trip False
+   900 s wall  40.6 | channel 0.28 return 0.45 | outlet 7.651 MPa 291.9 C SaturatedMixture 0.758 | fuel 292 C thermal 0.3 MW electrical 0.00 | scram True turbine trip False

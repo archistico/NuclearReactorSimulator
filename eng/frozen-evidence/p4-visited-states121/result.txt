@@ -1,0 +1,82 @@
+control-out pressure decisive rows 171 max 1.548E-05 at 5-6-5 MWe 1620 s control-out
+control-out temperature decisive rows 171 max 1.125E-06 at 5-6-5 MWe 2040 s control-out
+void control-out fraction decisive rows 171 max 8.108E-08 at 5-6-5 MWe 1260 s control-out
+drum pressure decisive rows 171 max 6.093E-06 at 5-6-5 MWe 4620 s drum
+drum temperature decisive rows 171 max 9.029E-08 at 5-6-5 MWe 4620 s drum
+void drum fraction decisive rows 171 max 9.851E-05 at 5-6-5 MWe 1380 s drum
+level drum fraction decisive rows 171 max 0.0002232 at 5-6-5 MWe 6300 s drum
+exhaust pressure decisive rows 171 max 0.0001612 at 5-6-5 MWe 660 s exhaust
+exhaust temperature decisive rows 171 max 5.419E-06 at 5-6-5 MWe 660 s exhaust
+void exhaust fraction decisive rows 171 max 1.843E-09 at 5-6-5 MWe 3060 s exhaust
+feedwater-inventory pressure decisive rows 171 max 0.008333 at 5-6-5 MWe 600 s feedwater-inventory
+feedwater-inventory temperature decisive rows 171 max 8.159E-08 at 5-6-5 MWe 720 s feedwater-inventory
+header pressure decisive rows 171 max 0.000136 at 5-6-5 MWe 2460 s header
+header temperature decisive rows 171 max 6.612E-05 at 5-6-5 MWe 2460 s header
+void header fraction decisive rows 132 max 1.015E-07 at 5-6-5 MWe 900 s header
+hotwell pressure decisive rows 171 max 0.3235 at 5-6-5 MWe 6960 s hotwell
+hotwell temperature decisive rows 171 max 3.787E-07 at 5-6-5 MWe 6960 s hotwell
+outlet pressure decisive rows 171 max 1.066E-05 at 5-6-5 MWe 1500 s outlet
+outlet temperature decisive rows 171 max 6.2E-07 at 5-6-5 MWe 1500 s outlet
+void outlet fraction decisive rows 171 max 2.596E-05 at 5-6-5 MWe 300 s outlet
+pressure pressure decisive rows 171 max 0.0005255 at 5-6-5 MWe 3840 s pressure
+pressure temperature decisive rows 171 max 8.494E-07 at 5-6-5 MWe 4800 s pressure
+steam pressure decisive rows 171 max 0.0001386 at 5-6-5 MWe 4980 s steam
+steam temperature decisive rows 171 max 6.468E-05 at 5-6-5 MWe 4980 s steam
+void steam fraction decisive rows 112 max 7.028E-08 at 5-6-5 MWe 960 s steam
+stop-out pressure decisive rows 171 max 1.53E-05 at 5-6-5 MWe 1080 s stop-out
+stop-out temperature decisive rows 171 max 1.116E-06 at 5-6-5 MWe 1080 s stop-out
+void stop-out fraction decisive rows 171 max 1.19E-07 at 5-6-5 MWe 900 s stop-out
+suction pressure decisive rows 171 max 9.81E-05 at 5-6-5 MWe 3780 s suction
+suction temperature decisive rows 171 max 2.044E-07 at 5-6-5 MWe 3780 s suction
+turbine-inlet pressure decisive rows 171 max 0.0004911 at 5-6-5 MWe 900 s turbine-inlet
+turbine-inlet temperature decisive rows 171 max 9.604E-05 at 5-6-5 MWe 900 s turbine-inlet
+void turbine-inlet fraction decisive rows 165 max 7.465E-08 at 5-6-5 MWe 6360 s turbine-inlet
+void suction fraction decisive rows 50 max 0.0001827 at 5-6-5 MWe 1140 s suction
+void feedwater-inventory fraction decisive rows 158 max 0.0002215 at 5-6-5 MWe 1380 s feedwater-inventory
+minutes 171; rows 5747; faults 0; blocking 15; IF97 self-check 2.81E-09
+  hotwell pressure 5-6-5 MWe 6960 s hotwell: IF97 11006.5 Pa, closure 14566.9 Pa, difference 3560.4 Pa, 32.3 %
+  hotwell pressure 5-6-5 MWe 7080 s hotwell: IF97 10832.7 Pa, closure 14301.6 Pa, difference 3468.8 Pa, 32.0 %
+  hotwell pressure 5-6-5 MWe 7140 s hotwell: IF97 10756.6 Pa, closure 14166.6 Pa, difference 3410.0 Pa, 31.7 %
+  hotwell pressure 5-6-5 MWe 7200 s hotwell: IF97 10686.8 Pa, closure 14033.1 Pa, difference 3346.3 Pa, 31.3 %
+  hotwell pressure 5-6-5 MWe 7320 s hotwell: IF97 10563.7 Pa, closure 13771.2 Pa, difference 3207.4 Pa, 30.4 %
+  hotwell pressure 5-6-5 MWe 7380 s hotwell: IF97 10509.4 Pa, closure 13640.2 Pa, difference 3130.8 Pa, 29.8 %
+  hotwell pressure 5-6-5 MWe 7440 s hotwell: IF97 10459.3 Pa, closure 13510.6 Pa, difference 3051.4 Pa, 29.2 %
+  hotwell pressure 5-6-5 MWe 7500 s hotwell: IF97 10412.9 Pa, closure 13383.8 Pa, difference 2970.9 Pa, 28.5 %
+  hotwell pressure 5-6-5 MWe 7560 s hotwell: IF97 10370.0 Pa, closure 13259.3 Pa, difference 2889.4 Pa, 27.9 %
+  hotwell pressure 5-6-5 MWe 7620 s hotwell: IF97 10330.2 Pa, closure 13138.8 Pa, difference 2808.6 Pa, 27.2 %
+  hotwell pressure 5-6-5 MWe 7680 s hotwell: IF97 10293.2 Pa, closure 13019.9 Pa, difference 2726.7 Pa, 26.5 %
+  hotwell pressure 5-6-5 MWe 6600 s hotwell: IF97 11765.9 Pa, closure 14801.5 Pa, difference 3035.6 Pa, 25.8 %
+  hotwell pressure 5-6-5 MWe 7740 s hotwell: IF97 10258.9 Pa, closure 12905.2 Pa, difference 2646.3 Pa, 25.8 %
+  hotwell pressure 5-6-5 MWe 7800 s hotwell: IF97 10226.9 Pa, closure 12794.2 Pa, difference 2567.3 Pa, 25.1 %
+hotwell rows above 25%: 15, above 2%: 58; largest absolute difference 3560.4 Pa
+second  IF97 Pa  closure Pa  difference Pa  next node Pa
+     0     20052     20121        69     19716
+   600     20052     20121        69     19716
+  1200     72183     72872       689     10156
+  1800     76757     77075       318     10597
+  2400     77679     78633       954     11042
+  3000     77335     78278       943     11237
+  3600     77440     78376       936     11297
+  4200     77783     78734       951     11333
+  4800     89787     90126       339     11402
+  5400     90247     91134       887     11628
+  6000     92757     93133       376     11898
+  6600     11766     14802      3036     12044
+  7080     10833     14302      3469     11590
+  7140     10757     14167      3410     11518
+  7200     10687     14033      3346     11445
+  7260     13878     13903        24     11373
+  7320     10564     13771      3207     11303
+  7380     10509     13640      3131     11233
+  7440     10459     13511      3051     11164
+  7500     10413     13384      2971     11099
+  7560     10370     13259      2889     11035
+  7620     10330     13139      2809     10973
+  7680     10293     13020      2727     10912
+  7740     10259     12905      2646     10855
+  7800     10227     12794      2567     10800
+  7860     10197     12687      2490     10748
+  8400     10006     11942      1936     10368
+  9000      9894     11343      1448     10112
+  9600      9838     10997      1159      9967
+ 10200      9810     10805       995      9888

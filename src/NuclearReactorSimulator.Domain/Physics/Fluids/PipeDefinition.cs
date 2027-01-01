@@ -13,7 +13,8 @@ public sealed record PipeDefinition
         string fromNodeId,
         string toNodeId,
         QuadraticHydraulicResistance resistance,
-        FluidEnergyTransportMode energyTransportMode = FluidEnergyTransportMode.SpecificInternalEnergy)
+        FluidEnergyTransportMode energyTransportMode = FluidEnergyTransportMode.SpecificInternalEnergy,
+        MassFlowRate? linearFlowLimit = null)
     {
         if (string.IsNullOrWhiteSpace(id))
         {
@@ -51,11 +52,17 @@ public sealed record PipeDefinition
                 "Unknown fluid energy-transport mode.");
         }
 
+        if (linearFlowLimit is { } limit && (!double.IsFinite(limit.KilogramsPerSecond) || limit.KilogramsPerSecond <= 0d))
+        {
+            throw new ArgumentOutOfRangeException(nameof(linearFlowLimit), linearFlowLimit, "The linear-flow limit must be finite and greater than zero.");
+        }
+
         Id = id.Trim();
         FromNodeId = normalizedFromNodeId;
         ToNodeId = normalizedToNodeId;
         Resistance = resistance;
         EnergyTransportMode = energyTransportMode;
+        LinearFlowLimit = linearFlowLimit;
     }
 
     public string Id { get; }
@@ -71,4 +78,10 @@ public sealed record PipeDefinition
     /// The default preserves the historical internal-energy advection contract.
     /// </summary>
     public FluidEnergyTransportMode EnergyTransportMode { get; }
+
+    /// <summary>
+    /// Below this flow the pressure loss is proportional to the flow instead of its square, and the two laws meet at the limit.
+    /// It removes the infinite slope of the quadratic law at zero flow. Null keeps the quadratic law everywhere.
+    /// </summary>
+    public MassFlowRate? LinearFlowLimit { get; }
 }

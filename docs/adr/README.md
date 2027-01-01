@@ -260,3 +260,5 @@ This short list is a discovery aid rather than a substitute for `ARCHITECTURE.md
 - [ADR-0213](0213-requalify-production-mode2-against-independent-if97-and-frozen-topology-before-exact-v9-composition.md) — Requalify production mode 2 against independent IF97 and frozen topology before exact-v9 composition.
 - [ADR-0216](0216-pressure-balanced-drum-to-suction-recirculation.md) — Drum-to-suction recirculation follows the pressure difference in the opt-in C4 candidate
 - [ADR-0217](0217-requested-power-governor-in-the-c4-candidate.md) — The paralleled governor follows the requested power in the opt-in C4 candidate
+- [ADR-0218](0218-saturation-driven-condenser-in-the-c4-candidate.md) — The condenser of the opt-in C4 candidate is driven by the saturation temperature
+- [ADR-0219](0219-pump-stop-and-common-load-ramp-in-the-c4-candidate.md) — Calm pump stop and common load ramp in the opt-in C4 candidate

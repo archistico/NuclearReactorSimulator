@@ -36,11 +36,12 @@ public sealed class CondenserSystemSolver
             : thermodynamicModel as IWaterSteamPhaseTransportPropertyProvider;
 
         if (_definition.Condensers.Any(static condenser =>
-                condenser.CondensateEnergyMode == CondenserCondensateEnergyMode.SaturatedLiquidAtSteamSpacePressure)
+                condenser.CondensateEnergyMode == CondenserCondensateEnergyMode.SaturatedLiquidAtSteamSpacePressure
+                || condenser.DrivingTemperatureMode == CondenserDrivingTemperatureMode.SaturationAtSteamSpacePressure)
             && _saturationPropertyProvider is null)
         {
             throw new ArgumentException(
-                "A condenser using pressure-resolved saturated-liquid condensate energy requires a water/steam saturation-property provider.",
+                "A condenser using saturated-liquid condensate energy or the saturation driving temperature requires a water/steam saturation-property provider.",
                 nameof(thermodynamicModel));
         }
 
@@ -167,7 +168,7 @@ public sealed class CondenserSystemSolver
 
         var steamToCoolingTemperatureDifference = TemperatureDifference.FromKelvins(Math.Max(
             0d,
-            steamSpace.Temperature.Kelvins - coolingBoundaryInput.CoolantTemperature.Kelvins));
+            ResolveDrivingTemperature(definition, steamSpace, saturationPropertyProvider).Kelvins - coolingBoundaryInput.CoolantTemperature.Kelvins));
         var installedHeatRejectionCapacity = coolingBoundaryDefinition.MaximumInstalledHeatRejectionPower
             ?? coolingBoundaryInput.AvailableHeatRejectionPower;
         var surfaceHeatTransferLimitedPower = definition.OverallHeatTransferConductance is { } conductance
@@ -345,6 +346,16 @@ public sealed class CondenserSystemSolver
             finalHotwell.Phase);
     }
 
+
+    /// <summary>A mixture already is at saturation: its committed temperature is used as it is, without another inversion.</summary>
+    private static Temperature ResolveDrivingTemperature(
+        CondenserDefinition definition,
+        FluidNodeState steamSpace,
+        IWaterSteamSaturationPropertyProvider? saturationPropertyProvider)
+        => definition.DrivingTemperatureMode == CondenserDrivingTemperatureMode.SaturationAtSteamSpacePressure
+            && steamSpace.Phase == FluidPhase.SuperheatedVapor
+            ? saturationPropertyProvider!.GetSaturationProperties(steamSpace.Pressure).Temperature
+            : steamSpace.Temperature;
 
     private static CondensateTransportState ResolveCondensateTransportState(
         CondenserDefinition definition,

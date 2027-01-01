@@ -1,0 +1,8 @@
+xUnit.net v3 In-Process Runner v3.2.2+728c1dce01 (64-bit .NET 10.0.15)
+  Discovering: NuclearReactorSimulator.Application.Tests
+  Discovered:  NuclearReactorSimulator.Application.Tests
+  Starting:    NuclearReactorSimulator.Application.Tests
+  Finished:    NuclearReactorSimulator.Application.Tests (ID = '8c50407709a59334715849f4ebedcdeff2b3e3b5bbf98b05610a54340fe1c72a')
+=== TEST EXECUTION SUMMARY ===
+   NuclearReactorSimulator.Application.Tests  Total: 5, Errors: 0, Failed: 0, Skipped: 0, Not Run: 0, Time: 12,122s
+exit=0

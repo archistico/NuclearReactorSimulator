@@ -1,0 +1,83 @@
+C4, generator trip at 0 s
+    1 s wall   0.2 s | exhaust    7527 Pa   40.4 C SaturatedMixture v 17.4 m3/kg | condensing 11.45 kg/s, turbine 0.00 kg/s | pump 100.1 kg/s, hydraulics True
+    2 s wall   0.3 s | exhaust    6111 Pa   36.5 C SaturatedMixture v 21.0 m3/kg | condensing 9.32 kg/s, turbine 1.11 kg/s | pump 100.1 kg/s, hydraulics True
+    3 s wall   0.4 s | exhaust    5089 Pa   33.2 C SaturatedMixture v 24.8 m3/kg | condensing 7.48 kg/s, turbine 1.25 kg/s | pump 100.1 kg/s, hydraulics True
+    4 s wall   0.5 s | exhaust    4330 Pa   30.3 C SaturatedMixture v 28.7 m3/kg | condensing 5.88 kg/s, turbine 1.26 kg/s | pump 100.1 kg/s, hydraulics True
+    5 s wall   0.6 s | exhaust    3784 Pa   28.0 C SaturatedMixture v 32.4 m3/kg | condensing 4.56 kg/s, turbine 1.27 kg/s | pump 100.1 kg/s, hydraulics True
+    6 s wall   0.8 s | exhaust    3404 Pa   26.2 C SaturatedMixture v 35.8 m3/kg | condensing 3.54 kg/s, turbine 1.26 kg/s | pump 100.1 kg/s, hydraulics True
+    7 s wall   0.9 s | exhaust    3145 Pa   24.9 C SaturatedMixture v 38.5 m3/kg | condensing 2.77 kg/s, turbine 1.26 kg/s | pump 100.2 kg/s, hydraulics True
+    8 s wall   1.0 s | exhaust    2974 Pa   23.9 C SaturatedMixture v 40.6 m3/kg | condensing 2.24 kg/s, turbine 1.26 kg/s | pump 100.2 kg/s, hydraulics True
+    9 s wall   1.1 s | exhaust    2862 Pa   23.3 C SaturatedMixture v 42.2 m3/kg | condensing 1.87 kg/s, turbine 1.18 kg/s | pump 100.3 kg/s, hydraulics True
+   10 s wall   1.2 s | exhaust    2790 Pa   22.9 C SaturatedMixture v 43.2 m3/kg | condensing 1.63 kg/s, turbine 1.16 kg/s | pump 100.3 kg/s, hydraulics True
+   12 s wall   1.4 s | exhaust    2716 Pa   22.4 C SaturatedMixture v 44.5 m3/kg | condensing 1.37 kg/s, turbine 1.15 kg/s | pump 100.5 kg/s, hydraulics True
+   16 s wall   1.7 s | exhaust    2675 Pa   22.2 C SaturatedMixture v 45.6 m3/kg | condensing 1.22 kg/s, turbine 1.16 kg/s | pump 101.0 kg/s, hydraulics True
+   20 s wall   1.9 s | exhaust    2677 Pa   22.2 C SaturatedMixture v 45.9 m3/kg | condensing 1.22 kg/s, turbine 1.16 kg/s | pump 101.4 kg/s, hydraulics True
+   24 s wall   2.1 s | exhaust    3422 Pa   26.3 C SaturatedMixture v 38.9 m3/kg | condensing 3.27 kg/s, turbine 1.16 kg/s | pump 101.9 kg/s, hydraulics True
+   28 s wall   2.3 s | exhaust    3545 Pa   42.2 C SuperheatedVapor v 45.2 m3/kg | condensing 10.95 kg/s, turbine 1.16 kg/s | pump 102.1 kg/s, hydraulics True
+  stopped in second 32: Fluid node 'exhaust' is outside the supported simplified water/steam state envelope (v=150.1496336818926 m^3/kg, u=2443371.7129250127 J/kg).
+
+exact-v9, generator trip at 0 s
+    1 s wall   0.8 s | exhaust    7241 Pa   39.6 C SaturatedMixture v 17.2 m3/kg | condensing 11.42 kg/s, turbine 0.00 kg/s | pump 100.0 kg/s, hydraulics True
+    2 s wall   1.6 s | exhaust    5899 Pa   35.9 C SaturatedMixture v 20.7 m3/kg | condensing 9.26 kg/s, turbine 1.11 kg/s | pump 100.0 kg/s, hydraulics True
+    3 s wall   2.3 s | exhaust    4933 Pa   32.6 C SaturatedMixture v 24.4 m3/kg | condensing 7.41 kg/s, turbine 1.25 kg/s | pump 100.0 kg/s, hydraulics True
+    4 s wall   2.8 s | exhaust    4219 Pa   29.9 C SaturatedMixture v 28.1 m3/kg | condensing 5.81 kg/s, turbine 1.26 kg/s | pump 100.0 kg/s, hydraulics True
+    5 s wall   3.4 s | exhaust    3707 Pa   27.7 C SaturatedMixture v 31.6 m3/kg | condensing 4.50 kg/s, turbine 1.27 kg/s | pump 100.0 kg/s, hydraulics True
+    6 s wall   4.0 s | exhaust    3350 Pa   25.9 C SaturatedMixture v 34.7 m3/kg | condensing 3.49 kg/s, turbine 1.26 kg/s | pump 100.1 kg/s, hydraulics True
+    7 s wall   4.6 s | exhaust    3107 Pa   24.7 C SaturatedMixture v 37.2 m3/kg | condensing 2.74 kg/s, turbine 1.26 kg/s | pump 100.2 kg/s, hydraulics True
+    8 s wall   5.1 s | exhaust    2946 Pa   23.8 C SaturatedMixture v 39.2 m3/kg | condensing 2.22 kg/s, turbine 1.26 kg/s | pump 100.4 kg/s, hydraulics True
+    9 s wall   5.6 s | exhaust    2841 Pa   23.2 C SaturatedMixture v 40.6 m3/kg | condensing 1.86 kg/s, turbine 1.18 kg/s | pump 100.6 kg/s, hydraulics True
+   10 s wall   6.1 s | exhaust    2773 Pa   22.8 C SaturatedMixture v 41.6 m3/kg | condensing 1.63 kg/s, turbine 1.16 kg/s | pump 101.0 kg/s, hydraulics True
+   12 s wall   7.2 s | exhaust    2703 Pa   22.4 C SaturatedMixture v 42.7 m3/kg | condensing 1.37 kg/s, turbine 1.15 kg/s | pump 102.2 kg/s, hydraulics True
+   16 s wall   8.7 s | exhaust    2663 Pa   22.1 C SaturatedMixture v 43.7 m3/kg | condensing 1.22 kg/s, turbine 1.16 kg/s | pump 106.8 kg/s, hydraulics True
+   20 s wall  10.0 s | exhaust    2916 Pa   23.6 C SaturatedMixture v 41.3 m3/kg | condensing 2.02 kg/s, turbine 1.16 kg/s | pump 114.7 kg/s, hydraulics True
+   24 s wall  11.2 s | exhaust    3827 Pa   28.2 C SaturatedMixture v 34.4 m3/kg | condensing 4.29 kg/s, turbine 1.16 kg/s | pump 125.0 kg/s, hydraulics True
+   28 s wall  12.5 s | exhaust    4640 Pa   31.6 C SaturatedMixture v 29.9 m3/kg | condensing 5.82 kg/s, turbine 1.16 kg/s | pump 134.9 kg/s, hydraulics True
+   32 s wall  14.1 s | exhaust    4808 Pa   37.0 C SuperheatedVapor v 29.7 m3/kg | condensing 8.44 kg/s, turbine 1.16 kg/s | pump 142.6 kg/s, hydraulics True
+   36 s wall  15.3 s | exhaust    4063 Pa   37.0 C SuperheatedVapor v 35.2 m3/kg | condensing 8.41 kg/s, turbine 1.14 kg/s | pump 147.3 kg/s, hydraulics True
+   40 s wall  16.5 s | exhaust    3374 Pa   35.9 C SuperheatedVapor v 42.2 m3/kg | condensing 7.82 kg/s, turbine 1.16 kg/s | pump 149.4 kg/s, hydraulics True
+   44 s wall  17.7 s | exhaust    2817 Pa   35.0 C SuperheatedVapor v 50.4 m3/kg | condensing 7.34 kg/s, turbine 1.16 kg/s | pump 150.0 kg/s, hydraulics True
+   48 s wall  19.0 s | exhaust    2361 Pa   34.4 C SuperheatedVapor v 60.1 m3/kg | condensing 7.03 kg/s, turbine 1.16 kg/s | pump 149.9 kg/s, hydraulics True
+   52 s wall  20.2 s | exhaust    1980 Pa   34.2 C SuperheatedVapor v 71.6 m3/kg | condensing 6.89 kg/s, turbine 1.15 kg/s | pump 149.6 kg/s, hydraulics True
+   56 s wall  21.4 s | exhaust    1636 Pa   34.6 C SuperheatedVapor v 86.8 m3/kg | condensing 7.01 kg/s, turbine 1.15 kg/s | pump 149.9 kg/s, hydraulics True
+   60 s wall  22.6 s | exhaust    1300 Pa   35.3 C SuperheatedVapor v 109.5 m3/kg | condensing 7.32 kg/s, turbine 1.15 kg/s | pump 151.4 kg/s, hydraulics True
+   64 s wall  23.8 s | exhaust     960 Pa   36.3 C SuperheatedVapor v 148.7 m3/kg | condensing 7.70 kg/s, turbine 1.15 kg/s | pump 154.1 kg/s, hydraulics True
+   68 s wall  25.1 s | exhaust     631 Pa   37.2 C SuperheatedVapor v 227.0 m3/kg | condensing 8.04 kg/s, turbine 1.15 kg/s | pump 157.6 kg/s, hydraulics True
+   72 s wall  26.3 s | exhaust     292 Pa   38.1 C SuperheatedVapor v 492.6 m3/kg | condensing 8.44 kg/s, turbine 1.15 kg/s | pump 161.4 kg/s, hydraulics True
+   76 s wall  27.4 s | exhaust      39 Pa   47.3 C SuperheatedVapor v 3750.5 m3/kg | condensing 3.84 kg/s, turbine 1.15 kg/s | pump 164.9 kg/s, hydraulics True
+   80 s wall  28.6 s | exhaust      40 Pa   48.7 C SuperheatedVapor v 3673.0 m3/kg | condensing 3.05 kg/s, turbine 1.15 kg/s | pump 167.9 kg/s, hydraulics True
+   84 s wall  29.8 s | exhaust      41 Pa   48.9 C SuperheatedVapor v 3665.0 m3/kg | condensing 3.05 kg/s, turbine 1.15 kg/s | pump 170.1 kg/s, hydraulics True
+   88 s wall  31.0 s | exhaust      41 Pa   49.0 C SuperheatedVapor v 3661.9 m3/kg | condensing 3.07 kg/s, turbine 1.15 kg/s | pump 171.7 kg/s, hydraulics True
+   92 s wall  32.1 s | exhaust      41 Pa   49.1 C SuperheatedVapor v 3657.9 m3/kg | condensing 3.08 kg/s, turbine 1.15 kg/s | pump 173.0 kg/s, hydraulics True
+   96 s wall  33.3 s | exhaust      41 Pa   49.4 C SuperheatedVapor v 3649.3 m3/kg | condensing 3.11 kg/s, turbine 1.15 kg/s | pump 174.2 kg/s, hydraulics True
+  100 s wall  34.5 s | exhaust      41 Pa   49.7 C SuperheatedVapor v 3635.2 m3/kg | condensing 3.16 kg/s, turbine 1.15 kg/s | pump 175.6 kg/s, hydraulics True
+  104 s wall  35.7 s | exhaust      41 Pa   50.2 C SuperheatedVapor v 3616.9 m3/kg | condensing 3.22 kg/s, turbine 1.15 kg/s | pump 177.2 kg/s, hydraulics True
+  108 s wall  36.9 s | exhaust      42 Pa   50.8 C SuperheatedVapor v 3596.9 m3/kg | condensing 3.29 kg/s, turbine 1.15 kg/s | pump 179.0 kg/s, hydraulics True
+  112 s wall  38.1 s | exhaust      42 Pa   51.3 C SuperheatedVapor v 3577.9 m3/kg | condensing 3.37 kg/s, turbine 1.15 kg/s | pump 181.0 kg/s, hydraulics True
+  116 s wall  39.2 s | exhaust      42 Pa   51.7 C SuperheatedVapor v 3561.4 m3/kg | condensing 3.45 kg/s, turbine 1.15 kg/s | pump 182.9 kg/s, hydraulics True
+  120 s wall  40.4 s | exhaust      42 Pa   52.1 C SuperheatedVapor v 3548.1 m3/kg | condensing 3.51 kg/s, turbine 1.15 kg/s | pump 184.7 kg/s, hydraulics True
+
+C4, main pump stopped at 0 s
+    1 s wall  20.4 s | exhaust    8784 Pa   43.3 C SaturatedMixture v 15.1 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 14.6 kg/s, hydraulics True
+    2 s wall  40.8 s | exhaust    8784 Pa   43.3 C SaturatedMixture v 15.1 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump -8.7 kg/s, hydraulics True
+    3 s wall  59.6 s | exhaust    8784 Pa   43.3 C SaturatedMixture v 15.1 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump -3.9 kg/s, hydraulics True
+
+exact-v9, main pump stopped at 0 s
+    1 s wall   1.9 s | exhaust    8438 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 85.0 kg/s, hydraulics True
+    2 s wall   2.5 s | exhaust    8438 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 84.3 kg/s, hydraulics True
+    3 s wall   3.2 s | exhaust    8438 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 83.6 kg/s, hydraulics True
+    4 s wall   3.8 s | exhaust    8438 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 83.0 kg/s, hydraulics True
+    5 s wall   4.4 s | exhaust    8438 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 82.5 kg/s, hydraulics True
+    6 s wall   5.0 s | exhaust    8438 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 81.9 kg/s, hydraulics True
+    7 s wall   5.6 s | exhaust    8438 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 81.5 kg/s, hydraulics True
+    8 s wall   6.2 s | exhaust    8438 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 81.1 kg/s, hydraulics True
+    9 s wall   6.8 s | exhaust    8438 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 80.7 kg/s, hydraulics True
+   10 s wall   7.3 s | exhaust    8438 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 80.3 kg/s, hydraulics True
+   20 s wall  11.7 s | exhaust    8438 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 78.5 kg/s, hydraulics True
+   30 s wall  16.1 s | exhaust    8438 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 78.0 kg/s, hydraulics True
+   40 s wall  20.5 s | exhaust    8439 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 77.8 kg/s, hydraulics True
+   50 s wall  24.8 s | exhaust    8439 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 77.5 kg/s, hydraulics True
+   60 s wall  29.2 s | exhaust    8439 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 77.1 kg/s, hydraulics True
+   70 s wall  33.5 s | exhaust    8440 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 76.7 kg/s, hydraulics True
+   80 s wall  37.9 s | exhaust    8440 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 76.2 kg/s, hydraulics True
+   90 s wall  42.3 s | exhaust    8441 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 75.7 kg/s, hydraulics True
+  100 s wall  46.7 s | exhaust    8441 Pa   42.5 C SaturatedMixture v 15.0 m3/kg | condensing 13.03 kg/s, turbine 13.03 kg/s | pump 75.3 kg/s, hydraulics True

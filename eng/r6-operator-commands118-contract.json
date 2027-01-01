@@ -1,0 +1,211 @@
+{
+  "schema": "r6-operator-commands118-v1",
+  "policy": {
+    "candidate": "CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine",
+    "actions": [
+      {
+        "name": "load-raise-spaced",
+        "seconds": 600,
+        "command_arrived": "request ends at 6 MWe"
+      },
+      {
+        "name": "load-raise-after-hold",
+        "seconds": 600,
+        "command_arrived": "request ends at 6 MWe"
+      },
+      {
+        "name": "load-and-reactor-at-once",
+        "seconds": 600,
+        "command_arrived": "request ends at 6 MWe"
+      },
+      {
+        "name": "load-raise-to-ten",
+        "seconds": 600,
+        "command_arrived": "request ends at 6 MWe"
+      },
+      {
+        "name": "load-lower-to-zero",
+        "seconds": 600,
+        "command_arrived": "request ends at 3 MWe"
+      },
+      {
+        "name": "scram",
+        "seconds": 600,
+        "command_arrived": "scram seen"
+      },
+      {
+        "name": "turbine-trip",
+        "seconds": 600,
+        "command_arrived": "turbine trip seen"
+      },
+      {
+        "name": "generator-trip",
+        "seconds": 600,
+        "command_arrived": "generator trip seen"
+      },
+      {
+        "name": "breaker-open",
+        "seconds": 600,
+        "command_arrived": "breaker open at the end"
+      },
+      {
+        "name": "unload-open-scram",
+        "seconds": 600,
+        "command_arrived": "breaker open and scram seen"
+      },
+      {
+        "name": "pump-stop",
+        "seconds": 600,
+        "command_arrived": "pump at rest"
+      },
+      {
+        "name": "full-unload",
+        "seconds": 1800,
+        "command_arrived": "request ends at zero"
+      },
+      {
+        "name": "trip-reset-reconnect",
+        "seconds": 900,
+        "command_arrived": "trip, then breaker closed again and request at 1 MWe"
+      }
+    ],
+    "errors": "none",
+    "zero_counters": [
+      "UnconvergedSteps",
+      "RollbackRequiredSteps",
+      "RollbackSteps",
+      "FallbackCommitViolations",
+      "UnsafeCommitViolations",
+      "UntargetedBranchDisagreementSteps"
+    ],
+    "conservation": [
+      {
+        "quantity": "TransferMismatchKgS",
+        "maximum": 1E-08
+      },
+      {
+        "quantity": "StageOwnershipW",
+        "maximum": 0.001
+      },
+      {
+        "quantity": "MassClosureKg",
+        "maximum": 1E-06
+      },
+      {
+        "quantity": "EnergyClosureJ",
+        "maximum": 0.01
+      },
+      {
+        "quantity": "BalanceMassKgS",
+        "maximum": 1E-08
+      },
+      {
+        "quantity": "BalancePowerW",
+        "maximum": 0.001
+      }
+    ],
+    "minimum_exhaust_pressure_pa": {
+      "limit": 2315.907,
+      "coolant_saturation_at_20_celsius": 2339.3,
+      "tolerance": 0.01
+    },
+    "maximum_request_mwe": 6,
+    "phase": {
+      "maximum_radians": 1.571,
+      "when": "breaker closed and no trip active, every step"
+    },
+    "pump_stop": {
+      "scram_within_steps": 100,
+      "maximum_fuel_celsius": 350
+    },
+    "speed": "each action takes less wall time than simulated time, in both processes",
+    "repeat": "two processes write identical records; wall times are kept apart",
+    "reported_only": "drum level and pressure, fuel temperature of the other actions, electrical power",
+    "attempts": 1,
+    "outcomes": [
+      "R6-COMMANDS-PASS-PENDING-REVIEW",
+      "R6-COMMANDS-BLOCKING"
+    ],
+    "production_default_change": false,
+    "m10_closed": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 964,
+      "tree_sha256": "BE3CA05263E60C2402039E9CE387C879188CFEE559D88DA41BBFDCA151D6D4D8"
+    },
+    "tests": {
+      "file_count": 422,
+      "tree_sha256": "B0CC7C4BD43AEE42EFC4BDF872E873DAB374E18DDE4556D3C0225B627871BF0E"
+    }
+  },
+  "output": "artifacts/r6-operator-commands118",
+  "implementation_files": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "7E32B87057A13A6C15BBF2316F1E71C52487B1434FD977D50F3EC8E9EEE7B4EF"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "57CC81E76A6B8D41E9BCC49AFF7D008A17CD60C834D10681932789D35635E109"
+    },
+    {
+      "path": "eng/contracts/r6-operator-commands118.md",
+      "sha256": "AF37B6E11974869394B37194CF29874F71E34CC11CAB2BAA91F60CE5866DD701"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/CommandsTrial.cs",
+      "sha256": "D18B9B15536296FCA9E11BDD70E5065EDDDD52AED416662CEBAFE67460A0F805"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/ITrial.cs",
+      "sha256": "48CBAB2A8787116B05EC7369E8B2813B116CFFBC7B756164B40EFAF63E2BC63D"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/ManoeuvreFixtures.cs",
+      "sha256": "F45AEDC9C1CA20B92181A0CEB74D864E9AA99AB36D9A4388AA8393C4841A7FBA"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/ManoeuvreTrial.cs",
+      "sha256": "26EB234B0C9B84214DDCF8C2EE04EB593E4A5989BEB2CDE2AECE56A8FF26408C"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/Program.cs",
+      "sha256": "9DB3F98344A367D19A1744EB1742A8EA08997CE9AF29B2A195713799FFB92D1D"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/Protocol.cs",
+      "sha256": "F5EC024F3DF5FAB14FCFD765D0D8E7B05CEADE907E53E199CFD3D5A36049C1AA"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/R6PhaseB.csproj",
+      "sha256": "99C4EED9F65268EADF4D1926D5FAA93E0CA0159C17510B0FA0B13B258D6403CB"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/contracts/r6-phase-b117.md",
+      "sha256": "64B5C17098957F6C125A787268F13BE9826D5FD6C839B62B3C1E50F1ABA07A3A"
+    },
+    {
+      "path": "eng/m10-final-vr2-r3-short-exact-v9-equivalent-shadow-composition-requalification2-contract.json",
+      "sha256": "DEF77CDF1283F54D3858C76374FB609F6414608E0607F633FEA42679BD87803E"
+    },
+    {
+      "path": "eng/contracts/r6-activation-planning114.md",
+      "sha256": "7950FFCB2FB4A91E0110C66C62A497CF9A47DB6ACAE116D9FF7EA6F753A848C5"
+    },
+    {
+      "path": "eng/contracts/r6-phase-a116.md",
+      "sha256": "1AF901238C8840EE2D5CF2EA59383845DDC5692B0903C8924B3AE6207E8FCC72"
+    }
+  ]
+}

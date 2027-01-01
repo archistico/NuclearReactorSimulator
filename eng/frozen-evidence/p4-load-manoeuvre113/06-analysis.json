@@ -1,0 +1,92 @@
+{
+  "status": "P4-MANOEUVRE-113-EVIDENCE",
+  "outcome": "P4-PASS-PENDING-REVIEW",
+  "failures": [],
+  "stop": null,
+  "steps": 1074800,
+  "maximum_phase_radians": 0.3651682913701446,
+  "frequency_hz": [
+    49.97474335930059,
+    50.009186380522586
+  ],
+  "pump_kg_s": [
+    98.60040509497554,
+    102.58539409887744
+  ],
+  "drum_level": [
+    0.4766834207228654,
+    0.5215129969109851
+  ],
+  "drum_pressure_mpa": [
+    6.030478251334156,
+    6.6442783141571145
+  ],
+  "conservation": [
+    {
+      "quantity": "TransferMismatchKgS",
+      "maximum": 0,
+      "allowed": 1E-08
+    },
+    {
+      "quantity": "StageOwnershipW",
+      "maximum": 1.4901161193847656E-08,
+      "allowed": 0.001
+    },
+    {
+      "quantity": "MassClosureKg",
+      "maximum": 2.9103830456733704E-11,
+      "allowed": 1E-06
+    },
+    {
+      "quantity": "EnergyClosureJ",
+      "maximum": 6.045414670552418E-05,
+      "allowed": 0.01
+    },
+    {
+      "quantity": "BalanceMassKgS",
+      "maximum": 8.881784197001252E-15,
+      "allowed": 1E-08
+    },
+    {
+      "quantity": "BalancePowerW",
+      "maximum": 4.423782229423523E-08,
+      "allowed": 0.001
+    }
+  ],
+  "finals": [
+    {
+      "mwe": 6,
+      "power_low": 5.99923662698454,
+      "power_high": 5.999938853639356,
+      "pressure_change_mpa": 0.0012305578546492058,
+      "level_change": 0.00017412657732784886,
+      "last_pressure_mpa": 6.644276842343517,
+      "last_level": 0.47700485267752,
+      "last_valve_percent": 57.350884884455276
+    },
+    {
+      "mwe": 5,
+      "power_low": 4.9999938504407515,
+      "power_high": 5.0000027483526726,
+      "pressure_change_mpa": 0.00028371097646306964,
+      "level_change": 0.00015809999005700348,
+      "last_pressure_mpa": 6.56598684959307,
+      "last_level": 0.4888103148157962,
+      "last_valve_percent": 45.546796733999734
+    }
+  ],
+  "resumed_records": 7915,
+  "reported": {
+    "valve_percent": [
+      29.284735679335167,
+      100
+    ],
+    "seconds_with_valve_above_99_percent": 953,
+    "maximum_suction_steam_mass_fraction": 0.0011555785899204564,
+    "seconds_with_suction_steam": 3321,
+    "last_second_with_suction_steam": 8375,
+    "minimum_moisture_drain_kg_s": 0
+  },
+  "production_default_changed": false,
+  "m10_closed": false
+}

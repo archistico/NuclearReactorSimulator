@@ -1,0 +1,1 @@
+0.5 MWe/min, reactor 0 s ahead | up: angle 0.90 rad 49.996..50.004 Hz pump 98.8..107.0 level 0.500..0.521, within 0.05 MWe after 301 s, delivered 5.969 | down: angle 0.38 rad 49.998..50.004 Hz pump 98.6..101.0 level 0.521..0.535, delivered 5.003 | state hash d2f141a726dd5366 | wall 23 s

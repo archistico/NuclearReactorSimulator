@@ -11,6 +11,7 @@ using NuclearReactorSimulator.Domain.Physics.Fluids;
 using NuclearReactorSimulator.Domain.Physics.Quantities;
 using NuclearReactorSimulator.Domain.Physics.Reactor.ControlRods;
 using NuclearReactorSimulator.Domain.Physics.Reactor.PrimaryCircuit.SteamDrums;
+using NuclearReactorSimulator.Domain.Physics.TurbineIsland.Condenser;
 using NuclearReactorSimulator.Domain.Physics.TurbineIsland.Turbine;
 using NuclearReactorSimulator.Simulation.Physics.Fluids;
 using NuclearReactorSimulator.Simulation.Plant;
@@ -26,7 +27,7 @@ namespace NuclearReactorSimulator.Application.Tests.Scenarios.Gameplay;
 /// </summary>
 public sealed class M10R3ConfirmedCandidateQualificationTests
 {
-    private const string OutputVariable = "NRS_R3_QUALIFICATION109_OUTPUT";
+    private const string OutputVariable = "NRS_R3_QUALIFICATION119_OUTPUT";
     private const string RecipeEvidence = "eng/frozen-evidence/r3-balanced-equilibrium103/point.json";
     private const int IdentitySteps = 128;
     private const int HealthSteps = 12_000;
@@ -52,13 +53,13 @@ public sealed class M10R3ConfirmedCandidateQualificationTests
     public void Composition_WithExactV9InputsEqualsCanonicalExactV9() =>
         AssertIdentity("01-baseline-equivalence.jsonl",
             Engine(new DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory().CreateRuntimeEngine()),
-            Compose(WaterSteamThermodynamicClosureMode.CorrelationConsistentInverseDomain, SteamDrumLiquidRecirculationMode.CirculationDemandBalanced, TurbineGovernorIntegralReferenceMode.SynchronousSpeedWhenParalleled, ExactV9()));
+            Compose(WaterSteamThermodynamicClosureMode.CorrelationConsistentInverseDomain, SteamDrumLiquidRecirculationMode.CirculationDemandBalanced, TurbineGovernorIntegralReferenceMode.SynchronousSpeedWhenParalleled, CondenserDrivingTemperatureMode.SteamSpaceTemperature, ExactV9()));
 
     [Fact(Explicit = true)]
     public void Composition_WithDeclaredInputsEqualsIntegratedCandidate() =>
         AssertIdentity("02-candidate-composition.jsonl",
             Candidate(),
-            Compose(WaterSteamThermodynamicClosureMode.ReferenceConsistentTabulatedInverseDomain, SteamDrumLiquidRecirculationMode.PressureBalancedCirculation, TurbineGovernorIntegralReferenceMode.RequestedPowerWhenParalleled, Confirmed()));
+            Compose(WaterSteamThermodynamicClosureMode.ReferenceConsistentTabulatedInverseDomain, SteamDrumLiquidRecirculationMode.PressureBalancedCirculation, TurbineGovernorIntegralReferenceMode.RequestedPowerWhenParalleled, CondenserDrivingTemperatureMode.SaturationAtSteamSpacePressure, Confirmed()));
 
     [Fact(Explicit = true)]
     public void Candidate_RepeatsDeterministically() =>
@@ -173,8 +174,10 @@ public sealed class M10R3ConfirmedCandidateQualificationTests
         ]);
 
     /// <summary>Every other setting is the literal exact-v9 composition of Requalification 2.</summary>
-    private static IntegratedAutomaticOperationRuntimeEngine Compose(WaterSteamThermodynamicClosureMode closureMode, SteamDrumLiquidRecirculationMode recirculationMode, TurbineGovernorIntegralReferenceMode governorMode, StartingPoint start)
+    private static IntegratedAutomaticOperationRuntimeEngine Compose(WaterSteamThermodynamicClosureMode closureMode, SteamDrumLiquidRecirculationMode recirculationMode, TurbineGovernorIntegralReferenceMode governorMode, CondenserDrivingTemperatureMode condenserMode, StartingPoint start)
     {
+        // The limits of the main loop belong to the same candidate as its condenser law.
+        var candidate = condenserMode == CondenserDrivingTemperatureMode.SaturationAtSteamSpacePressure;
         return Assert.IsType<IntegratedAutomaticOperationRuntimeEngine>(
             ColdShutdownInitialConditionFactory.CreateRuntimeEngineForOperationalSeed(
                 NeutronPopulation.FromRelative(start.Neutron),
@@ -248,6 +251,9 @@ public sealed class M10R3ConfirmedCandidateQualificationTests
                 initialStructureTemperatureCelsiusOverride: start.StructureCelsius,
                 initialFluidNodeSeeds: start.Nodes,
                 governorIntegralReferenceMode: governorMode,
+                condenserDrivingTemperatureMode: condenserMode,
+                mainCirculationLinearFlowLimit: candidate ? MassFlowRate.FromKilogramsPerSecond(40d) : null,
+                includeMainCirculationPumpStoppedScram: candidate,
                 turbineAdmissionPhasePolicyOverride: TurbineAdmissionPhasePolicy.VaporMassFractionLimitedWithMoistureDrain,
                 turbineMoistureDrainNodeId: "hotwell"));
     }

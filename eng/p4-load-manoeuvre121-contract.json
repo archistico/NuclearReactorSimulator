@@ -1,0 +1,178 @@
+{
+  "schema": "p4-load-manoeuvre121-v1",
+  "policy": {
+    "candidate": "CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine",
+    "manoeuvre": {
+      "before_seconds": 600,
+      "presses_each_way": 10,
+      "press_mwe": 0.1,
+      "ramp_seconds": 300,
+      "ramp_tolerance_seconds": 2,
+      "top_seconds": 5400,
+      "after_seconds": 3600,
+      "step_seconds": 0.01
+    },
+    "every_step": {
+      "trips_breaker_hydraulics": "none",
+      "zero_counters": [
+        "RollbackSteps",
+        "FallbackCommitViolations",
+        "UnsafeCommitViolations",
+        "UntargetedBranchDisagreementSteps"
+      ],
+      "maximum_absolute_phase_radians": 1.5707963267948966,
+      "frequency_hz": [
+        49.9,
+        50.1
+      ]
+    },
+    "conservation": [
+      {
+        "quantity": "TransferMismatchKgS",
+        "maximum": 1E-08
+      },
+      {
+        "quantity": "StageOwnershipW",
+        "maximum": 0.001
+      },
+      {
+        "quantity": "MassClosureKg",
+        "maximum": 1E-06
+      },
+      {
+        "quantity": "EnergyClosureJ",
+        "maximum": 0.01
+      },
+      {
+        "quantity": "BalanceMassKgS",
+        "maximum": 1E-08
+      },
+      {
+        "quantity": "BalancePowerW",
+        "maximum": 0.001
+      }
+    ],
+    "every_second": {
+      "pump_kg_s": [
+        95,
+        105
+      ],
+      "drum_level": [
+        0.45,
+        0.55
+      ]
+    },
+    "final_window_at_6_and_at_5_mwe": {
+      "seconds": 1200,
+      "power_tolerance_mwe": 0.05,
+      "drum_pressure_change_mpa": 0.05,
+      "drum_level_change": 0.005,
+      "change": "highest minus lowest value"
+    },
+    "repeat": "two processes write identical records",
+    "resume": {
+      "seconds_after_reaching_6_mwe": 1800,
+      "rule": "a second engine with a new solver starts from the committed state and writes the same remaining records"
+    },
+    "reported_only": "valve position, steam at the pump suction, moisture drain",
+    "removed_from_document_108": "the valve returns near its initial value",
+    "attempts": 1,
+    "outcomes": [
+      "P4-PASS-PENDING-REVIEW",
+      "P4-BLOCKING"
+    ],
+    "production_default_change": false,
+    "m10_closed": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 964,
+      "tree_sha256": "BE3CA05263E60C2402039E9CE387C879188CFEE559D88DA41BBFDCA151D6D4D8"
+    },
+    "tests": {
+      "file_count": 422,
+      "tree_sha256": "B0CC7C4BD43AEE42EFC4BDF872E873DAB374E18DDE4556D3C0225B627871BF0E"
+    }
+  },
+  "output": "artifacts/p4-load-manoeuvre121",
+  "implementation_files": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "7E32B87057A13A6C15BBF2316F1E71C52487B1434FD977D50F3EC8E9EEE7B4EF"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "57CC81E76A6B8D41E9BCC49AFF7D008A17CD60C834D10681932789D35635E109"
+    },
+    {
+      "path": "eng/contracts/p4-load-manoeuvre121.md",
+      "sha256": "E3CE3F2FF6F314011119FCFF940ADC88FDB27E3EB89BA400E599664C588AF9A6"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/CommandsTrial.cs",
+      "sha256": "D18B9B15536296FCA9E11BDD70E5065EDDDD52AED416662CEBAFE67460A0F805"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/ITrial.cs",
+      "sha256": "48CBAB2A8787116B05EC7369E8B2813B116CFFBC7B756164B40EFAF63E2BC63D"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/ManoeuvreFixtures.cs",
+      "sha256": "F45AEDC9C1CA20B92181A0CEB74D864E9AA99AB36D9A4388AA8393C4841A7FBA"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/ManoeuvreTrial.cs",
+      "sha256": "26EB234B0C9B84214DDCF8C2EE04EB593E4A5989BEB2CDE2AECE56A8FF26408C"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/Program.cs",
+      "sha256": "9DB3F98344A367D19A1744EB1742A8EA08997CE9AF29B2A195713799FFB92D1D"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/Protocol.cs",
+      "sha256": "F5EC024F3DF5FAB14FCFD765D0D8E7B05CEADE907E53E199CFD3D5A36049C1AA"
+    },
+    {
+      "path": "eng/diagnostics/R6PhaseB/R6PhaseB.csproj",
+      "sha256": "99C4EED9F65268EADF4D1926D5FAA93E0CA0159C17510B0FA0B13B258D6403CB"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/contracts/r6-phase-b117.md",
+      "sha256": "64B5C17098957F6C125A787268F13BE9826D5FD6C839B62B3C1E50F1ABA07A3A"
+    },
+    {
+      "path": "eng/m10-final-vr2-r3-short-exact-v9-equivalent-shadow-composition-requalification2-contract.json",
+      "sha256": "DEF77CDF1283F54D3858C76374FB609F6414608E0607F633FEA42679BD87803E"
+    },
+    {
+      "path": "eng/contracts/p4-pressure-hold-design112.md",
+      "sha256": "2686E2A51F320777BECC239E8E1C71B61B019C47C95B5A222698A15CDAB97CE0"
+    },
+    {
+      "path": "eng/p4-load-manoeuvre113-contract.json",
+      "sha256": "BA2FD8721236529C77A146764FB901FF407F4F8FBC82A3B96E379DA49DF18113"
+    },
+    {
+      "path": "eng/p4-load-manoeuvre113-returned.json",
+      "sha256": "D37D56487500E95B5F1195E90295CF40FDBE21CF4067C9A5C4CC7568C2D0BBF4"
+    },
+    {
+      "path": "eng/r4-materiality-recheck120-contract.json",
+      "sha256": "F4B5B484CFEDE76A0629D285094C6A1DD1F2427CCE0C50B755D1DB53A1ED9AF4"
+    },
+    {
+      "path": "eng/r4-materiality-recheck120-returned.json",
+      "sha256": "A55983840D6A8498266953C783FCE6E3242CC8A810B82C90F27744BD0E7938E2"
+    }
+  ]
+}

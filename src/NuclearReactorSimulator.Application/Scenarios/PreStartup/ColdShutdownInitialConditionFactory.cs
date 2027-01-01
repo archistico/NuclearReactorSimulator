@@ -154,7 +154,10 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
         TurbineGovernorIntegralReferenceMode governorIntegralReferenceMode = TurbineGovernorIntegralReferenceMode.EffectiveDroopSetpoint,
         TurbineAdmissionPhasePolicy? turbineAdmissionPhasePolicyOverride = null,
         string? turbineMoistureDrainNodeId = null,
-        ControlRoomRuntimeCommandPolicy? commandPolicy = null)
+        ControlRoomRuntimeCommandPolicy? commandPolicy = null,
+        CondenserDrivingTemperatureMode condenserDrivingTemperatureMode = CondenserDrivingTemperatureMode.SteamSpaceTemperature,
+        MassFlowRate? mainCirculationLinearFlowLimit = null,
+        bool includeMainCirculationPumpStoppedScram = false)
     {
         var effectiveRuntimeStep = runtimeStep ?? RuntimeStep;
         if (effectiveRuntimeStep <= TimeSpan.Zero)
@@ -250,7 +253,10 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
             initialFluidNodeSeeds,
             governorIntegralReferenceMode,
             turbineAdmissionPhasePolicyOverride,
-            turbineMoistureDrainNodeId);
+            turbineMoistureDrainNodeId,
+            condenserDrivingTemperatureMode,
+            mainCirculationLinearFlowLimit,
+            includeMainCirculationPumpStoppedScram);
         var solver = new IntegratedAutomaticOperationSolver(
             recipe.ReactorDefinition,
             recipe.SecondaryDefinition,
@@ -363,7 +369,10 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
         IReadOnlyCollection<OperationalFluidNodeSeed>? initialFluidNodeSeeds,
         TurbineGovernorIntegralReferenceMode governorIntegralReferenceMode,
         TurbineAdmissionPhasePolicy? turbineAdmissionPhasePolicyOverride,
-        string? turbineMoistureDrainNodeId)
+        string? turbineMoistureDrainNodeId,
+        CondenserDrivingTemperatureMode condenserDrivingTemperatureMode,
+        MassFlowRate? mainCirculationLinearFlowLimit,
+        bool includeMainCirculationPumpStoppedScram)
     {
         if ((iodineXenonDefinition is null) != (initialIodineXenonState is null))
         {
@@ -788,12 +797,14 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
             string from,
             string to,
             double resistance = 100_000d,
-            FluidEnergyTransportMode? energyTransportMode = null) => new(
+            FluidEnergyTransportMode? energyTransportMode = null,
+            MassFlowRate? linearFlowLimit = null) => new(
             id,
             from,
             to,
             QuadraticHydraulicResistance.FromPascalSecondsSquaredPerKilogramSquared(resistance),
-            energyTransportMode ?? passiveEnergyTransportMode);
+            energyTransportMode ?? passiveEnergyTransportMode,
+            linearFlowLimit);
         ValveDefinition Valve(string id, string from, string to, double resistance = 100_000d) => new(
             id, Pipe($"{id}-path", from, to, resistance), ValveCharacteristic.Linear, ValveFailSafeAction.FailClosed);
         PumpDefinition Pump(
@@ -802,14 +813,16 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
             string to,
             double boostMegapascals,
             double resistancePascalSecondsSquaredPerKilogramSquared = 100_000_000d,
-            bool hasDischargeCheckValve = false) => new(
+            bool hasDischargeCheckValve = false,
+            MassFlowRate? linearFlowLimit = null) => new(
             id,
             Pipe(
                 $"{id}-path",
                 from,
                 to,
                 resistancePascalSecondsSquaredPerKilogramSquared,
-                remainingNonTurbineEnergyTransportMode),
+                remainingNonTurbineEnergyTransportMode,
+                linearFlowLimit),
             PressureDifference.FromMegapascals(boostMegapascals),
             QuadraticHydraulicResistance.FromPascalSecondsSquaredPerKilogramSquared(resistancePascalSecondsSquaredPerKilogramSquared),
             PumpEfficiency.FromPercent(80d),
@@ -829,8 +842,8 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
             },
             new[]
             {
-                Pipe("channel", "pressure", "outlet", primaryCirculationPipeResistancePascalSecondsSquaredPerKilogramSquared),
-                Pipe("return", "outlet", "drum", primaryCirculationPipeResistancePascalSecondsSquaredPerKilogramSquared),
+                Pipe("channel", "pressure", "outlet", primaryCirculationPipeResistancePascalSecondsSquaredPerKilogramSquared, linearFlowLimit: mainCirculationLinearFlowLimit),
+                Pipe("return", "outlet", "drum", primaryCirculationPipeResistancePascalSecondsSquaredPerKilogramSquared, linearFlowLimit: mainCirculationLinearFlowLimit),
                 Pipe("main-steam-line", "steam", "header", mainSteamLineResistancePascalSecondsSquaredPerKilogramSquared),
             },
             new[]
@@ -846,7 +859,8 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
                     "suction",
                     "pressure",
                     1d,
-                    mainCirculationPumpResistancePascalSecondsSquaredPerKilogramSquared),
+                    mainCirculationPumpResistancePascalSecondsSquaredPerKilogramSquared,
+                    linearFlowLimit: mainCirculationLinearFlowLimit),
                 Pump("condensate-pump", "hotwell", "feedwater-inventory", 1d, secondaryPumpResistancePascalSecondsSquaredPerKilogramSquared, secondaryPumpsHaveDischargeCheckValves),
                 Pump("feedwater-pump", "feedwater-inventory", "drum", 7d, secondaryPumpResistancePascalSecondsSquaredPerKilogramSquared, secondaryPumpsHaveDischargeCheckValves),
             },
@@ -1188,7 +1202,8 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
                     usePressureResolvedCondenserCondensateEnergy
                         ? CondenserCondensateEnergyMode.SaturatedLiquidAtSteamSpacePressure
                         : CondenserCondensateEnergyMode.LegacyHotwellSpecificInternalEnergy,
-                    remainingNonTurbineEnergyTransportMode),
+                    remainingNonTurbineEnergyTransportMode,
+                    condenserDrivingTemperatureMode),
             },
             new[]
             {
@@ -1329,6 +1344,10 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
         {
             instrumentationChannels.Add(Channel("generator-breaker-closed", "generator/generator/breaker-closed", "fraction"));
             instrumentationChannels.Add(Channel("generator-absolute-frequency-slip", "generator/generator/absolute-frequency-slip", "Hz"));
+        }
+        if (includeMainCirculationPumpStoppedScram)
+        {
+            instrumentationChannels.Add(Channel("main-circulation-pump-speed", "main-circulation-pump/pump/effective-speed", "fraction"));
         }
         var instrumentation = new InstrumentationSystemDefinition("instrumentation", instrumentationChannels);
 
@@ -1525,6 +1544,16 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
                 pickupDelay: TimeSpan.FromSeconds(0.5d),
                 supervision: breakerClosedSupervision));
         }
+        if (includeMainCirculationPumpStoppedScram)
+        {
+            protectionFunctions.Add(new ProtectionFunctionDefinition(
+                "main-circulation-pump-stopped",
+                "main-circulation-pump-speed",
+                ProtectionComparison.Low,
+                0.05d,
+                0.5d,
+                ProtectionAction.ReactorScram));
+        }
         var protectionDefinition = new ProtectionSystemDefinition(
             "protection",
             fullPlantDefinition,
@@ -1717,6 +1746,10 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
                 "generator-absolute-frequency-slip",
                 "Hz",
                 Math.Abs(initialGeneratorFrequency.Hertz - grid.NominalFrequency.Hertz)));
+        }
+        if (includeMainCirculationPumpStoppedScram)
+        {
+            initialMeasuredSignals.Add(Signal("main-circulation-pump-speed", "fraction", mainCirculationRunning ? 1d : 0d));
         }
         var measuredSignals = new MeasuredSignalFrame(instrumentation, initialMeasuredSignals);
         var state = new IntegratedAutomaticOperationState(

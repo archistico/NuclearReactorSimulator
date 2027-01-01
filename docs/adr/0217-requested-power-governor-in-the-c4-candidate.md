@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (2027-01-01) for the opt-in C4 candidate. Qualification 109 and trials 110 and 111 met their rules; their review is pending.
+Accepted (2027-01-01) for the opt-in C4 candidate. Qualification 109 and trials 110 and 111 met their rules; their reviews are approved.
 
 ## Context
 

@@ -31,8 +31,12 @@ Checkpoint del **31 dicembre 2026**.
 - **R4 superato con il ricircolo riparato:** la deriva è sparita, 100,05 kg/s stabili dopo un'ora a 6 MWe invece di 195. La [revisione 105](../eng/contracts/r4-materiality-recheck105-review.md) è approvata.
 - **R5 superato con il ricircolo riparato:** nessuna riga bloccante su 27.414; [revisione 106](../eng/contracts/r5-vr2-reentry106-review.md) approvata. **P3-R2 è concluso.**
 - **Campo di potenza:** l'utente ha scelto di dichiarare 5–6 MWe ([documento 107](../eng/contracts/p4-power-range-planning107.md)).
-- **Comando di carico riparato nel candidato:** la turbina segue la potenza richiesta e il sincronismo non si perde (angolo massimo 0,365 rad). R3 109, R4 110 e R5 111 conformi, in attesa di revisione.
-- **Prossimo passo:** decidere le revisioni [109](../eng/contracts/r3-confirmed-candidate-review109.md), [110](../eng/contracts/r4-materiality-recheck110-review.md) e [111](../eng/contracts/r5-vr2-reentry111-review.md) e i criteri di P4, [documento 112](../eng/contracts/p4-pressure-hold-design112.md). R6 si decide dopo P4.
+- **Comando di carico riparato nel candidato:** la turbina segue la potenza richiesta e il sincronismo non si perde (angolo massimo 0,365 rad). R3 109, R4 110 e R5 111 conformi, revisioni approvate.
+- **P4 superato:** manovra 5→6→5 MWe senza criteri mancati, due processi e ripresa identici (approvata la [revisione 113](../eng/contracts/p4-load-manoeuvre113-review.md)).
+- **Condensatore riparato nel candidato:** dopo gli scatti e lo scarico a zero non si ferma più ([documento 115](../eng/contracts/r6-phase-a115.md)).
+- **Pompa e comando di carico riparati nel candidato:** SCRAM automatico a pompa ferma; un solo obiettivo fino a 6 MWe per reattore e turbina ([documento 116](../eng/contracts/r6-phase-a116.md)).
+- **Fase B di R6 eseguita:** comandi, R3, R4, P4 e R5 conformi, una esecuzione ciascuna ([revisione 123](../eng/contracts/r6-phase-b123-review.md)), in attesa di approvazione.
+- **Prossimo passo:** approvare la revisione 123 e la fase C, l'attivazione nel desktop.
 - **M10 aperto:** restano P3, R6 e le verifiche finali.
 
 | Ambito | Stato verificato |
@@ -52,12 +56,14 @@ Checkpoint del **31 dicembre 2026**.
 | Qualifica R3 con il nuovo ricircolo | **PASS** revisionato (qualifica 104, revisione 104): 12.000 passi senza violazioni. |
 | Prova R4 105 | **PASS** revisionato (revisione 105): pompa fra 98,76 e 104,96 kg/s, 0,14 kg/s di variazione negli ultimi 30 minuti; effetto dell'errore di pressione fino allo 0,70%. |
 | Confronto IF97 R5 106 | **PASS** revisionato (revisione 106): zero righe bloccanti su 27.414; stati visitati entro 1,45%. |
-| Suite ordinaria | 1.438 superati, zero fallimenti, 177 espliciti non eseguiti. |
+| Manovra P4 113 | **PASS** revisionato (revisione 113): angolo massimo 0,365 rad, 6,000 e 5,000 MWe finali, pressione ferma a entrambe le potenze. |
+| Suite ordinaria | 1.442 superati, zero fallimenti, 178 espliciti non eseguiti. |
 
 ### Questioni aperte
 
 - **Deriva durante la salita:** riparata nel candidato. A 6 MWe la portata resta a 100,05 kg/s dopo un'ora ([revisione 105](../eng/contracts/r4-materiality-recheck105-review.md)). Exact-V9 la conserva.
 - **Vapore all'aspirazione:** nei primi 12 minuti dopo la salita c'è fino allo 0,08% di vapore in massa prima della pompa; il modello non simula la cavitazione.
+- **Pozzo caldo nella discesa:** per undici minuti C4 dà fino a 3,5 kPa più di IF97, il 32%, oltre il 25% di R5. Effetto calcolato sulla portata sotto l'1%; accettato come limite dichiarato ([revisione 113](../eng/contracts/p4-load-manoeuvre113-review.md)).
 - **Comando di carico in Exact-V9 e nel desktop:** il regolatore non insegue la potenza richiesta; una salita da 1 MWe fa perdere e riprendere il sincronismo ([documento 108](../eng/contracts/p4-load-control-design108.md)). Riparato solo nel candidato C4.
 - **Potenza massima:** turbina e condensatore sembrano non permettere 10 MWe stabili, neanche con Exact-V9 ([documento 107](../eng/contracts/p4-power-range-planning107.md)). È un calcolo, non una misura.
 - **Gradini di pressione di C4:** riparati con la [precisione 102](../eng/contracts/c4-mixture-precision102-review.md), da 0,003 a 0,000002 Pa.
@@ -1482,8 +1488,10 @@ però stati già risolti, compresi tre nodi del punto R3.
 
 ## Handoff
 
-La causa della deriva è confermata; la riparazione del ricircolo non ha ancora un punto confermato a 5 MWe. La prossima attività è
-decidere le revisioni 109, 110 e 111 e il [documento 112](../eng/contracts/p4-pressure-hold-design112.md). P3-R1, VR4, VR3, R5 e R4 si
+La causa della deriva è confermata; la riparazione del ricircolo è confermata a 5 MWe e nella manovra 5→6→5. La prossima attività è
+approvare la [revisione 123](../eng/contracts/r6-phase-b123-review.md) e la fase C. Le prove da 118 a 122 si rileggono dal repository; se `src` e
+`tests` cambiano, dalla cartella ricostruita con `baseline-restore-122`. La prova P4 113 si
+rilegge dalla cartella ricostruita con `baseline-restore-113`. P3-R1, VR4, VR3, R5 e R4 si
 rileggono dalla cartella ricostruita con `baseline-restore-94`, perché `src` e `tests` sono cambiati,
 senza avviare l'impianto:
 

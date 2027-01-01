@@ -72,7 +72,8 @@ public sealed class ValveFlowSolver
             valve.Pipe.FromNodeId,
             valve.Pipe.ToNodeId,
             QuadraticHydraulicResistance.FromPascalSecondsSquaredPerKilogramSquared(effectiveResistanceValue),
-            valve.Pipe.EnergyTransportMode);
+            valve.Pipe.EnergyTransportMode,
+            valve.Pipe.LinearFlowLimit);
         var hydraulicFlow = _pipeFlowSolver.Solve(effectivePipe, fromNode, toNode);
 
         return new ValveFlowResult(effectivePosition, flowCoefficient, hydraulicFlow);

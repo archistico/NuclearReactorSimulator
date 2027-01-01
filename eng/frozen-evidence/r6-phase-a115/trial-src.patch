@@ -1,0 +1,51 @@
+--- a/src/NuclearReactorSimulator.Application/Scenarios/PreStartup/ColdShutdownInitialConditionFactory.cs
++++ b/src/NuclearReactorSimulator.Application/Scenarios/PreStartup/ColdShutdownInitialConditionFactory.cs
+@@ -849,7 +849,7 @@
+                     "suction",
+                     "pressure",
+                     1d,
+-                    mainCirculationPumpResistancePascalSecondsSquaredPerKilogramSquared),
++                    mainCirculationPumpResistancePascalSecondsSquaredPerKilogramSquared, Environment.GetEnvironmentVariable("A2_CHECK") == "1"),
+                 Pump("condensate-pump", "hotwell", "feedwater-inventory", 1d, secondaryPumpResistancePascalSecondsSquaredPerKilogramSquared, secondaryPumpsHaveDischargeCheckValves),
+                 Pump("feedwater-pump", "feedwater-inventory", "drum", 7d, secondaryPumpResistancePascalSecondsSquaredPerKilogramSquared, secondaryPumpsHaveDischargeCheckValves),
+             },
+@@ -1346,7 +1346,7 @@
+             ActuatorDefinition.ControlRod(
+                 "rod-actuator", "power-control", "regulating", ControlRodCommandTargetKind.Group,
+                 new ControllerOutputRange(-1d, 1d)),
+-            ActuatorDefinition.Pump("mcp-actuator", "flow-control", "pump", new ControllerOutputRange(0d, 100d)),
++            ActuatorDefinition.Pump("mcp-actuator", "flow-control", "pump", new ControllerOutputRange(0d, 100d), Environment.GetEnvironmentVariable("A2_COAST") is { } c ? ActuatorTravelRate.FromFractionPerSecond(1d / double.Parse(c)) : null),
+         });
+         var rodDefinition = new ControlRodSystemDefinition(
+             new[]
+--- a/src/NuclearReactorSimulator.Application/Scenarios/Training/DesktopSustainedGenerationInitialConditionFactory.cs
++++ b/src/NuclearReactorSimulator.Application/Scenarios/Training/DesktopSustainedGenerationInitialConditionFactory.cs
+@@ -529,7 +529,7 @@
+             turbineMoistureDrainNodeId: "hotwell",
+             steamDrumLiquidRecirculationMode: SteamDrumLiquidRecirculationMode.PressureBalancedCirculation,
+             commandPolicy: FineLoadCommandPolicy,
+-            condenserDrivingTemperatureMode: CondenserDrivingTemperatureMode.SaturationAtSteamSpacePressure);
++            condenserDrivingTemperatureMode: Environment.GetEnvironmentVariable("A2_LEGACY") == "1" ? CondenserDrivingTemperatureMode.SteamSpaceTemperature : CondenserDrivingTemperatureMode.SaturationAtSteamSpacePressure);
+     }
+ 
+     /// <summary>
+--- a/src/NuclearReactorSimulator.Simulation/Physics/Fluids/PipeFlowSolver.cs
++++ b/src/NuclearReactorSimulator.Simulation/Physics/Fluids/PipeFlowSolver.cs
+@@ -59,6 +59,8 @@
+         }
+ 
+         var massFlowMagnitude = Math.Sqrt(squaredMassFlow);
++        var r = pipe.Resistance.PascalSecondsSquaredPerKilogramSquared;
++        if (r <= 60d && massFlowMagnitude < TransitionFlow) { massFlowMagnitude = Math.Abs(drivingPressure.Pascals) / (r * TransitionFlow); }
+         var signedMassFlow = drivingPressure.Pascals > 0d
+             ? massFlowMagnitude
+             : -massFlowMagnitude;
+@@ -83,6 +85,8 @@
+             advectedEnergyFlowRate);
+     }
+ 
++    private static readonly double TransitionFlow = double.Parse(Environment.GetEnvironmentVariable("A2_F0") ?? "0", System.Globalization.CultureInfo.InvariantCulture);
++
+     private static PipeFlowResult ZeroFlow(
+         PressureDifference pressureDifference,
+         FluidEnergyTransportMode energyTransportMode)

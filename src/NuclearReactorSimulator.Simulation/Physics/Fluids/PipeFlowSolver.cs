@@ -59,6 +59,12 @@ public sealed class PipeFlowSolver
         }
 
         var massFlowMagnitude = Math.Sqrt(squaredMassFlow);
+        if (pipe.LinearFlowLimit is { } limit && massFlowMagnitude < limit.KilogramsPerSecond)
+        {
+            massFlowMagnitude = Math.Abs(drivingPressure.Pascals)
+                / (pipe.Resistance.PascalSecondsSquaredPerKilogramSquared * limit.KilogramsPerSecond);
+        }
+
         var signedMassFlow = drivingPressure.Pascals > 0d
             ? massFlowMagnitude
             : -massFlowMagnitude;

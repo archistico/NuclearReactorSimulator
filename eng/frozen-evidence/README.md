@@ -29,9 +29,20 @@ usare oggi; questo indice descrive come trovare e autenticare le evidenze.
 | `r4-materiality-recheck105/` | Quarta prova R4, con ricircolo riparato: conforme, revisione 105 approvata. |
 | `r5-vr2-reentry106/` | Confronto R5 ripetuto sugli stati della prova 105: conforme, revisione 106 approvata. |
 | `p4-load-step108/` | Studi di progetto su comando di carico, guadagno e pressione; non sono una qualifica. |
-| `r3-confirmed-candidate-qualification109/` | Qualifica R3 con il regolatore di potenza: conforme, in attesa di revisione. |
-| `r4-materiality-recheck110/` | R4 con dieci comandi da 0,1 MWe e regola sul sincronismo: conforme, in attesa di revisione. |
-| `r5-vr2-reentry111/` | R5 sugli stati della prova 110: conforme, in attesa di revisione. |
+| `r3-confirmed-candidate-qualification109/` | Qualifica R3 con il regolatore di potenza: conforme, revisione 109 approvata. |
+| `r4-materiality-recheck110/` | R4 con dieci comandi da 0,1 MWe e regola sul sincronismo: conforme, revisione 110 approvata. |
+| `r5-vr2-reentry111/` | R5 sugli stati della prova 110: conforme, revisione 111 approvata. |
+| `p4-load-manoeuvre113/` | P4, manovra 5→6→5 MWe con ripresa intermedia: conforme, revisione 113 approvata. |
+| `p4-visited-states113/` | Studio degli stati di P4 contro IF97: solo risultato testuale. |
+| `r6-operator-actions114/` | Studio dei comandi del desktop su C4 ed Exact-V9: solo risultato testuale. |
+| `r6-phase-a115/` | Fase A di R6: condensatore riparato, arresto della pompa, rampe di carico; solo risultati testuali e modifiche di prova. |
+| `r6-phase-a116/` | Pompa e comando di carico riparati: undici azioni, scarico a zero, nuova sincronizzazione; solo risultati testuali. |
+| `r6-operator-commands118/` | Prova dei comandi del desktop su C4, 13 azioni: conforme, in attesa di revisione. |
+| `r3-confirmed-candidate-qualification119/` | R3 dopo la fase A di R6: conforme, in attesa di revisione. |
+| `r4-materiality-recheck120/` | R4 con la rampa comune: conforme, in attesa di revisione. |
+| `p4-load-manoeuvre121/` | P4 con la rampa comune e ripresa intermedia: conforme, in attesa di revisione. |
+| `p4-visited-states121/` | Studio degli stati di P4 121 contro IF97: solo risultato testuale. |
+| `r5-vr2-reentry122/` | R5 sugli stati della prova 120: conforme, in attesa di revisione. |
 | `vr3-rate-gap-scan84/` | Scansione dopo VR3 delle velocità quasi uguali: solo risultato testuale. |
 | `r5-vapor-scan80/` | Scansione densa del vapore dopo R5: solo risultato testuale. |
 | `r4-reference-gap75/` | Diagnosi degli stati che il giudizio 74 non ha risolto: solo risultato testuale. |

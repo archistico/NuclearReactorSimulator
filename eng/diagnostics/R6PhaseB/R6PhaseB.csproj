@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>R6PhaseB</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../R3Protocol/Evidence.cs" Link="Evidence.cs" />
+    <Compile Include="../R3Protocol/JsonExtensions.cs" Link="JsonExtensions.cs" />
+  </ItemGroup>
+</Project>

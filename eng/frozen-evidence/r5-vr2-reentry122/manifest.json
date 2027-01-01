@@ -1,0 +1,19 @@
+{
+  "schema": "r5-vr2-reentry122-frozen-v1",
+  "files": [
+    {
+      "file": "analysis.json",
+      "stored": "analysis.json",
+      "bytes": 30704,
+      "sha256": "4A2FD0F6111D0035196CF6CB662179FCC8D4A9C73146B3474BECBDE0EE9628A4",
+      "stored_sha256": "4A2FD0F6111D0035196CF6CB662179FCC8D4A9C73146B3474BECBDE0EE9628A4"
+    },
+    {
+      "file": "rows.csv",
+      "stored": "rows.csv.gz",
+      "bytes": 2878909,
+      "sha256": "334F8B38208EBC4079961814E43BB6A2850BDFB778CA2EFA7EF79A83CAFB7640",
+      "stored_sha256": "BBB1F9C2F561FF9DCCA0E322675577DBF25AA03E288620EA0FFA0BCCC25050B1"
+    }
+  ]
+}

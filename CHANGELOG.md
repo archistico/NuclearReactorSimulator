@@ -19,7 +19,13 @@ Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 - Documento 107: secondo il calcolo la turbina attuale limita l'impianto a circa 6,3 MWe. L'utente sceglie il campo 5–6 MWe.
 - Documento 108: il regolatore non insegue la potenza richiesta; nelle salite R4 il generatore ha perso e ripreso il sincronismo.
 - Candidato C4: il regolatore segue la potenza richiesta (`RequestedPowerWhenParalleled`, ADR 0217) e il comando di carico è di 0,1 MWe. Exact-V9 e desktop invariati.
-- R3 109, R4 110 (nuova regola sul sincronismo) e R5 111 conformi, in attesa di revisione. Documento 112: la pressione a 6 MWe si ferma dopo circa 70 minuti; criteri di P4 proposti.
+- R3 109, R4 110 (nuova regola sul sincronismo) e R5 111 conformi, revisioni approvate. Documento 112: la pressione a 6 MWe si ferma dopo circa 70 minuti; criteri di P4 approvati.
+- P4 113, manovra 5→6→5: nessun criterio mancato, due processi e ripresa identici. Revisione approvata: P4 superato.
+- Studio sugli stati della discesa: nel pozzo caldo C4 supera IF97 fino a 3,5 kPa (32%) per undici minuti. Effetto calcolato sotto l'1% della portata; accettato come limite dichiarato.
+- Piano R6 114: il candidato si ferma con un errore dopo gli scatti e lo scarico a zero, per un difetto del condensatore presente anche in Exact-V9. Proposte tre riparazioni prima dell'attivazione.
+- Fase A di R6, documento 115: condensatore di C4 riparato (ADR 0218), Exact-V9 invariato. Trovata la causa del blocco con la pompa ferma; proposti legge lineare, SCRAM automatico e obiettivo di carico a 0,2 MWe al minuto.
+- Documento 116: applicate le due proposte al solo candidato C4 (ADR 0219). Le undici azioni del desktop finiscono senza errori. Preparato il contratto 117 della fase B, non eseguito.
+- Fase B di R6, contratto 117: prova dei comandi 118, R3 119, R4 120, P4 121 e R5 122 eseguite una volta ciascuna sul candidato C4, nessun criterio mancato. Revisione 123 in attesa; desktop invariato.
 - Qualifica R3 104: 12.000 passi senza violazioni, revisione approvata. Exact-V9 e desktop invariati; R6 si deciderà dopo P4.
 
 ## 2026-12-31

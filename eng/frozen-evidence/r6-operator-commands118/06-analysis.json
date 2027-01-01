@@ -1,0 +1,308 @@
+{
+  "status": "R6-COMMANDS-118-EVIDENCE",
+  "outcome": "R6-COMMANDS-PASS-PENDING-REVIEW",
+  "failures": [],
+  "actions": [
+    {
+      "action": "load-raise-spaced",
+      "failure": null,
+      "wall_seconds": [
+        61.1032799,
+        57.9200518
+      ],
+      "maximum_phase_radians": 0.37734013865399874,
+      "maximum_request_mwe": 6,
+      "minimum_exhaust_pa": 8783.888271899885,
+      "maximum_fuel_celsius": 307.9379871792978,
+      "scram_steps_after_pump_stop": null,
+      "drum_level": [
+        0.49999999999990885,
+        0.5221903811491452
+      ],
+      "drum_pressure_mpa": [
+        6.019202724629693,
+        6.416854358939082
+      ],
+      "final_electrical_mwe": 5.951858280492422,
+      "largest_conservation_fraction": 0.005132974911248311
+    },
+    {
+      "action": "load-raise-after-hold",
+      "failure": null,
+      "wall_seconds": [
+        61.2775652,
+        58.3763762
+      ],
+      "maximum_phase_radians": 0.37734013865399874,
+      "maximum_request_mwe": 6,
+      "minimum_exhaust_pa": 8783.888271899885,
+      "maximum_fuel_celsius": 307.9379871792978,
+      "scram_steps_after_pump_stop": null,
+      "drum_level": [
+        0.49999999999990885,
+        0.5221903811491452
+      ],
+      "drum_pressure_mpa": [
+        6.019202724629693,
+        6.416854358939082
+      ],
+      "final_electrical_mwe": 5.951858280492422,
+      "largest_conservation_fraction": 0.005132974911248311
+    },
+    {
+      "action": "load-and-reactor-at-once",
+      "failure": null,
+      "wall_seconds": [
+        61.9733206,
+        60.2427603
+      ],
+      "maximum_phase_radians": 0.37734013865399874,
+      "maximum_request_mwe": 6,
+      "minimum_exhaust_pa": 8783.888271899885,
+      "maximum_fuel_celsius": 307.9379871792978,
+      "scram_steps_after_pump_stop": null,
+      "drum_level": [
+        0.49999999999990885,
+        0.5221903811491452
+      ],
+      "drum_pressure_mpa": [
+        6.019202724629693,
+        6.416854358939082
+      ],
+      "final_electrical_mwe": 5.951858280492422,
+      "largest_conservation_fraction": 0.005132974911248311
+    },
+    {
+      "action": "load-raise-to-ten",
+      "failure": null,
+      "wall_seconds": [
+        61.0040044,
+        58.5799825
+      ],
+      "maximum_phase_radians": 0.37734013865399874,
+      "maximum_request_mwe": 6,
+      "minimum_exhaust_pa": 8783.888271899885,
+      "maximum_fuel_celsius": 307.9379871792978,
+      "scram_steps_after_pump_stop": null,
+      "drum_level": [
+        0.49999999999990885,
+        0.5221903811491452
+      ],
+      "drum_pressure_mpa": [
+        6.019202724629693,
+        6.416854358939082
+      ],
+      "final_electrical_mwe": 5.951858280492422,
+      "largest_conservation_fraction": 0.005132974911248311
+    },
+    {
+      "action": "load-lower-to-zero",
+      "failure": null,
+      "wall_seconds": [
+        60.5647559,
+        57.9198607
+      ],
+      "maximum_phase_radians": 0.019819359621566335,
+      "maximum_request_mwe": 4.996666666666667,
+      "minimum_exhaust_pa": 5663.926761714118,
+      "maximum_fuel_celsius": 306.2515500474949,
+      "scram_steps_after_pump_stop": null,
+      "drum_level": [
+        0.49922344660260426,
+        0.5301892772342909
+      ],
+      "drum_pressure_mpa": [
+        6.124638836577638,
+        6.412970169852161
+      ],
+      "final_electrical_mwe": 3.006452331593985,
+      "largest_conservation_fraction": 0.004629779505194165
+    },
+    {
+      "action": "scram",
+      "failure": null,
+      "wall_seconds": [
+        90.3316929,
+        92.1204081
+      ],
+      "maximum_phase_radians": 6.749267811301252E-11,
+      "maximum_request_mwe": 5,
+      "minimum_exhaust_pa": 2339.214766776897,
+      "maximum_fuel_celsius": 306.2515500476295,
+      "scram_steps_after_pump_stop": null,
+      "drum_level": [
+        0.49787701634235615,
+        0.6989411389284168
+      ],
+      "drum_pressure_mpa": [
+        4.093110659004651,
+        6.412970169888107
+      ],
+      "final_electrical_mwe": 0,
+      "largest_conservation_fraction": 0.004820114736503456
+    },
+    {
+      "action": "turbine-trip",
+      "failure": null,
+      "wall_seconds": [
+        70.2929762,
+        67.2348209
+      ],
+      "maximum_phase_radians": 6.749267811301252E-11,
+      "maximum_request_mwe": 5,
+      "minimum_exhaust_pa": 2703.900132660061,
+      "maximum_fuel_celsius": 308.8258458371844,
+      "scram_steps_after_pump_stop": null,
+      "drum_level": [
+        0.48082632601674585,
+        0.5000000000004394
+      ],
+      "drum_pressure_mpa": [
+        6.412970169852161,
+        6.6676909001972735
+      ],
+      "final_electrical_mwe": 0,
+      "largest_conservation_fraction": 0.0048718778543843655
+    },
+    {
+      "action": "generator-trip",
+      "failure": null,
+      "wall_seconds": [
+        91.7099052,
+        97.2254865
+      ],
+      "maximum_phase_radians": 6.749267811301252E-11,
+      "maximum_request_mwe": 5,
+      "minimum_exhaust_pa": 2668.848658784331,
+      "maximum_fuel_celsius": 308.72950096607667,
+      "scram_steps_after_pump_stop": null,
+      "drum_level": [
+        0.48153784936233734,
+        0.5000000000004394
+      ],
+      "drum_pressure_mpa": [
+        6.412970169852161,
+        6.657519552005995
+      ],
+      "final_electrical_mwe": 0,
+      "largest_conservation_fraction": 0.004784665361512452
+    },
+    {
+      "action": "breaker-open",
+      "failure": null,
+      "wall_seconds": [
+        91.3740119,
+        100.9533801
+      ],
+      "maximum_phase_radians": 6.749267811301252E-11,
+      "maximum_request_mwe": 5,
+      "minimum_exhaust_pa": 2668.848658784331,
+      "maximum_fuel_celsius": 308.72950096607667,
+      "scram_steps_after_pump_stop": null,
+      "drum_level": [
+        0.48153784936233734,
+        0.5000000000004394
+      ],
+      "drum_pressure_mpa": [
+        6.412970169852161,
+        6.657519552005995
+      ],
+      "final_electrical_mwe": 0,
+      "largest_conservation_fraction": 0.004784665361512452
+    },
+    {
+      "action": "unload-open-scram",
+      "failure": null,
+      "wall_seconds": [
+        86.3025013,
+        92.7931104
+      ],
+      "maximum_phase_radians": 0.019819359621566335,
+      "maximum_request_mwe": 4.996666666666667,
+      "minimum_exhaust_pa": 2664.3020905190465,
+      "maximum_fuel_celsius": 306.2515500474949,
+      "scram_steps_after_pump_stop": null,
+      "drum_level": [
+        0.48881889660830236,
+        0.5366785206590367
+      ],
+      "drum_pressure_mpa": [
+        6.052584996754831,
+        6.544918345285913
+      ],
+      "final_electrical_mwe": 0,
+      "largest_conservation_fraction": 0.004554264933176455
+    },
+    {
+      "action": "pump-stop",
+      "failure": null,
+      "wall_seconds": [
+        84.2036293,
+        91.2175504
+      ],
+      "maximum_phase_radians": 6.749267811301252E-11,
+      "maximum_request_mwe": 5,
+      "minimum_exhaust_pa": 2358.004335776131,
+      "maximum_fuel_celsius": 306.2515500476295,
+      "scram_steps_after_pump_stop": 1,
+      "drum_level": [
+        0.49999999999990885,
+        1
+      ],
+      "drum_pressure_mpa": [
+        5.357678941025458,
+        7.4517009630998965
+      ],
+      "final_electrical_mwe": 0,
+      "largest_conservation_fraction": 0.004628979149856605
+    },
+    {
+      "action": "full-unload",
+      "failure": null,
+      "wall_seconds": [
+        170.3258959,
+        175.4352818
+      ],
+      "maximum_phase_radians": 0.6649065817067159,
+      "maximum_request_mwe": 4.996666666666667,
+      "minimum_exhaust_pa": 2339.2147846722887,
+      "maximum_fuel_celsius": 306.2515500474949,
+      "scram_steps_after_pump_stop": null,
+      "drum_level": [
+        0.49922344660260426,
+        0.6790277959781269
+      ],
+      "drum_pressure_mpa": [
+        4.361477153973647,
+        6.412970169852161
+      ],
+      "final_electrical_mwe": 0,
+      "largest_conservation_fraction": 0.004785231431014836
+    },
+    {
+      "action": "trip-reset-reconnect",
+      "failure": null,
+      "wall_seconds": [
+        114.8020408,
+        122.187059
+      ],
+      "maximum_phase_radians": 1.159624971020457,
+      "maximum_request_mwe": 5,
+      "minimum_exhaust_pa": 2668.848658784331,
+      "maximum_fuel_celsius": 308.72203780189955,
+      "scram_steps_after_pump_stop": null,
+      "drum_level": [
+        0.4820949875356472,
+        0.5573336451946164
+      ],
+      "drum_pressure_mpa": [
+        5.819750024009137,
+        6.656699251610613
+      ],
+      "final_electrical_mwe": 0.9987799447873056,
+      "largest_conservation_fraction": 0.004795951099367812
+    }
+  ],
+  "production_default_changed": false,
+  "m10_closed": false
+}

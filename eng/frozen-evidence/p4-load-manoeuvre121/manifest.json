@@ -1,0 +1,61 @@
+{
+  "schema": "p4-load-manoeuvre121-frozen-v1",
+  "files": [
+    {
+      "file": "00-preexecution.json",
+      "stored": "00-preexecution.json",
+      "bytes": 759,
+      "sha256": "271D3D11C8AE95365DFAF73B1B15750C9C85548E412D2B87ED07F704FAC706D1",
+      "stored_sha256": "271D3D11C8AE95365DFAF73B1B15750C9C85548E412D2B87ED07F704FAC706D1"
+    },
+    {
+      "file": "run-1/manoeuvre.jsonl",
+      "stored": "run-1.manoeuvre.jsonl.gz",
+      "bytes": 4813071,
+      "sha256": "6476EEC9B5227D061549B14D8390429C4A6D46A2F334B71B43E0955B65D6EA7B",
+      "stored_sha256": "397A684D1EE84CF227E050BD3A35A7DBA89F7592DC18A5F7530278925ABF4811"
+    },
+    {
+      "file": "run-1/resumed.jsonl",
+      "stored": "run-1.resumed.jsonl.gz",
+      "bytes": 3538808,
+      "sha256": "382D26C5EA9282015684BC2CA2B1CF0995BE42A979CF6F1BD51889166F7CC012",
+      "stored_sha256": "ECB7769B3B31128F0BA24E76C471A6B62156BD151D7413183B27254307E63093"
+    },
+    {
+      "file": "run-1/execution.log",
+      "stored": "run-1.execution.log",
+      "bytes": 535,
+      "sha256": "5CFDE3A627FE1494434D0523AAFD9C823495065775684FF6CA6D8836C81B09F6",
+      "stored_sha256": "5CFDE3A627FE1494434D0523AAFD9C823495065775684FF6CA6D8836C81B09F6"
+    },
+    {
+      "file": "run-2/manoeuvre.jsonl",
+      "stored": "run-2.manoeuvre.jsonl.gz",
+      "bytes": 4813071,
+      "sha256": "6476EEC9B5227D061549B14D8390429C4A6D46A2F334B71B43E0955B65D6EA7B",
+      "stored_sha256": "397A684D1EE84CF227E050BD3A35A7DBA89F7592DC18A5F7530278925ABF4811"
+    },
+    {
+      "file": "run-2/resumed.jsonl",
+      "stored": "run-2.resumed.jsonl.gz",
+      "bytes": 3538808,
+      "sha256": "382D26C5EA9282015684BC2CA2B1CF0995BE42A979CF6F1BD51889166F7CC012",
+      "stored_sha256": "ECB7769B3B31128F0BA24E76C471A6B62156BD151D7413183B27254307E63093"
+    },
+    {
+      "file": "run-2/execution.log",
+      "stored": "run-2.execution.log",
+      "bytes": 535,
+      "sha256": "83317C89E0BFF6B0AD714436CC6F36EFCF9995FDF76B0601F8F3FA407060817C",
+      "stored_sha256": "83317C89E0BFF6B0AD714436CC6F36EFCF9995FDF76B0601F8F3FA407060817C"
+    },
+    {
+      "file": "06-analysis.json",
+      "stored": "06-analysis.json",
+      "bytes": 2254,
+      "sha256": "05620805CAB9340E7682560CCB3964C3B2AF95499F11FE860C4E4E1B5CD6C2D2",
+      "stored_sha256": "05620805CAB9340E7682560CCB3964C3B2AF95499F11FE860C4E4E1B5CD6C2D2"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "schema": "r3-confirmed-candidate-qualification119-v1",
+  "policy": {
+    "candidate": "CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine",
+    "limits_source": "eng/m10-final-vr2-r3-short-exact-v9-equivalent-shadow-composition-requalification2-contract.json",
+    "ranges": [
+      {
+        "quantity": "ElectricalMwe",
+        "low": 4.99,
+        "high": 5.01
+      },
+      {
+        "quantity": "PumpKgS",
+        "low": 99.9,
+        "high": 100.1
+      },
+      {
+        "quantity": "DrumLevel",
+        "low": 0.49,
+        "high": 0.51
+      },
+      {
+        "quantity": "Governor",
+        "low": 29.27,
+        "high": 29.3
+      }
+    ],
+    "limits": [
+      {
+        "quantity": "TransferMismatchKgS",
+        "maximum": 1E-08
+      },
+      {
+        "quantity": "StageOwnershipW",
+        "maximum": 0.001
+      },
+      {
+        "quantity": "MassClosureKg",
+        "maximum": 1E-06
+      },
+      {
+        "quantity": "EnergyClosureJ",
+        "maximum": 0.01
+      },
+      {
+        "quantity": "BalanceMassKgS",
+        "maximum": 1E-08
+      },
+      {
+        "quantity": "BalancePowerW",
+        "maximum": 0.001
+      }
+    ],
+    "zero_counters": [
+      "RollbackSteps",
+      "FallbackCommitViolations",
+      "UnsafeCommitViolations",
+      "UntargetedBranchDisagreementSteps"
+    ],
+    "other_conditions": "finite, no trip, breaker closed, moisture drain above zero",
+    "identity_steps": 128,
+    "health_steps": 12000,
+    "step_seconds": 0.01,
+    "checks": [
+      "composition with exact-v9 inputs equals canonical exact-v9",
+      "composition with closure mode 2, pressure-balanced recirculation, requested-power governor, saturation-driven condenser, linear low flow, pump-stop trip and the declared starting point equals the integrated candidate",
+      "two candidates evolve identically",
+      "every candidate step satisfies every inherited limit",
+      "the same limits reject the previous candidate",
+      "two separate processes write identical evidence"
+    ],
+    "difference_from_requalification2": "the starting point, the drum-to-suction recirculation, the governor integral reference and the options of phase A change together with the closure, as approved by the user; the second check bounds that difference",
+    "residuals": "not limited by this gate, as in Requalification 2",
+    "ordinary_suite_required": true,
+    "attempts": 1,
+    "previous_attempt": "r3-confirmed-candidate-qualification109: PASS before the condenser, pump-stop and load-command changes",
+    "outcomes": [
+      "PASS-R3-QUALIFICATION-PENDING-REVIEW",
+      "R3-QUALIFICATION-BLOCKING"
+    ],
+    "r3_passed_before_review": false,
+    "production_default_change": false,
+    "m10_closed": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 964,
+      "tree_sha256": "BE3CA05263E60C2402039E9CE387C879188CFEE559D88DA41BBFDCA151D6D4D8"
+    },
+    "tests": {
+      "file_count": 422,
+      "tree_sha256": "B0CC7C4BD43AEE42EFC4BDF872E873DAB374E18DDE4556D3C0225B627871BF0E"
+    }
+  },
+  "output": "artifacts/r3-confirmed-candidate-qualification119",
+  "implementation_files": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "7E32B87057A13A6C15BBF2316F1E71C52487B1434FD977D50F3EC8E9EEE7B4EF"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "57CC81E76A6B8D41E9BCC49AFF7D008A17CD60C834D10681932789D35635E109"
+    },
+    {
+      "path": "eng/contracts/r3-confirmed-candidate-qualification119.md",
+      "sha256": "276F866BD748F656BAC8567846DD49CB559E46B5D23656FB4C47D3F4DAE53825"
+    },
+    {
+      "path": "tests/NuclearReactorSimulator.Application.Tests/Scenarios/Gameplay/M10R3ConfirmedCandidateQualificationTests.cs",
+      "sha256": "04DAB4CCE195983AA9A4E98E24F74B8E1ACA1DBB7AB66A3350CD38E0DEBBED85"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Qualification119.cs",
+      "sha256": "D2C36861673A9ACAE0F0B4411F30966AF08520800864B88A33F9136BE29D59EE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/R3Protocol.csproj",
+      "sha256": "3CC5C173CED9CE75E08A3DD52B64E9BBB0F5A7CF2764A5D80BBE14417DDE622F"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/m10-final-vr2-r3-short-exact-v9-equivalent-shadow-composition-requalification2-contract.json",
+      "sha256": "DEF77CDF1283F54D3858C76374FB609F6414608E0607F633FEA42679BD87803E"
+    },
+    {
+      "path": "eng/r3-confirmed-candidate-qualification109-contract.json",
+      "sha256": "3469987A151EAD56506D662992CFC61FAFE37E642F4AC030EDD68C550EE42EA2"
+    },
+    {
+      "path": "eng/r3-confirmed-candidate-qualification109-returned.json",
+      "sha256": "39DC498521F16BA7A88034EB0EAA5C7FEFEA85584F8539CAB08EFE86A194C9EA"
+    },
+    {
+      "path": "eng/contracts/r6-phase-b117.md",
+      "sha256": "64B5C17098957F6C125A787268F13BE9826D5FD6C839B62B3C1E50F1ABA07A3A"
+    },
+    {
+      "path": "eng/r6-operator-commands118-contract.json",
+      "sha256": "F19012226D27B9C55E8A428419B1252CA025F636502383A5FF076B9F0821B1F1"
+    },
+    {
+      "path": "eng/r6-operator-commands118-returned.json",
+      "sha256": "CE2A9AEA2612DD1E08E3ED4B51C4B7C9BD0508DAB66355AA9CB628A39FE50F89"
+    },
+    {
+      "path": "eng/contracts/r3-balanced-equilibrium103.md",
+      "sha256": "6143CB45405D1666361380558B5170817253859522ABF6C0CFF0633989754C3A"
+    },
+    {
+      "path": "eng/frozen-evidence/r3-balanced-equilibrium103/point.json",
+      "sha256": "63F0EA1E02A22AF71CEFA35D09DAB6FE9AB787D85097E86D1417375970E9F58B"
+    },
+    {
+      "path": "eng/frozen-evidence/r3-balanced-equilibrium103/result.txt",
+      "sha256": "959C431694681F24A5DC0C2E4479AF6034C5D43A3FC06D2B0889AF0ACC245791"
+    },
+    {
+      "path": "eng/frozen-evidence/r3-balanced-equilibrium103/run-1.jsonl.gz",
+      "sha256": "608AAC0BA262466036A5E3B5A0B2CACD4E2981412BBF9BD9221961EB9B74D146"
+    }
+  ]
+}

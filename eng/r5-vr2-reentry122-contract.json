@@ -1,0 +1,124 @@
+{
+  "schema": "r5-vr2-reentry122-v1",
+  "policy": {
+    "bands": {
+      "quantitative": 0.02,
+      "bounded": 0.1,
+      "qualitative": 0.25
+    },
+    "core_celsius": [
+      200,
+      300
+    ],
+    "self_check": 1E-08,
+    "phase_margin_kelvin": 0.05,
+    "phase_margin_quality": 0.0001,
+    "fraction_floor": 0.01,
+    "exact_v9_control": {
+      "rows": 79,
+      "core_rows": 42,
+      "maximum": 7.472383651819435,
+      "pascals": [
+        9842528.006210256,
+        40865454.12157356,
+        84723836.51819435
+      ]
+    },
+    "grid": "113 temperatures from 20.37 C every 2.83 C; 40 liquid, 30 mixture and up to 40 vapor states each; transport properties at the same temperatures",
+    "outcomes": [
+      "R5-PASS-PENDING-REVIEW",
+      "R5-MODEL-DISCREPANCY-BLOCKING",
+      "R5-REFERENCE-HARNESS-FAIL"
+    ],
+    "plant_steps": 0,
+    "attempts": 1,
+    "production_default_change": false,
+    "r5_passed_before_review": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 964,
+      "tree_sha256": "BE3CA05263E60C2402039E9CE387C879188CFEE559D88DA41BBFDCA151D6D4D8"
+    },
+    "tests": {
+      "file_count": 422,
+      "tree_sha256": "B0CC7C4BD43AEE42EFC4BDF872E873DAB374E18DDE4556D3C0225B627871BF0E"
+    }
+  },
+  "implementation_files": [
+    {
+      "path": "eng/contracts/r5-vr2-reentry122.md",
+      "sha256": "47CEF1048920FEAA9F61801A0B63C04B19590B570C0439D165490690706699B1"
+    },
+    {
+      "path": "eng/contracts/r5-vr2-reentry-planning78.md",
+      "sha256": "951F439F613641FEF754DC03C9BC70687864BFACA8238C1AD84974DF9D979374"
+    },
+    {
+      "path": "eng/diagnostics/R4Judgement76/IapwsIf97Reference.cs",
+      "sha256": "88FBEF8B371D80ADD441B52EB768A3B9BAF052EDB05C07E285BDA0BA0551B994"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/R5Reentry/Measure.cs",
+      "sha256": "84F56D280E27E12249C23CFA8938556DCF13A4760B40EC0D92D9A5F8D5B9C553"
+    },
+    {
+      "path": "eng/diagnostics/R5Reentry/Reference.cs",
+      "sha256": "8421794C08BD6F6292B2C25A4DAA5C39F06CBB7DC661132DE0A7251FB9D29ACE"
+    },
+    {
+      "path": "eng/diagnostics/R5FourthRun/Program.cs",
+      "sha256": "7C079579BE57B9226098010FE18B0BB21CFED50ECF4077E964DFEC022DD41215"
+    },
+    {
+      "path": "eng/diagnostics/R5FourthRun/R5FourthRun.csproj",
+      "sha256": "9DADA8AB4BDAFEFD999089F110691C89C5C388C0484D09024866512E00C78937"
+    },
+    {
+      "path": "eng/diagnostics/R5FourthRun/Reentry.cs",
+      "sha256": "B2478DB497C60C91B740087E538C082F5F94DBA12528E924F1FB837E2D9770AF"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/r4-materiality-recheck120-contract.json",
+      "sha256": "F4B5B484CFEDE76A0629D285094C6A1DD1F2427CCE0C50B755D1DB53A1ED9AF4"
+    },
+    {
+      "path": "eng/r4-materiality-recheck120-returned.json",
+      "sha256": "A55983840D6A8498266953C783FCE6E3242CC8A810B82C90F27744BD0E7938E2"
+    },
+    {
+      "path": "eng/m10-final-physical-reference-vr2-contract.json",
+      "sha256": "FB11EC711777056E0F98977AE7BD795A11A9ADAC455DBA5946D18B61ADD5A57F"
+    },
+    {
+      "path": "eng/contracts/r6-phase-b117.md",
+      "sha256": "64B5C17098957F6C125A787268F13BE9826D5FD6C839B62B3C1E50F1ABA07A3A"
+    },
+    {
+      "path": "eng/r5-vr2-reentry111-contract.json",
+      "sha256": "3536E692CD6C2C6825B92EA39CBB4915A516D6BCD58C9F8EB0277C6BE0FA649B"
+    },
+    {
+      "path": "eng/r5-vr2-reentry111-returned.json",
+      "sha256": "145ED431E9C7B5F281FA79A4BDB5368A3D9546F1C08576F84BE584350EE474FB"
+    },
+    {
+      "path": "eng/r5-vr2-reentry79-contract.json",
+      "sha256": "9191842CB8BA21DB92EDAB5DC453FA6F24698EDF66EC0F37D4AD6BA44F6AEB92"
+    },
+    {
+      "path": "eng/r5-vr2-reentry79-returned.json",
+      "sha256": "815FD4C9F22AD543156855CB11EE7591496A1B6D6E58F44504B9A36F689A9324"
+    }
+  ]
+}

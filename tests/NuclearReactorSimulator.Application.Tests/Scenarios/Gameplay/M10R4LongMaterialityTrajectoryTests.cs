@@ -17,13 +17,13 @@ namespace NuclearReactorSimulator.Application.Tests.Scenarios.Gameplay;
 
 /// <summary>
 /// R4 trajectories: ten minutes at 5 MWe and the 5 to 6 MWe load rise followed by one hour. Exact-v9 rises with one command, as in
-/// P1B and Materiality Diagnostic 1; the candidate with ten commands of 0.1 MWe. The test only runs the plant and records it; the R4 console compares the records with IAPWS-IF97.
+/// P1B and Materiality Diagnostic 1; the candidate with ten presses of 0.1 MWe that its common ramp of load and reactor follows. The test only runs the plant and records it; the R4 console compares the records with IAPWS-IF97.
 /// </summary>
 public sealed class M10R4LongMaterialityTrajectoryTests
 {
     private const string OutputVariable = "NRS_R4_OUTPUT";
     private const string ContractVariable = "NRS_R4_CONTRACT_SHA256";
-    private const string CandidateContract = "eng/r4-materiality-recheck110-contract.json";
+    private const string CandidateContract = "eng/r4-materiality-recheck120-contract.json";
     private const int StepsPerSecond = 100;
     private const int SampleSeconds = 60;
     private const int BackgroundSeconds = 600;
@@ -31,7 +31,7 @@ public sealed class M10R4LongMaterialityTrajectoryTests
     private const int HoldSeconds = 3_600;
     private const double TargetMegawatts = 6d;
     private const int FineCommands = 10;
-    private const int FineCommandSeconds = 60;
+    private const int RampTimeoutSeconds = 600;
     private const double ReadinessToleranceMegawatts = 0.25d;
     private static readonly TimeSpan RuntimeStep = TimeSpan.FromMilliseconds(10d);
     private static readonly JsonSerializerOptions Options = new() { NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals };
@@ -105,62 +105,39 @@ public sealed class M10R4LongMaterialityTrajectoryTests
         record.Stop("thermal preparation timed out");
     }
 
-    /// <summary>The candidate's own 0.1 MWe command, one a minute after the reactor has reached each thermal target; the hour starts with the last.</summary>
+    /// <summary>Ten presses at once; load and reactor follow the target together. The hour starts when the requested load has reached it.</summary>
     private static void RecordFineLoadRise(string subject, IntegratedAutomaticOperationRuntimeEngine engine)
     {
         Assert.Equal(RuntimeStep, engine.FixedDeltaTime);
         engine.RequestPlantControlAuthority(PlantControlAuthorityMode.SupervisoryAutomatic);
-        var presentation = engine.CreatePresentationSnapshot(ControlRoomRunState.Paused);
-        var generator = Assert.Single(presentation.Electrical.Generators);
-        var initialMegawatts = generator.RequestedElectricalPower.NumericValue!.Value;
-        var thermalPerMegawatt = presentation.ReactorCore.ReactorThermalPower.NumericValue!.Value / initialMegawatts;
+        var generator = Assert.Single(engine.CreatePresentationSnapshot(ControlRoomRunState.Paused).Electrical.Generators);
         using var record = new Recorder(subject + "-load.jsonl", engine);
-        var elapsed = 0;
-
-        bool OneSecond()
+        record.Write(new { Kind = "load-presses", LogicalStep = engine.LogicalStep + 1, Presses = FineCommands });
+        for (var press = 0; press < FineCommands; press++)
         {
+            engine.QueueOperatorCommand(new ControlRoomCommand(ControlRoomCommandKind.GeneratorLoadRaise, generator.GeneratorId, ControlRoomCommandTargetKind.Generator));
+        }
+
+        for (var elapsed = 1; engine.LoadTargetWatts is not null; elapsed++)
+        {
+            if (elapsed > RampTimeoutSeconds)
+            {
+                record.Stop("load target not reached in time");
+                return;
+            }
+
             for (var step = 0; step < StepsPerSecond; step++)
             {
                 if (!record.Step())
                 {
-                    return false;
+                    return;
                 }
             }
 
-            record.Ramp(++elapsed);
-            return true;
+            record.Ramp(elapsed);
         }
 
-        for (var command = 1; command <= FineCommands; command++)
-        {
-            var targetThermal = thermalPerMegawatt * (initialMegawatts + ((TargetMegawatts - initialMegawatts) * command / FineCommands));
-            engine.RequestSupervisoryObjective(SupervisoryObjectiveRequest.HoldReactorPower(targetThermal * 1_000_000d));
-            for (var waited = 0; !Ready(engine, targetThermal); waited++)
-            {
-                if (waited == PreparationTimeoutSeconds)
-                {
-                    record.Stop("thermal preparation timed out");
-                    return;
-                }
-
-                if (!OneSecond())
-                {
-                    return;
-                }
-            }
-
-            var last = command == FineCommands;
-            record.Write(new { Kind = last ? "load-command" : "load-step", LogicalStep = engine.LogicalStep + 1, TargetThermalMw = targetThermal });
-            engine.QueueOperatorCommand(new ControlRoomCommand(ControlRoomCommandKind.GeneratorLoadRaise, generator.GeneratorId, ControlRoomCommandTargetKind.Generator));
-            for (var second = 0; second < FineCommandSeconds && !last; second++)
-            {
-                if (!OneSecond())
-                {
-                    return;
-                }
-            }
-        }
-
+        record.Write(new { Kind = "load-command", LogicalStep = engine.LogicalStep + 1 });
         record.Hold(HoldSeconds);
     }
 

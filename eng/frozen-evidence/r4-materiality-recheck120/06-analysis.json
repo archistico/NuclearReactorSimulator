@@ -1,0 +1,508 @@
+{
+  "outcome": "R4-PASS-PENDING-REVIEW",
+  "processes_identical": true,
+  "arrived": true,
+  "limit_violations": [],
+  "classification": "HYDRAULIC-MATERIALITY-NOT-DEMONSTRATED",
+  "formula_classification": "HYDRAULIC-MATERIALITY-NOT-DEMONSTRATED",
+  "upper_classification": "HYDRAULIC-MATERIALITY-NOT-DEMONSTRATED",
+  "unresolved_paths": 0,
+  "sign_changes": 0,
+  "windows": [
+    {
+      "Path": "MCP",
+      "Window": 1,
+      "BackgroundMean": 100.04998750758153,
+      "ProductionMean": 100.2281178770904,
+      "ReferenceMean": 100.35987365057485,
+      "Shift": 0.15041171481750554,
+      "FormulaShift": 0.150435026593982,
+      "Scale": 0.17813036950886385,
+      "Ratio": 0.8443911907453882,
+      "SignChange": false,
+      "Band": "NOT-EXCLUDED",
+      "FormulaBand": "NOT-EXCLUDED",
+      "UpperBand": "NOT-EXCLUDED"
+    },
+    {
+      "Path": "MCP",
+      "Window": 2,
+      "BackgroundMean": 100.04998750758153,
+      "ProductionMean": 100.22841233115291,
+      "ReferenceMean": 100.49114927957723,
+      "Shift": 0.2627369484243019,
+      "FormulaShift": 0.2627357074766564,
+      "Scale": 0.17842482357137612,
+      "Ratio": 1.4725358454351953,
+      "SignChange": false,
+      "Band": "CONFIRMED",
+      "FormulaBand": "CONFIRMED",
+      "UpperBand": "CONFIRMED"
+    },
+    {
+      "Path": "MCP",
+      "Window": 3,
+      "BackgroundMean": 100.04998750758153,
+      "ProductionMean": 100.22808077247419,
+      "ReferenceMean": 100.37365311384583,
+      "Shift": 0.14557234137163277,
+      "FormulaShift": 0.1455711919334476,
+      "Scale": 0.17809326489265231,
+      "Ratio": 0.8173938607918616,
+      "SignChange": false,
+      "Band": "NOT-EXCLUDED",
+      "FormulaBand": "NOT-EXCLUDED",
+      "UpperBand": "NOT-EXCLUDED"
+    },
+    {
+      "Path": "MCP",
+      "Window": 4,
+      "BackgroundMean": 100.04998750758153,
+      "ProductionMean": 100.22879008528432,
+      "ReferenceMean": 100.44786251391119,
+      "Shift": 0.22760764796638,
+      "FormulaShift": 0.22760574361989255,
+      "Scale": 0.17880257770278263,
+      "Ratio": 1.2729550708420119,
+      "SignChange": false,
+      "Band": "CONFIRMED",
+      "FormulaBand": "CONFIRMED",
+      "UpperBand": "CONFIRMED"
+    },
+    {
+      "Path": "CHANNEL",
+      "Window": 1,
+      "BackgroundMean": 100.04998750782804,
+      "ProductionMean": 100.26586535811416,
+      "ReferenceMean": 99.941885532247,
+      "Shift": 0.3239798258671726,
+      "FormulaShift": 0.3239665132425927,
+      "Scale": 0.2158778502861196,
+      "Ratio": 1.5007552902614931,
+      "SignChange": false,
+      "Band": "CONFIRMED",
+      "FormulaBand": "CONFIRMED",
+      "UpperBand": "CONFIRMED"
+    },
+    {
+      "Path": "CHANNEL",
+      "Window": 2,
+      "BackgroundMean": 100.04998750782804,
+      "ProductionMean": 100.26662299975018,
+      "ReferenceMean": 99.67021114085479,
+      "Shift": 0.5964118588953966,
+      "FormulaShift": 0.5964130250999119,
+      "Scale": 0.2166354919221476,
+      "Ratio": 2.753066238609366,
+      "SignChange": false,
+      "Band": "CONFIRMED",
+      "FormulaBand": "CONFIRMED",
+      "UpperBand": "CONFIRMED"
+    },
+    {
+      "Path": "CHANNEL",
+      "Window": 3,
+      "BackgroundMean": 100.04998750782804,
+      "ProductionMean": 100.26616797879501,
+      "ReferenceMean": 99.89766967601008,
+      "Shift": 0.3684983027849199,
+      "FormulaShift": 0.3684993182443975,
+      "Scale": 0.21618047096697524,
+      "Ratio": 1.7045864556434123,
+      "SignChange": false,
+      "Band": "CONFIRMED",
+      "FormulaBand": "CONFIRMED",
+      "UpperBand": "CONFIRMED"
+    },
+    {
+      "Path": "CHANNEL",
+      "Window": 4,
+      "BackgroundMean": 100.04998750782804,
+      "ProductionMean": 100.26685406856265,
+      "ReferenceMean": 99.7499797149301,
+      "Shift": 0.5168743536325365,
+      "FormulaShift": 0.5168759017984115,
+      "Scale": 0.21686656073461563,
+      "Ratio": 2.3833750665924334,
+      "SignChange": false,
+      "Band": "CONFIRMED",
+      "FormulaBand": "CONFIRMED",
+      "UpperBand": "CONFIRMED"
+    },
+    {
+      "Path": "RETURN",
+      "Window": 1,
+      "BackgroundMean": 100.0499875076318,
+      "ProductionMean": 100.23851252118064,
+      "ReferenceMean": 100.2343880553887,
+      "Shift": 0.0052125740957365,
+      "FormulaShift": 0.005281619253534586,
+      "Scale": 0.18852501354884055,
+      "Ratio": 0.027649243978895646,
+      "SignChange": false,
+      "Band": "NOT-DEMONSTRATED",
+      "FormulaBand": "NOT-DEMONSTRATED",
+      "UpperBand": "NOT-DEMONSTRATED"
+    },
+    {
+      "Path": "RETURN",
+      "Window": 2,
+      "BackgroundMean": 100.0499875076318,
+      "ProductionMean": 100.23967966178381,
+      "ReferenceMean": 100.23578275425446,
+      "Shift": 0.004813369858135274,
+      "FormulaShift": 0.004786687945968993,
+      "Scale": 0.1896921541520129,
+      "Ratio": 0.02537463860670801,
+      "SignChange": false,
+      "Band": "NOT-DEMONSTRATED",
+      "FormulaBand": "NOT-DEMONSTRATED",
+      "UpperBand": "NOT-DEMONSTRATED"
+    },
+    {
+      "Path": "RETURN",
+      "Window": 3,
+      "BackgroundMean": 100.0499875076318,
+      "ProductionMean": 100.24017180072454,
+      "ReferenceMean": 100.2366118981685,
+      "Shift": 0.004082888034329812,
+      "FormulaShift": 0.004095482308969167,
+      "Scale": 0.19018429309274154,
+      "Ratio": 0.021468061152341487,
+      "SignChange": false,
+      "Band": "NOT-DEMONSTRATED",
+      "FormulaBand": "NOT-DEMONSTRATED",
+      "UpperBand": "NOT-DEMONSTRATED"
+    },
+    {
+      "Path": "RETURN",
+      "Window": 4,
+      "BackgroundMean": 100.0499875076318,
+      "ProductionMean": 100.24050765364382,
+      "ReferenceMean": 100.237487732779,
+      "Shift": 0.003202319027977296,
+      "FormulaShift": 0.0031924855956219746,
+      "Scale": 0.1905201460120196,
+      "Ratio": 0.016808296104157232,
+      "SignChange": false,
+      "Band": "NOT-DEMONSTRATED",
+      "FormulaBand": "NOT-DEMONSTRATED",
+      "UpperBand": "NOT-DEMONSTRATED"
+    },
+    {
+      "Path": "FEEDWATER-PUMP",
+      "Window": 1,
+      "BackgroundMean": 13.193523497929604,
+      "ProductionMean": 15.659559317076187,
+      "ReferenceMean": 15.660304435897183,
+      "Shift": 0.0007451188209941506,
+      "FormulaShift": 0.0007451188210001903,
+      "Scale": 2.466035819146583,
+      "Ratio": 0.0003021524728914978,
+      "SignChange": false,
+      "Band": "NOT-DEMONSTRATED",
+      "FormulaBand": "NOT-DEMONSTRATED",
+      "UpperBand": "NOT-DEMONSTRATED"
+    },
+    {
+      "Path": "FEEDWATER-PUMP",
+      "Window": 2,
+      "BackgroundMean": 13.193523497929604,
+      "ProductionMean": 15.666114563274252,
+      "ReferenceMean": 15.667022292648426,
+      "Shift": 0.0009077293741732717,
+      "FormulaShift": 0.000907729374167232,
+      "Scale": 2.4725910653446483,
+      "Ratio": 0.00036711666029042516,
+      "SignChange": false,
+      "Band": "NOT-DEMONSTRATED",
+      "FormulaBand": "NOT-DEMONSTRATED",
+      "UpperBand": "NOT-DEMONSTRATED"
+    },
+    {
+      "Path": "FEEDWATER-PUMP",
+      "Window": 3,
+      "BackgroundMean": 13.193523497929604,
+      "ProductionMean": 15.673917197312022,
+      "ReferenceMean": 15.674803851020375,
+      "Shift": 0.000886653708355567,
+      "FormulaShift": 0.0008866537083378034,
+      "Scale": 2.480393699382418,
+      "Ratio": 0.00035746490912968006,
+      "SignChange": false,
+      "Band": "NOT-DEMONSTRATED",
+      "FormulaBand": "NOT-DEMONSTRATED",
+      "UpperBand": "NOT-DEMONSTRATED"
+    },
+    {
+      "Path": "FEEDWATER-PUMP",
+      "Window": 4,
+      "BackgroundMean": 13.193523497929604,
+      "ProductionMean": 15.681046913470322,
+      "ReferenceMean": 15.681724892318138,
+      "Shift": 0.0006779788478151971,
+      "FormulaShift": 0.0006779788478091575,
+      "Scale": 2.4875234155407178,
+      "Ratio": 0.00027255174507284934,
+      "SignChange": false,
+      "Band": "NOT-DEMONSTRATED",
+      "FormulaBand": "NOT-DEMONSTRATED",
+      "UpperBand": "NOT-DEMONSTRATED"
+    }
+  ],
+  "load_command_step": 30101,
+  "points": [
+    {
+      "elapsed": 0,
+      "pump": 102.30876431146989,
+      "output_mwe": 5.820832236825257,
+      "level": 0.5166413883606905
+    },
+    {
+      "elapsed": 900,
+      "pump": 99.24755264410851,
+      "output_mwe": 5.982812463390688,
+      "level": 0.5174978788366376
+    },
+    {
+      "elapsed": 1800,
+      "pump": 100.21807649305026,
+      "output_mwe": 6.011082826028606,
+      "level": 0.5066846081024898
+    },
+    {
+      "elapsed": 2700,
+      "pump": 100.2287963568919,
+      "output_mwe": 6.006415447337555,
+      "level": 0.49312445983963044
+    },
+    {
+      "elapsed": 3600,
+      "pump": 100.23061329526178,
+      "output_mwe": 6.004110172527463,
+      "level": 0.4794851931502637
+    }
+  ],
+  "active_trends": [
+    "total-reactivity",
+    "thermal-body-stored-energy",
+    "thermofluid-stored-energy",
+    "drum-mass",
+    "drum-internal-energy",
+    "drum-level",
+    "primary-channel-flow",
+    "primary-return-flow",
+    "turbine-inlet-pressure",
+    "stage-steam-flow",
+    "control-valve-position",
+    "shaft-power",
+    "rotor-kinetic-energy",
+    "speed-controller-integral",
+    "level-controller-integral",
+    "hotwell-controller-integral",
+    "electrical-output",
+    "frequency-slip",
+    "phase-lead",
+    "dispatch-adequacy"
+  ],
+  "ends": [
+    {
+      "Kind": "end",
+      "Completed": true,
+      "Failure": null,
+      "Steps": 60000,
+      "LogicalStep": 60000,
+      "Maxima": {
+        "TransferMismatchKgS": 0,
+        "StageOwnershipW": 1.210719347000122E-08,
+        "MassClosureKg": 2.9103830456733704E-11,
+        "EnergyClosureJ": 3.6160569870844476E-05,
+        "BalanceMassKgS": 7.105427357601002E-15,
+        "BalancePowerW": 4.20550350099802E-08
+      },
+      "MinimumMoistureDrainKgS": 0.1655215991668193,
+      "MaximumPhaseRadians": 6.749267811301252E-11,
+      "MinimumFrequencyHz": 49.99999999999801,
+      "MaximumFrequencyHz": 50.00000000000544,
+      "RollbackSteps": 0,
+      "FallbackCommitViolations": 0,
+      "UnsafeCommitViolations": 0,
+      "UntargetedBranchDisagreementSteps": 0
+    },
+    {
+      "Kind": "end",
+      "Completed": true,
+      "Failure": null,
+      "Steps": 390100,
+      "LogicalStep": 390100,
+      "Maxima": {
+        "TransferMismatchKgS": 0,
+        "StageOwnershipW": 1.4901161193847656E-08,
+        "MassClosureKg": 2.9103830456733704E-11,
+        "EnergyClosureJ": 6.219500755832996E-05,
+        "BalanceMassKgS": 7.105427357601002E-15,
+        "BalancePowerW": 4.563480615615845E-08
+      },
+      "MinimumMoistureDrainKgS": 0,
+      "MaximumPhaseRadians": 0.37734013865399874,
+      "MinimumFrequencyHz": 49.998574149586666,
+      "MaximumFrequencyHz": 50.00095375523369,
+      "RollbackSteps": 0,
+      "FallbackCommitViolations": 0,
+      "UnsafeCommitViolations": 0,
+      "UntargetedBranchDisagreementSteps": 0
+    }
+  ],
+  "r4_passed_before_review": false,
+  "production_default_changed": false,
+  "original_rule": {
+    "outcome": "R4-MATERIALITY-BLOCKING",
+    "classification": "HYDRAULIC-MATERIALITY-CONFIRMED"
+  },
+  "steady_windows": [
+    {
+      "path": "MCP",
+      "window": 1,
+      "small_change": true,
+      "effect_relative_to_flow": 0.0015006937973429293,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "MCP",
+      "window": 2,
+      "small_change": true,
+      "effect_relative_to_flow": 0.0026213819246804354,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "MCP",
+      "window": 3,
+      "small_change": true,
+      "effect_relative_to_flow": 0.0014524107440717507,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "MCP",
+      "window": 4,
+      "small_change": true,
+      "effect_relative_to_flow": 0.0022708809292490656,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "CHANNEL",
+      "window": 1,
+      "small_change": true,
+      "effect_relative_to_flow": 0.0032312075970224903,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "CHANNEL",
+      "window": 2,
+      "small_change": true,
+      "effect_relative_to_flow": 0.005948259161943477,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "CHANNEL",
+      "window": 3,
+      "small_change": true,
+      "effect_relative_to_flow": 0.0036752008201096555,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "CHANNEL",
+      "window": 4,
+      "small_change": true,
+      "effect_relative_to_flow": 0.005154987243133179,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "RETURN",
+      "window": 1,
+      "small_change": true,
+      "effect_relative_to_flow": 5.2001710366911824E-05,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "RETURN",
+      "window": 2,
+      "small_change": true,
+      "effect_relative_to_flow": 4.801860774471691E-05,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "RETURN",
+      "window": 3,
+      "small_change": true,
+      "effect_relative_to_flow": 4.073105583304977E-05,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "RETURN",
+      "window": 4,
+      "small_change": true,
+      "effect_relative_to_flow": 3.194635684649677E-05,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "FEEDWATER-PUMP",
+      "window": 1,
+      "small_change": false,
+      "effect_relative_to_flow": 4.758236205163355E-05,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "FEEDWATER-PUMP",
+      "window": 2,
+      "small_change": false,
+      "effect_relative_to_flow": 5.794221474042089E-05,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "FEEDWATER-PUMP",
+      "window": 3,
+      "small_change": false,
+      "effect_relative_to_flow": 5.6568737552576994E-05,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    },
+    {
+      "path": "FEEDWATER-PUMP",
+      "window": 4,
+      "small_change": false,
+      "effect_relative_to_flow": 4.323556019928747E-05,
+      "band": "NOT-DEMONSTRATED",
+      "upper_band": "NOT-DEMONSTRATED"
+    }
+  ],
+  "pump_stability": {
+    "low_kg_s": 98.38386806748433,
+    "high_kg_s": 102.30876431146989,
+    "final_range_kg_s": 0.020506648790075133,
+    "steady": true
+  },
+  "synchronism": {
+    "maximum_absolute_phase_radians": 0.37734013865399874,
+    "kept": true
+  },
+  "ramp_pump": {
+    "seconds": 301,
+    "low_kg_s": 99.82113761740109,
+    "high_kg_s": 104.3808816634658,
+    "steady": true
+  }
+}

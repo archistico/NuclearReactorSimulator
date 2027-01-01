@@ -96,6 +96,12 @@ public sealed class InstrumentSignalSourceCatalog
                     snapshot => snapshot.IntegratedCycle.PrimaryCircuit.MainCirculation.GetLoop(loopId).Pumps
                         .Single(item => string.Equals(item.PumpId, capturedPumpId, StringComparison.Ordinal))
                         .MassFlowRate.KilogramsPerSecond));
+                sources.Add(new InstrumentSignalSource(
+                    $"main-circulation-pump/{capturedPumpId}/effective-speed",
+                    "fraction",
+                    snapshot => snapshot.IntegratedCycle.PrimaryCircuit.MainCirculation.GetLoop(loopId).Pumps
+                        .Single(item => string.Equals(item.PumpId, capturedPumpId, StringComparison.Ordinal))
+                        .EffectiveSpeed.Fraction));
             }
 
             foreach (var branch in loop.Branches)

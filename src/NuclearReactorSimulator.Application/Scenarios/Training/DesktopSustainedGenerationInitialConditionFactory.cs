@@ -6,6 +6,7 @@ using NuclearReactorSimulator.Domain.Physics.Fluids;
 using NuclearReactorSimulator.Domain.Physics.Quantities;
 using NuclearReactorSimulator.Domain.Physics.Reactor.ControlRods;
 using NuclearReactorSimulator.Domain.Physics.Reactor.PrimaryCircuit.SteamDrums;
+using NuclearReactorSimulator.Domain.Physics.TurbineIsland.Condenser;
 using NuclearReactorSimulator.Domain.Physics.TurbineIsland.Turbine;
 using NuclearReactorSimulator.Simulation.Physics.Fluids;
 
@@ -32,7 +33,10 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
     private const double LoadedMainSteamLineResistancePascalSecondsSquaredPerKilogramSquared = 850d;
 
     /// <summary>Load command of the opt-in C4 candidate: 0.1 MWe, so that one command never pulls the generator out of step.</summary>
-    private static readonly ControlRoomRuntimeCommandPolicy FineLoadCommandPolicy = new(10d, 100_000d);
+    private static readonly ControlRoomRuntimeCommandPolicy FineLoadCommandPolicy = new(
+        10d,
+        100_000d,
+        new CoordinatedLoadPolicy(maximumLoadWatts: 6_000_000d, loadWattsPerMinute: 200_000d, reactorWattsPerLoadWatt: 6.782505d));
 
     public static InitialConditionReference Reference { get; } = new("integrated-operations-desktop-stable", 2);
 
@@ -527,7 +531,10 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
             turbineAdmissionPhasePolicyOverride: TurbineAdmissionPhasePolicy.VaporMassFractionLimitedWithMoistureDrain,
             turbineMoistureDrainNodeId: "hotwell",
             steamDrumLiquidRecirculationMode: SteamDrumLiquidRecirculationMode.PressureBalancedCirculation,
-            commandPolicy: FineLoadCommandPolicy);
+            commandPolicy: FineLoadCommandPolicy,
+            condenserDrivingTemperatureMode: CondenserDrivingTemperatureMode.SaturationAtSteamSpacePressure,
+            mainCirculationLinearFlowLimit: MassFlowRate.FromKilogramsPerSecond(40d),
+            includeMainCirculationPumpStoppedScram: true);
     }
 
     /// <summary>
@@ -620,7 +627,10 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
         TurbineAdmissionPhasePolicy? turbineAdmissionPhasePolicyOverride = null,
         string? turbineMoistureDrainNodeId = null,
         SteamDrumLiquidRecirculationMode steamDrumLiquidRecirculationMode = SteamDrumLiquidRecirculationMode.CirculationDemandBalanced,
-        ControlRoomRuntimeCommandPolicy? commandPolicy = null)
+        ControlRoomRuntimeCommandPolicy? commandPolicy = null,
+        CondenserDrivingTemperatureMode condenserDrivingTemperatureMode = CondenserDrivingTemperatureMode.SteamSpaceTemperature,
+        MassFlowRate? mainCirculationLinearFlowLimit = null,
+        bool includeMainCirculationPumpStoppedScram = false)
         => ColdShutdownInitialConditionFactory.CreateRuntimeEngineForOperationalSeed(
             initialNeutronPopulationOverride ?? GenerationReadySeed,
             mainCirculationRunning: true,
@@ -699,5 +709,8 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
             governorIntegralReferenceMode: governorIntegralReferenceMode,
             turbineAdmissionPhasePolicyOverride: turbineAdmissionPhasePolicyOverride,
             turbineMoistureDrainNodeId: turbineMoistureDrainNodeId,
-            commandPolicy: commandPolicy);
+            commandPolicy: commandPolicy,
+            condenserDrivingTemperatureMode: condenserDrivingTemperatureMode,
+            mainCirculationLinearFlowLimit: mainCirculationLinearFlowLimit,
+            includeMainCirculationPumpStoppedScram: includeMainCirculationPumpStoppedScram);
 }

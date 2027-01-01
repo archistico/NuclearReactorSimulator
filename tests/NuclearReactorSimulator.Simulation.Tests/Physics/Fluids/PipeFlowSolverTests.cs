@@ -32,6 +32,25 @@ public sealed class PipeFlowSolverTests
         Assert.Equal(-2d, result.MassFlowRate.KilogramsPerSecond, 12);
     }
 
+    /// <summary>Resistance 100,000 and a limit of 2 kg/s: both laws give 2 kg/s at 0.4 MPa, below it the flow halves with the pressure.</summary>
+    [Theory]
+    [InlineData(1.6d, 4d)]
+    [InlineData(0.4d, 2d)]
+    [InlineData(0.2d, 1d)]
+    [InlineData(0.002d, 0.01d)]
+    [InlineData(-0.2d, -1d)]
+    public void LinearFlowLimit_ReplacesTheQuadraticLawOnlyBelowTheLimit(double megapascals, double expected)
+    {
+        var pipe = new PipeDefinition("pipe", "from", "to", Resistance, linearFlowLimit: MassFlowRate.FromKilogramsPerSecond(2d));
+        var result = new PipeFlowSolver().Solve(pipe, CreateNode("from", 5d + megapascals, 1_000d, 100d), CreateNode("to", 5d, 800d, 120d));
+
+        Assert.Equal(expected, result.MassFlowRate.KilogramsPerSecond, 9);
+    }
+
+    [Fact]
+    public void LinearFlowLimit_MustBePositive()
+        => Assert.Throws<ArgumentOutOfRangeException>(() => new PipeDefinition("pipe", "from", "to", Resistance, linearFlowLimit: MassFlowRate.Zero));
+
     [Fact]
     public void HigherResistance_ReducesMassFlowMagnitude()
     {

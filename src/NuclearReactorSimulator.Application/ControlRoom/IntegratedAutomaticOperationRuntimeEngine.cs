@@ -66,6 +66,7 @@ public sealed class IntegratedAutomaticOperationRuntimeEngine :
     private PlantControlAuthorityMode _requestedPlantControlAuthority;
     private SupervisoryOperatingObjective? _requestedSupervisoryObjective;
     private SupervisoryOperationState _supervisoryState;
+    private (string GeneratorId, double Watts)? _loadTarget;
 
     private bool _manualReactorScram;
     private bool _manualTurbineTrip;
@@ -124,6 +125,9 @@ public sealed class IntegratedAutomaticOperationRuntimeEngine :
     /// </summary>
     internal TimeSpan FixedDeltaTime => _deltaTime;
 
+    /// <summary>Load the running coordinated ramp is heading to; null when no ramp is running.</summary>
+    internal double? LoadTargetWatts => _loadTarget?.Watts;
+
     public IntegratedAutomaticOperationState CurrentState => _state;
 
     public IntegratedAutomaticOperationInputs PersistentInputs => _persistentInputs;
@@ -148,6 +152,7 @@ public sealed class IntegratedAutomaticOperationRuntimeEngine :
             throw new ArgumentException("A connected automatic-operation runtime cannot step in ShellOnly state.", nameof(runState));
         }
 
+        AdvanceCoordinatedLoad();
         ApplySupervisoryDecision();
         var stepInputs = BuildStepInputs();
         var result = _solver.Step(_state, stepInputs, _deltaTime);
@@ -195,6 +200,8 @@ public sealed class IntegratedAutomaticOperationRuntimeEngine :
             throw new ArgumentOutOfRangeException(nameof(mode));
         }
 
+        // An explicit choice of the operator ends a running load ramp where it is.
+        _loadTarget = null;
         _requestedPlantControlAuthority = mode;
         if (mode == PlantControlAuthorityMode.Manual)
         {
@@ -208,6 +215,7 @@ public sealed class IntegratedAutomaticOperationRuntimeEngine :
     {
         ArgumentNullException.ThrowIfNull(objective);
         _requestedSupervisoryObjective = ResolveObjective(objective);
+        _loadTarget = null;
     }
 
     public void QueueOperatorCommand(ControlRoomCommand command)
@@ -253,10 +261,10 @@ public sealed class IntegratedAutomaticOperationRuntimeEngine :
                 AdjustSecondarySetpoint(command, TurbineSecondaryControlLoopKind.TurbineSpeedAdmission, -_policy.TurbineSpeedSetpointIncrementRpm);
                 break;
             case ControlRoomCommandKind.GeneratorLoadRaise:
-                AdjustGeneratorLoadRequest(command, _policy.GeneratorLoadSetpointIncrementWatts);
+                CommandGeneratorLoad(command, _policy.GeneratorLoadSetpointIncrementWatts);
                 break;
             case ControlRoomCommandKind.GeneratorLoadLower:
-                AdjustGeneratorLoadRequest(command, -_policy.GeneratorLoadSetpointIncrementWatts);
+                CommandGeneratorLoad(command, -_policy.GeneratorLoadSetpointIncrementWatts);
                 break;
             case ControlRoomCommandKind.GeneratorBreakerClose:
                 SetBreakerCommand(command, close: true);
@@ -1070,9 +1078,85 @@ public sealed class IntegratedAutomaticOperationRuntimeEngine :
         });
     }
 
-    private void AdjustGeneratorLoadRequest(ControlRoomCommand command, double incrementWatts)
+    private void CommandGeneratorLoad(ControlRoomCommand command, double incrementWatts)
     {
         var generatorId = RequireTarget(command, ControlRoomCommandTargetKind.Generator);
+        if (_policy.CoordinatedLoad is not { } coordinated)
+        {
+            AdjustGeneratorLoadRequest(generatorId, incrementWatts);
+            return;
+        }
+
+        var requested = RequestedLoadWatts(generatorId);
+        var target = Math.Clamp((_loadTarget?.Watts ?? requested) + incrementWatts, 0d, coordinated.MaximumLoadWatts);
+        if (!CanRampLoad(generatorId))
+        {
+            // Without the grid, or after a trip, there is nothing to keep in step: the request only prepares the next connection.
+            AdjustGeneratorLoadRequest(generatorId, target - requested);
+            return;
+        }
+
+        _loadTarget = (generatorId, target);
+        if (_requestedPlantControlAuthority != PlantControlAuthorityMode.Manual)
+        {
+            _requestedPlantControlAuthority = PlantControlAuthorityMode.SupervisoryAutomatic;
+            HoldReactorPowerFor(requested, coordinated);
+        }
+    }
+
+    /// <summary>Once per simulated second moves the requested load, and the reactor with it unless the operator holds it in manual.</summary>
+    private void AdvanceCoordinatedLoad()
+    {
+        if (_loadTarget is not { } target || _policy.CoordinatedLoad is not { } coordinated)
+        {
+            return;
+        }
+
+        if (!CanRampLoad(target.GeneratorId))
+        {
+            _loadTarget = null;
+            return;
+        }
+
+        var stepsPerMove = Math.Max(1L, TimeSpan.TicksPerSecond / _deltaTime.Ticks);
+        if (_logicalStep % stepsPerMove != 0)
+        {
+            return;
+        }
+
+        var requested = RequestedLoadWatts(target.GeneratorId);
+        var largestMove = coordinated.LoadWattsPerMinute / 60d * (stepsPerMove * _deltaTime.TotalSeconds);
+        var next = requested + Math.Clamp(target.Watts - requested, -largestMove, largestMove);
+        AdjustGeneratorLoadRequest(target.GeneratorId, next - requested);
+        if (_requestedPlantControlAuthority == PlantControlAuthorityMode.SupervisoryAutomatic)
+        {
+            HoldReactorPowerFor(next, coordinated);
+        }
+
+        if (Math.Abs(target.Watts - requested) <= largestMove)
+        {
+            _loadTarget = null;
+        }
+    }
+
+    private void HoldReactorPowerFor(double loadWatts, CoordinatedLoadPolicy coordinated)
+        => _requestedSupervisoryObjective = SupervisoryOperatingObjective.HoldReactorPower(loadWatts * coordinated.ReactorWattsPerLoadWatt);
+
+    private bool CanRampLoad(string generatorId)
+    {
+        var control = _lastSnapshot.Control.ProtectedControl;
+        return control.Protection is { ReactorScramActive: false, TurbineTripActive: false, GeneratorTripActive: false }
+            && control.FullPlant.IntegratedCycle.Generators.Any(item =>
+                string.Equals(item.GeneratorId, generatorId, StringComparison.Ordinal) && item.BreakerFinallyClosed);
+    }
+
+    private double RequestedLoadWatts(string generatorId)
+        => _persistentInputs.PlantInputs.GeneratorGridInputs.GeneratorInputs
+            .SingleOrDefault(item => string.Equals(item.GeneratorId, generatorId, StringComparison.Ordinal))?.RequestedElectricalPower.Watts
+            ?? throw new InvalidOperationException($"No canonical M4.5 generator input is bound to '{generatorId}'.");
+
+    private void AdjustGeneratorLoadRequest(string generatorId, double incrementWatts)
+    {
         var existingPlant = _persistentInputs.PlantInputs;
         var existingGrid = existingPlant.GeneratorGridInputs;
         var generator = existingGrid.Definition.GetGenerator(generatorId);

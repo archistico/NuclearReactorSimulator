@@ -1,0 +1,22 @@
+{
+  "status": "PASS-PREEXECUTION",
+  "contract_sha256": "F4B5B484CFEDE76A0629D285094C6A1DD1F2427CCE0C50B755D1DB53A1ED9AF4",
+  "assemblies": [
+    {
+      "file": "NuclearReactorSimulator.Application.Tests.dll",
+      "sha256": "879CD19D5458FEEF2361A61935C0D93BA3AFA877A7A7A1160B455C2404B60F4B"
+    },
+    {
+      "file": "NuclearReactorSimulator.Application.dll",
+      "sha256": "2AD0AB41FDFE8A3F54F63E38E017E838636D41CB06BFEE364792D3EA4D5319D1"
+    },
+    {
+      "file": "NuclearReactorSimulator.Domain.dll",
+      "sha256": "BB561DB7335B5A779C53C99953234E2A4E68CE93FF34BB83640D293D06BBF708"
+    },
+    {
+      "file": "NuclearReactorSimulator.Simulation.dll",
+      "sha256": "BE6429055A897EA818A7DB1C8F4192B3D9F7BDC402340F6EED80566A353BB8D2"
+    }
+  ]
+}
