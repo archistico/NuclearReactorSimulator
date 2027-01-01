@@ -25,7 +25,10 @@ usare oggi; questo indice descrive come trovare e autenticare le evidenze.
 | `r3-balanced-equilibrium100/` | Seconda ricerca, con scarto di 1 kPa: **non confermato**, residuo 9,56. |
 | `r3-balanced-equilibrium101/` | Terza ricerca, con metodo migliorato: **non confermato**, residuo 7,99. |
 | `r3-balanced-equilibrium103/` | Ricerca con C4 più preciso: **confermato**, residuo 0,0049. Punto del candidato. |
-| `r3-confirmed-candidate-qualification104/` | Qualifica R3 con il nuovo ricircolo: conforme, in attesa di revisione. |
+| `r3-confirmed-candidate-qualification104/` | Qualifica R3 con il nuovo ricircolo: conforme, revisione 104 approvata. |
+| `r4-materiality-recheck105/` | Quarta prova R4, con ricircolo riparato: conforme, revisione 105 approvata. |
+| `r5-vr2-reentry106/` | Confronto R5 ripetuto sugli stati della prova 105: conforme, revisione 106 approvata. |
+| `p4-load-step108/` | Studio di progetto sul comando di carico; non è una qualifica. |
 | `vr3-rate-gap-scan84/` | Scansione dopo VR3 delle velocità quasi uguali: solo risultato testuale. |
 | `r5-vapor-scan80/` | Scansione densa del vapore dopo R5: solo risultato testuale. |
 | `r4-reference-gap75/` | Diagnosi degli stati che il giudizio 74 non ha risolto: solo risultato testuale. |

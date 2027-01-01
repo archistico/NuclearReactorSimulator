@@ -1,0 +1,116 @@
+{
+  "schema": "r5-vr2-reentry106-v1",
+  "policy": {
+    "bands": {
+      "quantitative": 0.02,
+      "bounded": 0.1,
+      "qualitative": 0.25
+    },
+    "core_celsius": [
+      200,
+      300
+    ],
+    "self_check": 1E-08,
+    "phase_margin_kelvin": 0.05,
+    "phase_margin_quality": 0.0001,
+    "fraction_floor": 0.01,
+    "exact_v9_control": {
+      "rows": 79,
+      "core_rows": 42,
+      "maximum": 7.472383651819435,
+      "pascals": [
+        9842528.006210256,
+        40865454.12157356,
+        84723836.51819435
+      ]
+    },
+    "grid": "113 temperatures from 20.37 C every 2.83 C; 40 liquid, 30 mixture and up to 40 vapor states each; transport properties at the same temperatures",
+    "outcomes": [
+      "R5-PASS-PENDING-REVIEW",
+      "R5-MODEL-DISCREPANCY-BLOCKING",
+      "R5-REFERENCE-HARNESS-FAIL"
+    ],
+    "plant_steps": 0,
+    "attempts": 1,
+    "production_default_change": false,
+    "r5_passed_before_review": false
+  },
+  "unchanged_baseline": {
+    "src": {
+      "file_count": 962,
+      "tree_sha256": "0D15F208E41B8A6A4799FE1CB2C1FA680AFEC99522E03F715CE4867C6E33E5A4"
+    },
+    "tests": {
+      "file_count": 420,
+      "tree_sha256": "D6AEAC468CA3B7755CB9555B792306DA3F235AEE5EED926DF3C5C9261780A7BB"
+    }
+  },
+  "implementation_files": [
+    {
+      "path": "eng/contracts/r5-vr2-reentry106.md",
+      "sha256": "961396D9B1A1831543A2D6D8244AD94402816429E37B286E7A5304CA4E4EDA5A"
+    },
+    {
+      "path": "eng/contracts/r5-vr2-reentry-planning78.md",
+      "sha256": "951F439F613641FEF754DC03C9BC70687864BFACA8238C1AD84974DF9D979374"
+    },
+    {
+      "path": "eng/diagnostics/R4Judgement76/IapwsIf97Reference.cs",
+      "sha256": "88FBEF8B371D80ADD441B52EB768A3B9BAF052EDB05C07E285BDA0BA0551B994"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/Evidence.cs",
+      "sha256": "FE1B8E69944ECF69CE122B70CFB32756E3B3FBA05713B2617339613B98952DBE"
+    },
+    {
+      "path": "eng/diagnostics/R3Protocol/JsonExtensions.cs",
+      "sha256": "E307EE20E260341374ED512DD9A9034904E0D287278F6F2B100228D8A7CAFBCF"
+    },
+    {
+      "path": "eng/diagnostics/R5Reentry/Measure.cs",
+      "sha256": "84F56D280E27E12249C23CFA8938556DCF13A4760B40EC0D92D9A5F8D5B9C553"
+    },
+    {
+      "path": "eng/diagnostics/R5Reentry/Reference.cs",
+      "sha256": "8421794C08BD6F6292B2C25A4DAA5C39F06CBB7DC661132DE0A7251FB9D29ACE"
+    },
+    {
+      "path": "eng/diagnostics/R5Repeat/Program.cs",
+      "sha256": "C68A55AAFB546DC4490DAF45D32295A77AC648A10FB15121A9EC01DCC3481971"
+    },
+    {
+      "path": "eng/diagnostics/R5Repeat/R5Repeat.csproj",
+      "sha256": "9DADA8AB4BDAFEFD999089F110691C89C5C388C0484D09024866512E00C78937"
+    },
+    {
+      "path": "eng/diagnostics/R5Repeat/Reentry.cs",
+      "sha256": "488DAB502F6C3948609565B4E2A5440CB167F759793DF9631C4DF594AE385A31"
+    }
+  ],
+  "frozen_inputs": [
+    {
+      "path": "eng/r4-materiality-recheck105-contract.json",
+      "sha256": "8C5278846EA6D1FFDFBD65D69E59B957014DADC8E23984E08FC0F249F30173BA"
+    },
+    {
+      "path": "eng/r4-materiality-recheck105-returned.json",
+      "sha256": "532EA01BEB2A06634CA1449584DBF6225EE95FEF6C07ABC44A331314E069AA94"
+    },
+    {
+      "path": "eng/m10-final-physical-reference-vr2-contract.json",
+      "sha256": "FB11EC711777056E0F98977AE7BD795A11A9ADAC455DBA5946D18B61ADD5A57F"
+    },
+    {
+      "path": "eng/contracts/r4-materiality-recheck105-review.md",
+      "sha256": "51ADD64B238DFF8527D2F9E83FCF946D32EEA06949A8C09299951FBDD689A163"
+    },
+    {
+      "path": "eng/r5-vr2-reentry79-contract.json",
+      "sha256": "9191842CB8BA21DB92EDAB5DC453FA6F24698EDF66EC0F37D4AD6BA44F6AEB92"
+    },
+    {
+      "path": "eng/r5-vr2-reentry79-returned.json",
+      "sha256": "815FD4C9F22AD543156855CB11EE7591496A1B6D6E58F44504B9A36F689A9324"
+    }
+  ]
+}

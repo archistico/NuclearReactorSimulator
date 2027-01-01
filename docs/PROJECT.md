@@ -27,8 +27,11 @@ Checkpoint del **31 dicembre 2026**.
   [decisione 89](../eng/contracts/vr5-consolidated-decision89.md) è approvata. I numeri di VR1 sono ora archiviati e concordi.
 - **P3-R1, causa della deriva:** causa confermata dalla prova integrativa 94, dopo un primo giudizio `INCONCLUSIVE` (92). Esito approvato:
   `COHERENT-SLOW-REDISTRIBUTION`, nella [revisione 95](../eng/contracts/p3r1-drift-confirm-review95.md).
-- **R3 ripetuto con il ricircolo riparato:** punto 103 confermato, residuo 0,0049 su un limite di 1; qualifica 104 senza violazioni in 12.000 passi. Revisione da approvare.
-- **Prossimo passo:** decidere la [revisione 104](../eng/contracts/r3-confirmed-candidate-review104.md) e le regole della nuova prova R4. R6 si decide dopo P4.
+- **R3 superato con il ricircolo riparato:** punto 103 confermato, residuo 0,0049 su un limite di 1; qualifica 104 senza violazioni in 12.000 passi. La [revisione 104](../eng/contracts/r3-confirmed-candidate-review104.md) è approvata.
+- **R4 superato con il ricircolo riparato:** la deriva è sparita, 100,05 kg/s stabili dopo un'ora a 6 MWe invece di 195. La [revisione 105](../eng/contracts/r4-materiality-recheck105-review.md) è approvata.
+- **R5 superato con il ricircolo riparato:** nessuna riga bloccante su 27.414; [revisione 106](../eng/contracts/r5-vr2-reentry106-review.md) approvata. **P3-R2 è concluso.**
+- **Campo di potenza:** l'utente ha scelto di dichiarare 5–6 MWe ([documento 107](../eng/contracts/p4-power-range-planning107.md)).
+- **Prossimo passo:** decidere la riparazione del comando di carico, [documento 108](../eng/contracts/p4-load-control-design108.md). Oggi la valvola della turbina si apre solo se il generatore perde il sincronismo. R6 si decide dopo P4.
 - **M10 aperto:** restano P3, R6 e le verifiche finali.
 
 | Ambito | Stato verificato |
@@ -45,12 +48,17 @@ Checkpoint del **31 dicembre 2026**.
 | Iodio e xeno VR3 | `VR3-BOUNDED-PENDING-REVIEW`: errore 1,3e-9 sul caso pubblicato; 0,024% vicino a velocità uguali, 0,29% nel punto peggiore trovato dopo. |
 | Calore di decadimento VR4 | `REFERENCE-GAP-NO-CANONICAL-PRODUCTION-CONFIG`: potenza zero in Exact-V9, nel candidato e nelle altre 18 condizioni iniziali. |
 | Chiusura C4 | Vapore riparato nella prova 67, liquido nella 70. Nel raccordo del liquido l'errore di pressione rispetto a IF97 è al massimo 9,7 kPa fino a 15 MPa. |
-| Qualifica R3 con il nuovo ricircolo | `PASS-R3-QUALIFICATION-PENDING-REVIEW` (qualifica 104): 12.000 passi senza violazioni. |
+| Qualifica R3 con il nuovo ricircolo | **PASS** revisionato (qualifica 104, revisione 104): 12.000 passi senza violazioni. |
+| Prova R4 105 | **PASS** revisionato (revisione 105): pompa fra 98,76 e 104,96 kg/s, 0,14 kg/s di variazione negli ultimi 30 minuti; effetto dell'errore di pressione fino allo 0,70%. |
+| Confronto IF97 R5 106 | **PASS** revisionato (revisione 106): zero righe bloccanti su 27.414; stati visitati entro 1,45%. |
 | Suite ordinaria | 1.438 superati, zero fallimenti, 177 espliciti non eseguiti. |
 
 ### Questioni aperte
 
-- **Deriva durante la salita:** a 6 MWe la portata della pompa principale passa da 99 a 195 kg/s e sta ancora salendo dopo un'ora. L'errore di pressione non la spiega. Causa confermata: la massa del nodo di aspirazione è bloccata dal ricircolo e la pressione sale scaldandosi ([revisione 95](../eng/contracts/p3r1-drift-confirm-review95.md)). Il candidato usa ora il ricircolo riparato, ma l'effetto a 6 MWe non è ancora misurato.
+- **Deriva durante la salita:** riparata nel candidato. A 6 MWe la portata resta a 100,05 kg/s dopo un'ora ([revisione 105](../eng/contracts/r4-materiality-recheck105-review.md)). Exact-V9 la conserva.
+- **Vapore all'aspirazione:** nei primi 12 minuti dopo la salita c'è fino allo 0,08% di vapore in massa prima della pompa; il modello non simula la cavitazione.
+- **Comando di carico:** con il generatore in parallelo il regolatore non insegue la potenza richiesta. Nelle prove R4 la salita da 1 MWe ha fatto perdere e riprendere il sincronismo nei primi due minuti ([documento 108](../eng/contracts/p4-load-control-design108.md)).
+- **Potenza massima:** turbina e condensatore sembrano non permettere 10 MWe stabili, neanche con Exact-V9 ([documento 107](../eng/contracts/p4-power-range-planning107.md)). È un calcolo, non una misura.
 - **Gradini di pressione di C4:** riparati con la [precisione 102](../eng/contracts/c4-mixture-precision102-review.md), da 0,003 a 0,000002 Pa.
 - **Vapore molto surriscaldato:** oltre 30 K sopra la saturazione C4 sbaglia la pressione fino al 22,7%. L'impianto in R4 non ci arriva; per usarlo serve una tabella più fitta.
 - **Xeno a bassa potenza:** quando xeno e iodio spariscono quasi alla stessa velocità il solutore perde cifre. Riguarda solo gli scenari sullo xeno; correzione rimandata alla prossima modifica di `src`.
@@ -1474,7 +1482,7 @@ però stati già risolti, compresi tre nodi del punto R3.
 ## Handoff
 
 La causa della deriva è confermata; la riparazione del ricircolo non ha ancora un punto confermato a 5 MWe. La prossima attività è
-decidere la [revisione 104](../eng/contracts/r3-confirmed-candidate-review104.md). P3-R1, VR4, VR3, R5 e R4 si
+decidere il [documento 108](../eng/contracts/p4-load-control-design108.md). P3-R1, VR4, VR3, R5 e R4 si
 rileggono dalla cartella ricostruita con `baseline-restore-94`, perché `src` e `tests` sono cambiati,
 senza avviare l'impianto:
 

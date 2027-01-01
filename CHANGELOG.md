@@ -14,7 +14,11 @@ Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 - Punto 101: **non confermato**, residuo 7,99. Un gradino di pressione di C4 nella miscela vale da solo 3–5 volte il limite.
 - Precisione di C4 nella miscela affinata: gradini da 0,003 a 0,000002 Pa. Un test storico ammette ora una parte su un miliardo.
 - Punto 103: **confermato**, residuo 0,0049. Il candidato C4 adotta il punto e il nuovo ricircolo.
-- Qualifica R3 104: 12.000 passi senza violazioni, in attesa di revisione. Exact-V9 e desktop invariati; R6 si deciderà dopo P4.
+- Prova R4 105: la deriva è sparita, 100,05 kg/s stabili dopo un'ora a 6 MWe invece di 195. Revisione approvata.
+- Confronto R5 106 con IF97: nessuna riga bloccante su 27.414. Revisione approvata; P3-R2 concluso.
+- Documento 107: secondo il calcolo la turbina attuale limita l'impianto a circa 6,3 MWe. L'utente sceglie il campo 5–6 MWe.
+- Documento 108: il regolatore non insegue la potenza richiesta; nelle salite R4 il generatore ha perso e ripreso il sincronismo.
+- Qualifica R3 104: 12.000 passi senza violazioni, revisione approvata. Exact-V9 e desktop invariati; R6 si deciderà dopo P4.
 
 ## 2026-12-31
 

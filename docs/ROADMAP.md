@@ -36,9 +36,9 @@ aveva fallito. VR3, su iodio e xeno, è accettato come non bloccante; VR4, sul c
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | P3-R2: approvare la [revisione 104](../eng/contracts/r3-confirmed-candidate-review104.md), che chiude R3 con il ricircolo riparato, e le regole della nuova prova R4. | R3 superato di nuovo; regole di R4 fissate prima di misurare. |
-| Poi | Ripetere R4 e R5 sul candidato riparato. | La portata a 6 MWe si stabilizza e i limiti restano rispettati. |
-| Dopo P4 | Decisione R6. | L'utente ha deciso il 1° gennaio 2027 di attendere almeno P4 (manovra 5→10→5). |
+| Adesso | Riparare il comando di carico del candidato, come propone il [documento 108](../eng/contracts/p4-load-control-design108.md); da approvare. P3-R2 è concluso. | La potenza segue la richiesta senza perdere il sincronismo; R3 e R4 superati di nuovo. |
+| Poi | P4: manovra breve 5→6→5 MWe, secondo la scelta dell'utente sul [documento 107](../eng/contracts/p4-power-range-planning107.md). | Il candidato regge la manovra nei limiti. |
+| Dopo P4 | Decisione R6. | L'utente ha deciso il 1° gennaio 2027 di attendere almeno P4, ora 5→6→5. |
 
 ```mermaid
 flowchart TD
@@ -55,7 +55,7 @@ flowchart TD
 ```
 
 Un punto stabile a potenza costante non dimostra che regga una manovra: le prime due prove R4 si erano fermate per due
-difetti di C4, poi riparati. La salita continua della portata della pompa principale a 6 MWe ha una causa confermata; la riparazione è nel candidato e R4 dovrà misurarne l'effetto.
+difetti di C4, poi riparati. La salita continua della portata della pompa principale a 6 MWe ha una causa confermata; la riparazione è nel candidato e nella prova 105 la portata resta stabile.
 
 Rispetto a Exact-V9 il candidato cambia la chiusura termodinamica e il punto iniziale, comprese le condizioni
 non fluide ammesse dall'utente. I [passaggi di R3](PROJECT.md#che-cosa-manca-per-chiudere-r3) e la cronologia della

@@ -77,6 +77,8 @@ Exact regression values are frozen in `../eng/frozen-evidence/ordinary/I3_Valida
 - The current plant does not claim an industrial coordinated unit-load/direct-energy-balance controller. Reactor-power control, turbine governing, steam inventories and generator/grid demand are separate canonical owners whose coupled behavior is qualified by explicit trajectories; a future P3-W path may coordinate them only if P2R authorizes that branch.
 - Review 2 also makes explicit that an industrial-style unit-load master would normally distinguish raw request, rate/limit-conditioned effective demand, controller/actuator demand and committed physical actuator state, with directional hold/inhibit reasoning. The current simulator does not claim this complete plant-wide demand-shaping layer.
 - No qualified 5→10 MWe ramp-rate/stable-range claim exists until the Closure Plan reaches P4 PASS; frequency recovery or a transient load response alone is not equivalent to a qualified sustained operating point.
+- A hand calculation on trial 105 puts the steady limit of the present turbine flow resistance near 6.3 MWe at 6.64 MPa drum pressure, and that of the 40 MW condenser near 7 MWe. Both belong to the shared desktop composition, exact-v9 included; not measured (document 107).
+- With the generator paralleled the governor does not follow the requested power: the droop reference moves the admission valve by only 0.15% per MWe and the integral term follows synchronous speed. Load rises of 1 MWe were completed in the R4 trials only after a temporary loss of synchronism (document 108).
 
 ## Numerical coupling
 

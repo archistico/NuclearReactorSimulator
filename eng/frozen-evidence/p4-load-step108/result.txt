@@ -1,0 +1,47 @@
+increment 1 MWe every 600 s
+    628 s raised to 6.00             MWe 5.823  shaft 6.442  valve 57.10 % (integral 56.21)  Hz 49.447..50.051  angle 3.14 rad  turns 23  pump 98.8..105.0  level 0.498..0.509 
+    928 s held at the top            MWe 5.861  shaft 6.481  valve 57.09 % (integral 56.19)  Hz 50.000..50.000  angle 0.37 rad  turns 0  pump 98.8..100.5  level 0.498..0.502 
+   1528 s lowered to 5.00            MWe 5.058  shaft 5.661  valve 54.47 % (integral 53.71)  Hz 49.995..50.163  angle 3.14 rad  turns 2  pump 99.6..103.7  level 0.496..0.519 
+   1828 s held at 5                  MWe 5.015  shaft 5.617  valve 54.48 % (integral 53.73)  Hz 50.000..50.000  angle 0.12 rad  turns 0  pump 99.5..99.6  level 0.519..0.520 
+
+increment 0.5 MWe every 300 s
+    314 s raised to 5.50             MWe 5.137  shaft 5.742  valve 29.51 % (integral 28.69)  Hz 49.886..50.001  angle 1.23 rad  turns 0  pump 99.3..100.7  level 0.483..0.505 
+    626 s raised to 6.00             MWe 5.808  shaft 6.427  valve 53.51 % (integral 52.61)  Hz 49.465..50.051  angle 3.14 rad  turns 20  pump 99.2..105.5  level 0.482..0.496 
+    926 s held at the top            MWe 5.837  shaft 6.456  valve 53.50 % (integral 52.60)  Hz 50.000..50.000  angle 0.40 rad  turns 0  pump 98.7..99.2  level 0.493..0.496 
+   1226 s lowered to 5.50            MWe 5.642  shaft 6.257  valve 53.31 % (integral 52.48)  Hz 49.996..50.054  angle 0.76 rad  turns 0  pump 98.8..101.6  level 0.492..0.503 
+   1526 s lowered to 5.00            MWe 5.125  shaft 5.729  valve 52.05 % (integral 51.29)  Hz 49.994..50.126  angle 3.14 rad  turns 1  pump 99.7..102.2  level 0.502..0.516 
+   1826 s held at 5                  MWe 5.026  shaft 5.628  valve 52.08 % (integral 51.32)  Hz 50.000..50.000  angle 0.26 rad  turns 0  pump 99.4..99.7  level 0.516..0.519 
+
+increment 0.25 MWe every 150 s
+    157 s raised to 5.25             MWe 5.073  shaft 5.677  valve 29.38 % (integral 28.61)  Hz 49.943..50.002  angle 0.54 rad  turns 0  pump 99.6..100.4  level 0.494..0.503 
+    314 s raised to 5.50             MWe 5.122  shaft 5.727  valve 29.52 % (integral 28.70)  Hz 49.941..50.002  angle 1.08 rad  turns 0  pump 99.9..100.7  level 0.484..0.495 
+    471 s raised to 5.75             MWe 5.503  shaft 6.116  valve 40.28 % (integral 39.44)  Hz 49.567..50.052  angle 3.14 rad  turns 9  pump 99.6..102.5  level 0.484..0.490 
+    627 s raised to 6.00             MWe 5.581  shaft 6.195  valve 40.42 % (integral 39.53)  Hz 49.933..50.003  angle 1.56 rad  turns 0  pump 98.8..100.9  level 0.484..0.491 
+    927 s held at the top            MWe 5.648  shaft 6.263  valve 40.38 % (integral 39.49)  Hz 50.000..50.000  angle 1.03 rad  turns 0  pump 98.8..100.6  level 0.478..0.484 
+   1077 s lowered to 5.75            MWe 5.653  shaft 6.268  valve 40.24 % (integral 39.37)  Hz 49.996..50.029  angle 0.80 rad  turns 0  pump 100.0..100.7  level 0.477..0.480 
+   1227 s lowered to 5.50            MWe 5.637  shaft 6.252  valve 40.11 % (integral 39.28)  Hz 49.999..50.022  angle 0.32 rad  turns 0  pump 100.0..101.3  level 0.479..0.484 
+   1377 s lowered to 5.25            MWe 5.471  shaft 6.082  valve 40.04 % (integral 39.25)  Hz 49.998..50.019  angle 0.78 rad  turns 0  pump 100.2..101.6  level 0.483..0.490 
+   1527 s lowered to 5.00            MWe 5.262  shaft 5.870  valve 39.99 % (integral 39.23)  Hz 49.997..50.022  angle 1.07 rad  turns 0  pump 100.5..101.8  level 0.489..0.498 
+   1827 s held at 5                  MWe 5.104  shaft 5.708  valve 40.05 % (integral 39.29)  Hz 50.000..50.000  angle 0.57 rad  turns 0  pump 99.7..100.6  level 0.498..0.503 
+
+increment 0.1 MWe every 60 s
+    319 s raised to 5.50             MWe 5.114  shaft 5.718  valve 29.53 % (integral 28.71)  Hz 49.973..50.003  angle 0.99 rad  turns 0  pump 99.8..100.6  level 0.486..0.501 
+    633 s raised to 6.00             MWe 5.636  shaft 6.251  valve 46.37 % (integral 45.50)  Hz 49.589..50.051  angle 3.14 rad  turns 14  pump 99.0..102.0  level 0.483..0.487 
+    933 s held at the top            MWe 5.757  shaft 6.375  valve 46.33 % (integral 45.43)  Hz 50.000..50.001  angle 0.84 rad  turns 0  pump 99.1..101.9  level 0.485..0.488 
+   1233 s lowered to 5.50            MWe 5.701  shaft 6.317  valve 46.08 % (integral 45.25)  Hz 49.994..50.024  angle 0.54 rad  turns 0  pump 99.1..100.9  level 0.485..0.492 
+   1533 s lowered to 5.00            MWe 5.280  shaft 5.887  valve 45.98 % (integral 45.22)  Hz 49.998..50.014  angle 0.84 rad  turns 0  pump 100.7..101.3  level 0.492..0.506 
+   1833 s held at 5                  MWe 5.096  shaft 5.700  valve 46.06 % (integral 45.30)  Hz 50.000..50.000  angle 0.61 rad  turns 0  pump 99.6..100.9  level 0.506..0.511 
+
+increment 0.25 MWe every 1800 s
+   1807 s raised to 5.25             MWe 5.130  shaft 5.735  valve 29.37 % (integral 28.58)  Hz 49.943..50.002  angle 0.54 rad  turns 0  pump 99.6..100.4  level 0.486..0.503 
+   2107 s held at the top            MWe 5.129  shaft 5.734  valve 29.37 % (integral 28.58)  Hz 50.000..50.000  angle 0.25 rad  turns 0  pump 100.0..100.1  level 0.486..0.486 
+   3907 s lowered to 5.00            MWe 5.002  shaft 5.604  valve 29.28 % (integral 28.53)  Hz 49.999..50.016  angle 0.25 rad  turns 0  pump 99.9..101.3  level 0.485..0.493 
+   4207 s held at 5                  MWe 5.002  shaft 5.604  valve 29.28 % (integral 28.53)  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.1  level 0.493..0.493 
+
+increment 0.25 MWe every 900 s
+    907 s raised to 5.25             MWe 5.141  shaft 5.745  valve 29.37 % (integral 28.58)  Hz 49.943..50.002  angle 0.54 rad  turns 0  pump 99.6..100.4  level 0.486..0.503 
+   1814 s raised to 5.50             MWe 5.142  shaft 5.746  valve 29.52 % (integral 28.69)  Hz 49.936..50.005  angle 0.96 rad  turns 0  pump 99.7..100.2  level 0.483..0.486 
+   2114 s held at the top            MWe 5.140  shaft 5.745  valve 29.52 % (integral 28.69)  Hz 50.000..50.000  angle 0.83 rad  turns 0  pump 100.0..100.1  level 0.483..0.483 
+   3014 s lowered to 5.25            MWe 5.108  shaft 5.713  valve 29.38 % (integral 28.59)  Hz 49.999..50.017  angle 0.83 rad  turns 0  pump 99.9..101.3  level 0.482..0.486 
+   3914 s lowered to 5.00            MWe 5.015  shaft 5.617  valve 29.28 % (integral 28.53)  Hz 49.999..50.016  angle 0.29 rad  turns 0  pump 99.9..101.3  level 0.485..0.491 
+   4214 s held at 5                  MWe 5.009  shaft 5.612  valve 29.28 % (integral 28.53)  Hz 50.000..50.000  angle 0.03 rad  turns 0  pump 99.9..100.0  level 0.491..0.492 

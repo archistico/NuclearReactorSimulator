@@ -82,7 +82,9 @@ la percentuale di completamento di questa sequenza.
 | Seconda prova R4 | Prova 68: 600 s a 5 MWe completi; salita fermata circa 123 s dopo il comando di carico. | R4 non superato; materialità non valutata. Causa: salto di pressione di C4 nel liquido. |
 | Riparazione del liquido | Prova 70: PASS; salto ai confini sotto 0,005 kPa, altri rami identici. | Cambia tre pressioni del punto R3. Vicino a 350 °C resta la vecchia formula. |
 | Nuovo punto e qualifica R3 | Punto 71 e qualifica 72 conformi; Exact-V9 identico. | 120 s a 5 MWe costanti; residui fino a 0,953 su 100 passi. Revisione 73 approvata: R3 PASS. |
-| R3 con ricircolo riparato | Punto 103 e qualifica 104 conformi; Exact-V9 identico. | 120 s a 5 MWe costanti; residui fino a 0,0049. In attesa di revisione; 6 MWe da misurare. |
+| R3 con ricircolo riparato | Punto 103 e qualifica 104 conformi; Exact-V9 identico. | 120 s a 5 MWe costanti; residui fino a 0,0049. Revisione 104 approvata: R3 PASS. |
+| R4 con ricircolo riparato | Prova 105: pompa stabile a 100,05 kg/s dopo un'ora a 6 MWe. | Una sola salita 5→6 MWe; regola per portate quasi costanti approvata prima della prova. Revisione 105 approvata: R4 PASS. |
+| R5 con ricircolo riparato | Confronto 106: nessuna riga bloccante su 27.414. | Stessi limiti d'uso della revisione 81. Revisione 106 approvata: R5 PASS. |
 | Terza prova R4 | Prova 74: percorso completo, nessun limite violato, due processi identici. | `R4-REFERENCE-GAP`: 5 portate su 288 senza riferimento IF97. |
 | Giudizio R4 76 | Stessi dati, ricerca IF97 estesa al confine di saturazione: rapporto massimo 0,0104, limite 0,1. | Correzione decisa dopo la misura. La deriva della portata resta senza causa. Revisione 77 approvata: R4 PASS. |
 | Confronto IF97 R5 | Contratto 79: VR2 ripetuto con C4, 12.000 stati fuori dai nodi e 864 visitati in R4. Nessun blocco. | Vapore oltre 30 K di surriscaldamento solo qualitativo, errore fino al 22,7%. Revisione 81 approvata: R5 PASS. |

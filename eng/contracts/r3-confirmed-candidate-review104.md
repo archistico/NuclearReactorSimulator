@@ -1,7 +1,7 @@
 # Revisione di R3 con il ricircolo riparato
 
-**Esito: `PASS-R3-QUALIFICATION-PENDING-REVIEW`.** Eseguita una sola volta il 1° gennaio 2027; rilettura offline identica. In attesa di
-decisione dell'utente.
+**Esito: `PASS-R3-QUALIFICATION-PENDING-REVIEW`.** Eseguita una sola volta il 1° gennaio 2027; rilettura offline identica. Approvata
+dall'utente il 1° gennaio 2027: **R3 PASS** con il ricircolo riparato; approvate anche le regole della prova R4 105.
 
 ## Punto 103: confermato
 
