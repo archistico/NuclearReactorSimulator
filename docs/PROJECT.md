@@ -40,7 +40,8 @@ Checkpoint del **1° gennaio 2027**.
 - **Attivazione confermata** dall'utente il 1° gennaio 2027.
 - **P5 eseguito:** sette tratte, circa 30 ore simulate, nessun criterio mancato ([revisione 125](../eng/contracts/m10-final-campaign125-review.md)), approvata. Ogni manovra lascia però un po' di vapore in più davanti alla turbina: provate quattro manovre consecutive.
 - **P6 concluso:** interfaccia accettata, verifica cumulativa 23 su 23, CI verde e causa della prova settimanale trovata ([documento 126](../eng/contracts/m10-closure126.md)).
-- **Prossimo passo:** adottare i piani di M11 e definire M11.1.
+- **Candidato per la versione 11:** portata della turbina corretta, interno e non qualificato ([ADR 0221](adr/0221-cone-law-turbine-candidate.md)). Versioni 9 e 10 identiche a prima.
+- **Prossimo passo:** approvare il [contratto 128](../eng/contracts/turbine-candidate128.md) con le sue prove.
 - **M10 chiuso** il 2 gennaio 2027.
 
 | Ambito | Stato verificato |
@@ -61,7 +62,7 @@ Checkpoint del **1° gennaio 2027**.
 | Prova R4 105 | **PASS** revisionato (revisione 105): pompa fra 98,76 e 104,96 kg/s, 0,14 kg/s di variazione negli ultimi 30 minuti; effetto dell'errore di pressione fino allo 0,70%. |
 | Confronto IF97 R5 106 | **PASS** revisionato (revisione 106): zero righe bloccanti su 27.414; stati visitati entro 1,45%. |
 | Manovra P4 113 | **PASS** revisionato (revisione 113): angolo massimo 0,365 rad, 6,000 e 5,000 MWe finali, pressione ferma a entrambe le potenze. |
-| Suite ordinaria | 1.467 superati, zero fallimenti, 182 espliciti non eseguiti. |
+| Suite ordinaria | 1.483 superati, zero fallimenti, 184 espliciti non eseguiti. |
 
 ### Questioni aperte
 
@@ -1493,7 +1494,7 @@ però stati già risolti, compresi tre nodi del punto R3.
 ## Handoff
 
 La causa della deriva è confermata; la riparazione del ricircolo è confermata a 5 MWe e nella manovra 5→6→5. La versione 10 è attiva. La prossima attività è
-preparare M11, dopo la [chiusura di M10](../eng/contracts/m10-closure126.md). Il contratto 124 si rilegge dal repository; se `src` e `tests` cambiano, con `baseline-restore-124`. Con l'attivazione `src` e `tests` sono cambiati: le prove da 118 a 122 si rileggono
+approvare il [contratto 128](../eng/contracts/turbine-candidate128.md), dopo la [chiusura di M10](../eng/contracts/m10-closure126.md). Il contratto 124 si rilegge, ora che `src` e `tests` sono cambiati, dalla cartella ricostruita con `baseline-restore-124`. Con l'attivazione `src` e `tests` sono cambiati: le prove da 118 a 122 si rileggono
 dalla cartella ricostruita con `baseline-restore-122`. La prova P4 113 si
 rilegge dalla cartella ricostruita con `baseline-restore-113`. P3-R1, VR4, VR3, R5 e R4 si
 rileggono dalla cartella ricostruita con `baseline-restore-94`, perché `src` e `tests` sono cambiati,

@@ -1,0 +1,24 @@
+using System.Globalization; using System.Security.Cryptography; using System.Runtime.InteropServices;
+using NuclearReactorSimulator.Application.ControlRoom; using NuclearReactorSimulator.Application.Scenarios.Training;
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+string[] names = ["hold", "raise-lower", "scram", "breaker", "trip"];
+var lines = new string[names.Length * 2];
+Parallel.For(0, lines.Length, i => lines[i] = Run(i % 2 == 0, names[i / 2]));
+foreach (var l in lines) Console.WriteLine(l);
+static string Run(bool ten, string name) {
+  var e = (IntegratedAutomaticOperationRuntimeEngine)(ten ? DesktopSustainedGenerationInitialConditionFactory.CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine(TimeSpan.FromMilliseconds(10)) : new DesktopSustainedGenerationPostMoistureEquilibriumCandidateInitialConditionFactory().CreateRuntimeEngine());
+  using var h = IncrementalHash.CreateHash(HashAlgorithmName.SHA256); string first = "";
+  void Add(double d) { Span<double> x = [d]; h.AppendData(MemoryMarshal.AsBytes(x)); }
+  var g = e.LatestCanonicalSnapshot.Control.ProtectedControl.FullPlant.IntegratedCycle.Generators.Single(); int secs = ten ? 240 : 90; string end = "";
+  if (ten && name == "hold") first = " total flow " + e.LatestCanonicalSnapshot.Control.ProtectedControl.FullPlant.IntegratedCycle.TurbineExpansion.StageGroups.Single().TotalTransferredMassFlowRate.KilogramsPerSecond.ToString("G17");
+  void Load(bool up) { for (int k = 0; k < (ten ? 5 : 1); k++) e.QueueOperatorCommand(new ControlRoomCommand(up ? ControlRoomCommandKind.GeneratorLoadRaise : ControlRoomCommandKind.GeneratorLoadLower, g.GeneratorId, ControlRoomCommandTargetKind.Generator)); }
+  int s = 0;
+  try { for (; s < secs; s++) {
+    if (name == "raise-lower" && s == 5) Load(true); if (name == "raise-lower" && s == secs / 2) Load(false);
+    if (s == 5 && name == "scram") e.QueueOperatorCommand(new ControlRoomCommand(ControlRoomCommandKind.ReactorScram));
+    if (s == 5 && name == "trip") e.QueueOperatorCommand(new ControlRoomCommand(ControlRoomCommandKind.TurbineTrip));
+    if (s == 5 && name == "breaker") e.QueueOperatorCommand(new ControlRoomCommand(ControlRoomCommandKind.GeneratorBreakerOpen, g.BreakerId, ControlRoomCommandTargetKind.Breaker));
+    for (int k = 0; k < 100; k++) { e.Step(ControlRoomRunState.Running); var p = e.CurrentState.PlantState.PlantState; foreach (var n in p.FluidNodes) { Add(n.Mass.Kilograms); Add(n.SpecificInternalEnergy.JoulesPerKilogram); Add(n.Pressure.Pascals); } var y = e.LatestCanonicalSnapshot.Control.ProtectedControl.FullPlant; Add(y.ReactorThermalPower.Watts); Add(y.IntegratedCycle.Generators.Single().ElectricalOutputPower.Watts); Add(y.IntegratedCycle.TurbineExpansion.Rotors.Single().FinalAngularSpeed.RadiansPerSecond); }
+  } } catch (Exception x) { end = " " + x.GetType().Name; }
+  return $"{(ten ? "v10" : "v9")} {name} {s} s{end} {Convert.ToHexString(h.GetHashAndReset())}{first}";
+}

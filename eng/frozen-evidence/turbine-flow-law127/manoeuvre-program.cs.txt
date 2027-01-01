@@ -1,0 +1,33 @@
+using System.Globalization;
+using NuclearReactorSimulator.Application.ControlRoom;
+using NuclearReactorSimulator.Application.ControlRoom.Automation;
+using NuclearReactorSimulator.Application.Scenarios.Training;
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+var e = (IntegratedAutomaticOperationRuntimeEngine)DesktopSustainedGenerationInitialConditionFactory.CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine(TimeSpan.FromMilliseconds(10));
+string gen = e.LatestCanonicalSnapshot.Control.ProtectedControl.FullPlant.IntegratedCycle.Generators.Single().GeneratorId;
+int cycles = int.Parse(args[0]), hold = int.Parse(args[1]); int t = 0, full = 0; string? stop = null;
+double ang = 0, fl = 99, fh = 0, pl = 999, ph = 0, ll = 9, lh = 0, lastOff = 0, want = 5; int phaseStart = 0;
+Console.WriteLine($"law {Environment.GetEnvironmentVariable("LAB_LAW")} vol {Environment.GetEnvironmentVariable("LAB_VOL")}");
+void Sec() {
+  for (int k = 0; k < 100 && stop is null; k++) {
+    try { e.Step(ControlRoomRunState.Running); } catch (Exception x) { stop = x.Message; return; }
+    var c = e.LatestCanonicalSnapshot.Control.ProtectedControl; var y = c.FullPlant.IntegratedCycle; var g = y.Generators.Single();
+    ang = Math.Max(ang, Math.Abs(Math.IEEERemainder(g.FinalElectricalPhaseAngle.Radians - y.GeneratorGrid.Grid.FinalPhaseAngle.Radians, 2 * Math.PI)));
+    double f = g.FinalElectricalFrequency.Hertz; fl = Math.Min(fl, f); fh = Math.Max(fh, f);
+    double p = y.PrimaryCircuit.MainCirculation.TotalPumpMassFlowRate.KilogramsPerSecond; pl = Math.Min(pl, p); ph = Math.Max(ph, p);
+    double l = y.PrimaryCircuit.SteamDrums.Drums.Single().LiquidLevelFraction.Fraction; ll = Math.Min(ll, l); lh = Math.Max(lh, l);
+    if (Math.Abs(g.ElectricalOutputPower.Megawatts - want) > 0.05) lastOff = t + 1;
+    if (c.Protection.ReactorScramActive || c.Protection.TurbineTripActive || c.Protection.GeneratorTripActive) stop = "trip";
+    if (!y.PrimaryCircuit.HydraulicNumerics.Converged) stop = "hydraulics";
+  }
+  t++; if (Valve() > 99) full++;
+}
+double Valve() => e.LatestCanonicalSnapshot.Control.ProtectedControl.FullPlant.IntegratedCycle.TurbineExpansion.MainSteamNetwork.AdmissionTrains.Single().ControlValve.EffectivePosition.Percent;
+void Report(string w) {
+  var y = e.LatestCanonicalSnapshot.Control.ProtectedControl.FullPlant.IntegratedCycle; var pl2 = e.CurrentState.PlantState.PlantState; var s = y.TurbineExpansion.StageGroups.Single(); var d = y.PrimaryCircuit.SteamDrums.Drums.Single();
+  Console.WriteLine($"{t,5} s {w,-8} MWe {y.Generators.Single().ElectricalOutputPower.Megawatts:F4} valve {Valve():F2} inlet {pl2.GetFluidNode("turbine-inlet").Pressure.Megapascals:F4} ctl {pl2.GetFluidNode("control-out").Pressure.Megapascals:F4} flow {s.EffectiveMassFlowRate.KilogramsPerSecond:F9} work {s.EffectiveIdealSpecificWork.KilojoulesPerKilogram:F1}/{s.NominalSpecificWork.KilojoulesPerKilogram:F1} drum {d.Pressure.Megapascals:F4} level {d.LiquidLevelFraction.Fraction:F4} | last off target +{Math.Max(0, lastOff - phaseStart)} s, full open {full} s, angle {ang:F3}, Hz {fl:F4}-{fh:F4}, pump {pl:F2}-{ph:F2}, level {ll:F3}-{lh:F3} {stop}");
+  (ang, fl, fh, pl, ph, ll, lh, full) = (0, 99, 0, 999, 0, 9, 0, 0);
+}
+void Move(bool up) { want = up ? 6 : 5; for (int i = 0; i < 10; i++) e.QueueOperatorCommand(new ControlRoomCommand(up ? ControlRoomCommandKind.GeneratorLoadRaise : ControlRoomCommandKind.GeneratorLoadLower, gen, ControlRoomCommandTargetKind.Generator)); do Sec(); while (e.LoadTargetWatts is not null && stop is null); phaseStart = t; Report(up ? "raised" : "lowered"); for (int i = 0; i < hold && stop is null; i++) { Sec(); if (i == hold / 2) Report("mid"); } Report(up ? "top" : "after"); }
+Sec(); Report("1 s"); for (int i = 0; i < 119 && stop is null; i++) Sec(); Report("before");
+for (int i = 0; i < cycles && stop is null; i++) { Move(true); if (stop is null) Move(false); }

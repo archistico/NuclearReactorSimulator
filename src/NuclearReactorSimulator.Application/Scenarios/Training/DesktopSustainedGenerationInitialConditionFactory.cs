@@ -32,6 +32,18 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
     private const double LoadedStopOutletSteamTemperatureCelsius = 276.755d;
     private const double LoadedMainSteamLineResistancePascalSecondsSquaredPerKilogramSquared = 850d;
 
+    private const double PressurizedSteamPathNodeVolumeCubicMetres = 100d;
+
+    /// <summary>
+    /// Cone law through the turbine state of trial 103. The flow is the whole mixture crossing the admission valves there, moisture included.
+    /// </summary>
+    private static readonly TurbineConeLawDefinition ConfirmedEquilibriumConeLaw = new(
+        MassFlowRate.FromKilogramsPerSecond(13.193523499260625d),
+        Pressure.FromPascals(3869733.183677666d),
+        Density.FromKilogramsPerCubicMetre(19.658261369837187d),
+        Pressure.FromPascals(8783.88827124997d),
+        maximumAdmissionFlowRatio: 2d);
+
     /// <summary>Load command of the opt-in C4 candidate: 0.1 MWe, so that one command never pulls the generator out of step.</summary>
     private static readonly ControlRoomRuntimeCommandPolicy FineLoadCommandPolicy = new(
         10d,
@@ -480,8 +492,20 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
     /// previous reference-consistent candidate it also moves the authored neutron population, solid temperatures, control
     /// valve and secondary pump speeds, and its governor follows the requested power (document 108). It stays internal and non-default; canonical exact-v9 is unchanged.
     /// </summary>
-    internal static IControlRoomRuntimeEngine CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine(
-        TimeSpan runtimeStep)
+    internal static IControlRoomRuntimeEngine CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine(TimeSpan runtimeStep) =>
+        CreateConfirmedEquilibriumRuntimeEngine(runtimeStep, turbineConeLaw: null, turbineAdmissionVolumeScale: 1d);
+
+    /// <summary>
+    /// Opt-in candidate for a later desktop version (document 127, ADR 0221): the same operating point with the cone law in the turbine and a tenth of the
+    /// steam volume between the control valve and the turbine. Pressures, temperatures and flows of the point do not change, only the two stored masses.
+    /// </summary>
+    internal static IControlRoomRuntimeEngine CreateConeLawTurbineCandidateRuntimeEngine(TimeSpan runtimeStep) =>
+        CreateConfirmedEquilibriumRuntimeEngine(runtimeStep, ConfirmedEquilibriumConeLaw, turbineAdmissionVolumeScale: 0.1d);
+
+    private static IControlRoomRuntimeEngine CreateConfirmedEquilibriumRuntimeEngine(
+        TimeSpan runtimeStep,
+        TurbineConeLawDefinition? turbineConeLaw,
+        double turbineAdmissionVolumeScale)
     {
         if (runtimeStep <= TimeSpan.Zero)
         {
@@ -498,7 +522,7 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
 
         var fluidNodeSeeds = new OperationalFluidNodeSeed[]
         {
-            new OperationalFluidNodeSeed.ConservedInventory("control-out", 2056.02358111927d, 5311089264.25399d, 4043802.246003201d, 524.154154587603d, FluidPhase.SaturatedMixture, 0.9878273206454273d),
+            new OperationalFluidNodeSeed.ConservedInventory("control-out", 2056.02358111927d * turbineAdmissionVolumeScale, 5311089264.25399d * turbineAdmissionVolumeScale, 4043802.246003201d, 524.154154587603d, FluidPhase.SaturatedMixture, 0.9878273206454273d),
             new OperationalFluidNodeSeed.ConservedInventory("drum", 3918.1887923893237d, 5036347979.752947d, 6412970.169852126d, 553.113847867912d, FluidPhase.SaturatedMixture, 0.04228479781908617d),
             new OperationalFluidNodeSeed.ConservedInventory("exhaust", 66.05126672219595d, 147855961.89502528d, 8783.88827124997d, 316.4428024614705d, FluidPhase.SaturatedMixture, 0.9132870306792278d),
             new OperationalFluidNodeSeed.ConservedInventory("feedwater-inventory", 9897.552588512845d, 1907378483.3768687d, 19716.497833413658d, 319.17561291780345d, FluidPhase.SubcooledLiquid, null),
@@ -509,7 +533,7 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
             new OperationalFluidNodeSeed.ConservedInventory("steam", 3304.82029014311d, 8547400335.402313d, 6395563.263622276d, 552.933487706289d, FluidPhase.SaturatedMixture, 0.999865438197995d),
             new OperationalFluidNodeSeed.ConservedInventory("stop-out", 3130.313042951749d, 8094496395.871647d, 6073535.498321817d, 549.5321210911538d, FluidPhase.SaturatedMixture, 0.9975161651488132d),
             new OperationalFluidNodeSeed.ConservedInventory("suction", 7503.398868503914d, 9213681027.412651d, 6413970.169856134d, 553.1140273305697d, FluidPhase.SubcooledLiquid, null),
-            new OperationalFluidNodeSeed.ConservedInventory("turbine-inlet", 1965.8261369837187d, 5077763158.999654d, 3869733.183677666d, 521.5515528376395d, FluidPhase.SaturatedMixture, 0.987454329334234d),
+            new OperationalFluidNodeSeed.ConservedInventory("turbine-inlet", 1965.8261369837187d * turbineAdmissionVolumeScale, 5077763158.999654d * turbineAdmissionVolumeScale, 3869733.183677666d, 521.5515528376395d, FluidPhase.SaturatedMixture, 0.987454329334234d),
         };
 
         return CreateRuntimeEngine(
@@ -534,7 +558,9 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
             commandPolicy: FineLoadCommandPolicy,
             condenserDrivingTemperatureMode: CondenserDrivingTemperatureMode.SaturationAtSteamSpacePressure,
             mainCirculationLinearFlowLimit: MassFlowRate.FromKilogramsPerSecond(40d),
-            includeMainCirculationPumpStoppedScram: true);
+            includeMainCirculationPumpStoppedScram: true,
+            turbineConeLaw: turbineConeLaw,
+            turbineAdmissionNodeVolumeCubicMetres: PressurizedSteamPathNodeVolumeCubicMetres * turbineAdmissionVolumeScale);
     }
 
     /// <summary>
@@ -630,7 +656,9 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
         ControlRoomRuntimeCommandPolicy? commandPolicy = null,
         CondenserDrivingTemperatureMode condenserDrivingTemperatureMode = CondenserDrivingTemperatureMode.SteamSpaceTemperature,
         MassFlowRate? mainCirculationLinearFlowLimit = null,
-        bool includeMainCirculationPumpStoppedScram = false)
+        bool includeMainCirculationPumpStoppedScram = false,
+        TurbineConeLawDefinition? turbineConeLaw = null,
+        double? turbineAdmissionNodeVolumeCubicMetres = null)
         => ColdShutdownInitialConditionFactory.CreateRuntimeEngineForOperationalSeed(
             initialNeutronPopulationOverride ?? GenerationReadySeed,
             mainCirculationRunning: true,
@@ -666,8 +694,8 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
             levelControllerIntegralGainPerSecond: 0.001d,
             hotwellControllerIntegralGainPerSecond: -0.000001d,
             exhaustSteamSpaceVolumeCubicMetres: 1_000d,
-            pressurizedSteamPathNodeVolumeCubicMetres: 100d,
-            turbineExpansionResistancePascalSecondsSquaredPerKilogramSquared: 21_400d,
+            pressurizedSteamPathNodeVolumeCubicMetres: PressurizedSteamPathNodeVolumeCubicMetres,
+            turbineExpansionResistancePascalSecondsSquaredPerKilogramSquared: turbineConeLaw is null ? 21_400d : null,
             useThermodynamicTurbineWork: true,
             turbineStageEfficiencyPercent: 86d,
             generatorMaximumSynchronizingCorrectionPowerMegawatts: 0.5d,
@@ -712,5 +740,7 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
             commandPolicy: commandPolicy,
             condenserDrivingTemperatureMode: condenserDrivingTemperatureMode,
             mainCirculationLinearFlowLimit: mainCirculationLinearFlowLimit,
-            includeMainCirculationPumpStoppedScram: includeMainCirculationPumpStoppedScram);
+            includeMainCirculationPumpStoppedScram: includeMainCirculationPumpStoppedScram,
+            turbineConeLaw: turbineConeLaw,
+            turbineAdmissionNodeVolumeCubicMetres: turbineAdmissionNodeVolumeCubicMetres);
 }

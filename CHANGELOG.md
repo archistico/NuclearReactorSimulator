@@ -7,6 +7,8 @@ Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 ## 2027-01-02
 
 - **M10 chiuso** (documento 126): interfaccia della versione 10 accettata dall'utente, `LONG-SOAK-01` superato, controllo finale conforme. Simulatore e test invariati.
+- Studio 127 della portata della turbina, su una copia separata: trovata la causa esatta dell'accumulo di vapore e proposta una correzione per una futura versione 11.
+- **Candidato interno con la nuova portata della turbina** (ADR 0221): legge di Stodola, volumi ridotti e limite sulle valvole, tutto spento per impostazione predefinita. Versioni 9 e 10 identiche bit per bit.
 
 ## 2027-01-01
 

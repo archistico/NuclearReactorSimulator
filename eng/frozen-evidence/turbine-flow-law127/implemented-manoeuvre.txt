@@ -1,0 +1,9 @@
+law  vol
+    1 s 1 s      MWe 5.0000 valve 29.28 inlet 3.8697 ctl 4.0438 flow 13.028001899 work 500.0/500.0 drum 6.4130 level 0.5000 | last off target +0 s, full open 0 s, angle 0.000, Hz 50.0000-50.0000, pump 100.05-100.05, level 0.500-0.500
+  120 s before   MWe 5.0000 valve 29.28 inlet 3.8697 ctl 4.0438 flow 13.028001898 work 500.0/500.0 drum 6.4130 level 0.5000 | last off target +0 s, full open 0 s, angle 0.000, Hz 50.0000-50.0000, pump 100.05-100.05, level 0.500-0.500
+  421 s raised   MWe 5.9685 valve 45.22 inlet 4.5347 ctl 4.7778 flow 15.329546682 work 500.0/500.0 drum 6.4597 level 0.5189 | last off target +0 s, full open 0 s, angle 0.071, Hz 49.9987-50.0009, pump 99.91-100.10, level 0.500-0.519
+ 1322 s mid      MWe 6.0016 valve 42.29 inlet 4.5552 ctl 4.7969 flow 15.404830743 work 500.0/500.0 drum 6.6311 level 0.4928 | last off target +0 s, full open 0 s, angle 0.068, Hz 49.9999-50.0013, pump 100.09-100.23, level 0.493-0.519
+ 2221 s top      MWe 5.9999 valve 42.32 inlet 4.5601 ctl 4.8030 flow 15.400925141 work 500.0/500.0 drum 6.6432 level 0.4912 | last off target +0 s, full open 0 s, angle 0.003, Hz 50.0000-50.0000, pump 100.05-100.23, level 0.491-0.493
+ 2522 s lowered  MWe 5.0132 valve 27.98 inlet 3.8840 ctl 4.0569 flow 13.056454980 work 500.0/500.0 drum 6.5690 level 0.4863 | last off target +0 s, full open 0 s, angle 0.084, Hz 49.9990-50.0013, pump 100.05-100.92, level 0.484-0.491
+ 3423 s mid      MWe 5.0000 valve 28.30 inlet 3.8724 ctl 4.0470 flow 13.028030379 work 500.0/500.0 drum 6.5670 level 0.4881 | last off target +0 s, full open 0 s, angle 0.031, Hz 49.9987-50.0004, pump 99.73-100.83, level 0.486-0.488
+ 4322 s after    MWe 5.0000 valve 28.29 inlet 3.8719 ctl 4.0464 flow 13.028004554 work 500.0/500.0 drum 6.5666 level 0.4882 | last off target +0 s, full open 0 s, angle 0.000, Hz 50.0000-50.0000, pump 99.94-100.06, level 0.488-0.488

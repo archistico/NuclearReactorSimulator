@@ -1,0 +1,80 @@
+--- o/src/NuclearReactorSimulator.Application/Scenarios/PreStartup/ColdShutdownInitialConditionFactory.cs
++++ lab/src/NuclearReactorSimulator.Application/Scenarios/PreStartup/ColdShutdownInitialConditionFactory.cs
+@@ -835,8 +835,8 @@
+                 Node("suction"), Node("pressure"), Node("outlet"), Node("drum"), Node("steam", pressurizedSteamPathNodeVolumeCubicMetres),
+                 Node("header", pressurizedSteamPathNodeVolumeCubicMetres),
+                 Node("stop-out", pressurizedSteamPathNodeVolumeCubicMetres),
+-                Node("control-out", pressurizedSteamPathNodeVolumeCubicMetres),
+-                Node("turbine-inlet", pressurizedSteamPathNodeVolumeCubicMetres),
++                Node("control-out", pressurizedSteamPathNodeVolumeCubicMetres * double.Parse(Environment.GetEnvironmentVariable("LAB_VOL") ?? "1", System.Globalization.CultureInfo.InvariantCulture)),
++                Node("turbine-inlet", pressurizedSteamPathNodeVolumeCubicMetres * double.Parse(Environment.GetEnvironmentVariable("LAB_VOL") ?? "1", System.Globalization.CultureInfo.InvariantCulture)),
+                 Node("exhaust", exhaustSteamSpaceVolumeCubicMetres),
+                 Node("hotwell"), Node("feedwater-inventory"),
+             },
+--- o/src/NuclearReactorSimulator.Application/Scenarios/Training/DesktopSustainedGenerationInitialConditionFactory.cs
++++ lab/src/NuclearReactorSimulator.Application/Scenarios/Training/DesktopSustainedGenerationInitialConditionFactory.cs
+@@ -38,6 +38,7 @@
+         100_000d,
+         new CoordinatedLoadPolicy(maximumLoadWatts: 6_000_000d, loadWattsPerMinute: 200_000d, reactorWattsPerLoadWatt: 6.782505d));
+
++    private static readonly double LabVol = double.Parse(Environment.GetEnvironmentVariable("LAB_VOL") ?? "1", System.Globalization.CultureInfo.InvariantCulture);
+     public static InitialConditionReference Reference { get; } = new("integrated-operations-desktop-stable", 2);
+
+     public InitialConditionDescriptor Descriptor { get; } = new(
+@@ -498,7 +499,7 @@
+
+         var fluidNodeSeeds = new OperationalFluidNodeSeed[]
+         {
+-            new OperationalFluidNodeSeed.ConservedInventory("control-out", 2056.02358111927d, 5311089264.25399d, 4043802.246003201d, 524.154154587603d, FluidPhase.SaturatedMixture, 0.9878273206454273d),
++            new OperationalFluidNodeSeed.ConservedInventory("control-out", 2056.02358111927d * LabVol, 5311089264.25399d * LabVol, 4043802.246003201d, 524.154154587603d, FluidPhase.SaturatedMixture, 0.9878273206454273d),
+             new OperationalFluidNodeSeed.ConservedInventory("drum", 3918.1887923893237d, 5036347979.752947d, 6412970.169852126d, 553.113847867912d, FluidPhase.SaturatedMixture, 0.04228479781908617d),
+             new OperationalFluidNodeSeed.ConservedInventory("exhaust", 66.05126672219595d, 147855961.89502528d, 8783.88827124997d, 316.4428024614705d, FluidPhase.SaturatedMixture, 0.9132870306792278d),
+             new OperationalFluidNodeSeed.ConservedInventory("feedwater-inventory", 9897.552588512845d, 1907378483.3768687d, 19716.497833413658d, 319.17561291780345d, FluidPhase.SubcooledLiquid, null),
+@@ -509,7 +510,7 @@
+             new OperationalFluidNodeSeed.ConservedInventory("steam", 3304.82029014311d, 8547400335.402313d, 6395563.263622276d, 552.933487706289d, FluidPhase.SaturatedMixture, 0.999865438197995d),
+             new OperationalFluidNodeSeed.ConservedInventory("stop-out", 3130.313042951749d, 8094496395.871647d, 6073535.498321817d, 549.5321210911538d, FluidPhase.SaturatedMixture, 0.9975161651488132d),
+             new OperationalFluidNodeSeed.ConservedInventory("suction", 7503.398868503914d, 9213681027.412651d, 6413970.169856134d, 553.1140273305697d, FluidPhase.SubcooledLiquid, null),
+-            new OperationalFluidNodeSeed.ConservedInventory("turbine-inlet", 1965.8261369837187d, 5077763158.999654d, 3869733.183677666d, 521.5515528376395d, FluidPhase.SaturatedMixture, 0.987454329334234d),
++            new OperationalFluidNodeSeed.ConservedInventory("turbine-inlet", 1965.8261369837187d * LabVol, 5077763158.999654d * LabVol, 3869733.183677666d, 521.5515528376395d, FluidPhase.SaturatedMixture, 0.987454329334234d),
+         };
+
+         return CreateRuntimeEngine(
+--- o/src/NuclearReactorSimulator.Simulation/Physics/TurbineIsland/Turbine/TurbineStageMassFlowResolver.cs
++++ lab/src/NuclearReactorSimulator.Simulation/Physics/TurbineIsland/Turbine/TurbineStageMassFlowResolver.cs
+@@ -13,6 +13,8 @@
+ internal sealed class TurbineStageMassFlowResolver
+ {
+     private readonly TurbineExpansionSystemDefinition _definition;
++    private static readonly string Law = Environment.GetEnvironmentVariable("LAB_LAW") ?? "base";
++    private static readonly double Bleed = double.Parse(Environment.GetEnvironmentVariable("LAB_BLEED") ?? "1", System.Globalization.CultureInfo.InvariantCulture);
+     private readonly ValveFlowSolver _valveFlowSolver = new();
+
+     public TurbineStageMassFlowResolver(TurbineExpansionSystemDefinition definition)
+@@ -51,6 +53,16 @@
+
+         var hydraulicKilogramsPerSecond = Math.Sqrt(
+             drivingPascals / resistance.PascalSecondsSquaredPerKilogramSquared);
++        const double N = 13.028001899d / 0.987454329334234d;
++        if (Law.StartsWith("calfree")) { hydraulicKilogramsPerSecond = N * Math.Sqrt(drivingPascals / (3869733.183677666d - 8783.88827124997d)); }
++        if (Law.StartsWith("stodola"))
++        {
++            const double P0 = 3869733.183677666d, E0 = 8783.88827124997d, R0 = 19.658261369837187d;
++            var nominal = N;
++            var ratio = exhaust.Pressure.Pascals / inlet.Pressure.Pascals;
++            var ratio0 = E0 / P0;
++            hydraulicKilogramsPerSecond = nominal * Math.Sqrt(inlet.Pressure.Pascals * inlet.Density.KilogramsPerCubicMetre * (1d - (ratio * ratio)) / (P0 * R0 * (1d - (ratio0 * ratio0))));
++        }
+
+         // Keep the source-term drain bounded even under extreme transient pressure differentials. This guard does not set
+         // the steady-state flow; it only prevents one fixed step from removing more than half of the committed inlet mass.
+@@ -71,8 +83,9 @@
+             stopKilogramsPerSecond,
+             Math.Min(controlKilogramsPerSecond, admissionKilogramsPerSecond));
+
++        if (Law.EndsWith("free")) { return MassFlowRate.FromKilogramsPerSecond(pressureDrivenKilogramsPerSecond); }
+         return MassFlowRate.FromKilogramsPerSecond(
+-            Math.Min(pressureDrivenKilogramsPerSecond, admissionTrainKilogramsPerSecond));
++            Math.Min(pressureDrivenKilogramsPerSecond, admissionTrainKilogramsPerSecond * Bleed));
+     }
+
+     private MassFlowRate ResolveLegacyUpstreamMinimum(PlantState state, string admissionBoundaryId)

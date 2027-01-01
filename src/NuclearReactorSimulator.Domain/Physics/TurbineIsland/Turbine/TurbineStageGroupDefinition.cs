@@ -20,7 +20,8 @@ public sealed class TurbineStageGroupDefinition
         TurbineThermodynamicWorkDefinition? thermodynamicWork = null,
         TurbineAdmissionPhasePolicy admissionPhasePolicy = TurbineAdmissionPhasePolicy.LegacyUnrestricted,
         FluidEnergyTransportMode energyTransportMode = FluidEnergyTransportMode.SpecificInternalEnergy,
-        string? moistureDrainNodeId = null)
+        string? moistureDrainNodeId = null,
+        TurbineConeLawDefinition? coneLaw = null)
     {
         if (string.IsNullOrWhiteSpace(id))
         {
@@ -59,6 +60,11 @@ public sealed class TurbineStageGroupDefinition
                 nameof(expansionResistance),
                 expansionResistance,
                 "Turbine expansion resistance must be greater than zero when specified.");
+        }
+
+        if (coneLaw is not null && expansionResistance.HasValue)
+        {
+            throw new ArgumentException("A turbine stage group follows either the expansion resistance or the cone law, not both.", nameof(coneLaw));
         }
 
         if (!Enum.IsDefined(admissionPhasePolicy))
@@ -101,6 +107,7 @@ public sealed class TurbineStageGroupDefinition
         AdmissionPhasePolicy = admissionPhasePolicy;
         EnergyTransportMode = energyTransportMode;
         MoistureDrainNodeId = canonicalMoistureDrainNodeId;
+        ConeLaw = coneLaw;
     }
 
     public string Id { get; }
@@ -120,6 +127,11 @@ public sealed class TurbineStageGroupDefinition
     /// node to <see cref="ExhaustNodeId"/>. Null preserves the historical upstream-valve-minimum stage-flow law.
     /// </summary>
     public QuadraticHydraulicResistance? ExpansionResistance { get; }
+
+    /// <summary>
+    /// Optional compressible swallowing capacity, used instead of <see cref="ExpansionResistance"/>. Null in every version up to exact-v10.
+    /// </summary>
+    public TurbineConeLawDefinition? ConeLaw { get; }
 
     /// <summary>
     /// Optional current-model work closure. Null preserves the historical fixed nominal-specific-work law.

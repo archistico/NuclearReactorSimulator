@@ -157,7 +157,9 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
         ControlRoomRuntimeCommandPolicy? commandPolicy = null,
         CondenserDrivingTemperatureMode condenserDrivingTemperatureMode = CondenserDrivingTemperatureMode.SteamSpaceTemperature,
         MassFlowRate? mainCirculationLinearFlowLimit = null,
-        bool includeMainCirculationPumpStoppedScram = false)
+        bool includeMainCirculationPumpStoppedScram = false,
+        TurbineConeLawDefinition? turbineConeLaw = null,
+        double? turbineAdmissionNodeVolumeCubicMetres = null)
     {
         var effectiveRuntimeStep = runtimeStep ?? RuntimeStep;
         if (effectiveRuntimeStep <= TimeSpan.Zero)
@@ -256,7 +258,9 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
             turbineMoistureDrainNodeId,
             condenserDrivingTemperatureMode,
             mainCirculationLinearFlowLimit,
-            includeMainCirculationPumpStoppedScram);
+            includeMainCirculationPumpStoppedScram,
+            turbineConeLaw,
+            turbineAdmissionNodeVolumeCubicMetres ?? pressurizedSteamPathNodeVolumeCubicMetres);
         var solver = new IntegratedAutomaticOperationSolver(
             recipe.ReactorDefinition,
             recipe.SecondaryDefinition,
@@ -372,7 +376,9 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
         string? turbineMoistureDrainNodeId,
         CondenserDrivingTemperatureMode condenserDrivingTemperatureMode,
         MassFlowRate? mainCirculationLinearFlowLimit,
-        bool includeMainCirculationPumpStoppedScram)
+        bool includeMainCirculationPumpStoppedScram,
+        TurbineConeLawDefinition? turbineConeLaw,
+        double turbineAdmissionNodeVolumeCubicMetres)
     {
         if ((iodineXenonDefinition is null) != (initialIodineXenonState is null))
         {
@@ -681,6 +687,13 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
                 pressurizedSteamPathNodeVolumeCubicMetres,
                 "Operational-seed pressurized steam-path node volume must be finite and greater than zero.");
         }
+        if (!double.IsFinite(turbineAdmissionNodeVolumeCubicMetres) || turbineAdmissionNodeVolumeCubicMetres <= 0d)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(turbineAdmissionNodeVolumeCubicMetres),
+                turbineAdmissionNodeVolumeCubicMetres,
+                "Operational-seed turbine-admission node volume must be finite and greater than zero.");
+        }
         if (turbineExpansionResistancePascalSecondsSquaredPerKilogramSquared.HasValue
             && (!double.IsFinite(turbineExpansionResistancePascalSecondsSquaredPerKilogramSquared.Value)
                 || turbineExpansionResistancePascalSecondsSquaredPerKilogramSquared.Value <= 0d))
@@ -835,8 +848,8 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
                 Node("suction"), Node("pressure"), Node("outlet"), Node("drum"), Node("steam", pressurizedSteamPathNodeVolumeCubicMetres),
                 Node("header", pressurizedSteamPathNodeVolumeCubicMetres),
                 Node("stop-out", pressurizedSteamPathNodeVolumeCubicMetres),
-                Node("control-out", pressurizedSteamPathNodeVolumeCubicMetres),
-                Node("turbine-inlet", pressurizedSteamPathNodeVolumeCubicMetres),
+                Node("control-out", turbineAdmissionNodeVolumeCubicMetres),
+                Node("turbine-inlet", turbineAdmissionNodeVolumeCubicMetres),
                 Node("exhaust", exhaustSteamSpaceVolumeCubicMetres),
                 Node("hotwell"), Node("feedwater-inventory"),
             },
@@ -1182,7 +1195,8 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
                             ? TurbineAdmissionPhasePolicy.VaporMassFractionLimited
                             : TurbineAdmissionPhasePolicy.LegacyUnrestricted),
                     turbineEnergyTransportMode,
-                    turbineMoistureDrainNodeId),
+                    turbineMoistureDrainNodeId,
+                    turbineConeLaw),
             });
         var condensers = new CondenserSystemDefinition(
             "condensers",

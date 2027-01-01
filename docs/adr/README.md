@@ -263,3 +263,4 @@ This short list is a discovery aid rather than a substitute for `ARCHITECTURE.md
 - [ADR-0218](0218-saturation-driven-condenser-in-the-c4-candidate.md) — The condenser of the opt-in C4 candidate is driven by the saturation temperature
 - [ADR-0219](0219-pump-stop-and-common-load-ramp-in-the-c4-candidate.md) — Calm pump stop and common load ramp in the opt-in C4 candidate
 - [ADR-0220](0220-exact-v10-desktop-production-activation.md) — Exact-v10 becomes the desktop default
+- [ADR-0221](0221-cone-law-turbine-candidate.md) — Cone law and smaller steam volumes at the turbine, opt-in candidate

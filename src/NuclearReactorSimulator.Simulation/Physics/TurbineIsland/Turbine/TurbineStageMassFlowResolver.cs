@@ -29,6 +29,11 @@ internal sealed class TurbineStageMassFlowResolver
             throw new ArgumentOutOfRangeException(nameof(deltaTime));
         }
 
+        if (stage.ConeLaw is { } coneLaw)
+        {
+            return ResolveConeLawFlow(state, stage, coneLaw, deltaTime);
+        }
+
         return stage.ExpansionResistance is { } resistance
             ? ResolvePressureDrivenExpansionFlow(state, stage, resistance, deltaTime)
             : ResolveLegacyUpstreamMinimum(state, stage.AdmissionBoundaryId);
@@ -73,6 +78,22 @@ internal sealed class TurbineStageMassFlowResolver
 
         return MassFlowRate.FromKilogramsPerSecond(
             Math.Min(pressureDrivenKilogramsPerSecond, admissionTrainKilogramsPerSecond));
+    }
+
+    /// <summary>
+    /// The inlet pressure alone sets the flow, so steam stored behind a closing valve leaves through the stage. The admission
+    /// valves only cap the flow well above their own, which still isolates the stage when any of them is closed.
+    /// </summary>
+    private MassFlowRate ResolveConeLawFlow(PlantState state, TurbineStageGroupDefinition stage, TurbineConeLawDefinition coneLaw, TimeSpan deltaTime)
+    {
+        var boundary = _definition.MainSteamNetwork.GetTurbineAdmissionBoundary(stage.AdmissionBoundaryId);
+        var inlet = state.GetFluidNode(boundary.SourceNodeId);
+        var capacity = coneLaw.ResolveCapacity(inlet.Pressure, inlet.Density, state.GetFluidNode(stage.ExhaustNodeId).Pressure);
+        var drainableKilogramsPerSecond = 0.5d * inlet.Mass.Kilograms / deltaTime.TotalSeconds;
+        var admission = ResolveLegacyUpstreamMinimum(state, stage.AdmissionBoundaryId);
+        return MassFlowRate.FromKilogramsPerSecond(Math.Min(
+            Math.Min(capacity.KilogramsPerSecond, drainableKilogramsPerSecond),
+            coneLaw.MaximumAdmissionFlowRatio * admission.KilogramsPerSecond));
     }
 
     private MassFlowRate ResolveLegacyUpstreamMinimum(PlantState state, string admissionBoundaryId)

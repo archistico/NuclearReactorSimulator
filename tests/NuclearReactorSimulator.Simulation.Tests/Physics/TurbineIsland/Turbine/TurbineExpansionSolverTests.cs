@@ -176,6 +176,29 @@ public sealed class TurbineExpansionSolverTests
         Assert.True(resolved > MassFlowRate.Zero);
     }
 
+    [Theory]
+    [InlineData(0d)]
+    [InlineData(10d)]
+    [InlineData(100d)]
+    public void ConeLawStageFlow_FollowsTheInletPressureUpToTwiceTheAdmissionFlow(double controlValvePercent)
+    {
+        var coneLaw = new TurbineConeLawDefinition(
+            MassFlowRate.FromKilogramsPerSecond(20d), Pressure.FromMegapascals(5d), Density.FromKilogramsPerCubicMetre(1_000d), Pressure.FromMegapascals(0.01d), 2d);
+        TurbineStageGroupDefinition Stage(Fixture item) => Assert.Single(item.Definition.StageGroups);
+        var valve = ValvePosition.FromPercent(controlValvePercent);
+        var cone = CreateFixture(3_000d, Torque.Zero, tripCommand: false, coneLaw: coneLaw, controlValvePosition: valve);
+        var valvesOnly = CreateFixture(3_000d, Torque.Zero, tripCommand: false, controlValvePosition: valve);
+        var step = TimeSpan.FromMilliseconds(10d);
+
+        var admission = new TurbineStageMassFlowResolver(valvesOnly.Definition).Resolve(valvesOnly.PlantState, Stage(valvesOnly), step).KilogramsPerSecond;
+        var flow = new TurbineStageMassFlowResolver(cone.Definition).Resolve(cone.PlantState, Stage(cone), step).KilogramsPerSecond;
+        var inlet = cone.PlantState.GetFluidNode("turbine-inlet");
+        var capacity = coneLaw.ResolveCapacity(inlet.Pressure, inlet.Density, cone.PlantState.GetFluidNode("exhaust").Pressure).KilogramsPerSecond;
+
+        Assert.Equal(Math.Min(capacity, 2d * admission), flow, 12);
+        Assert.Equal(controlValvePercent == 0d, flow == 0d);
+    }
+
     [Fact]
     public void Step_SpecificEnthalpyModeAddsFlowWorkWithoutRetuningShaftWork()
     {
@@ -488,6 +511,7 @@ public sealed class TurbineExpansionSolverTests
         double inletSpecificInternalEnergyKilojoulesPerKilogram = 2_000d,
         TurbineRotorMechanicalLossDefinition? mechanicalLoss = null,
         QuadraticHydraulicResistance? expansionResistance = null,
+        TurbineConeLawDefinition? coneLaw = null,
         ValvePosition? controlValvePosition = null,
         FluidEnergyTransportMode energyTransportMode = FluidEnergyTransportMode.SpecificInternalEnergy,
         string? moistureDrainNodeId = null)
@@ -636,6 +660,7 @@ public sealed class TurbineExpansionSolverTests
                     SpecificEnergy.FromKilojoulesPerKilogram(500d),
                     TurbineEfficiency.FromPercent(80d),
                     expansionResistance: expansionResistance,
+                    coneLaw: coneLaw,
                     thermodynamicWork: thermodynamicWork,
                     admissionPhasePolicy: admissionPhasePolicy,
                     energyTransportMode: energyTransportMode,
