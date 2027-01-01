@@ -91,6 +91,7 @@ la percentuale di completamento di questa sequenza.
 | Cinetica neutronica VR1 | Contratto 90: equazioni a sei gruppi riprodotte entro 7,2e-9. | Valuta il solutore, non i parametri dell'impianto. |
 | Iodio e xeno VR3 | Contratto 83: caso pubblicato riprodotto entro 1,3e-9, picco entro 0,5 s. | Esito limitato: perdita di cifre a velocità quasi uguali, fino allo 0,29% fuori dai punti del contratto. Revisione 85 approvata: non bloccante. |
 | Calore di decadimento VR4 | Contratto 87: nessun modello collegato, potenza zero in tutti gli impianti. | Nessun confronto con ANS-5.1. Revisione 88 approvata: non bloccante. |
+| R3, R4 e R5 con il comando di carico riparato | Qualifica 109, prove 110 e 111 conformi; sincronismo mai perso. | 5–6 MWe, comandi da 0,1 MWe. Nell'ora osservata la pressione non è ancora ferma. In attesa di revisione. |
 
 ## Che cosa insegnano le prove R4
 

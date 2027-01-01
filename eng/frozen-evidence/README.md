@@ -28,7 +28,10 @@ usare oggi; questo indice descrive come trovare e autenticare le evidenze.
 | `r3-confirmed-candidate-qualification104/` | Qualifica R3 con il nuovo ricircolo: conforme, revisione 104 approvata. |
 | `r4-materiality-recheck105/` | Quarta prova R4, con ricircolo riparato: conforme, revisione 105 approvata. |
 | `r5-vr2-reentry106/` | Confronto R5 ripetuto sugli stati della prova 105: conforme, revisione 106 approvata. |
-| `p4-load-step108/` | Studio di progetto sul comando di carico; non è una qualifica. |
+| `p4-load-step108/` | Studi di progetto su comando di carico, guadagno e pressione; non sono una qualifica. |
+| `r3-confirmed-candidate-qualification109/` | Qualifica R3 con il regolatore di potenza: conforme, in attesa di revisione. |
+| `r4-materiality-recheck110/` | R4 con dieci comandi da 0,1 MWe e regola sul sincronismo: conforme, in attesa di revisione. |
+| `r5-vr2-reentry111/` | R5 sugli stati della prova 110: conforme, in attesa di revisione. |
 | `vr3-rate-gap-scan84/` | Scansione dopo VR3 delle velocità quasi uguali: solo risultato testuale. |
 | `r5-vapor-scan80/` | Scansione densa del vapore dopo R5: solo risultato testuale. |
 | `r4-reference-gap75/` | Diagnosi degli stati che il giudizio 74 non ha risolto: solo risultato testuale. |

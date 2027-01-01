@@ -36,7 +36,7 @@ aveva fallito. VR3, su iodio e xeno, è accettato come non bloccante; VR4, sul c
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | Riparare il comando di carico del candidato, come propone il [documento 108](../eng/contracts/p4-load-control-design108.md); da approvare. P3-R2 è concluso. | La potenza segue la richiesta senza perdere il sincronismo; R3 e R4 superati di nuovo. |
+| Adesso | Decidere le revisioni 109, 110 e 111 del candidato con il comando di carico riparato e i criteri di P4, [documento 112](../eng/contracts/p4-pressure-hold-design112.md). | Revisioni approvate; criteri fissati prima della prova. |
 | Poi | P4: manovra breve 5→6→5 MWe, secondo la scelta dell'utente sul [documento 107](../eng/contracts/p4-power-range-planning107.md). | Il candidato regge la manovra nei limiti. |
 | Dopo P4 | Decisione R6. | L'utente ha deciso il 1° gennaio 2027 di attendere almeno P4, ora 5→6→5. |
 

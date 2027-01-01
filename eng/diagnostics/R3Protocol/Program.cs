@@ -6,9 +6,9 @@ using R3Protocol;
 using static R3Protocol.Evidence;
 
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
-if (args.Length is < 1 or > 2 || args[0] is not ("self-test" or "review62" or "qualification61" or "qualification72" or "qualification104" or "qualification109" or "baseline-save" or "baseline-restore" or "baseline-restore-r3" or "baseline-restore-r4" or "baseline-restore-68" or "baseline-restore-94" or "baseline-restore-104" or "baseline-restore-106" or "verify" or "replay25" or "trial26" or "trial27" or "trial28" or "trial29" or "trial30" or "trial31" or "trial32" or "trial33" or "trial34" or "trial35" or "trial36" or "trial37" or "trial38" or "trial39" or "trial40" or "trial41" or "trial42" or "trial43" or "trial44" or "trial45" or "trial46" or "trial47" or "trial48" or "trial49" or "trial50" or "trial51" or "trial52" or "trial53" or "trial54" or "trial55" or "trial56" or "trial57" or "trial58"))
+if (args.Length is < 1 or > 2 || args[0] is not ("self-test" or "review62" or "qualification61" or "qualification72" or "qualification104" or "qualification109" or "baseline-save" or "baseline-restore" or "baseline-restore-r3" or "baseline-restore-r4" or "baseline-restore-68" or "baseline-restore-94" or "baseline-restore-104" or "baseline-restore-106" or "baseline-restore-111" or "verify" or "replay25" or "trial26" or "trial27" or "trial28" or "trial29" or "trial30" or "trial31" or "trial32" or "trial33" or "trial34" or "trial35" or "trial36" or "trial37" or "trial38" or "trial39" or "trial40" or "trial41" or "trial42" or "trial43" or "trial44" or "trial45" or "trial46" or "trial47" or "trial48" or "trial49" or "trial50" or "trial51" or "trial52" or "trial53" or "trial54" or "trial55" or "trial56" or "trial57" or "trial58"))
 {
-    Console.Error.WriteLine("Usage: R3Protocol self-test | review62 <record|review> | qualification61|qualification72|qualification104|qualification109 <fixtures|contract|execute|freeze|review> | baseline-save <name> | baseline-restore|baseline-restore-r3|baseline-restore-r4|baseline-restore-68|baseline-restore-94|baseline-restore-104|baseline-restore-106 <new-folder> | verify <protocol-id> | replay25 | trial26|trial27|trial28|trial29|trial30|trial31|trial32|trial33|trial34|trial35|trial36|trial37|trial38|trial39|trial40|trial41|trial42|trial43|trial44|trial45|trial46|trial47|trial48|trial49|trial50|trial51|trial52|trial53|trial54|trial55|trial56|trial57|trial58 <fixtures|contract|preexecution|execute|freeze|review>   (run from the repository root)");
+    Console.Error.WriteLine("Usage: R3Protocol self-test | review62 <record|review> | qualification61|qualification72|qualification104|qualification109 <fixtures|contract|execute|freeze|review> | baseline-save <name> | baseline-restore|baseline-restore-r3|baseline-restore-r4|baseline-restore-68|baseline-restore-94|baseline-restore-104|baseline-restore-106|baseline-restore-111 <new-folder> | verify <protocol-id> | replay25 | trial26|trial27|trial28|trial29|trial30|trial31|trial32|trial33|trial34|trial35|trial36|trial37|trial38|trial39|trial40|trial41|trial42|trial43|trial44|trial45|trial46|trial47|trial48|trial49|trial50|trial51|trial52|trial53|trial54|trial55|trial56|trial57|trial58 <fixtures|contract|preexecution|execute|freeze|review>   (run from the repository root)");
     return 2;
 }
 
@@ -46,7 +46,7 @@ try
             Require(args.Length == 2, "Choose a baseline name");
             Console.WriteLine(BaselineCopy.Save(evidence, args[1]));
             break;
-        case "baseline-restore" or "baseline-restore-r3" or "baseline-restore-r4" or "baseline-restore-68" or "baseline-restore-94" or "baseline-restore-104" or "baseline-restore-106":
+        case "baseline-restore" or "baseline-restore-r3" or "baseline-restore-r4" or "baseline-restore-68" or "baseline-restore-94" or "baseline-restore-104" or "baseline-restore-106" or "baseline-restore-111":
             Require(args.Length == 2, "Choose a new folder");
             Console.WriteLine(BaselineCopy.Restore(evidence, args[1], args[0] == "baseline-restore" ? "58" : args[0]["baseline-restore-".Length..]));
             break;

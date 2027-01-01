@@ -18,6 +18,8 @@ Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 - Confronto R5 106 con IF97: nessuna riga bloccante su 27.414. Revisione approvata; P3-R2 concluso.
 - Documento 107: secondo il calcolo la turbina attuale limita l'impianto a circa 6,3 MWe. L'utente sceglie il campo 5–6 MWe.
 - Documento 108: il regolatore non insegue la potenza richiesta; nelle salite R4 il generatore ha perso e ripreso il sincronismo.
+- Candidato C4: il regolatore segue la potenza richiesta (`RequestedPowerWhenParalleled`, ADR 0217) e il comando di carico è di 0,1 MWe. Exact-V9 e desktop invariati.
+- R3 109, R4 110 (nuova regola sul sincronismo) e R5 111 conformi, in attesa di revisione. Documento 112: la pressione a 6 MWe si ferma dopo circa 70 minuti; criteri di P4 proposti.
 - Qualifica R3 104: 12.000 passi senza violazioni, revisione approvata. Exact-V9 e desktop invariati; R6 si deciderà dopo P4.
 
 ## 2026-12-31

@@ -31,7 +31,8 @@ Checkpoint del **31 dicembre 2026**.
 - **R4 superato con il ricircolo riparato:** la deriva è sparita, 100,05 kg/s stabili dopo un'ora a 6 MWe invece di 195. La [revisione 105](../eng/contracts/r4-materiality-recheck105-review.md) è approvata.
 - **R5 superato con il ricircolo riparato:** nessuna riga bloccante su 27.414; [revisione 106](../eng/contracts/r5-vr2-reentry106-review.md) approvata. **P3-R2 è concluso.**
 - **Campo di potenza:** l'utente ha scelto di dichiarare 5–6 MWe ([documento 107](../eng/contracts/p4-power-range-planning107.md)).
-- **Prossimo passo:** decidere la riparazione del comando di carico, [documento 108](../eng/contracts/p4-load-control-design108.md). Oggi la valvola della turbina si apre solo se il generatore perde il sincronismo. R6 si decide dopo P4.
+- **Comando di carico riparato nel candidato:** la turbina segue la potenza richiesta e il sincronismo non si perde (angolo massimo 0,365 rad). R3 109, R4 110 e R5 111 conformi, in attesa di revisione.
+- **Prossimo passo:** decidere le revisioni [109](../eng/contracts/r3-confirmed-candidate-review109.md), [110](../eng/contracts/r4-materiality-recheck110-review.md) e [111](../eng/contracts/r5-vr2-reentry111-review.md) e i criteri di P4, [documento 112](../eng/contracts/p4-pressure-hold-design112.md). R6 si decide dopo P4.
 - **M10 aperto:** restano P3, R6 e le verifiche finali.
 
 | Ambito | Stato verificato |
@@ -57,7 +58,7 @@ Checkpoint del **31 dicembre 2026**.
 
 - **Deriva durante la salita:** riparata nel candidato. A 6 MWe la portata resta a 100,05 kg/s dopo un'ora ([revisione 105](../eng/contracts/r4-materiality-recheck105-review.md)). Exact-V9 la conserva.
 - **Vapore all'aspirazione:** nei primi 12 minuti dopo la salita c'è fino allo 0,08% di vapore in massa prima della pompa; il modello non simula la cavitazione.
-- **Comando di carico:** con il generatore in parallelo il regolatore non insegue la potenza richiesta. Nelle prove R4 la salita da 1 MWe ha fatto perdere e riprendere il sincronismo nei primi due minuti ([documento 108](../eng/contracts/p4-load-control-design108.md)).
+- **Comando di carico in Exact-V9 e nel desktop:** il regolatore non insegue la potenza richiesta; una salita da 1 MWe fa perdere e riprendere il sincronismo ([documento 108](../eng/contracts/p4-load-control-design108.md)). Riparato solo nel candidato C4.
 - **Potenza massima:** turbina e condensatore sembrano non permettere 10 MWe stabili, neanche con Exact-V9 ([documento 107](../eng/contracts/p4-power-range-planning107.md)). È un calcolo, non una misura.
 - **Gradini di pressione di C4:** riparati con la [precisione 102](../eng/contracts/c4-mixture-precision102-review.md), da 0,003 a 0,000002 Pa.
 - **Vapore molto surriscaldato:** oltre 30 K sopra la saturazione C4 sbaglia la pressione fino al 22,7%. L'impianto in R4 non ci arriva; per usarlo serve una tabella più fitta.
@@ -1482,7 +1483,7 @@ però stati già risolti, compresi tre nodi del punto R3.
 ## Handoff
 
 La causa della deriva è confermata; la riparazione del ricircolo non ha ancora un punto confermato a 5 MWe. La prossima attività è
-decidere il [documento 108](../eng/contracts/p4-load-control-design108.md). P3-R1, VR4, VR3, R5 e R4 si
+decidere le revisioni 109, 110 e 111 e il [documento 112](../eng/contracts/p4-pressure-hold-design112.md). P3-R1, VR4, VR3, R5 e R4 si
 rileggono dalla cartella ricostruita con `baseline-restore-94`, perché `src` e `tests` sono cambiati,
 senza avviare l'impianto:
 

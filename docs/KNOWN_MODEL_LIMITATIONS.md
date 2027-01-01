@@ -78,7 +78,9 @@ Exact regression values are frozen in `../eng/frozen-evidence/ordinary/I3_Valida
 - Review 2 also makes explicit that an industrial-style unit-load master would normally distinguish raw request, rate/limit-conditioned effective demand, controller/actuator demand and committed physical actuator state, with directional hold/inhibit reasoning. The current simulator does not claim this complete plant-wide demand-shaping layer.
 - No qualified 5→10 MWe ramp-rate/stable-range claim exists until the Closure Plan reaches P4 PASS; frequency recovery or a transient load response alone is not equivalent to a qualified sustained operating point.
 - A hand calculation on trial 105 puts the steady limit of the present turbine flow resistance near 6.3 MWe at 6.64 MPa drum pressure, and that of the 40 MW condenser near 7 MWe. Both belong to the shared desktop composition, exact-v9 included; not measured (document 107).
-- With the generator paralleled the governor does not follow the requested power: the droop reference moves the admission valve by only 0.15% per MWe and the integral term follows synchronous speed. Load rises of 1 MWe were completed in the R4 trials only after a temporary loss of synchronism (document 108).
+- Except in the opt-in C4 candidate (ADR 0217), with the generator paralleled the governor does not follow the requested power: the droop reference moves the admission valve by only 0.15% per MWe and the integral term follows synchronous speed. Load rises of 1 MWe were completed in the R4 trials only after a temporary loss of synchronism (document 108).
+- The turbine flow is the smaller of the stage law and the flow of the admission valves. After a load reduction the steam between valve and turbine keeps its pressure (about 5.2 MPa instead of 3.9), so the valve does not return to its earlier position. Exact-v9 uses the same law (document 112).
+- After a rise to 6 MWe the C4 candidate needs about 70 minutes to settle; the admission valve is fully open for part of that time, so the margin at 6 MWe is small (document 112).
 
 ## Numerical coupling
 
