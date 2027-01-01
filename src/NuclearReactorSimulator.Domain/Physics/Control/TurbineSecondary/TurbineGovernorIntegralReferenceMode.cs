@@ -16,4 +16,10 @@ public enum TurbineGovernorIntegralReferenceMode
     /// uses synchronous grid speed, preventing integral action from erasing the intentional droop offset.
     /// </summary>
     SynchronousSpeedWhenParalleled = 1,
+
+    /// <summary>
+    /// Breaker-closed load control: proportional/derivative terms retain the droop-shifted reference while integral action moves
+    /// the admission until the exported power equals the requested power. Opt-in; no historical exact version uses it.
+    /// </summary>
+    RequestedPowerWhenParalleled = 2,
 }

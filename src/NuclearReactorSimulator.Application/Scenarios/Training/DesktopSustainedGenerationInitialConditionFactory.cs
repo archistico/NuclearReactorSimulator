@@ -31,6 +31,9 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
     private const double LoadedStopOutletSteamTemperatureCelsius = 276.755d;
     private const double LoadedMainSteamLineResistancePascalSecondsSquaredPerKilogramSquared = 850d;
 
+    /// <summary>Load command of the opt-in C4 candidate: 0.1 MWe, so that one command never pulls the generator out of step.</summary>
+    private static readonly ControlRoomRuntimeCommandPolicy FineLoadCommandPolicy = new(10d, 100_000d);
+
     public static InitialConditionReference Reference { get; } = new("integrated-operations-desktop-stable", 2);
 
     public InitialConditionDescriptor Descriptor { get; } = new(
@@ -471,7 +474,7 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
     /// M10 Final VR2 R3 opt-in candidate built from the equilibrium confirmed by trial 103, with the pressure-balanced
     /// recirculation of ADR 0216 and the closure after mixture-precision repair 102. Unlike the
     /// previous reference-consistent candidate it also moves the authored neutron population, solid temperatures, control
-    /// valve and secondary pump speeds. It stays internal and non-default; canonical exact-v9 is unchanged.
+    /// valve and secondary pump speeds, and its governor follows the requested power (document 108). It stays internal and non-default; canonical exact-v9 is unchanged.
     /// </summary>
     internal static IControlRoomRuntimeEngine CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine(
         TimeSpan runtimeStep)
@@ -520,10 +523,11 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
             initialCondensatePumpPercentOverride: 41.67307607997244d,
             initialFeedwaterPumpPercentOverride: 96.8601549683092d,
             initialFluidNodeSeeds: fluidNodeSeeds,
-            governorIntegralReferenceMode: TurbineGovernorIntegralReferenceMode.SynchronousSpeedWhenParalleled,
+            governorIntegralReferenceMode: TurbineGovernorIntegralReferenceMode.RequestedPowerWhenParalleled,
             turbineAdmissionPhasePolicyOverride: TurbineAdmissionPhasePolicy.VaporMassFractionLimitedWithMoistureDrain,
             turbineMoistureDrainNodeId: "hotwell",
-            steamDrumLiquidRecirculationMode: SteamDrumLiquidRecirculationMode.PressureBalancedCirculation);
+            steamDrumLiquidRecirculationMode: SteamDrumLiquidRecirculationMode.PressureBalancedCirculation,
+            commandPolicy: FineLoadCommandPolicy);
     }
 
     /// <summary>
@@ -615,7 +619,8 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
         TurbineGovernorIntegralReferenceMode governorIntegralReferenceMode = TurbineGovernorIntegralReferenceMode.EffectiveDroopSetpoint,
         TurbineAdmissionPhasePolicy? turbineAdmissionPhasePolicyOverride = null,
         string? turbineMoistureDrainNodeId = null,
-        SteamDrumLiquidRecirculationMode steamDrumLiquidRecirculationMode = SteamDrumLiquidRecirculationMode.CirculationDemandBalanced)
+        SteamDrumLiquidRecirculationMode steamDrumLiquidRecirculationMode = SteamDrumLiquidRecirculationMode.CirculationDemandBalanced,
+        ControlRoomRuntimeCommandPolicy? commandPolicy = null)
         => ColdShutdownInitialConditionFactory.CreateRuntimeEngineForOperationalSeed(
             initialNeutronPopulationOverride ?? GenerationReadySeed,
             mainCirculationRunning: true,
@@ -693,5 +698,6 @@ public sealed class DesktopSustainedGenerationInitialConditionFactory : IVersion
             initialFluidNodeSeeds: initialFluidNodeSeeds,
             governorIntegralReferenceMode: governorIntegralReferenceMode,
             turbineAdmissionPhasePolicyOverride: turbineAdmissionPhasePolicyOverride,
-            turbineMoistureDrainNodeId: turbineMoistureDrainNodeId);
+            turbineMoistureDrainNodeId: turbineMoistureDrainNodeId,
+            commandPolicy: commandPolicy);
 }

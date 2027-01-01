@@ -153,7 +153,8 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
         IReadOnlyCollection<OperationalFluidNodeSeed>? initialFluidNodeSeeds = null,
         TurbineGovernorIntegralReferenceMode governorIntegralReferenceMode = TurbineGovernorIntegralReferenceMode.EffectiveDroopSetpoint,
         TurbineAdmissionPhasePolicy? turbineAdmissionPhasePolicyOverride = null,
-        string? turbineMoistureDrainNodeId = null)
+        string? turbineMoistureDrainNodeId = null,
+        ControlRoomRuntimeCommandPolicy? commandPolicy = null)
     {
         var effectiveRuntimeStep = runtimeStep ?? RuntimeStep;
         if (effectiveRuntimeStep <= TimeSpan.Zero)
@@ -278,7 +279,8 @@ public sealed class ColdShutdownInitialConditionFactory : IVersionedInitialCondi
             recipe.Inputs,
             committedSeed.Snapshot,
             effectiveRuntimeStep,
-            initialLogicalStep: 0);
+            initialLogicalStep: 0,
+            commandPolicy: commandPolicy);
     }
 
     private static Recipe BuildRecipe(

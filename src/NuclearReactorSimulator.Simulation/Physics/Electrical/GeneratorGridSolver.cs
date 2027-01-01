@@ -201,10 +201,12 @@ public sealed class GeneratorGridSolver
                 requestedMechanicalPower.Watts / rotorDefinition.RatedAngularSpeed.RadiansPerSecond);
         }
 
-        var signedPhaseLeadRadians = SignedShortestPhaseLeadRadians(generatorPhase, gridPhase);
-        var phaseCorrectionPower = coupling.MaximumSynchronizingCorrectionPower * Math.Sin(signedPhaseLeadRadians);
-        var frequencySlipHertz = generatorFrequency.Hertz - _definition.Grid.NominalFrequency.Hertz;
-        var frequencyCorrectionPower = coupling.FrequencyDampingPowerAtOneHertzSlip * frequencySlipHertz;
+        var (phaseCorrectionPower, frequencyCorrectionPower) = ResolveGridCorrectionPowers(
+            coupling,
+            generatorFrequency,
+            _definition.Grid.NominalFrequency,
+            generatorPhase,
+            gridPhase);
         var unconstrainedMechanicalPower = requestedMechanicalPower + phaseCorrectionPower + frequencyCorrectionPower;
         var maximumGeneratingMechanicalPower = generator.MaximumElectricalPower / generator.Efficiency.Fraction;
         var minimumMotoringMechanicalPower = coupling.PowerFlowMode == SynchronousGridPowerFlowMode.Bidirectional
@@ -222,6 +224,16 @@ public sealed class GeneratorGridSolver
 
         return Torque.FromNewtonMetres(effectiveMechanicalWatts / torqueReferenceSpeed);
     }
+
+    /// <summary>Mechanical power that the grid adds to, or takes from, the requested load for a phase lead and a frequency slip.</summary>
+    internal static (Power Phase, Power Frequency) ResolveGridCorrectionPowers(
+        SynchronousGridCouplingDefinition coupling,
+        Frequency generatorFrequency,
+        Frequency gridFrequency,
+        PhaseAngle generatorPhase,
+        PhaseAngle gridPhase)
+        => (coupling.MaximumSynchronizingCorrectionPower * Math.Sin(SignedShortestPhaseLeadRadians(generatorPhase, gridPhase)),
+            coupling.FrequencyDampingPowerAtOneHertzSlip * (generatorFrequency.Hertz - gridFrequency.Hertz));
 
     private static double SignedShortestPhaseLeadRadians(PhaseAngle generatorPhase, PhaseAngle gridPhase)
     {

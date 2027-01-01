@@ -11,6 +11,7 @@ quegli alberi vengono archiviati qui, così le prove restano rileggibili. Gli ar
 | `src-tests-after-r4-recheck68.zip` | riparazione 67, prova 68 | `baseline-restore-68` |
 | `src-tests-after-p3r1-94.zip` | contratti 72, 74, 76, 79, 83, 87, 92 e 94 | `baseline-restore-94` |
 | `src-tests-after-r3-104.zip` | qualifica 104 | `baseline-restore-104` |
+| `src-tests-after-r5-106.zip` | contratti 105 e 106 | `baseline-restore-106` |
 
 I comandi appartengono a `R3Protocol` e ricostruiscono una cartella nuova, fuori dal progetto, verificandone le
 impronte. Le istruzioni complete sono nell'[handoff](../../docs/PROJECT.md#handoff).

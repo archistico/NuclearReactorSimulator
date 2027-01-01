@@ -1,0 +1,166 @@
+== h_100_0_0 (gain, pressure trim MW/MPa, MPa/MWe)
+increment 0.25 MWe every 60 s
+     67 s raised to 5.25             MWe 5.228  shaft 5.834  valve 42.78 % (integral 42.06)  drum 6.389  thermal 35.68  Hz 49.944..50.017  angle 0.52 rad  turns 0  pump 99.6..101.1  level 0.500..0.504 
+    133 s raised to 5.50             MWe 5.513  shaft 6.126  valve 57.93 % (integral 57.17)  drum 6.267  thermal 37.35  Hz 49.938..50.017  angle 0.67 rad  turns 0  pump 101.0..104.3  level 0.503..0.505 
+    199 s raised to 5.75             MWe 5.719  shaft 6.335  valve 72.40 % (integral 71.59)  drum 6.154  thermal 39.06  Hz 49.938..50.017  angle 0.58 rad  turns 0  pump 103.9..104.4  level 0.505..0.513 
+    265 s raised to 6.00             MWe 5.864  shaft 6.484  valve 97.26 % (integral 96.40)  drum 6.088  thermal 40.77  Hz 49.937..50.016  angle 0.71 rad  turns 0  pump 102.8..104.4  level 0.513..0.516 
+   2065 s held at the top            MWe 6.011  shaft 6.634  valve 81.58 % (integral 80.68)  drum 6.245  thermal 40.68  Hz 50.000..50.001  angle 0.28 rad  turns 0  pump 98.4..102.9  level 0.506..0.522 
+   2125 s lowered to 5.75            MWe 5.756  shaft 6.373  valve 75.34 % (integral 74.48)  drum 6.226  thermal 38.96  Hz 49.994..50.028  angle 0.41 rad  turns 0  pump 100.2..100.6  level 0.505..0.508 
+   2185 s lowered to 5.50            MWe 5.503  shaft 6.116  valve 69.99 % (integral 69.16)  drum 6.208  thermal 37.21  Hz 49.994..50.027  angle 0.39 rad  turns 0  pump 100.2..101.1  level 0.508..0.511 
+   2245 s lowered to 5.25            MWe 5.252  shaft 5.859  valve 65.12 % (integral 64.33)  drum 6.190  thermal 35.54  Hz 49.994..50.027  angle 0.38 rad  turns 0  pump 100.4..101.2  level 0.510..0.514 
+   2305 s lowered to 5.00            MWe 5.000  shaft 5.602  valve 60.77 % (integral 60.02)  drum 6.171  thermal 33.84  Hz 49.994..50.026  angle 0.37 rad  turns 0  pump 100.5..101.3  level 0.513..0.517 
+   4105 s held at 5                  MWe 5.001  shaft 5.603  valve 55.50 % (integral 54.75)  drum 6.258  thermal 33.91  Hz 50.000..50.000  angle 0.01 rad  turns 0  pump 99.7..100.6  level 0.510..0.517 
+
+increment 0.1 MWe every 30 s
+    174 s raised to 5.50             MWe 5.499  shaft 6.111  valve 53.59 % (integral 52.82)  drum 6.266  thermal 37.16  Hz 49.975..50.008  angle 0.37 rad  turns 0  pump 99.8..103.8  level 0.500..0.506 
+    351 s raised to 6.00             MWe 5.850  shaft 6.469  valve 89.12 % (integral 88.25)  drum 6.095  thermal 40.46  Hz 49.975..50.008  angle 0.48 rad  turns 0  pump 101.5..104.0  level 0.506..0.517 
+   2151 s held at the top            MWe 6.011  shaft 6.634  valve 81.22 % (integral 80.32)  drum 6.248  thermal 40.72  Hz 50.000..50.001  angle 0.31 rad  turns 0  pump 98.4..101.6  level 0.506..0.522 
+   2301 s lowered to 5.50            MWe 5.510  shaft 6.123  valve 69.40 % (integral 68.56)  drum 6.217  thermal 37.18  Hz 49.997..50.011  angle 0.18 rad  turns 0  pump 100.1..100.7  level 0.506..0.510 
+   2451 s lowered to 5.00            MWe 5.005  shaft 5.607  valve 60.10 % (integral 59.34)  drum 6.182  thermal 33.75  Hz 49.997..50.010  angle 0.16 rad  turns 0  pump 100.6..100.9  level 0.510..0.515 
+   4251 s held at 5                  MWe 5.001  shaft 5.603  valve 54.98 % (integral 54.23)  drum 6.268  thermal 33.89  Hz 50.000..50.000  angle 0.01 rad  turns 0  pump 99.7..100.7  level 0.510..0.516 
+== h_100_1_0.23 (gain, pressure trim MW/MPa, MPa/MWe)
+increment 0.25 MWe every 60 s
+     67 s raised to 5.25             MWe 5.189  shaft 5.795  valve 38.39 % (integral 37.65)  drum 6.405  thermal 35.68  Hz 49.943..50.014  angle 0.52 rad  turns 0  pump 99.6..100.5  level 0.500..0.504 
+    133 s raised to 5.50             MWe 5.395  shaft 6.005  valve 45.51 % (integral 44.74)  drum 6.340  thermal 37.35  Hz 49.937..50.015  angle 0.78 rad  turns 0  pump 100.2..102.4  level 0.501..0.504 
+    199 s raised to 5.75             MWe 5.528  shaft 6.141  valve 46.07 % (integral 45.24)  drum 6.296  thermal 39.06  Hz 49.937..50.014  angle 0.90 rad  turns 0  pump 101.8..102.4  level 0.501..0.503 
+    265 s raised to 6.00             MWe 5.635  shaft 6.250  valve 56.11 % (integral 55.27)  drum 6.291  thermal 40.77  Hz 49.934..50.007  angle 1.36 rad  turns 0  pump 100.2..102.0  level 0.502..0.505 
+   2065 s held at the top            MWe 5.992  shaft 6.615  valve 55.98 % (integral 55.08)  drum 6.637  thermal 40.68  Hz 49.997..50.001  angle 0.85 rad  turns 0  pump 98.0..101.3  level 0.478..0.505 
+   2125 s lowered to 5.75            MWe 5.779  shaft 6.397  valve 52.33 % (integral 51.47)  drum 6.615  thermal 38.96  Hz 49.992..50.031  angle 0.46 rad  turns 0  pump 100.1..100.8  level 0.477..0.480 
+   2185 s lowered to 5.50            MWe 5.564  shaft 6.178  valve 49.91 % (integral 49.09)  drum 6.594  thermal 37.21  Hz 49.995..50.022  angle 0.42 rad  turns 0  pump 100.4..101.2  level 0.480..0.483 
+   2245 s lowered to 5.25            MWe 5.348  shaft 5.958  valve 47.96 % (integral 47.20)  drum 6.570  thermal 35.54  Hz 49.995..50.022  angle 0.50 rad  turns 0  pump 100.6..101.4  level 0.483..0.486 
+   2305 s lowered to 5.00            MWe 5.128  shaft 5.733  valve 46.22 % (integral 45.49)  drum 6.540  thermal 33.84  Hz 49.994..50.024  angle 0.60 rad  turns 0  pump 100.8..101.6  level 0.486..0.490 
+   4105 s held at 5                  MWe 5.028  shaft 5.631  valve 48.73 % (integral 47.98)  drum 6.442  thermal 33.91  Hz 50.000..50.000  angle 0.28 rad  turns 0  pump 99.8..100.9  level 0.490..0.497 
+
+increment 0.1 MWe every 30 s
+    174 s raised to 5.50             MWe 5.379  shaft 5.989  valve 42.23 % (integral 41.45)  drum 6.341  thermal 37.16  Hz 49.975..50.007  angle 0.47 rad  turns 0  pump 99.8..102.1  level 0.500..0.504 
+    351 s raised to 6.00             MWe 5.644  shaft 6.259  valve 57.30 % (integral 56.47)  drum 6.298  thermal 40.46  Hz 49.973..50.007  angle 1.09 rad  turns 0  pump 99.7..102.3  level 0.501..0.503 
+   2151 s held at the top            MWe 5.995  shaft 6.617  valve 56.08 % (integral 55.18)  drum 6.639  thermal 40.72  Hz 49.997..50.001  angle 0.82 rad  turns 0  pump 98.0..101.5  level 0.478..0.505 
+   2301 s lowered to 5.50            MWe 5.571  shaft 6.184  valve 50.05 % (integral 49.22)  drum 6.598  thermal 37.18  Hz 49.997..50.017  angle 0.26 rad  turns 0  pump 100.1..100.9  level 0.477..0.482 
+   2451 s lowered to 5.00            MWe 5.116  shaft 5.721  valve 45.84 % (integral 45.08)  drum 6.544  thermal 33.75  Hz 49.998..50.010  angle 0.40 rad  turns 0  pump 100.7..101.2  level 0.482..0.489 
+   4251 s held at 5                  MWe 5.028  shaft 5.631  valve 48.86 % (integral 48.11)  drum 6.442  thermal 33.89  Hz 50.000..50.000  angle 0.27 rad  turns 0  pump 99.8..101.0  level 0.489..0.497 
+== h_100_3_0.23 (gain, pressure trim MW/MPa, MPa/MWe)
+increment 0.25 MWe every 60 s
+     67 s raised to 5.25             MWe 5.122  shaft 5.727  valve 32.78 % (integral 32.01)  drum 6.433  thermal 35.68  Hz 49.943..50.007  angle 0.53 rad  turns 0  pump 99.6..100.2  level 0.500..0.503 
+    133 s raised to 5.50             MWe 5.257  shaft 5.864  valve 39.28 % (integral 38.50)  drum 6.426  thermal 37.35  Hz 49.936..50.013  angle 1.00 rad  turns 0  pump 99.7..100.1  level 0.500..0.504 
+    199 s raised to 5.75             MWe 5.340  shaft 5.949  valve 34.79 % (integral 33.94)  drum 6.427  thermal 39.06  Hz 49.934..50.007  angle 1.43 rad  turns 0  pump 99.7..100.2  level 0.494..0.500 
+    265 s raised to 6.00             MWe 5.281  shaft 6.070  valve 42.73 % (integral 35.82)  drum 6.359  thermal 40.77  Hz 49.550..50.000  angle 3.14 rad  turns 14  pump 98.8..102.8  level 0.493..0.496 
+   2065 s held at the top            MWe 5.995  shaft 6.617  valve 56.40 % (integral 55.50)  drum 6.642  thermal 40.68  Hz 49.601..50.021  angle 3.14 rad  turns 81  pump 98.4..102.9  level 0.477..0.499 
+   2125 s lowered to 5.75            MWe 5.832  shaft 6.451  valve 54.15 % (integral 53.29)  drum 6.614  thermal 38.96  Hz 49.996..50.027  angle 0.50 rad  turns 0  pump 100.1..101.2  level 0.477..0.480 
+   2185 s lowered to 5.50            MWe 5.668  shaft 6.284  valve 53.07 % (integral 52.27)  drum 6.585  thermal 37.21  Hz 49.997..50.025  angle 0.67 rad  turns 0  pump 100.7..101.5  level 0.480..0.484 
+   2245 s lowered to 5.25            MWe 5.478  shaft 6.090  valve 51.94 % (integral 51.16)  drum 6.547  thermal 35.54  Hz 49.995..50.028  angle 0.96 rad  turns 0  pump 100.9..101.8  level 0.483..0.488 
+   2305 s lowered to 5.00            MWe 5.268  shaft 5.875  valve 50.78 % (integral 50.04)  drum 6.502  thermal 33.84  Hz 49.994..50.031  angle 1.18 rad  turns 0  pump 101.3..102.1  level 0.487..0.492 
+   4105 s held at 5                  MWe 5.024  shaft 5.626  valve 50.88 % (integral 50.13)  drum 6.421  thermal 33.91  Hz 50.000..50.000  angle 0.58 rad  turns 0  pump 99.5..101.5  level 0.492..0.499 
+
+increment 0.1 MWe every 30 s
+    174 s raised to 5.50             MWe 5.253  shaft 5.860  valve 35.80 % (integral 35.01)  drum 6.423  thermal 37.16  Hz 49.975..50.007  angle 0.70 rad  turns 0  pump 99.7..100.2  level 0.499..0.503 
+    351 s raised to 6.00             MWe 5.670  shaft 6.145  valve 40.91 % (integral 27.95)  drum 6.389  thermal 40.46  Hz 49.611..50.041  angle 3.14 rad  turns 14  pump 99.2..102.3  level 0.493..0.499 
+   2151 s held at the top            MWe 5.995  shaft 6.618  valve 56.44 % (integral 55.54)  drum 6.642  thermal 40.72  Hz 49.625..50.016  angle 3.14 rad  turns 71  pump 99.0..100.9  level 0.477..0.496 
+   2301 s lowered to 5.50            MWe 5.674  shaft 6.290  valve 52.85 % (integral 52.00)  drum 6.589  thermal 37.18  Hz 49.998..50.013  angle 0.51 rad  turns 0  pump 100.1..101.1  level 0.477..0.483 
+   2451 s lowered to 5.00            MWe 5.258  shaft 5.866  valve 50.43 % (integral 49.64)  drum 6.503  thermal 33.75  Hz 49.998..50.015  angle 0.77 rad  turns 0  pump 101.0..101.7  level 0.483..0.491 
+   4251 s held at 5                  MWe 5.024  shaft 5.627  valve 50.90 % (integral 50.15)  drum 6.421  thermal 33.89  Hz 49.999..50.000  angle 0.56 rad  turns 0  pump 99.5..101.5  level 0.491..0.499 
+== h_30_0_0 (gain, pressure trim MW/MPa, MPa/MWe)
+increment 0.25 MWe every 60 s
+     67 s raised to 5.25             MWe 5.141  shaft 5.746  valve 34.69 % (integral 33.93)  drum 6.425  thermal 35.68  Hz 49.943..50.007  angle 0.53 rad  turns 0  pump 99.6..100.1  level 0.500..0.504 
+    133 s raised to 5.50             MWe 5.312  shaft 5.920  valve 45.35 % (integral 44.60)  drum 6.398  thermal 37.35  Hz 49.936..50.014  angle 0.93 rad  turns 0  pump 99.5..101.0  level 0.499..0.504 
+    199 s raised to 5.75             MWe 5.549  shaft 6.163  valve 57.35 % (integral 56.56)  drum 6.304  thermal 39.06  Hz 49.936..50.013  angle 1.13 rad  turns 0  pump 100.8..103.3  level 0.499..0.502 
+    265 s raised to 6.00             MWe 5.736  shaft 6.353  valve 70.82 % (integral 69.97)  drum 6.227  thermal 40.77  Hz 49.935..50.011  angle 1.19 rad  turns 0  pump 102.7..103.4  level 0.502..0.506 
+   2065 s held at the top            MWe 6.033  shaft 6.656  valve 84.09 % (integral 83.19)  drum 6.258  thermal 40.68  Hz 50.000..50.001  angle 0.57 rad  turns 0  pump 98.8..103.3  level 0.505..0.516 
+   2125 s lowered to 5.75            MWe 5.805  shaft 6.423  valve 78.98 % (integral 78.10)  drum 6.233  thermal 38.96  Hz 49.997..50.029  angle 0.55 rad  turns 0  pump 100.2..100.7  level 0.504..0.508 
+   2185 s lowered to 5.50            MWe 5.549  shaft 6.163  valve 73.85 % (integral 73.00)  drum 6.208  thermal 37.21  Hz 49.997..50.028  angle 0.58 rad  turns 0  pump 100.4..101.4  level 0.507..0.511 
+   2245 s lowered to 5.25            MWe 5.292  shaft 5.901  valve 69.00 % (integral 68.19)  drum 6.184  thermal 35.54  Hz 49.997..50.028  angle 0.56 rad  turns 0  pump 100.7..101.5  level 0.510..0.514 
+   2305 s lowered to 5.00            MWe 5.033  shaft 5.636  valve 64.53 % (integral 63.75)  drum 6.159  thermal 33.84  Hz 49.997..50.027  angle 0.54 rad  turns 0  pump 100.8..101.6  level 0.514..0.517 
+   4105 s held at 5                  MWe 5.003  shaft 5.605  valve 58.52 % (integral 57.77)  drum 6.234  thermal 33.91  Hz 50.000..50.000  angle 0.07 rad  turns 0  pump 99.6..100.8  level 0.512..0.518 
+
+increment 0.1 MWe every 30 s
+    174 s raised to 5.50             MWe 5.321  shaft 5.929  valve 44.51 % (integral 43.75)  drum 6.388  thermal 37.16  Hz 49.975..50.007  angle 0.61 rad  turns 0  pump 99.7..101.1  level 0.499..0.504 
+    351 s raised to 6.00             MWe 5.759  shaft 6.376  valve 68.54 % (integral 67.68)  drum 6.204  thermal 40.46  Hz 49.975..50.007  angle 0.70 rad  turns 0  pump 101.1..102.9  level 0.499..0.509 
+   2151 s held at the top            MWe 6.032  shaft 6.655  valve 83.09 % (integral 82.19)  drum 6.265  thermal 40.72  Hz 50.000..50.001  angle 0.52 rad  turns 0  pump 98.8..101.9  level 0.505..0.516 
+   2301 s lowered to 5.50            MWe 5.571  shaft 6.185  valve 72.91 % (integral 72.05)  drum 6.222  thermal 37.18  Hz 49.998..50.012  angle 0.33 rad  turns 0  pump 100.1..101.0  level 0.504..0.509 
+   2451 s lowered to 5.00            MWe 5.054  shaft 5.657  valve 63.56 % (integral 62.77)  drum 6.174  thermal 33.75  Hz 49.998..50.010  angle 0.31 rad  turns 0  pump 100.8..101.1  level 0.509..0.516 
+   4251 s held at 5                  MWe 5.003  shaft 5.605  valve 57.63 % (integral 56.88)  drum 6.248  thermal 33.89  Hz 49.999..50.000  angle 0.11 rad  turns 0  pump 99.6..100.8  level 0.511..0.517 
+== h_30_1_0.23 (gain, pressure trim MW/MPa, MPa/MWe)
+increment 0.25 MWe every 60 s
+     67 s raised to 5.25             MWe 5.128  shaft 5.733  valve 33.35 % (integral 32.59)  drum 6.430  thermal 35.68  Hz 49.943..50.006  angle 0.53 rad  turns 0  pump 99.6..100.1  level 0.500..0.503 
+    133 s raised to 5.50             MWe 5.264  shaft 5.872  valve 41.62 % (integral 40.86)  drum 6.422  thermal 37.35  Hz 49.936..50.013  angle 0.97 rad  turns 0  pump 99.6..100.2  level 0.500..0.504 
+    199 s raised to 5.75             MWe 5.468  shaft 6.079  valve 49.24 % (integral 48.45)  drum 6.361  thermal 39.06  Hz 49.934..50.009  angle 1.35 rad  turns 0  pump 99.9..102.2  level 0.497..0.500 
+    265 s raised to 6.00             MWe 5.672  shaft 6.288  valve 58.37 % (integral 57.51)  drum 6.282  thermal 40.77  Hz 49.619..50.051  angle 3.14 rad  turns 4  pump 101.6..103.2  level 0.498..0.502 
+   2065 s held at the top            MWe 5.992  shaft 6.615  valve 55.81 % (integral 54.92)  drum 6.640  thermal 40.68  Hz 49.999..50.001  angle 0.74 rad  turns 0  pump 97.9..103.2  level 0.478..0.505 
+   2125 s lowered to 5.75            MWe 5.792  shaft 6.410  valve 52.65 % (integral 51.77)  drum 6.612  thermal 38.96  Hz 49.997..50.030  angle 0.53 rad  turns 0  pump 100.1..101.0  level 0.477..0.480 
+   2185 s lowered to 5.50            MWe 5.569  shaft 6.182  valve 50.20 % (integral 49.36)  drum 6.589  thermal 37.21  Hz 49.997..50.022  angle 0.51 rad  turns 0  pump 100.5..101.4  level 0.480..0.484 
+   2245 s lowered to 5.25            MWe 5.346  shaft 5.956  valve 47.96 % (integral 47.17)  drum 6.562  thermal 35.54  Hz 49.997..50.022  angle 0.58 rad  turns 0  pump 100.7..101.5  level 0.483..0.487 
+   2305 s lowered to 5.00            MWe 5.113  shaft 5.717  valve 46.04 % (integral 45.30)  drum 6.531  thermal 33.84  Hz 49.997..50.022  angle 0.64 rad  turns 0  pump 100.8..101.7  level 0.486..0.490 
+   4105 s held at 5                  MWe 5.028  shaft 5.631  valve 48.53 % (integral 47.78)  drum 6.443  thermal 33.91  Hz 50.000..50.000  angle 0.25 rad  turns 0  pump 99.8..101.0  level 0.490..0.497 
+
+increment 0.1 MWe every 30 s
+    174 s raised to 5.50             MWe 5.270  shaft 5.877  valve 40.80 % (integral 40.03)  drum 6.417  thermal 37.16  Hz 49.975..50.007  angle 0.70 rad  turns 0  pump 99.7..100.3  level 0.499..0.504 
+    351 s raised to 6.00             MWe 5.616  shaft 6.230  valve 50.54 % (integral 49.68)  drum 6.328  thermal 40.46  Hz 49.973..50.007  angle 1.09 rad  turns 0  pump 100.3..101.8  level 0.498..0.501 
+   2151 s held at the top            MWe 5.995  shaft 6.617  valve 55.90 % (integral 55.00)  drum 6.640  thermal 40.72  Hz 50.000..50.001  angle 0.91 rad  turns 0  pump 98.5..100.6  level 0.477..0.501 
+   2301 s lowered to 5.50            MWe 5.590  shaft 6.204  valve 50.47 % (integral 49.62)  drum 6.595  thermal 37.18  Hz 49.997..50.015  angle 0.32 rad  turns 0  pump 100.1..101.0  level 0.477..0.482 
+   2451 s lowered to 5.00            MWe 5.129  shaft 5.734  valve 46.13 % (integral 45.34)  drum 6.536  thermal 33.75  Hz 49.999..50.009  angle 0.43 rad  turns 0  pump 100.8..101.2  level 0.482..0.489 
+   4251 s held at 5                  MWe 5.029  shaft 5.631  valve 48.76 % (integral 48.01)  drum 6.443  thermal 33.89  Hz 49.999..50.000  angle 0.27 rad  turns 0  pump 99.8..101.0  level 0.489..0.497 
+== h_30_3_0.23 (gain, pressure trim MW/MPa, MPa/MWe)
+increment 0.25 MWe every 60 s
+     67 s raised to 5.25             MWe 5.108  shaft 5.712  valve 31.17 % (integral 30.39)  drum 6.440  thermal 35.68  Hz 49.943..50.003  angle 0.53 rad  turns 0  pump 99.6..100.2  level 0.500..0.503 
+    133 s raised to 5.50             MWe 5.189  shaft 5.795  valve 37.01 % (integral 36.24)  drum 6.462  thermal 37.35  Hz 49.935..50.012  angle 1.05 rad  turns 0  pump 99.8..100.3  level 0.499..0.503 
+    199 s raised to 5.75             MWe 5.448  shaft 6.059  valve 42.65 % (integral 41.83)  drum 6.383  thermal 39.06  Hz 49.601..50.053  angle 3.14 rad  turns 5  pump 99.7..102.5  level 0.495..0.499 
+    265 s raised to 6.00             MWe 5.149  shaft 6.188  valve 54.50 % (integral 40.22)  drum 6.339  thermal 40.77  Hz 49.600..50.001  angle 3.14 rad  turns 10  pump 101.3..102.5  level 0.496..0.498 
+   2065 s held at the top            MWe 5.992  shaft 6.614  valve 56.18 % (integral 55.28)  drum 6.642  thermal 40.68  Hz 49.651..50.005  angle 3.14 rad  turns 78  pump 98.7..102.3  level 0.477..0.500 
+   2125 s lowered to 5.75            MWe 5.840  shaft 6.459  valve 54.15 % (integral 53.27)  drum 6.612  thermal 38.96  Hz 49.998..50.027  angle 0.50 rad  turns 0  pump 100.1..101.3  level 0.477..0.481 
+   2185 s lowered to 5.50            MWe 5.664  shaft 6.279  valve 52.71 % (integral 51.88)  drum 6.582  thermal 37.21  Hz 49.998..50.023  angle 0.68 rad  turns 0  pump 100.7..101.6  level 0.480..0.484 
+   2245 s lowered to 5.25            MWe 5.466  shaft 6.078  valve 51.49 % (integral 50.70)  drum 6.543  thermal 35.54  Hz 49.997..50.025  angle 0.92 rad  turns 0  pump 101.0..101.9  level 0.484..0.488 
+   2305 s lowered to 5.00            MWe 5.252  shaft 5.859  valve 50.31 % (integral 49.55)  drum 6.497  thermal 33.84  Hz 49.996..50.027  angle 1.11 rad  turns 0  pump 101.3..102.1  level 0.488..0.492 
+   4105 s held at 5                  MWe 5.024  shaft 5.626  valve 50.52 % (integral 49.77)  drum 6.421  thermal 33.91  Hz 50.000..50.000  angle 0.54 rad  turns 0  pump 99.5..101.5  level 0.492..0.499 
+
+increment 0.1 MWe every 30 s
+    174 s raised to 5.50             MWe 5.197  shaft 5.803  valve 36.73 % (integral 35.95)  drum 6.458  thermal 37.16  Hz 49.974..50.006  angle 0.85 rad  turns 0  pump 99.8..100.2  level 0.499..0.503 
+    351 s raised to 6.00             MWe 5.590  shaft 6.211  valve 45.88 % (integral 44.73)  drum 6.381  thermal 40.46  Hz 49.611..50.006  angle 3.14 rad  turns 10  pump 99.7..102.2  level 0.493..0.499 
+   2151 s held at the top            MWe 5.993  shaft 6.615  valve 56.27 % (integral 55.37)  drum 6.642  thermal 40.72  Hz 49.650..50.008  angle 3.14 rad  turns 61  pump 99.0..102.5  level 0.477..0.498 
+   2301 s lowered to 5.50            MWe 5.687  shaft 6.303  valve 52.92 % (integral 52.05)  drum 6.586  thermal 37.18  Hz 49.998..50.013  angle 0.53 rad  turns 0  pump 100.1..101.2  level 0.477..0.483 
+   2451 s lowered to 5.00            MWe 5.264  shaft 5.872  valve 50.46 % (integral 49.66)  drum 6.499  thermal 33.75  Hz 49.998..50.013  angle 0.77 rad  turns 0  pump 101.1..101.7  level 0.483..0.492 
+   4251 s held at 5                  MWe 5.024  shaft 5.627  valve 50.66 % (integral 49.91)  drum 6.421  thermal 33.89  Hz 49.999..50.000  angle 0.57 rad  turns 0  pump 99.5..101.5  level 0.492..0.499 
+== o_100_0_0 (gain, pressure trim MW/MPa, MPa/MWe)
+increment 0.1 MWe every 30 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+    175 s raised to 5.50             MWe 5.499  shaft 6.111  valve 53.59 % (integral 52.82)  drum 6.266  thermal 37.16  Hz 49.975..50.008  angle 0.37 rad  turns 0  pump 99.8..103.8  level 0.500..0.506 
+        nodes control-out 2325kg 4.590MPa x0.9965; drum 3972kg 6.266MPa x0.0402; exhaust 73kg 0.010MPa x0.9111; feedwater-inventory 9868kg 0.010MPa x0.0000; header 3111kg 6.016MPa x0.9931; hotwell 9898kg 0.037MPa x-1.0000; outlet 1265kg 6.538MPa x0.2328; pressure 7508kg 6.807MPa x-1.0000; steam 3229kg 6.243MPa x0.9964; stop-out 2957kg 5.718MPa x0.9890; suction 7464kg 6.346MPa x0.0003; turbine-inlet 2179kg 4.332MPa x-1.0000;
+        valves admission 100.00% control 53.59% stop 100.00% total 53850 kg steam 14.212 kg/s
+    352 s raised to 6.00             MWe 5.850  shaft 6.469  valve 89.12 % (integral 88.25)  drum 6.095  thermal 40.46  Hz 49.975..50.008  angle 0.48 rad  turns 0  pump 101.5..104.0  level 0.506..0.517 
+        nodes control-out 2611kg 5.123MPa x0.9960; drum 4058kg 6.095MPa x0.0373; exhaust 78kg 0.010MPa x0.9119; feedwater-inventory 9734kg 0.010MPa x0.0000; header 3012kg 5.824MPa x0.9904; hotwell 9898kg 0.062MPa x-1.0000; outlet 1133kg 6.353MPa x0.2570; pressure 7538kg 6.610MPa x-1.0000; steam 3133kg 6.068MPa x0.9955; stop-out 2856kg 5.522MPa x0.9860; suction 7366kg 6.125MPa x0.0011; turbine-inlet 2431kg 4.854MPa x-1.0000;
+        valves admission 100.00% control 89.12% stop 100.00% total 53850 kg steam 15.045 kg/s
+   2152 s held at the top            MWe 6.011  shaft 6.634  valve 81.22 % (integral 80.32)  drum 6.248  thermal 40.72  Hz 50.000..50.001  angle 0.31 rad  turns 0  pump 98.4..101.6  level 0.506..0.522 
+        nodes control-out 2762kg 5.406MPa x0.9973; drum 3972kg 6.248MPa x0.0400; exhaust 81kg 0.011MPa x0.9064; feedwater-inventory 9021kg 0.011MPa x0.0000; header 3088kg 6.013MPa x-1.0000; hotwell 9888kg 0.078MPa x-1.0000; outlet 1168kg 6.499MPa x0.2545; pressure 7542kg 6.750MPa x-1.0000; steam 3202kg 6.223MPa x-1.0000; stop-out 2955kg 5.770MPa x0.9995; suction 7537kg 6.253MPa x-1.0000; turbine-inlet 2635kg 5.166MPa x0.9958;
+        valves admission 100.00% control 81.22% stop 100.00% total 53850 kg steam 15.427 kg/s
+   2302 s lowered to 5.50            MWe 5.510  shaft 6.123  valve 69.40 % (integral 68.56)  drum 6.217  thermal 37.18  Hz 49.997..50.011  angle 0.18 rad  turns 0  pump 100.1..100.7  level 0.506..0.510 
+        nodes control-out 2753kg 5.389MPa x0.9970; drum 4001kg 6.217MPa x0.0392; exhaust 73kg 0.010MPa x0.9078; feedwater-inventory 8914kg 0.011MPa x0.0000; header 3094kg 6.020MPa x0.9997; hotwell 9889kg 0.043MPa x-1.0000; outlet 1243kg 6.468MPa x0.2351; pressure 7539kg 6.721MPa x-1.0000; steam 3192kg 6.196MPa x0.9998; stop-out 2978kg 5.813MPa x0.9998; suction 7530kg 6.227MPa x0.0000; turbine-inlet 2644kg 5.184MPa x0.9962;
+        valves admission 100.00% control 69.40% stop 100.00% total 53850 kg steam 14.239 kg/s
+   2452 s lowered to 5.00            MWe 5.005  shaft 5.607  valve 60.10 % (integral 59.34)  drum 6.182  thermal 33.75  Hz 49.997..50.010  angle 0.16 rad  turns 0  pump 100.6..100.9  level 0.510..0.515 
+        nodes control-out 2745kg 5.372MPa x0.9966; drum 4041kg 6.182MPa x0.0382; exhaust 66kg 0.009MPa x0.9095; feedwater-inventory 8791kg 0.011MPa x0.0000; header 3095kg 6.018MPa x0.9990; hotwell 9891kg 0.011MPa x0.0000; outlet 1339kg 6.434MPa x0.2135; pressure 7542kg 6.687MPa x-1.0000; steam 3177kg 6.165MPa x0.9992; stop-out 2997kg 5.846MPa x0.9996; suction 7514kg 6.194MPa x0.0002; turbine-inlet 2652kg 5.200MPa x0.9963;
+        valves admission 100.00% control 60.10% stop 100.00% total 53850 kg steam 13.040 kg/s
+   4252 s held at 5                  MWe 5.001  shaft 5.603  valve 54.98 % (integral 54.23)  drum 6.268  thermal 33.89  Hz 50.000..50.000  angle 0.01 rad  turns 0  pump 99.7..100.7  level 0.510..0.516 
+        nodes control-out 2744kg 5.363MPa x0.9950; drum 3996kg 6.268MPa x0.0397; exhaust 66kg 0.009MPa x0.9096; feedwater-inventory 8670kg 0.010MPa x0.0000; header 3142kg 6.103MPa x0.9993; hotwell 9883kg 0.009MPa x0.0000; outlet 1362kg 6.518MPa x0.2123; pressure 7534kg 6.769MPa x-1.0000; steam 3222kg 6.250MPa x-1.0000; stop-out 3048kg 5.931MPa x0.9984; suction 7531kg 6.269MPa x-1.0000; turbine-inlet 2653kg 5.191MPa x0.9941;
+        valves admission 100.00% control 54.98% stop 100.00% total 53850 kg steam 13.030 kg/s
+== o_100_1_0.23 (gain, pressure trim MW/MPa, MPa/MWe)
+increment 0.1 MWe every 30 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+    175 s raised to 5.50             MWe 5.379  shaft 5.989  valve 42.23 % (integral 41.45)  drum 6.341  thermal 37.16  Hz 49.975..50.007  angle 0.47 rad  turns 0  pump 99.8..102.1  level 0.500..0.504 
+        nodes control-out 2238kg 4.415MPa x0.9940; drum 3934kg 6.341MPa x0.0415; exhaust 71kg 0.009MPa x0.9116; feedwater-inventory 9887kg 0.010MPa x0.0000; header 3157kg 6.111MPa x0.9955; hotwell 9898kg 0.031MPa x-1.0000; outlet 1272kg 6.603MPa x0.2340; pressure 7506kg 6.864MPa x-1.0000; steam 3267kg 6.318MPa x0.9980; stop-out 3023kg 5.854MPa x0.9923; suction 7484kg 6.386MPa x0.0001; turbine-inlet 2113kg 4.188MPa x0.9967;
+        valves admission 100.00% control 42.23% stop 100.00% total 53850 kg steam 13.927 kg/s
+    352 s raised to 6.00             MWe 5.644  shaft 6.259  valve 57.30 % (integral 56.47)  drum 6.298  thermal 40.46  Hz 49.973..50.007  angle 1.09 rad  turns 0  pump 99.7..102.3  level 0.501..0.503 
+        nodes control-out 2438kg 4.800MPa x0.9958; drum 3938kg 6.298MPa x0.0411; exhaust 75kg 0.010MPa x0.9105; feedwater-inventory 9748kg 0.010MPa x0.0000; header 3118kg 6.036MPa x0.9946; hotwell 9898kg 0.047MPa x-1.0000; outlet 1167kg 6.554MPa x0.2572; pressure 7517kg 6.809MPa x-1.0000; steam 3240kg 6.271MPa x0.9980; stop-out 2965kg 5.742MPa x0.9906; suction 7458kg 6.319MPa x0.0004; turbine-inlet 2287kg 4.544MPa x-1.0000;
+        valves admission 100.00% control 57.30% stop 100.00% total 53850 kg steam 14.556 kg/s
+   2152 s held at the top            MWe 5.995  shaft 6.617  valve 56.08 % (integral 55.18)  drum 6.639  thermal 40.72  Hz 49.997..50.001  angle 0.82 rad  turns 0  pump 98.0..101.5  level 0.478..0.505 
+        nodes control-out 2750kg 5.373MPa x0.9950; drum 3745kg 6.639MPa x0.0480; exhaust 81kg 0.011MPa x0.9075; feedwater-inventory 8716kg 0.011MPa x0.0000; header 3309kg 6.401MPa x0.9996; hotwell 9890kg 0.080MPa x-1.0000; outlet 1213kg 6.890MPa x0.2601; pressure 7468kg 7.141MPa x-1.0000; steam 3426kg 6.614MPa x-1.0000; stop-out 3172kg 6.154MPa x0.9987; suction 7464kg 6.642MPa x-1.0000; turbine-inlet 2618kg 5.131MPa x0.9949;
+        valves admission 100.00% control 56.08% stop 100.00% total 53850 kg steam 15.389 kg/s
+   2302 s lowered to 5.50            MWe 5.571  shaft 6.184  valve 50.05 % (integral 49.22)  drum 6.598  thermal 37.18  Hz 49.997..50.017  angle 0.26 rad  turns 0  pump 100.1..100.9  level 0.477..0.482 
+        nodes control-out 2741kg 5.352MPa x0.9938; drum 3780kg 6.598MPa x0.0468; exhaust 74kg 0.010MPa x0.9078; feedwater-inventory 8617kg 0.011MPa x0.0000; header 3309kg 6.398MPa x0.9989; hotwell 9890kg 0.047MPa x-1.0000; outlet 1292kg 6.850MPa x0.2394; pressure 7467kg 7.103MPa x-1.0000; steam 3410kg 6.577MPa x0.9994; stop-out 3191kg 6.188MPa x0.9987; suction 7452kg 6.610MPa x0.0001; turbine-inlet 2627kg 5.142MPa x0.9941;
+        valves admission 100.00% control 50.05% stop 100.00% total 53850 kg steam 14.382 kg/s
+   2452 s lowered to 5.00            MWe 5.116  shaft 5.721  valve 45.84 % (integral 45.08)  drum 6.544  thermal 33.75  Hz 49.998..50.010  angle 0.40 rad  turns 0  pump 100.7..101.2  level 0.482..0.489 
+        nodes control-out 2734kg 5.335MPa x0.9931; drum 3828kg 6.544MPa x0.0453; exhaust 68kg 0.009MPa x0.9092; feedwater-inventory 8520kg 0.011MPa x0.0000; header 3300kg 6.377MPa x0.9979; hotwell 9891kg 0.018MPa x-1.0000; outlet 1388kg 6.797MPa x0.2174; pressure 7473kg 7.052MPa x-1.0000; steam 3384kg 6.527MPa x0.9986; stop-out 3198kg 6.197MPa x0.9980; suction 7430kg 6.561MPa x0.0003; turbine-inlet 2635kg 5.154MPa x0.9934;
+        valves admission 100.00% control 45.84% stop 100.00% total 53850 kg steam 13.304 kg/s
+   4252 s held at 5                  MWe 5.028  shaft 5.631  valve 48.86 % (integral 48.11)  drum 6.442  thermal 33.89  Hz 50.000..50.000  angle 0.27 rad  turns 0  pump 99.8..101.0  level 0.489..0.497 
+        nodes control-out 2756kg 5.370MPa x0.9921; drum 3898kg 6.442MPa x0.0429; exhaust 66kg 0.009MPa x0.9095; feedwater-inventory 8491kg 0.010MPa x0.0000; header 3242kg 6.277MPa x0.9984; hotwell 9899kg 0.011MPa x-1.0000; outlet 1382kg 6.692MPa x0.2148; pressure 7500kg 6.942MPa x-1.0000; steam 3322kg 6.425MPa x0.9997; stop-out 3148kg 6.102MPa x0.9968; suction 7483kg 6.441MPa x0.0001; turbine-inlet 2663kg 5.195MPa x0.9911;
+        valves admission 100.00% control 48.86% stop 100.00% total 53850 kg steam 13.096 kg/s

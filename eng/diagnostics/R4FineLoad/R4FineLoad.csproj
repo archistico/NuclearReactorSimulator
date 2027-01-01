@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>R4FineLoad</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../R3Protocol/Evidence.cs" Link="Evidence.cs" />
+    <Compile Include="../R3Protocol/JsonExtensions.cs" Link="JsonExtensions.cs" />
+    <Compile Include="../R4FourthRun/FourthRun.cs" Link="FourthRun.cs" />
+    <Compile Include="../R4Recheck/CorrectedRecheck.cs" Link="CorrectedRecheck.cs" />
+    <Compile Include="../R4Materiality/Fixtures.cs;../R4Materiality/Materiality.cs;../R4Materiality/Protocol.cs;../R4Materiality/Subjects.cs" LinkBase="R4Materiality" />
+    <Compile Include="../R4Judgement76/IapwsIf97Reference.cs" Link="IapwsIf97Reference.cs" />
+  </ItemGroup>
+</Project>

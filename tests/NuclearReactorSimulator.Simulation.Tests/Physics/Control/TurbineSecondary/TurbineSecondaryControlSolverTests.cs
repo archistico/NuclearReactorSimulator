@@ -164,6 +164,33 @@ public sealed class TurbineSecondaryControlSolverTests
         Assert.Equal(-0.045d, repaired, 9);
     }
 
+    [Theory]
+    [InlineData(0d, 0d)]
+    [InlineData(-30d, 1d)]
+    [InlineData(30d, -1d)]
+    public void Step_RequestedPowerIntegralReferenceMovesAdmissionTowardsTheRequestedPower(double phaseLeadDegrees, double expectedDirection)
+    {
+        var fixture = CreateFixture(
+            breakerClosed: true,
+            governorFullLoadSpeedReferenceRiseRpm: 150d,
+            speedControllerIntegralGainPerSecond: 1d,
+            governorIntegralReferenceMode: TurbineGovernorIntegralReferenceMode.RequestedPowerWhenParalleled,
+            generatorPhaseLeadDegrees: phaseLeadDegrees,
+            synchronizingPowerMegawatts: 0.5d);
+        var solver = new TurbineSecondaryControlSolver(fixture.SecondaryDefinition);
+        var plantInputs = new IntegratedSecondaryCycleInputs(fixture.FullPlantDefinition, fixture.Physical.Inputs);
+        var inputs = new TurbineSecondaryControlInputs(fixture.SecondaryDefinition, new ControllerInputs(
+            fixture.SecondaryInputs.Controllers.Definition,
+            fixture.SecondaryInputs.Controllers.Controllers.Select(static input => input.ControllerId == "speed-control" ? new ControllerInput(input.ControllerId, ControllerMode.Automatic, input.Setpoint, 50d) : input)));
+        double Integral(TurbineSecondaryControlStepResult step) => step.ControlAndActuatorStep.Snapshot.Controllers.GetDiagnostic("speed-control").IntegralTerm;
+
+        var first = solver.Step(fixture.Signals, fixture.FullPlantState, fixture.SecondaryState, inputs, plantInputs, TimeSpan.FromMilliseconds(10d));
+        var second = solver.Step(fixture.Signals, fixture.FullPlantState, first.CandidateState, inputs, plantInputs, TimeSpan.FromMilliseconds(10d));
+
+        // A 30 degree lead exports 0.5 MW x sin(30) = 0.25 MW above the request; 0.25 MW x 100 rpm/MW x 10 ms = 0.25.
+        Assert.Equal(expectedDirection * 0.25d, Integral(second) - Integral(first), 9);
+    }
+
     [Fact]
     public void IntegratedStep_DerivesTurbineFlowFromCommandedAdmissionPathAndKeepsValidatedM53Kinetics()
     {
@@ -230,13 +257,17 @@ public sealed class TurbineSecondaryControlSolverTests
         bool breakerClosed = true,
         double? governorFullLoadSpeedReferenceRiseRpm = null,
         double speedControllerIntegralGainPerSecond = 0d,
-        TurbineGovernorIntegralReferenceMode governorIntegralReferenceMode = TurbineGovernorIntegralReferenceMode.EffectiveDroopSetpoint)
+        TurbineGovernorIntegralReferenceMode governorIntegralReferenceMode = TurbineGovernorIntegralReferenceMode.EffectiveDroopSetpoint,
+        double generatorPhaseLeadDegrees = 0d,
+        double? synchronizingPowerMegawatts = null)
     {
         var physical = global::NuclearReactorSimulator.Simulation.Tests.Physics.Electrical.GeneratorGridSolverTests.CreateFixture(
             3_000d,
             breakerClosed: breakerClosed,
-            generatorPhaseDegrees: 0d,
-            gridPhaseDegrees: 0d);
+            generatorPhaseDegrees: generatorPhaseLeadDegrees,
+            gridPhaseDegrees: 0d,
+            gridCouplingSynchronizingPowerMegawatts: synchronizingPowerMegawatts,
+            gridCouplingFrequencyDampingPowerAtOneHertzSlipMegawatts: synchronizingPowerMegawatts is null ? null : 2d);
         var fullPlantDefinition = new IntegratedSecondaryCycleDefinition("secondary-cycle", physical.Definition);
         var fullPlantState = new FullPlantState(fullPlantDefinition, physical.PlantState, physical.TurbineState, physical.ElectricalState);
 

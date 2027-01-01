@@ -1,0 +1,548 @@
+== gain 1
+increment 0.5 MWe every 120 s
+    134 s raised to 5.50             MWe 5.118  shaft 5.723  valve 30.52 % (integral 29.70)  Hz 49.886..50.002  angle 1.23 rad  turns 0  pump 99.3..100.6  level 0.492..0.505 
+    266 s raised to 6.00             MWe 5.694  shaft 6.311  valve 55.90 % (integral 55.03)  Hz 49.458..50.050  angle 3.14 rad  turns 20  pump 99.6..105.2  level 0.490..0.501 
+    566 s held at the top            MWe 5.837  shaft 6.456  valve 57.13 % (integral 56.24)  Hz 50.000..50.001  angle 0.68 rad  turns 0  pump 98.9..103.7  level 0.501..0.502 
+    686 s lowered to 5.50            MWe 5.733  shaft 6.350  valve 56.24 % (integral 55.40)  Hz 49.993..50.064  angle 0.83 rad  turns 0  pump 98.9..101.5  level 0.500..0.510 
+    806 s lowered to 5.00            MWe 5.277  shaft 5.885  valve 54.14 % (integral 53.37)  Hz 49.995..50.142  angle 3.14 rad  turns 1  pump 100.1..102.3  level 0.509..0.520 
+   1106 s held at 5                  MWe 5.046  shaft 5.649  valve 53.38 % (integral 52.62)  Hz 50.000..50.000  angle 0.60 rad  turns 0  pump 99.2..100.5  level 0.520..0.524 
+
+increment 0.25 MWe every 60 s
+     67 s raised to 5.25             MWe 5.063  shaft 5.666  valve 29.64 % (integral 28.87)  Hz 49.943..50.002  angle 0.54 rad  turns 0  pump 99.6..100.3  level 0.500..0.503 
+    133 s raised to 5.50             MWe 5.110  shaft 5.714  valve 30.30 % (integral 29.48)  Hz 49.942..50.003  angle 1.08 rad  turns 0  pump 99.9..100.6  level 0.497..0.502 
+    199 s raised to 5.75             MWe 5.411  shaft 6.021  valve 42.93 % (integral 42.11)  Hz 49.562..50.053  angle 3.14 rad  turns 10  pump 99.7..101.9  level 0.492..0.497 
+    265 s raised to 6.00             MWe 5.638  shaft 6.253  valve 53.21 % (integral 52.34)  Hz 49.589..50.048  angle 3.14 rad  turns 8  pump 101.6..103.7  level 0.493..0.498 
+    565 s held at the top            MWe 5.806  shaft 6.424  valve 54.68 % (integral 53.79)  Hz 50.000..50.001  angle 0.83 rad  turns 0  pump 99.0..103.7  level 0.498..0.501 
+    625 s lowered to 5.75            MWe 5.808  shaft 6.427  valve 54.48 % (integral 53.62)  Hz 49.991..50.043  angle 0.41 rad  turns 0  pump 99.0..100.3  level 0.499..0.503 
+    685 s lowered to 5.50            MWe 5.731  shaft 6.348  valve 54.05 % (integral 53.21)  Hz 49.996..50.033  angle 0.72 rad  turns 0  pump 100.1..101.1  level 0.503..0.508 
+    745 s lowered to 5.25            MWe 5.547  shaft 6.161  valve 53.54 % (integral 52.73)  Hz 49.997..50.028  angle 1.16 rad  turns 0  pump 100.7..101.7  level 0.507..0.513 
+    805 s lowered to 5.00            MWe 5.338  shaft 5.947  valve 52.98 % (integral 52.19)  Hz 49.989..50.030  angle 1.71 rad  turns 0  pump 101.2..102.0  level 0.512..0.518 
+   1105 s held at 5                  MWe 5.069  shaft 5.673  valve 51.95 % (integral 51.19)  Hz 49.999..50.000  angle 0.76 rad  turns 0  pump 99.3..101.5  level 0.518..0.524 
+
+increment 0.25 MWe every 120 s
+    127 s raised to 5.25             MWe 5.102  shaft 5.706  valve 29.84 % (integral 29.05)  Hz 49.943..50.002  angle 0.54 rad  turns 0  pump 99.6..100.3  level 0.498..0.503 
+    254 s raised to 5.50             MWe 5.142  shaft 5.747  valve 30.92 % (integral 30.11)  Hz 49.935..50.006  angle 1.08 rad  turns 0  pump 99.9..100.6  level 0.488..0.499 
+    380 s raised to 5.75             MWe 5.488  shaft 6.100  valve 41.49 % (integral 40.65)  Hz 49.577..50.059  angle 3.14 rad  turns 8  pump 99.6..102.3  level 0.487..0.493 
+    506 s raised to 6.00             MWe 5.682  shaft 6.298  valve 48.56 % (integral 47.67)  Hz 49.615..50.047  angle 3.14 rad  turns 5  pump 99.8..101.6  level 0.492..0.494 
+    806 s held at the top            MWe 5.784  shaft 6.402  valve 50.07 % (integral 49.18)  Hz 50.000..50.000  angle 0.71 rad  turns 0  pump 99.1..100.5  level 0.492..0.494 
+    926 s lowered to 5.75            MWe 5.789  shaft 6.408  valve 49.84 % (integral 48.98)  Hz 49.993..50.038  angle 0.46 rad  turns 0  pump 99.1..100.5  level 0.491..0.495 
+   1046 s lowered to 5.50            MWe 5.684  shaft 6.300  valve 49.22 % (integral 48.39)  Hz 49.998..50.027  angle 0.63 rad  turns 0  pump 99.8..101.2  level 0.494..0.500 
+   1166 s lowered to 5.25            MWe 5.464  shaft 6.076  valve 48.51 % (integral 47.70)  Hz 49.997..50.022  angle 0.95 rad  turns 0  pump 100.3..101.6  level 0.499..0.505 
+   1286 s lowered to 5.00            MWe 5.218  shaft 5.824  valve 47.77 % (integral 46.99)  Hz 49.997..50.024  angle 1.06 rad  turns 0  pump 100.5..101.7  level 0.505..0.512 
+   1586 s held at 5                  MWe 5.044  shaft 5.647  valve 47.13 % (integral 46.37)  Hz 50.000..50.000  angle 0.46 rad  turns 0  pump 99.4..100.5  level 0.512..0.515 
+
+increment 0.1 MWe every 30 s
+    174 s raised to 5.50             MWe 5.111  shaft 5.716  valve 30.33 % (integral 29.52)  Hz 49.973..50.005  angle 1.00 rad  turns 0  pump 99.8..100.5  level 0.496..0.502 
+    351 s raised to 6.00             MWe 5.539  shaft 6.152  valve 44.08 % (integral 43.25)  Hz 49.588..50.052  angle 3.14 rad  turns 10  pump 99.4..102.5  level 0.489..0.496 
+    651 s held at the top            MWe 5.708  shaft 6.325  valve 46.21 % (integral 45.32)  Hz 50.000..50.001  angle 1.24 rad  turns 0  pump 99.2..100.7  level 0.490..0.493 
+    801 s lowered to 5.50            MWe 5.722  shaft 6.339  valve 45.90 % (integral 45.04)  Hz 49.994..50.026  angle 0.64 rad  turns 0  pump 99.2..101.2  level 0.489..0.495 
+    951 s lowered to 5.00            MWe 5.348  shaft 5.957  valve 44.76 % (integral 43.94)  Hz 49.998..50.015  angle 1.01 rad  turns 0  pump 101.1..102.0  level 0.495..0.505 
+   1251 s held at 5                  MWe 5.089  shaft 5.693  valve 43.61 % (integral 42.85)  Hz 49.999..50.000  angle 0.79 rad  turns 0  pump 99.6..101.8  level 0.505..0.512 
+== gain 3
+increment 0.5 MWe every 120 s
+    134 s raised to 5.50             MWe 5.148  shaft 5.753  valve 32.37 % (integral 31.56)  Hz 49.886..50.003  angle 1.23 rad  turns 0  pump 99.3..100.6  level 0.493..0.505 
+    266 s raised to 6.00             MWe 5.721  shaft 6.337  valve 59.07 % (integral 58.21)  Hz 49.475..50.056  angle 3.14 rad  turns 19  pump 99.5..105.3  level 0.491..0.502 
+    566 s held at the top            MWe 5.873  shaft 6.493  valve 62.26 % (integral 61.36)  Hz 50.000..50.001  angle 0.61 rad  turns 0  pump 99.0..103.9  level 0.502..0.505 
+    686 s lowered to 5.50            MWe 5.708  shaft 6.324  valve 60.03 % (integral 59.18)  Hz 49.993..50.069  angle 0.95 rad  turns 0  pump 99.0..101.5  level 0.503..0.513 
+    806 s lowered to 5.00            MWe 5.213  shaft 5.820  valve 56.61 % (integral 55.83)  Hz 49.994..50.145  angle 3.14 rad  turns 1  pump 100.0..102.1  level 0.512..0.523 
+   1106 s held at 5                  MWe 5.012  shaft 5.614  valve 55.14 % (integral 54.38)  Hz 50.000..50.000  angle 0.45 rad  turns 0  pump 99.0..100.2  level 0.523..0.525 
+
+increment 0.25 MWe every 60 s
+     67 s raised to 5.25             MWe 5.101  shaft 5.705  valve 30.08 % (integral 29.29)  Hz 49.943..50.002  angle 0.53 rad  turns 0  pump 99.6..100.3  level 0.500..0.503 
+    133 s raised to 5.50             MWe 5.127  shaft 5.731  valve 31.68 % (integral 30.88)  Hz 49.935..50.009  angle 1.09 rad  turns 0  pump 99.8..100.5  level 0.498..0.503 
+    199 s raised to 5.75             MWe 5.425  shaft 6.036  valve 44.35 % (integral 43.55)  Hz 49.571..50.055  angle 3.14 rad  turns 9  pump 99.7..102.2  level 0.493..0.498 
+    265 s raised to 6.00             MWe 5.646  shaft 6.261  valve 54.62 % (integral 53.77)  Hz 49.595..50.048  angle 3.14 rad  turns 7  pump 101.8..103.6  level 0.493..0.499 
+    565 s held at the top            MWe 5.839  shaft 6.458  valve 58.73 % (integral 57.83)  Hz 50.000..50.001  angle 0.81 rad  turns 0  pump 99.2..103.6  level 0.499..0.503 
+    625 s lowered to 5.75            MWe 5.842  shaft 6.461  valve 58.27 % (integral 57.40)  Hz 49.989..50.047  angle 0.33 rad  turns 0  pump 99.2..100.5  level 0.502..0.506 
+    685 s lowered to 5.50            MWe 5.723  shaft 6.340  valve 57.14 % (integral 56.29)  Hz 49.997..50.033  angle 0.81 rad  turns 0  pump 100.2..101.1  level 0.506..0.511 
+    745 s lowered to 5.25            MWe 5.505  shaft 6.118  valve 55.83 % (integral 55.02)  Hz 49.997..50.028  angle 1.12 rad  turns 0  pump 100.7..101.5  level 0.510..0.515 
+    805 s lowered to 5.00            MWe 5.266  shaft 5.873  valve 54.46 % (integral 53.68)  Hz 49.996..50.029  angle 1.26 rad  turns 0  pump 101.0..101.8  level 0.515..0.520 
+   1105 s held at 5                  MWe 5.023  shaft 5.626  valve 52.41 % (integral 51.65)  Hz 49.999..50.000  angle 0.58 rad  turns 0  pump 99.1..101.2  level 0.520..0.524 
+
+increment 0.25 MWe every 120 s
+    127 s raised to 5.25             MWe 5.112  shaft 5.716  valve 30.60 % (integral 29.82)  Hz 49.943..50.002  angle 0.53 rad  turns 0  pump 99.6..100.3  level 0.499..0.503 
+    254 s raised to 5.50             MWe 5.194  shaft 5.800  valve 33.33 % (integral 32.53)  Hz 49.935..50.012  angle 1.05 rad  turns 0  pump 99.8..100.4  level 0.490..0.500 
+    380 s raised to 5.75             MWe 5.512  shaft 6.124  valve 43.28 % (integral 42.45)  Hz 49.598..50.052  angle 3.14 rad  turns 6  pump 99.7..102.1  level 0.490..0.495 
+    506 s raised to 6.00             MWe 5.637  shaft 6.252  valve 46.55 % (integral 45.68)  Hz 49.933..50.005  angle 1.45 rad  turns 0  pump 99.7..101.6  level 0.492..0.496 
+    806 s held at the top            MWe 5.796  shaft 6.414  valve 51.45 % (integral 50.56)  Hz 50.000..50.000  angle 0.84 rad  turns 0  pump 99.6..99.9  level 0.492..0.493 
+    926 s lowered to 5.75            MWe 5.807  shaft 6.426  valve 50.92 % (integral 50.06)  Hz 49.990..50.046  angle 0.43 rad  turns 0  pump 99.6..100.9  level 0.491..0.496 
+   1046 s lowered to 5.50            MWe 5.652  shaft 6.267  valve 49.29 % (integral 48.45)  Hz 49.998..50.028  angle 0.69 rad  turns 0  pump 100.0..101.3  level 0.495..0.500 
+   1166 s lowered to 5.25            MWe 5.401  shaft 6.011  valve 47.62 % (integral 46.82)  Hz 49.997..50.021  angle 0.83 rad  turns 0  pump 100.2..101.4  level 0.500..0.505 
+   1286 s lowered to 5.00            MWe 5.137  shaft 5.742  valve 46.04 % (integral 45.27)  Hz 49.997..50.021  angle 0.82 rad  turns 0  pump 100.2..101.4  level 0.505..0.511 
+   1586 s held at 5                  MWe 5.010  shaft 5.613  valve 45.09 % (integral 44.34)  Hz 50.000..50.000  angle 0.29 rad  turns 0  pump 99.4..100.2  level 0.511..0.512 
+
+increment 0.1 MWe every 30 s
+    174 s raised to 5.50             MWe 5.131  shaft 5.736  valve 31.76 % (integral 30.95)  Hz 49.973..50.006  angle 0.96 rad  turns 0  pump 99.8..100.4  level 0.497..0.502 
+    351 s raised to 6.00             MWe 5.558  shaft 6.171  valve 46.24 % (integral 45.40)  Hz 49.603..50.051  angle 3.14 rad  turns 8  pump 99.5..102.4  level 0.490..0.497 
+    651 s held at the top            MWe 5.780  shaft 6.398  valve 51.82 % (integral 50.93)  Hz 50.000..50.001  angle 1.14 rad  turns 0  pump 99.5..101.0  level 0.494..0.495 
+    801 s lowered to 5.50            MWe 5.742  shaft 6.359  valve 50.80 % (integral 49.92)  Hz 49.994..50.025  angle 0.67 rad  turns 0  pump 99.5..101.1  level 0.495..0.502 
+    951 s lowered to 5.00            MWe 5.268  shaft 5.876  valve 47.91 % (integral 47.10)  Hz 49.998..50.013  angle 0.80 rad  turns 0  pump 101.0..101.5  level 0.502..0.511 
+   1251 s held at 5                  MWe 5.025  shaft 5.628  valve 45.89 % (integral 45.14)  Hz 49.999..50.000  angle 0.58 rad  turns 0  pump 99.3..101.3  level 0.511..0.516 
+== gain 10
+increment 0.5 MWe every 120 s
+    134 s raised to 5.50             MWe 5.243  shaft 5.850  valve 38.06 % (integral 37.28)  Hz 49.886..50.007  angle 1.22 rad  turns 0  pump 99.3..100.4  level 0.494..0.506 
+    266 s raised to 6.00             MWe 5.757  shaft 6.374  valve 64.84 % (integral 63.98)  Hz 49.525..50.051  angle 3.14 rad  turns 13  pump 99.3..105.1  level 0.493..0.505 
+    566 s held at the top            MWe 5.922  shaft 6.543  valve 72.67 % (integral 71.78)  Hz 50.000..50.001  angle 0.52 rad  turns 0  pump 99.0..103.6  level 0.505..0.510 
+    686 s lowered to 5.50            MWe 5.622  shaft 6.237  valve 66.41 % (integral 65.57)  Hz 49.993..50.075  angle 1.13 rad  turns 0  pump 99.0..101.5  level 0.509..0.518 
+    806 s lowered to 5.00            MWe 5.094  shaft 5.698  valve 60.27 % (integral 59.50)  Hz 49.991..50.135  angle 3.14 rad  turns 1  pump 99.6..101.8  level 0.517..0.526 
+   1106 s held at 5                  MWe 4.991  shaft 5.593  valve 59.05 % (integral 58.30)  Hz 50.000..50.000  angle 0.19 rad  turns 0  pump 98.9..99.7  level 0.526..0.527 
+
+increment 0.25 MWe every 60 s
+     67 s raised to 5.25             MWe 5.110  shaft 5.715  valve 31.38 % (integral 30.60)  Hz 49.943..50.003  angle 0.53 rad  turns 0  pump 99.6..100.2  level 0.500..0.503 
+    133 s raised to 5.50             MWe 5.184  shaft 5.790  valve 36.00 % (integral 35.21)  Hz 49.936..50.012  angle 1.04 rad  turns 0  pump 99.7..100.3  level 0.499..0.503 
+    199 s raised to 5.75             MWe 5.470  shaft 6.081  valve 48.73 % (integral 47.93)  Hz 49.598..50.060  angle 3.14 rad  turns 6  pump 99.7..102.8  level 0.495..0.499 
+    265 s raised to 6.00             MWe 5.670  shaft 6.285  valve 59.12 % (integral 58.27)  Hz 49.618..50.050  angle 3.14 rad  turns 4  pump 102.2..103.4  level 0.496..0.501 
+    565 s held at the top            MWe 5.906  shaft 6.527  valve 69.61 % (integral 68.72)  Hz 50.000..50.001  angle 0.74 rad  turns 0  pump 99.3..103.4  level 0.501..0.509 
+    625 s lowered to 5.75            MWe 5.903  shaft 6.523  valve 67.58 % (integral 66.71)  Hz 49.987..50.053  angle 0.43 rad  turns 0  pump 99.3..100.5  level 0.508..0.513 
+    685 s lowered to 5.50            MWe 5.664  shaft 6.280  valve 64.27 % (integral 63.42)  Hz 49.997..50.029  angle 0.92 rad  turns 0  pump 100.1..100.9  level 0.512..0.517 
+    745 s lowered to 5.25            MWe 5.398  shaft 6.009  valve 61.11 % (integral 60.29)  Hz 49.997..50.026  angle 0.89 rad  turns 0  pump 100.3..101.1  level 0.516..0.521 
+    805 s lowered to 5.00            MWe 5.129  shaft 5.733  valve 58.17 % (integral 57.39)  Hz 49.997..50.026  angle 0.85 rad  turns 0  pump 100.4..101.2  level 0.520..0.525 
+   1105 s held at 5                  MWe 4.992  shaft 5.594  valve 56.28 % (integral 55.53)  Hz 49.999..50.000  angle 0.27 rad  turns 0  pump 99.0..100.5  level 0.525..0.526 
+
+increment 0.25 MWe every 120 s
+    127 s raised to 5.25             MWe 5.150  shaft 5.755  valve 32.85 % (integral 32.07)  Hz 49.943..50.003  angle 0.53 rad  turns 0  pump 99.6..100.2  level 0.500..0.503 
+    254 s raised to 5.50             MWe 5.330  shaft 5.939  valve 39.52 % (integral 38.73)  Hz 49.936..50.014  angle 0.92 rad  turns 0  pump 99.6..101.2  level 0.495..0.501 
+    380 s raised to 5.75             MWe 5.551  shaft 6.164  valve 47.20 % (integral 46.37)  Hz 49.935..50.012  angle 1.12 rad  turns 0  pump 100.2..101.6  level 0.496..0.499 
+    506 s raised to 6.00             MWe 5.729  shaft 6.346  valve 56.14 % (integral 55.27)  Hz 49.935..50.010  angle 1.23 rad  turns 0  pump 100.2..101.6  level 0.498..0.500 
+    806 s held at the top            MWe 5.904  shaft 6.525  valve 65.73 % (integral 64.84)  Hz 50.000..50.000  angle 0.59 rad  turns 0  pump 99.5..100.9  level 0.500..0.504 
+    926 s lowered to 5.75            MWe 5.836  shaft 6.455  valve 62.33 % (integral 61.46)  Hz 49.989..50.049  angle 0.42 rad  turns 0  pump 99.5..100.8  level 0.503..0.508 
+   1046 s lowered to 5.50            MWe 5.561  shaft 6.174  valve 58.79 % (integral 57.95)  Hz 49.997..50.024  angle 0.67 rad  turns 0  pump 99.6..100.8  level 0.507..0.512 
+   1166 s lowered to 5.25            MWe 5.296  shaft 5.904  valve 55.79 % (integral 54.99)  Hz 49.997..50.024  angle 0.60 rad  turns 0  pump 99.6..100.8  level 0.511..0.516 
+   1286 s lowered to 5.00            MWe 5.036  shaft 5.639  valve 53.19 % (integral 52.43)  Hz 49.997..50.024  angle 0.56 rad  turns 0  pump 99.6..100.9  level 0.515..0.520 
+   1586 s held at 5                  MWe 4.998  shaft 5.600  valve 52.74 % (integral 51.99)  Hz 50.000..50.000  angle 0.07 rad  turns 0  pump 99.3..99.6  level 0.520..0.520 
+
+increment 0.1 MWe every 30 s
+    174 s raised to 5.50             MWe 5.194  shaft 5.800  valve 36.01 % (integral 35.22)  Hz 49.974..50.007  angle 0.84 rad  turns 0  pump 99.8..100.2  level 0.499..0.503 
+    351 s raised to 6.00             MWe 5.574  shaft 6.187  valve 50.81 % (integral 49.99)  Hz 49.971..50.006  angle 1.41 rad  turns 0  pump 99.7..101.2  level 0.494..0.499 
+    651 s held at the top            MWe 5.890  shaft 6.510  valve 64.59 % (integral 63.70)  Hz 50.000..50.001  angle 1.07 rad  turns 0  pump 99.8..101.7  level 0.496..0.504 
+    801 s lowered to 5.50            MWe 5.685  shaft 6.301  valve 59.70 % (integral 58.82)  Hz 49.994..50.025  angle 0.64 rad  turns 0  pump 99.8..100.8  level 0.504..0.511 
+    951 s lowered to 5.00            MWe 5.130  shaft 5.734  valve 53.54 % (integral 52.73)  Hz 49.998..50.010  angle 0.56 rad  turns 0  pump 100.5..100.8  level 0.511..0.519 
+   1251 s held at 5                  MWe 4.995  shaft 5.597  valve 51.87 % (integral 51.12)  Hz 49.999..50.000  angle 0.27 rad  turns 0  pump 99.1..100.6  level 0.519..0.521 
+== gain 30
+increment 0.5 MWe every 120 s
+    134 s raised to 5.50             MWe 5.432  shaft 6.043  valve 49.21 % (integral 48.45)  Hz 49.887..50.015  angle 1.22 rad  turns 0  pump 99.3..103.3  level 0.498..0.506 
+    266 s raised to 6.00             MWe 5.834  shaft 6.453  valve 79.07 % (integral 78.20)  Hz 49.609..50.054  angle 3.14 rad  turns 5  pump 101.6..104.1  level 0.500..0.511 
+    566 s held at the top            MWe 5.964  shaft 6.586  valve 91.38 % (integral 90.48)  Hz 50.000..50.001  angle 0.35 rad  turns 0  pump 98.8..103.3  level 0.511..0.517 
+    686 s lowered to 5.50            MWe 5.546  shaft 6.159  valve 78.15 % (integral 77.32)  Hz 49.993..50.080  angle 1.31 rad  turns 0  pump 98.8..101.2  level 0.516..0.525 
+    806 s lowered to 5.00            MWe 5.020  shaft 5.623  valve 68.55 % (integral 67.79)  Hz 49.992..50.058  angle 1.21 rad  turns 0  pump 99.1..101.4  level 0.523..0.532 
+   1106 s held at 5                  MWe 4.992  shaft 5.593  valve 68.83 % (integral 68.08)  Hz 50.000..50.000  angle 0.04 rad  turns 0  pump 98.8..99.2  level 0.531..0.532 
+
+increment 0.25 MWe every 60 s
+     67 s raised to 5.25             MWe 5.141  shaft 5.746  valve 34.69 % (integral 33.93)  Hz 49.943..50.007  angle 0.53 rad  turns 0  pump 99.6..100.1  level 0.500..0.504 
+    133 s raised to 5.50             MWe 5.312  shaft 5.920  valve 45.35 % (integral 44.60)  Hz 49.936..50.014  angle 0.93 rad  turns 0  pump 99.5..101.0  level 0.499..0.504 
+    199 s raised to 5.75             MWe 5.549  shaft 6.163  valve 57.35 % (integral 56.56)  Hz 49.936..50.013  angle 1.13 rad  turns 0  pump 100.8..103.3  level 0.499..0.502 
+    265 s raised to 6.00             MWe 5.736  shaft 6.353  valve 70.82 % (integral 69.97)  Hz 49.935..50.011  angle 1.19 rad  turns 0  pump 102.7..103.4  level 0.502..0.506 
+    565 s held at the top            MWe 5.964  shaft 6.585  valve 88.76 % (integral 87.86)  Hz 50.000..50.001  angle 0.57 rad  turns 0  pump 99.1..103.3  level 0.506..0.516 
+    625 s lowered to 5.75            MWe 5.847  shaft 6.467  valve 82.17 % (integral 81.27)  Hz 49.988..50.054  angle 0.56 rad  turns 0  pump 99.0..100.2  level 0.516..0.520 
+    685 s lowered to 5.50            MWe 5.567  shaft 6.180  valve 75.94 % (integral 75.08)  Hz 49.996..50.028  angle 0.68 rad  turns 0  pump 99.7..100.5  level 0.519..0.524 
+    745 s lowered to 5.25            MWe 5.298  shaft 5.906  valve 70.72 % (integral 69.91)  Hz 49.997..50.028  angle 0.60 rad  turns 0  pump 99.8..100.6  level 0.523..0.527 
+    805 s lowered to 5.00            MWe 5.029  shaft 5.632  valve 66.30 % (integral 65.54)  Hz 49.997..50.028  angle 0.55 rad  turns 0  pump 99.9..100.6  level 0.526..0.531 
+   1105 s held at 5                  MWe 4.992  shaft 5.594  valve 66.07 % (integral 65.32)  Hz 50.000..50.000  angle 0.06 rad  turns 0  pump 98.8..99.9  level 0.531..0.531 
+
+increment 0.25 MWe every 120 s
+    127 s raised to 5.25             MWe 5.235  shaft 5.842  valve 36.94 % (integral 36.18)  Hz 49.943..50.007  angle 0.53 rad  turns 0  pump 99.6..101.1  level 0.500..0.504 
+    254 s raised to 5.50             MWe 5.497  shaft 6.109  valve 46.59 % (integral 45.80)  Hz 49.937..50.016  angle 0.68 rad  turns 0  pump 100.4..102.7  level 0.500..0.505 
+    380 s raised to 5.75             MWe 5.695  shaft 6.311  valve 57.30 % (integral 56.46)  Hz 49.937..50.016  angle 0.66 rad  turns 0  pump 101.1..102.7  level 0.505..0.510 
+    506 s raised to 6.00             MWe 5.853  shaft 6.473  valve 73.79 % (integral 72.91)  Hz 49.937..50.015  angle 0.79 rad  turns 0  pump 100.1..101.8  level 0.509..0.512 
+    806 s held at the top            MWe 5.953  shaft 6.575  valve 87.57 % (integral 86.67)  Hz 50.000..50.000  angle 0.31 rad  turns 0  pump 99.0..100.8  level 0.512..0.516 
+    926 s lowered to 5.75            MWe 5.787  shaft 6.405  valve 80.08 % (integral 79.21)  Hz 49.990..50.048  angle 0.52 rad  turns 0  pump 99.0..100.3  level 0.515..0.519 
+   1046 s lowered to 5.50            MWe 5.520  shaft 6.133  valve 74.29 % (integral 73.46)  Hz 49.997..50.029  angle 0.55 rad  turns 0  pump 99.1..100.3  level 0.518..0.523 
+   1166 s lowered to 5.25            MWe 5.262  shaft 5.869  valve 69.62 % (integral 68.83)  Hz 49.997..50.028  angle 0.51 rad  turns 0  pump 99.2..100.4  level 0.521..0.526 
+   1286 s lowered to 5.00            MWe 5.007  shaft 5.610  valve 65.71 % (integral 64.96)  Hz 49.997..50.028  angle 0.48 rad  turns 0  pump 99.3..100.6  level 0.525..0.529 
+   1586 s held at 5                  MWe 4.999  shaft 5.601  valve 65.68 % (integral 64.94)  Hz 50.000..50.000  angle 0.02 rad  turns 0  pump 99.2..99.4  level 0.529..0.529 
+
+increment 0.1 MWe every 30 s
+    174 s raised to 5.50             MWe 5.321  shaft 5.929  valve 44.51 % (integral 43.75)  Hz 49.975..50.007  angle 0.61 rad  turns 0  pump 99.7..101.1  level 0.499..0.504 
+    351 s raised to 6.00             MWe 5.759  shaft 6.376  valve 68.54 % (integral 67.68)  Hz 49.975..50.007  angle 0.70 rad  turns 0  pump 101.1..102.9  level 0.499..0.509 
+    651 s held at the top            MWe 5.954  shaft 6.576  valve 87.05 % (integral 86.15)  Hz 50.000..50.001  angle 0.52 rad  turns 0  pump 99.0..101.9  level 0.509..0.516 
+    801 s lowered to 5.50            MWe 5.582  shaft 6.196  valve 75.63 % (integral 74.76)  Hz 49.994..50.025  angle 0.42 rad  turns 0  pump 99.0..100.2  level 0.516..0.522 
+    951 s lowered to 5.00            MWe 5.047  shaft 5.650  valve 66.07 % (integral 65.27)  Hz 49.998..50.011  angle 0.33 rad  turns 0  pump 99.9..100.3  level 0.522..0.529 
+   1251 s held at 5                  MWe 4.994  shaft 5.596  valve 65.62 % (integral 64.87)  Hz 49.999..50.000  angle 0.10 rad  turns 0  pump 99.0..100.1  level 0.529..0.531 
+== gain 100
+increment 0.5 MWe every 120 s
+    134 s raised to 5.50             MWe 5.655  shaft 6.270  valve 57.77 % (integral 56.97)  Hz 49.887..50.019  angle 1.22 rad  turns 0  pump 99.3..106.8  level 0.500..0.513 
+    266 s raised to 6.00             MWe 5.910  shaft 6.531  valve 100.00 % (integral 99.13)  Hz 49.873..50.027  angle 1.04 rad  turns 0  pump 101.5..106.6  level 0.512..0.518 
+    566 s held at the top            MWe 5.953  shaft 6.574  valve 100.00 % (integral 99.13)  Hz 50.000..50.000  angle 0.19 rad  turns 0  pump 98.4..102.6  level 0.518..0.522 
+    686 s lowered to 5.50            MWe 5.510  shaft 6.123  valve 83.59 % (integral 82.76)  Hz 49.985..50.076  angle 1.04 rad  turns 0  pump 98.4..100.7  level 0.520..0.528 
+    806 s lowered to 5.00            MWe 5.004  shaft 5.606  valve 72.83 % (integral 72.07)  Hz 49.986..50.060  angle 0.89 rad  turns 0  pump 98.8..101.1  level 0.526..0.534 
+   1106 s held at 5                  MWe 4.997  shaft 5.599  valve 74.23 % (integral 73.48)  Hz 50.000..50.000  angle 0.01 rad  turns 0  pump 98.9..99.1  level 0.534..0.534 
+
+increment 0.25 MWe every 60 s
+     67 s raised to 5.25             MWe 5.228  shaft 5.834  valve 42.78 % (integral 42.06)  Hz 49.944..50.017  angle 0.52 rad  turns 0  pump 99.6..101.1  level 0.500..0.504 
+    133 s raised to 5.50             MWe 5.513  shaft 6.126  valve 57.93 % (integral 57.17)  Hz 49.938..50.017  angle 0.67 rad  turns 0  pump 101.0..104.3  level 0.503..0.505 
+    199 s raised to 5.75             MWe 5.719  shaft 6.335  valve 72.40 % (integral 71.59)  Hz 49.938..50.017  angle 0.58 rad  turns 0  pump 103.9..104.4  level 0.505..0.513 
+    265 s raised to 6.00             MWe 5.864  shaft 6.484  valve 97.26 % (integral 96.40)  Hz 49.937..50.016  angle 0.71 rad  turns 0  pump 102.8..104.4  level 0.513..0.516 
+    565 s held at the top            MWe 5.954  shaft 6.575  valve 100.00 % (integral 99.13)  Hz 50.000..50.001  angle 0.28 rad  turns 0  pump 98.4..102.9  level 0.516..0.522 
+    625 s lowered to 5.75            MWe 5.763  shaft 6.381  valve 90.13 % (integral 89.26)  Hz 49.992..50.046  angle 0.50 rad  turns 0  pump 98.4..99.6  level 0.521..0.525 
+    685 s lowered to 5.50            MWe 5.505  shaft 6.117  valve 82.84 % (integral 82.03)  Hz 49.994..50.030  angle 0.44 rad  turns 0  pump 99.2..100.0  level 0.524..0.528 
+    745 s lowered to 5.25            MWe 5.248  shaft 5.855  valve 76.92 % (integral 76.14)  Hz 49.994..50.030  angle 0.42 rad  turns 0  pump 99.4..100.2  level 0.527..0.531 
+    805 s lowered to 5.00            MWe 4.993  shaft 5.595  valve 72.02 % (integral 71.28)  Hz 49.993..50.031  angle 0.42 rad  turns 0  pump 99.5..100.3  level 0.530..0.534 
+   1105 s held at 5                  MWe 4.997  shaft 5.599  valve 73.25 % (integral 72.50)  Hz 50.000..50.000  angle 0.02 rad  turns 0  pump 98.9..99.7  level 0.534..0.535 
+
+increment 0.25 MWe every 120 s
+    127 s raised to 5.25             MWe 5.354  shaft 5.963  valve 35.68 % (integral 34.90)  Hz 49.944..50.017  angle 0.52 rad  turns 0  pump 99.6..103.1  level 0.500..0.505 
+    254 s raised to 5.50             MWe 5.568  shaft 6.182  valve 47.43 % (integral 46.63)  Hz 49.956..50.010  angle 0.40 rad  turns 0  pump 100.3..103.0  level 0.504..0.510 
+    380 s raised to 5.75             MWe 5.771  shaft 6.389  valve 66.03 % (integral 65.19)  Hz 49.937..50.016  angle 0.51 rad  turns 0  pump 100.7..102.7  level 0.510..0.516 
+    506 s raised to 6.00             MWe 5.933  shaft 6.554  valve 100.00 % (integral 99.12)  Hz 49.937..50.016  angle 0.61 rad  turns 0  pump 100.2..102.2  level 0.516..0.520 
+    806 s held at the top            MWe 5.952  shaft 6.574  valve 100.00 % (integral 99.12)  Hz 50.000..50.000  angle 0.14 rad  turns 0  pump 98.5..100.9  level 0.520..0.522 
+    926 s lowered to 5.75            MWe 5.760  shaft 6.377  valve 90.52 % (integral 89.66)  Hz 49.995..50.041  angle 0.47 rad  turns 0  pump 98.5..99.8  level 0.520..0.524 
+   1046 s lowered to 5.50            MWe 5.505  shaft 6.118  valve 83.25 % (integral 82.42)  Hz 49.994..50.031  angle 0.44 rad  turns 0  pump 98.9..100.1  level 0.523..0.527 
+   1166 s lowered to 5.25            MWe 5.253  shaft 5.860  valve 77.41 % (integral 76.63)  Hz 49.994..50.030  angle 0.42 rad  turns 0  pump 99.1..100.3  level 0.526..0.530 
+   1286 s lowered to 5.00            MWe 5.002  shaft 5.604  valve 72.60 % (integral 71.85)  Hz 49.994..50.029  angle 0.41 rad  turns 0  pump 99.2..100.5  level 0.529..0.533 
+   1586 s held at 5                  MWe 5.000  shaft 5.602  valve 72.61 % (integral 71.86)  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 99.3..99.4  level 0.533..0.533 
+
+increment 0.1 MWe every 30 s
+    174 s raised to 5.50             MWe 5.499  shaft 6.111  valve 53.59 % (integral 52.82)  Hz 49.975..50.008  angle 0.37 rad  turns 0  pump 99.8..103.8  level 0.500..0.506 
+    351 s raised to 6.00             MWe 5.850  shaft 6.469  valve 89.12 % (integral 88.25)  Hz 49.975..50.008  angle 0.48 rad  turns 0  pump 101.5..104.0  level 0.506..0.517 
+    651 s held at the top            MWe 5.952  shaft 6.574  valve 100.00 % (integral 99.12)  Hz 50.000..50.001  angle 0.31 rad  turns 0  pump 98.5..101.6  level 0.517..0.522 
+    801 s lowered to 5.50            MWe 5.516  shaft 6.129  valve 83.40 % (integral 82.56)  Hz 49.994..50.025  angle 0.26 rad  turns 0  pump 98.5..99.8  level 0.521..0.527 
+    951 s lowered to 5.00            MWe 5.002  shaft 5.605  valve 71.91 % (integral 71.12)  Hz 49.997..50.012  angle 0.19 rad  turns 0  pump 99.6..100.0  level 0.527..0.533 
+   1251 s held at 5                  MWe 4.997  shaft 5.599  valve 73.07 % (integral 72.32)  Hz 49.999..50.000  angle 0.01 rad  turns 0  pump 99.0..99.9  level 0.533..0.534 
+== gain 50
+increment 0.5 MWe every 120 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+    135 s raised to 5.50             MWe 5.539  shaft 6.152  valve 55.07 % (integral 54.30)  drum 6.259  thermal 37.29  Hz 49.887..50.019  angle 1.22 rad  turns 0  pump 99.3..105.0  level 0.500..0.506 
+        nodes control-out 2353kg 4.648MPa x0.9976; drum 3966kg 6.259MPa x0.0402; exhaust 73kg 0.010MPa x0.9121; feedwater-inventory 9840kg 0.010MPa x0.0000; header 3107kg 6.008MPa x0.9929; hotwell 9898kg 0.040MPa x-1.0000; outlet 1265kg 6.535MPa x0.2328; pressure 7506kg 6.810MPa x-1.0000; steam 3227kg 6.236MPa x0.9960; stop-out 2950kg 5.705MPa x0.9889; suction 7465kg 6.361MPa x0.0003; turbine-inlet 2201kg 4.390MPa x-1.0000;
+        valves admission 100.00% control 55.07% stop 100.00% total 53850 kg steam 14.306 kg/s
+    267 s raised to 6.00             MWe 5.865  shaft 6.485  valve 87.98 % (integral 87.11)  drum 6.118  thermal 40.69  Hz 49.874..50.020  angle 1.35 rad  turns 0  pump 102.1..105.0  level 0.505..0.514 
+        nodes control-out 2619kg 5.145MPa x0.9979; drum 4037kg 6.118MPa x0.0379; exhaust 78kg 0.011MPa x0.9139; feedwater-inventory 9702kg 0.010MPa x0.0000; header 3024kg 5.845MPa x0.9903; hotwell 9898kg 0.063MPa x-1.0000; outlet 1143kg 6.384MPa x0.2560; pressure 7527kg 6.649MPa x-1.0000; steam 3148kg 6.091MPa x0.9949; stop-out 2866kg 5.542MPa x0.9864; suction 7378kg 6.180MPa x0.0010; turbine-inlet 2431kg 4.878MPa x-1.0000;
+        valves admission 100.00% control 87.98% stop 100.00% total 53850 kg steam 15.081 kg/s
+    567 s held at the top            MWe 5.971  shaft 6.593  valve 100.00 % (integral 99.10)  drum 6.053  thermal 40.72  Hz 50.000..50.000  angle 0.28 rad  turns 0  pump 98.6..103.1  level 0.514..0.520 
+        nodes control-out 2735kg 5.326MPa x0.9909; drum 4085kg 6.053MPa x0.0366; exhaust 80kg 0.011MPa x0.9068; feedwater-inventory 9432kg 0.010MPa x0.0000; header 2997kg 5.819MPa x0.9944; hotwell 9896kg 0.074MPa x-1.0000; outlet 1115kg 6.295MPa x0.2592; pressure 7568kg 6.538MPa x-1.0000; steam 3103kg 6.028MPa x0.9983; stop-out 2871kg 5.572MPa x0.9907; suction 7377kg 6.024MPa x0.0011; turbine-inlet 2591kg 5.084MPa x0.9959;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.333 kg/s
+    687 s lowered to 5.50            MWe 5.527  shaft 6.139  valve 83.63 % (integral 82.81)  drum 6.004  thermal 37.33  Hz 49.988..50.078  angle 1.33 rad  turns 0  pump 98.6..101.0  level 0.518..0.527 
+        nodes control-out 2723kg 5.301MPa x0.9901; drum 4139kg 6.004MPa x0.0353; exhaust 73kg 0.010MPa x0.9082; feedwater-inventory 9312kg 0.010MPa x0.0000; header 2987kg 5.805MPa x0.9951; hotwell 9895kg 0.044MPa x-1.0000; outlet 1199kg 6.249MPa x0.2361; pressure 7575kg 6.493MPa x-1.0000; steam 3078kg 5.983MPa x0.9982; stop-out 2880kg 5.597MPa x0.9923; suction 7386kg 5.982MPa x0.0011; turbine-inlet 2604kg 5.093MPa x0.9927;
+        valves admission 100.00% control 83.63% stop 100.00% total 53850 kg steam 14.278 kg/s
+    807 s lowered to 5.00            MWe 5.010  shaft 5.612  valve 72.70 % (integral 71.95)  drum 5.953  thermal 33.88  Hz 49.990..50.060  angle 1.08 rad  turns 0  pump 98.9..101.2  level 0.525..0.534 
+        nodes control-out 2714kg 5.285MPa x0.9904; drum 4191kg 5.953MPa x0.0340; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9188kg 0.010MPa x0.0000; header 2976kg 5.787MPa x0.9954; hotwell 9894kg 0.010MPa x0.0000; outlet 1293kg 6.198MPa x0.2136; pressure 7583kg 6.443MPa x-1.0000; steam 3051kg 5.935MPa x0.9980; stop-out 2886kg 5.613MPa x0.9934; suction 7391kg 5.934MPa x0.0011; turbine-inlet 2616kg 5.111MPa x0.9914;
+        valves admission 100.00% control 72.70% stop 100.00% total 53850 kg steam 13.052 kg/s
+   1107 s held at 5                  MWe 4.993  shaft 5.595  valve 73.70 % (integral 72.95)  drum 5.947  thermal 33.94  Hz 50.000..50.000  angle 0.02 rad  turns 0  pump 98.8..99.1  level 0.533..0.534 
+        nodes control-out 2713kg 5.293MPa x0.9922; drum 4194kg 5.947MPa x0.0339; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9119kg 0.010MPa x0.0000; header 2970kg 5.784MPa x0.9972; hotwell 9889kg 0.010MPa x0.0000; outlet 1300kg 6.192MPa x0.2121; pressure 7591kg 6.438MPa x-1.0000; steam 3045kg 5.930MPa x0.9993; stop-out 2881kg 5.611MPa x0.9949; suction 7460kg 5.928MPa x0.0007; turbine-inlet 2623kg 5.120MPa x0.9909;
+        valves admission 100.00% control 73.70% stop 100.00% total 53850 kg steam 13.012 kg/s
+
+increment 0.25 MWe every 60 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+     68 s raised to 5.25             MWe 5.168  shaft 5.774  valve 37.52 % (integral 36.77)  drum 6.414  thermal 35.68  Hz 49.944..50.010  angle 0.52 rad  turns 0  pump 99.6..100.1  level 0.500..0.504 
+        nodes control-out 2112kg 4.161MPa x0.9906; drum 3942kg 6.414MPa x0.0418; exhaust 68kg 0.009MPa x0.9128; feedwater-inventory 9898kg 0.074MPa x-1.0000; header 3207kg 6.213MPa x0.9979; hotwell 9898kg 0.084MPa x-1.0000; outlet 1326kg 6.666MPa x0.2248; pressure 7505kg 6.917MPa x-1.0000; steam 3304kg 6.394MPa x0.9998; stop-out 3086kg 5.983MPa x0.9952; suction 7502kg 6.418MPa x0.0000; turbine-inlet 2001kg 3.946MPa x0.9900;
+        valves admission 100.00% control 37.52% stop 100.00% total 53850 kg steam 13.428 kg/s
+    134 s raised to 5.50             MWe 5.399  shaft 6.009  valve 51.43 % (integral 50.68)  drum 6.346  thermal 37.35  Hz 49.937..50.015  angle 0.84 rad  turns 0  pump 99.8..102.4  level 0.500..0.504 
+        nodes control-out 2264kg 4.472MPa x0.9958; drum 3926kg 6.346MPa x0.0417; exhaust 71kg 0.009MPa x0.9116; feedwater-inventory 9891kg 0.010MPa x0.0000; header 3151kg 6.096MPa x0.9951; hotwell 9898kg 0.031MPa x-1.0000; outlet 1270kg 6.610MPa x0.2348; pressure 7505kg 6.872MPa x-1.0000; steam 3270kg 6.323MPa x0.9981; stop-out 2993kg 5.791MPa x0.9906; suction 7490kg 6.397MPa x0.0001; turbine-inlet 2122kg 4.208MPa x0.9977;
+        valves admission 100.00% control 51.43% stop 100.00% total 53850 kg steam 13.975 kg/s
+    200 s raised to 5.75             MWe 5.639  shaft 6.254  valve 65.12 % (integral 64.32)  drum 6.229  thermal 39.06  Hz 49.937..50.016  angle 0.85 rad  turns 0  pump 102.4..104.2  level 0.501..0.507 
+        nodes control-out 2437kg 4.809MPa x0.9985; drum 3979kg 6.229MPa x0.0398; exhaust 75kg 0.010MPa x0.9132; feedwater-inventory 9823kg 0.010MPa x0.0000; header 3082kg 5.957MPa x0.9919; hotwell 9898kg 0.047MPa x-1.0000; outlet 1211kg 6.501MPa x0.2438; pressure 7510kg 6.772MPa x-1.0000; steam 3209kg 6.203MPa x0.9957; stop-out 2914kg 5.633MPa x0.9874; suction 7446kg 6.316MPa x0.0005; turbine-inlet 2267kg 4.537MPa x-1.0000;
+        valves admission 100.00% control 65.12% stop 100.00% total 53850 kg steam 14.544 kg/s
+    266 s raised to 6.00             MWe 5.808  shaft 6.426  valve 82.06 % (integral 81.20)  drum 6.154  thermal 40.77  Hz 49.937..50.015  angle 0.91 rad  turns 0  pump 103.1..104.2  level 0.507..0.511 
+        nodes control-out 2573kg 5.063MPa x0.9984; drum 4017kg 6.154MPa x0.0385; exhaust 77kg 0.010MPa x0.9141; feedwater-inventory 9751kg 0.010MPa x0.0000; header 3038kg 5.872MPa x0.9906; hotwell 9898kg 0.059MPa x-1.0000; outlet 1150kg 6.421MPa x0.2557; pressure 7521kg 6.686MPa x-1.0000; steam 3167kg 6.126MPa x0.9951; stop-out 2873kg 5.553MPa x0.9862; suction 7399kg 6.219MPa x0.0008; turbine-inlet 2386kg 4.790MPa x-1.0000;
+        valves admission 100.00% control 82.06% stop 100.00% total 53850 kg steam 14.945 kg/s
+    566 s held at the top            MWe 5.973  shaft 6.595  valve 100.00 % (integral 99.10)  drum 6.049  thermal 40.67  Hz 50.000..50.001  angle 0.41 rad  turns 0  pump 98.7..103.2  level 0.511..0.520 
+        nodes control-out 2731kg 5.319MPa x0.9911; drum 4087kg 6.049MPa x0.0365; exhaust 80kg 0.011MPa x0.9068; feedwater-inventory 9454kg 0.010MPa x0.0000; header 2996kg 5.814MPa x0.9939; hotwell 9896kg 0.074MPa x-1.0000; outlet 1115kg 6.293MPa x0.2592; pressure 7567kg 6.536MPa x-1.0000; steam 3102kg 6.025MPa x0.9980; stop-out 2869kg 5.566MPa x0.9902; suction 7371kg 6.023MPa x0.0012; turbine-inlet 2584kg 5.076MPa x0.9968;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.336 kg/s
+    626 s lowered to 5.75            MWe 5.807  shaft 6.426  valve 90.91 % (integral 90.02)  drum 6.020  thermal 39.07  Hz 49.990..50.049  angle 0.56 rad  turns 0  pump 98.7..99.9  level 0.519..0.523 
+        nodes control-out 2726kg 5.306MPa x0.9903; drum 4113kg 6.020MPa x0.0358; exhaust 78kg 0.010MPa x0.9072; feedwater-inventory 9392kg 0.010MPa x0.0000; header 2990kg 5.806MPa x0.9944; hotwell 9896kg 0.064MPa x-1.0000; outlet 1157kg 6.267MPa x0.2471; pressure 7570kg 6.514MPa x-1.0000; steam 3087kg 5.997MPa x0.9978; stop-out 2873kg 5.579MPa x0.9912; suction 7380kg 6.008MPa x0.0011; turbine-inlet 2591kg 5.079MPa x0.9947;
+        valves admission 100.00% control 90.91% stop 100.00% total 53850 kg steam 14.944 kg/s
+    686 s lowered to 5.50            MWe 5.535  shaft 6.148  valve 83.37 % (integral 82.52)  drum 5.995  thermal 37.24  Hz 49.996..50.030  angle 0.58 rad  turns 0  pump 99.4..100.2  level 0.523..0.527 
+        nodes control-out 2719kg 5.292MPa x0.9899; drum 4140kg 5.995MPa x0.0352; exhaust 74kg 0.010MPa x0.9081; feedwater-inventory 9333kg 0.010MPa x0.0000; header 2985kg 5.798MPa x0.9947; hotwell 9895kg 0.045MPa x-1.0000; outlet 1199kg 6.243MPa x0.2357; pressure 7573kg 6.490MPa x-1.0000; steam 3074kg 5.975MPa x0.9978; stop-out 2877kg 5.591MPa x0.9920; suction 7383kg 5.986MPa x0.0011; turbine-inlet 2597kg 5.083MPa x0.9932;
+        valves admission 100.00% control 83.37% stop 100.00% total 53850 kg steam 14.299 kg/s
+    746 s lowered to 5.25            MWe 5.271  shaft 5.879  valve 77.18 % (integral 76.38)  drum 5.970  thermal 35.52  Hz 49.996..50.030  angle 0.53 rad  turns 0  pump 99.6..100.3  level 0.526..0.530 
+        nodes control-out 2713kg 5.281MPa x0.9899; drum 4166kg 5.970MPa x0.0346; exhaust 70kg 0.009MPa x0.9090; feedwater-inventory 9274kg 0.010MPa x0.0000; header 2979kg 5.790MPa x0.9950; hotwell 9895kg 0.027MPa x-1.0000; outlet 1244kg 6.218MPa x0.2245; pressure 7577kg 6.466MPa x-1.0000; steam 3061kg 5.951MPa x0.9977; stop-out 2881kg 5.600MPa x0.9926; suction 7386kg 5.963MPa x0.0011; turbine-inlet 2603kg 5.090MPa x0.9921;
+        valves admission 100.00% control 77.18% stop 100.00% total 53850 kg steam 13.671 kg/s
+    806 s lowered to 5.00            MWe 5.006  shaft 5.608  valve 72.07 % (integral 71.32)  drum 5.944  thermal 33.84  Hz 49.996..50.029  angle 0.49 rad  turns 0  pump 99.7..100.4  level 0.529..0.533 
+        nodes control-out 2708kg 5.272MPa x0.9900; drum 4192kg 5.944MPa x0.0339; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9213kg 0.010MPa x0.0000; header 2973kg 5.780MPa x0.9951; hotwell 9895kg 0.010MPa x0.0000; outlet 1293kg 6.191MPa x0.2134; pressure 7581kg 6.440MPa x-1.0000; steam 3048kg 5.926MPa x0.9976; stop-out 2883kg 5.607MPa x0.9931; suction 7388kg 5.937MPa x0.0012; turbine-inlet 2609kg 5.098MPa x0.9915;
+        valves admission 100.00% control 72.07% stop 100.00% total 53850 kg steam 13.042 kg/s
+   1106 s held at 5                  MWe 4.993  shaft 5.595  valve 72.75 % (integral 72.00)  drum 5.942  thermal 33.89  Hz 50.000..50.000  angle 0.02 rad  turns 0  pump 98.8..99.8  level 0.533..0.534 
+        nodes control-out 2707kg 5.279MPa x0.9919; drum 4197kg 5.942MPa x0.0338; exhaust 66kg 0.009MPa x0.9100; feedwater-inventory 9142kg 0.010MPa x0.0000; header 2967kg 5.779MPa x0.9971; hotwell 9890kg 0.010MPa x0.0000; outlet 1298kg 6.187MPa x0.2122; pressure 7592kg 6.432MPa x-1.0000; steam 3042kg 5.925MPa x0.9992; stop-out 2879kg 5.607MPa x0.9947; suction 7454kg 5.923MPa x0.0008; turbine-inlet 2616kg 5.106MPa x0.9907;
+        valves admission 100.00% control 72.75% stop 100.00% total 53850 kg steam 13.012 kg/s
+
+increment 0.25 MWe every 120 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+    128 s raised to 5.25             MWe 5.291  shaft 5.899  valve 38.49 % (integral 37.73)  drum 6.350  thermal 35.64  Hz 49.944..50.010  angle 0.52 rad  turns 0  pump 99.6..102.1  level 0.500..0.504 
+        nodes control-out 2182kg 4.302MPa x0.9924; drum 3934kg 6.350MPa x0.0415; exhaust 70kg 0.009MPa x0.9120; feedwater-inventory 9888kg 0.010MPa x0.0000; header 3174kg 6.145MPa x0.9962; hotwell 9898kg 0.026MPa x-1.0000; outlet 1320kg 6.611MPa x0.2240; pressure 7506kg 6.872MPa x-1.0000; steam 3273kg 6.330MPa x0.9982; stop-out 3052kg 5.913MPa x0.9936; suction 7488kg 6.393MPa x0.0001; turbine-inlet 2066kg 4.087MPa x0.9940;
+        valves admission 100.00% control 38.49% stop 100.00% total 53850 kg steam 13.720 kg/s
+    255 s raised to 5.50             MWe 5.543  shaft 6.156  valve 47.56 % (integral 46.76)  drum 6.238  thermal 37.28  Hz 49.937..50.016  angle 0.55 rad  turns 0  pump 101.0..102.8  level 0.502..0.508 
+        nodes control-out 2351kg 4.629MPa x0.9943; drum 3990kg 6.238MPa x0.0396; exhaust 74kg 0.010MPa x0.9105; feedwater-inventory 9820kg 0.010MPa x0.0000; header 3108kg 6.012MPa x0.9934; hotwell 9898kg 0.041MPa x-1.0000; outlet 1252kg 6.502MPa x0.2345; pressure 7515kg 6.765MPa x-1.0000; steam 3214kg 6.216MPa x0.9964; stop-out 2976kg 5.760MPa x0.9904; suction 7437kg 6.293MPa x0.0005; turbine-inlet 2216kg 4.398MPa x0.9998;
+        valves admission 100.00% control 47.56% stop 100.00% total 53850 kg steam 14.317 kg/s
+    381 s raised to 5.75             MWe 5.729  shaft 6.346  valve 60.87 % (integral 60.03)  drum 6.158  thermal 39.04  Hz 49.937..50.016  angle 0.56 rad  turns 0  pump 100.8..102.7  level 0.508..0.513 
+        nodes control-out 2504kg 4.916MPa x0.9943; drum 4027kg 6.158MPa x0.0384; exhaust 76kg 0.010MPa x0.9102; feedwater-inventory 9730kg 0.010MPa x0.0000; header 3059kg 5.918MPa x0.9923; hotwell 9898kg 0.054MPa x-1.0000; outlet 1186kg 6.417MPa x0.2463; pressure 7531kg 6.675MPa x-1.0000; steam 3168kg 6.134MPa x0.9962; stop-out 2920kg 5.651MPa x0.9887; suction 7399kg 6.193MPa x0.0009; turbine-inlet 2352kg 4.670MPa x-1.0000;
+        valves admission 100.00% control 60.87% stop 100.00% total 53850 kg steam 14.757 kg/s
+    507 s raised to 6.00             MWe 5.890  shaft 6.510  valve 83.76 % (integral 82.88)  drum 6.100  thermal 40.72  Hz 49.937..50.015  angle 0.71 rad  turns 0  pump 100.1..101.8  level 0.512..0.516 
+        nodes control-out 2642kg 5.172MPa x0.9942; drum 4052kg 6.100MPa x0.0375; exhaust 79kg 0.011MPa x0.9090; feedwater-inventory 9609kg 0.010MPa x0.0000; header 3019kg 5.847MPa x0.9922; hotwell 9898kg 0.065MPa x-1.0000; outlet 1131kg 6.354MPa x0.2576; pressure 7546kg 6.607MPa x-1.0000; steam 3133kg 6.074MPa x0.9966; stop-out 2877kg 5.571MPa x0.9882; suction 7383kg 6.116MPa x0.0010; turbine-inlet 2482kg 4.916MPa x-1.0000;
+        valves admission 100.00% control 83.76% stop 100.00% total 53850 kg steam 15.140 kg/s
+    807 s held at the top            MWe 5.966  shaft 6.588  valve 99.67 % (integral 98.77)  drum 6.064  thermal 40.68  Hz 50.000..50.000  angle 0.23 rad  turns 0  pump 98.8..100.8  level 0.516..0.519 
+        nodes control-out 2737kg 5.334MPa x0.9917; drum 4079kg 6.064MPa x0.0367; exhaust 80kg 0.011MPa x0.9068; feedwater-inventory 9376kg 0.010MPa x0.0000; header 3000kg 5.830MPa x0.9956; hotwell 9895kg 0.074MPa x-1.0000; outlet 1121kg 6.308MPa x0.2582; pressure 7568kg 6.552MPa x-1.0000; steam 3107kg 6.040MPa x0.9989; stop-out 2873kg 5.583MPa x0.9921; suction 7417kg 6.041MPa x0.0009; turbine-inlet 2598kg 5.091MPa x0.9944;
+        valves admission 100.00% control 99.67% stop 100.00% total 53850 kg steam 15.321 kg/s
+    927 s lowered to 5.75            MWe 5.776  shaft 6.394  valve 89.45 % (integral 88.59)  drum 6.043  thermal 38.99  Hz 49.990..50.048  angle 0.54 rad  turns 0  pump 98.8..100.1  level 0.518..0.523 
+        nodes control-out 2731kg 5.321MPa x0.9914; drum 4105kg 6.043MPa x0.0361; exhaust 77kg 0.010MPa x0.9074; feedwater-inventory 9301kg 0.010MPa x0.0000; header 2996kg 5.827MPa x0.9964; hotwell 9894kg 0.062MPa x-1.0000; outlet 1162kg 6.288MPa x0.2466; pressure 7571kg 6.533MPa x-1.0000; steam 3096kg 6.020MPa x0.9990; stop-out 2879kg 5.601MPa x0.9936; suction 7432kg 6.022MPa x0.0008; turbine-inlet 2606kg 5.096MPa x0.9924;
+        valves admission 100.00% control 89.45% stop 100.00% total 53850 kg steam 14.869 kg/s
+   1047 s lowered to 5.50            MWe 5.513  shaft 6.126  valve 82.24 % (integral 81.41)  drum 6.022  thermal 37.28  Hz 49.996..50.031  angle 0.52 rad  turns 0  pump 99.0..100.2  level 0.521..0.526 
+        nodes control-out 2724kg 5.311MPa x0.9918; drum 4128kg 6.022MPa x0.0356; exhaust 73kg 0.010MPa x0.9082; feedwater-inventory 9230kg 0.010MPa x0.0000; header 2993kg 5.824MPa x0.9969; hotwell 9894kg 0.043MPa x-1.0000; outlet 1206kg 6.267MPa x0.2351; pressure 7575kg 6.512MPa x-1.0000; steam 3085kg 6.001MPa x0.9991; stop-out 2884kg 5.616MPa x0.9947; suction 7445kg 6.003MPa x0.0008; turbine-inlet 2612kg 5.104MPa x0.9916;
+        valves admission 100.00% control 82.24% stop 100.00% total 53850 kg steam 14.246 kg/s
+   1167 s lowered to 5.25            MWe 5.257  shaft 5.865  valve 76.58 % (integral 75.79)  drum 5.998  thermal 35.63  Hz 49.996..50.030  angle 0.48 rad  turns 0  pump 99.1..100.3  level 0.524..0.529 
+        nodes control-out 2719kg 5.305MPa x0.9924; drum 4153kg 5.998MPa x0.0350; exhaust 70kg 0.009MPa x0.9091; feedwater-inventory 9159kg 0.010MPa x0.0000; header 2988kg 5.817MPa x0.9972; hotwell 9894kg 0.026MPa x-1.0000; outlet 1253kg 6.244MPa x0.2236; pressure 7579kg 6.490MPa x-1.0000; steam 3073kg 5.979MPa x0.9991; stop-out 2888kg 5.627MPa x0.9953; suction 7455kg 5.982MPa x0.0007; turbine-inlet 2618kg 5.115MPa x0.9915;
+        valves admission 100.00% control 76.58% stop 100.00% total 53850 kg steam 13.638 kg/s
+   1287 s lowered to 5.00            MWe 5.004  shaft 5.606  valve 71.94 % (integral 71.19)  drum 5.972  thermal 33.91  Hz 49.996..50.029  angle 0.46 rad  turns 0  pump 99.2..100.5  level 0.528..0.532 
+        nodes control-out 2715kg 5.300MPa x0.9929; drum 4179kg 5.972MPa x0.0343; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9090kg 0.010MPa x0.0000; header 2982kg 5.807MPa x0.9972; hotwell 9892kg 0.010MPa x0.0000; outlet 1304kg 6.219MPa x0.2123; pressure 7583kg 6.465MPa x-1.0000; steam 3060kg 5.955MPa x0.9990; stop-out 2891kg 5.634MPa x0.9957; suction 7463kg 5.958MPa x0.0007; turbine-inlet 2624kg 5.127MPa x0.9918;
+        valves admission 100.00% control 71.94% stop 100.00% total 53850 kg steam 13.038 kg/s
+   1587 s held at 5                  MWe 4.999  shaft 5.601  valve 72.07 % (integral 71.32)  drum 5.973  thermal 33.89  Hz 50.000..50.000  angle 0.01 rad  turns 0  pump 99.2..99.4  level 0.532..0.532 
+        nodes control-out 2715kg 5.305MPa x0.9940; drum 4178kg 5.973MPa x0.0343; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9044kg 0.010MPa x0.0000; header 2981kg 5.809MPa x0.9982; hotwell 9887kg 0.010MPa x0.0000; outlet 1309kg 6.220MPa x0.2113; pressure 7587kg 6.466MPa x-1.0000; steam 3058kg 5.955MPa x0.9996; stop-out 2890kg 5.637MPa x0.9965; suction 7509kg 5.960MPa x0.0004; turbine-inlet 2625kg 5.133MPa x0.9926;
+        valves admission 100.00% control 72.07% stop 100.00% total 53850 kg steam 13.026 kg/s
+
+increment 0.1 MWe every 30 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+    175 s raised to 5.50             MWe 5.401  shaft 6.011  valve 49.50 % (integral 48.74)  drum 6.336  thermal 37.16  Hz 49.975..50.008  angle 0.49 rad  turns 0  pump 99.8..102.5  level 0.500..0.504 
+        nodes control-out 2262kg 4.466MPa x0.9953; drum 3934kg 6.336MPa x0.0414; exhaust 71kg 0.010MPa x0.9116; feedwater-inventory 9886kg 0.010MPa x0.0000; header 3149kg 6.094MPa x0.9950; hotwell 9898kg 0.031MPa x-1.0000; outlet 1271kg 6.601MPa x0.2340; pressure 7506kg 6.863MPa x-1.0000; steam 3264kg 6.313MPa x0.9979; stop-out 2999kg 5.804MPa x0.9910; suction 7486kg 6.388MPa x0.0001; turbine-inlet 2124kg 4.212MPa x0.9976;
+        valves admission 100.00% control 49.50% stop 100.00% total 53850 kg steam 13.979 kg/s
+    352 s raised to 6.00             MWe 5.810  shaft 6.428  valve 76.90 % (integral 76.03)  drum 6.145  thermal 40.46  Hz 49.975..50.008  angle 0.56 rad  turns 0  pump 101.6..103.4  level 0.501..0.513 
+        nodes control-out 2574kg 5.056MPa x0.9964; drum 4030kg 6.145MPa x0.0382; exhaust 77kg 0.010MPa x0.9123; feedwater-inventory 9730kg 0.010MPa x0.0000; header 3039kg 5.876MPa x0.9912; hotwell 9898kg 0.059MPa x-1.0000; outlet 1143kg 6.404MPa x0.2568; pressure 7530kg 6.662MPa x-1.0000; steam 3161kg 6.118MPa x0.9958; stop-out 2885kg 5.579MPa x0.9871; suction 7386kg 6.179MPa x0.0010; turbine-inlet 2399kg 4.793MPa x-1.0000;
+        valves admission 100.00% control 76.90% stop 100.00% total 53850 kg steam 14.949 kg/s
+    652 s held at the top            MWe 5.966  shaft 6.587  valve 98.89 % (integral 97.99)  drum 6.054  thermal 40.71  Hz 50.000..50.001  angle 0.40 rad  turns 0  pump 98.8..101.7  level 0.513..0.520 
+        nodes control-out 2728kg 5.315MPa x0.9913; drum 4084kg 6.054MPa x0.0366; exhaust 80kg 0.011MPa x0.9068; feedwater-inventory 9442kg 0.010MPa x0.0000; header 2997kg 5.819MPa x0.9943; hotwell 9896kg 0.073MPa x-1.0000; outlet 1117kg 6.298MPa x0.2589; pressure 7567kg 6.542MPa x-1.0000; steam 3104kg 6.030MPa x0.9982; stop-out 2870kg 5.570MPa x0.9906; suction 7383kg 6.030MPa x0.0011; turbine-inlet 2583kg 5.071MPa x0.9962;
+        valves admission 100.00% control 98.89% stop 100.00% total 53850 kg steam 15.320 kg/s
+    802 s lowered to 5.50            MWe 5.552  shaft 6.165  valve 83.28 % (integral 82.42)  drum 6.002  thermal 37.13  Hz 49.994..50.025  angle 0.37 rad  turns 0  pump 98.8..100.0  level 0.519..0.526 
+        nodes control-out 2719kg 5.295MPa x0.9903; drum 4131kg 6.002MPa x0.0354; exhaust 74kg 0.010MPa x0.9080; feedwater-inventory 9317kg 0.010MPa x0.0000; header 2987kg 5.805MPa x0.9954; hotwell 9895kg 0.047MPa x-1.0000; outlet 1198kg 6.249MPa x0.2362; pressure 7573kg 6.498MPa x-1.0000; steam 3077kg 5.982MPa x0.9981; stop-out 2878kg 5.596MPa x0.9927; suction 7402kg 5.995MPa x0.0010; turbine-inlet 2599kg 5.084MPa x0.9925;
+        valves admission 100.00% control 83.28% stop 100.00% total 53850 kg steam 14.339 kg/s
+    952 s lowered to 5.00            MWe 5.025  shaft 5.628  valve 71.88 % (integral 71.08)  drum 5.951  thermal 34.09  Hz 49.998..50.011  angle 0.27 rad  turns 0  pump 99.7..100.1  level 0.526..0.532 
+        nodes control-out 2708kg 5.275MPa x0.9907; drum 4183kg 5.951MPa x0.0342; exhaust 67kg 0.009MPa x0.9097; feedwater-inventory 9193kg 0.010MPa x0.0000; header 2976kg 5.787MPa x0.9958; hotwell 9895kg 0.012MPa x-1.0000; outlet 1292kg 6.198MPa x0.2139; pressure 7582kg 6.448MPa x-1.0000; steam 3051kg 5.934MPa x0.9980; stop-out 2884kg 5.613MPa x0.9940; suction 7411kg 5.947MPa x0.0010; turbine-inlet 2611kg 5.099MPa x0.9912;
+        valves admission 100.00% control 71.88% stop 100.00% total 53850 kg steam 13.088 kg/s
+   1252 s held at 5                  MWe 4.995  shaft 5.597  valve 72.21 % (integral 71.46)  drum 5.949  thermal 33.94  Hz 49.999..50.000  angle 0.05 rad  turns 0  pump 99.0..99.9  level 0.532..0.534 
+        nodes control-out 2706kg 5.282MPa x0.9925; drum 4193kg 5.949MPa x0.0340; exhaust 66kg 0.009MPa x0.9100; feedwater-inventory 9123kg 0.010MPa x0.0000; header 2970kg 5.786MPa x0.9974; hotwell 9890kg 0.010MPa x0.0000; outlet 1301kg 6.194MPa x0.2120; pressure 7591kg 6.440MPa x-1.0000; steam 3046kg 5.932MPa x0.9993; stop-out 2881kg 5.613MPa x0.9953; suction 7468kg 5.931MPa x0.0007; turbine-inlet 2616kg 5.109MPa x0.9911;
+        valves admission 100.00% control 72.21% stop 100.00% total 53850 kg steam 13.015 kg/s
+== gain 200
+increment 0.5 MWe every 120 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+    135 s raised to 5.50             MWe 5.528  shaft 6.141  valve 51.31 % (integral 50.45)  drum 6.091  thermal 37.29  Hz 49.887..50.019  angle 1.22 rad  turns 0  pump 99.3..108.4  level 0.500..0.520 
+        nodes control-out 2462kg 4.848MPa x0.9964; drum 4080kg 6.091MPa x0.0369; exhaust 74kg 0.010MPa x0.9146; feedwater-inventory 9793kg 0.010MPa x0.0000; header 3033kg 5.857MPa x0.9895; hotwell 9898kg 0.042MPa x-1.0000; outlet 1245kg 6.374MPa x0.2308; pressure 7514kg 6.656MPa x-1.0000; steam 3140kg 6.067MPa x0.9930; stop-out 2907kg 5.623MPa x0.9878; suction 7394kg 6.221MPa x0.0009; turbine-inlet 2310kg 4.639MPa x-1.0000;
+        valves admission 100.00% control 51.31% stop 100.00% total 53850 kg steam 14.281 kg/s
+    267 s raised to 6.00             MWe 5.921  shaft 6.542  valve 100.00 % (integral 99.17)  drum 6.027  thermal 40.69  Hz 49.894..50.035  angle 1.03 rad  turns 0  pump 100.1..106.3  level 0.514..0.522 
+        nodes control-out 2665kg 5.219MPa x0.9952; drum 4095kg 6.027MPa x0.0362; exhaust 79kg 0.011MPa x0.9121; feedwater-inventory 9702kg 0.010MPa x0.0000; header 2983kg 5.769MPa x0.9896; hotwell 9898kg 0.068MPa x-1.0000; outlet 1122kg 6.286MPa x0.2570; pressure 7546kg 6.544MPa x-1.0000; steam 3098kg 6.001MPa x0.9947; stop-out 2840kg 5.492MPa x0.9860; suction 7337kg 6.063MPa x0.0014; turbine-inlet 2485kg 4.964MPa x-1.0000;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.214 kg/s
+    567 s held at the top            MWe 5.943  shaft 6.565  valve 100.00 % (integral 99.17)  drum 6.022  thermal 40.72  Hz 50.000..50.000  angle 0.16 rad  turns 0  pump 98.3..101.8  level 0.521..0.523 
+        nodes control-out 2725kg 5.304MPa x0.9903; drum 4105kg 6.022MPa x0.0360; exhaust 80kg 0.011MPa x0.9069; feedwater-inventory 9460kg 0.010MPa x0.0000; header 2979kg 5.790MPa x0.9952; hotwell 9895kg 0.073MPa x-1.0000; outlet 1112kg 6.263MPa x0.2587; pressure 7577kg 6.505MPa x-1.0000; steam 3084kg 5.997MPa x0.9988; stop-out 2855kg 5.547MPa x0.9913; suction 7393kg 5.989MPa x0.0011; turbine-inlet 2586kg 5.064MPa x0.9935;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.266 kg/s
+    687 s lowered to 5.50            MWe 5.505  shaft 6.117  valve 83.86 % (integral 83.04)  drum 5.985  thermal 37.33  Hz 49.979..50.074  angle 0.84 rad  turns 0  pump 98.3..100.6  level 0.521..0.529 
+        nodes control-out 2715kg 5.287MPa x0.9904; drum 4151kg 5.985MPa x0.0349; exhaust 73kg 0.010MPa x0.9083; feedwater-inventory 9322kg 0.010MPa x0.0000; header 2975kg 5.787MPa x0.9960; hotwell 9895kg 0.043MPa x-1.0000; outlet 1197kg 6.229MPa x0.2355; pressure 7581kg 6.473MPa x-1.0000; steam 3065kg 5.964MPa x0.9987; stop-out 2868kg 5.580MPa x0.9933; suction 7408kg 5.961MPa x0.0010; turbine-inlet 2600kg 5.081MPa x0.9916;
+        valves admission 100.00% control 83.86% stop 100.00% total 53850 kg steam 14.226 kg/s
+    807 s lowered to 5.00            MWe 5.002  shaft 5.604  valve 73.17 % (integral 72.42)  drum 5.940  thermal 33.88  Hz 49.981..50.059  angle 0.73 rad  turns 0  pump 98.8..101.0  level 0.527..0.534 
+        nodes control-out 2708kg 5.278MPa x0.9911; drum 4199kg 5.940MPa x0.0338; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9189kg 0.010MPa x0.0000; header 2967kg 5.775MPa x0.9963; hotwell 9892kg 0.010MPa x0.0000; outlet 1294kg 6.186MPa x0.2130; pressure 7587kg 6.431MPa x-1.0000; steam 3043kg 5.923MPa x0.9985; stop-out 2877kg 5.601MPa x0.9943; suction 7415kg 5.923MPa x0.0010; turbine-inlet 2614kg 5.105MPa x0.9912;
+        valves admission 100.00% control 73.17% stop 100.00% total 53850 kg steam 13.033 kg/s
+   1107 s held at 5                  MWe 4.999  shaft 5.601  valve 74.64 % (integral 73.89)  drum 5.935  thermal 33.94  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 98.9..99.2  level 0.534..0.535 
+        nodes control-out 2709kg 5.288MPa x0.9930; drum 4202kg 5.935MPa x0.0337; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9126kg 0.010MPa x0.0000; header 2962kg 5.771MPa x0.9976; hotwell 9888kg 0.010MPa x0.0000; outlet 1299kg 6.180MPa x0.2117; pressure 7593kg 6.426MPa x-1.0000; steam 3038kg 5.918MPa x0.9994; stop-out 2872kg 5.599MPa x0.9956; suction 7477kg 5.918MPa x0.0007; turbine-inlet 2618kg 5.115MPa x0.9916;
+        valves admission 100.00% control 74.64% stop 100.00% total 53850 kg steam 13.025 kg/s
+
+increment 0.25 MWe every 60 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+     68 s raised to 5.25             MWe 5.313  shaft 5.921  valve 47.15 % (integral 46.45)  drum 6.352  thermal 35.68  Hz 49.944..50.021  angle 0.51 rad  turns 0  pump 99.6..102.5  level 0.500..0.504 
+        nodes control-out 2211kg 4.366MPa x0.9947; drum 3942kg 6.352MPa x0.0414; exhaust 70kg 0.009MPa x0.9122; feedwater-inventory 9898kg 0.013MPa x-1.0000; header 3159kg 6.112MPa x0.9953; hotwell 9898kg 0.029MPa x-1.0000; outlet 1320kg 6.615MPa x0.2242; pressure 7506kg 6.877MPa x-1.0000; steam 3273kg 6.330MPa x0.9982; stop-out 3005kg 5.815MPa x0.9910; suction 7496kg 6.402MPa x0.0001; turbine-inlet 2074kg 4.107MPa x0.9951;
+        valves admission 100.00% control 47.15% stop 100.00% total 53850 kg steam 13.770 kg/s
+    134 s raised to 5.50             MWe 5.569  shaft 6.182  valve 55.93 % (integral 55.15)  drum 6.214  thermal 37.35  Hz 49.938..50.018  angle 0.47 rad  turns 0  pump 102.5..104.9  level 0.503..0.509 
+        nodes control-out 2376kg 4.690MPa x0.9974; drum 3997kg 6.214MPa x0.0393; exhaust 74kg 0.010MPa x0.9124; feedwater-inventory 9861kg 0.010MPa x0.0000; header 3082kg 5.957MPa x0.9917; hotwell 9898kg 0.042MPa x-1.0000; outlet 1257kg 6.490MPa x0.2328; pressure 7510kg 6.764MPa x-1.0000; steam 3203kg 6.190MPa x0.9953; stop-out 2925kg 5.654MPa x0.9876; suction 7447kg 6.314MPa x0.0005; turbine-inlet 2220kg 4.433MPa x-1.0000;
+        valves admission 100.00% control 55.93% stop 100.00% total 53850 kg steam 14.377 kg/s
+    200 s raised to 5.75             MWe 5.743  shaft 6.360  valve 76.64 % (integral 75.83)  drum 6.127  thermal 39.06  Hz 49.937..50.017  angle 0.48 rad  turns 0  pump 103.4..104.9  level 0.509..0.514 
+        nodes control-out 2522kg 4.966MPa x0.9980; drum 4041kg 6.127MPa x0.0379; exhaust 76kg 0.010MPa x0.9138; feedwater-inventory 9819kg 0.010MPa x0.0000; header 3030kg 5.853MPa x0.9898; hotwell 9898kg 0.054MPa x-1.0000; outlet 1189kg 6.398MPa x0.2447; pressure 7522kg 6.667MPa x-1.0000; steam 3155kg 6.101MPa x0.9945; stop-out 2865kg 5.534MPa x0.9853; suction 7394kg 6.207MPa x0.0009; turbine-inlet 2340kg 4.692MPa x-1.0000;
+        valves admission 100.00% control 76.64% stop 100.00% total 53850 kg steam 14.791 kg/s
+    266 s raised to 6.00             MWe 5.887  shaft 6.507  valve 100.00 % (integral 99.15)  drum 6.053  thermal 40.77  Hz 49.937..50.016  angle 0.65 rad  turns 0  pump 102.7..103.9  level 0.514..0.519 
+        nodes control-out 2638kg 5.178MPa x0.9970; drum 4077kg 6.053MPa x0.0367; exhaust 79kg 0.011MPa x0.9136; feedwater-inventory 9754kg 0.010MPa x0.0000; header 2989kg 5.777MPa x0.9891; hotwell 9898kg 0.065MPa x-1.0000; outlet 1130kg 6.317MPa x0.2564; pressure 7537kg 6.580MPa x-1.0000; steam 3113kg 6.026MPa x0.9943; stop-out 2833kg 5.474MPa x0.9848; suction 7353kg 6.109MPa x0.0012; turbine-inlet 2450kg 4.912MPa x-1.0000;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.133 kg/s
+    566 s held at the top            MWe 5.945  shaft 6.566  valve 100.00 % (integral 99.15)  drum 6.018  thermal 40.67  Hz 50.000..50.000  angle 0.23 rad  turns 0  pump 98.3..102.8  level 0.519..0.523 
+        nodes control-out 2722kg 5.298MPa x0.9901; drum 4107kg 6.018MPa x0.0359; exhaust 80kg 0.011MPa x0.9070; feedwater-inventory 9486kg 0.010MPa x0.0000; header 2978kg 5.785MPa x0.9946; hotwell 9896kg 0.073MPa x-1.0000; outlet 1110kg 6.259MPa x0.2590; pressure 7576kg 6.501MPa x-1.0000; steam 3082kg 5.993MPa x0.9985; stop-out 2854kg 5.541MPa x0.9907; suction 7380kg 5.984MPa x0.0012; turbine-inlet 2580kg 5.057MPa x0.9944;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.270 kg/s
+    626 s lowered to 5.75            MWe 5.751  shaft 6.368  valve 90.01 % (integral 89.16)  drum 5.995  thermal 39.07  Hz 49.989..50.045  angle 0.46 rad  turns 0  pump 98.3..99.5  level 0.522..0.525 
+        nodes control-out 2716kg 5.286MPa x0.9898; drum 4129kg 5.995MPa x0.0354; exhaust 77kg 0.010MPa x0.9076; feedwater-inventory 9416kg 0.010MPa x0.0000; header 2975kg 5.784MPa x0.9952; hotwell 9895kg 0.059MPa x-1.0000; outlet 1153kg 6.240MPa x0.2468; pressure 7578kg 6.486MPa x-1.0000; steam 3071kg 5.973MPa x0.9984; stop-out 2862kg 5.561MPa x0.9919; suction 7392kg 5.977MPa x0.0011; turbine-inlet 2586kg 5.062MPa x0.9928;
+        valves admission 100.00% control 90.01% stop 100.00% total 53850 kg steam 14.809 kg/s
+    686 s lowered to 5.50            MWe 5.500  shaft 6.113  valve 82.92 % (integral 82.11)  drum 5.977  thermal 37.24  Hz 49.990..50.031  angle 0.38 rad  turns 0  pump 99.1..99.9  level 0.525..0.528 
+        nodes control-out 2710kg 5.276MPa x0.9899; drum 4152kg 5.977MPa x0.0348; exhaust 73kg 0.010MPa x0.9084; feedwater-inventory 9349kg 0.010MPa x0.0000; header 2973kg 5.782MPa x0.9956; hotwell 9895kg 0.042MPa x-1.0000; outlet 1197kg 6.223MPa x0.2354; pressure 7580kg 6.469MPa x-1.0000; steam 3062kg 5.956MPa x0.9984; stop-out 2867kg 5.576MPa x0.9928; suction 7400kg 5.962MPa x0.0011; turbine-inlet 2593kg 5.069MPa x0.9918;
+        valves admission 100.00% control 82.92% stop 100.00% total 53850 kg steam 14.215 kg/s
+    746 s lowered to 5.25            MWe 5.250  shaft 5.857  valve 77.16 % (integral 76.39)  drum 5.956  thermal 35.52  Hz 49.990..50.031  angle 0.37 rad  turns 0  pump 99.3..100.1  level 0.528..0.531 
+        nodes control-out 2705kg 5.268MPa x0.9902; drum 4176kg 5.956MPa x0.0343; exhaust 69kg 0.009MPa x0.9092; feedwater-inventory 9282kg 0.010MPa x0.0000; header 2970kg 5.777MPa x0.9959; hotwell 9895kg 0.025MPa x-1.0000; outlet 1243kg 6.202MPa x0.2241; pressure 7583kg 6.450MPa x-1.0000; steam 3052kg 5.937MPa x0.9983; stop-out 2872kg 5.588MPa x0.9935; suction 7405kg 5.945MPa x0.0010; turbine-inlet 2599kg 5.078MPa x0.9912;
+        valves admission 100.00% control 77.16% stop 100.00% total 53850 kg steam 13.621 kg/s
+    806 s lowered to 5.00            MWe 5.000  shaft 5.602  valve 72.39 % (integral 71.65)  drum 5.932  thermal 33.84  Hz 49.990..50.031  angle 0.37 rad  turns 0  pump 99.5..100.3  level 0.531..0.534 
+        nodes control-out 2701kg 5.263MPa x0.9906; drum 4200kg 5.932MPa x0.0337; exhaust 66kg 0.009MPa x0.9101; feedwater-inventory 9217kg 0.010MPa x0.0000; header 2965kg 5.769MPa x0.9960; hotwell 9894kg 0.010MPa x0.0000; outlet 1293kg 6.180MPa x0.2130; pressure 7586kg 6.428MPa x-1.0000; steam 3040kg 5.915MPa x0.9981; stop-out 2875kg 5.597MPa x0.9940; suction 7408kg 5.925MPa x0.0010; turbine-inlet 2605kg 5.089MPa x0.9910;
+        valves admission 100.00% control 72.39% stop 100.00% total 53850 kg steam 13.028 kg/s
+   1106 s held at 5                  MWe 4.998  shaft 5.600  valve 73.51 % (integral 72.76)  drum 5.930  thermal 33.89  Hz 50.000..50.000  angle 0.01 rad  turns 0  pump 98.9..99.7  level 0.534..0.535 
+        nodes control-out 2701kg 5.273MPa x0.9926; drum 4205kg 5.930MPa x0.0336; exhaust 66kg 0.009MPa x0.9100; feedwater-inventory 9151kg 0.010MPa x0.0000; header 2959kg 5.766MPa x0.9974; hotwell 9890kg 0.010MPa x0.0000; outlet 1298kg 6.175MPa x0.2118; pressure 7594kg 6.421MPa x-1.0000; steam 3035kg 5.913MPa x0.9993; stop-out 2870kg 5.594MPa x0.9953; suction 7469kg 5.912MPa x0.0007; turbine-inlet 2611kg 5.100MPa x0.9912;
+        valves admission 100.00% control 73.51% stop 100.00% total 53850 kg steam 13.024 kg/s
+
+increment 0.25 MWe every 120 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+    128 s raised to 5.25             MWe 5.251  shaft 5.858  valve 35.20 % (integral 34.41)  drum 6.278  thermal 35.64  Hz 49.944..50.021  angle 0.51 rad  turns 0  pump 99.6..104.0  level 0.500..0.508 
+        nodes control-out 2223kg 4.377MPa x0.9917; drum 3985kg 6.278MPa x0.0400; exhaust 69kg 0.009MPa x0.9118; feedwater-inventory 9861kg 0.010MPa x0.0000; header 3145kg 6.086MPa x0.9949; hotwell 9898kg 0.023MPa x-1.0000; outlet 1313kg 6.541MPa x0.2228; pressure 7510kg 6.803MPa x-1.0000; steam 3236kg 6.258MPa x0.9970; stop-out 3040kg 5.890MPa x0.9933; suction 7455kg 6.328MPa x0.0004; turbine-inlet 2115kg 4.190MPa x0.9961;
+        valves admission 100.00% control 35.20% stop 100.00% total 53850 kg steam 13.623 kg/s
+    255 s raised to 5.50             MWe 5.506  shaft 6.118  valve 43.16 % (integral 42.32)  drum 6.180  thermal 37.28  Hz 49.943..50.022  angle 0.52 rad  turns 0  pump 99.9..103.2  level 0.505..0.513 
+        nodes control-out 2375kg 4.667MPa x0.9924; drum 4030kg 6.180MPa x0.0384; exhaust 73kg 0.010MPa x0.9102; feedwater-inventory 9808kg 0.010MPa x0.0000; header 3086kg 5.970MPa x0.9928; hotwell 9898kg 0.039MPa x-1.0000; outlet 1241kg 6.441MPa x0.2344; pressure 7524kg 6.701MPa x-1.0000; steam 3182kg 6.158MPa x0.9960; stop-out 2972kg 5.755MPa x0.9907; suction 7409kg 6.223MPa x0.0008; turbine-inlet 2251kg 4.463MPa x0.9995;
+        valves admission 100.00% control 43.16% stop 100.00% total 53850 kg steam 14.228 kg/s
+    381 s raised to 5.75             MWe 5.811  shaft 6.429  valve 67.67 % (integral 66.82)  drum 6.065  thermal 39.04  Hz 49.943..50.020  angle 0.52 rad  turns 0  pump 99.5..102.9  level 0.511..0.520 
+        nodes control-out 2568kg 5.034MPa x0.9940; drum 4082kg 6.065MPa x0.0367; exhaust 78kg 0.010MPa x0.9103; feedwater-inventory 9714kg 0.010MPa x0.0000; header 3011kg 5.824MPa x0.9907; hotwell 9898kg 0.060MPa x-1.0000; outlet 1176kg 6.328MPa x0.2450; pressure 7541kg 6.590MPa x-1.0000; steam 3119kg 6.041MPa x0.9951; stop-out 2878kg 5.567MPa x0.9873; suction 7372kg 6.115MPa x0.0011; turbine-inlet 2414kg 4.795MPa x-1.0000;
+        valves admission 100.00% control 67.67% stop 100.00% total 53850 kg steam 14.952 kg/s
+    507 s raised to 6.00             MWe 5.943  shaft 6.564  valve 100.00 % (integral 99.13)  drum 6.017  thermal 40.72  Hz 49.937..50.016  angle 0.53 rad  turns 0  pump 99.9..102.5  level 0.519..0.522 
+        nodes control-out 2686kg 5.247MPa x0.9929; drum 4105kg 6.017MPa x0.0360; exhaust 80kg 0.011MPa x0.9080; feedwater-inventory 9613kg 0.010MPa x0.0000; header 2978kg 5.769MPa x0.9916; hotwell 9898kg 0.069MPa x-1.0000; outlet 1117kg 6.269MPa x0.2576; pressure 7560kg 6.520MPa x-1.0000; steam 3088kg 5.991MPa x0.9963; stop-out 2843kg 5.507MPa x0.9876; suction 7354kg 6.024MPa x0.0013; turbine-inlet 2529kg 4.998MPa x-1.0000;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.266 kg/s
+    807 s held at the top            MWe 5.944  shaft 6.565  valve 100.00 % (integral 99.13)  drum 6.030  thermal 40.68  Hz 50.000..50.000  angle 0.12 rad  turns 0  pump 98.5..100.4  level 0.522..0.523 
+        nodes control-out 2729kg 5.315MPa x0.9910; drum 4101kg 6.030MPa x0.0361; exhaust 80kg 0.011MPa x0.9069; feedwater-inventory 9407kg 0.010MPa x0.0000; header 2981kg 5.799MPa x0.9964; hotwell 9895kg 0.074MPa x-1.0000; outlet 1116kg 6.273MPa x0.2579; pressure 7577kg 6.515MPa x-1.0000; steam 3087kg 6.006MPa x0.9993; stop-out 2857kg 5.557MPa x0.9928; suction 7427kg 6.001MPa x0.0009; turbine-inlet 2595kg 5.075MPa x0.9924;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.267 kg/s
+    927 s lowered to 5.75            MWe 5.754  shaft 6.372  valve 90.71 % (integral 89.84)  drum 6.017  thermal 38.99  Hz 49.990..50.041  angle 0.40 rad  turns 0  pump 98.5..99.8  level 0.521..0.525 
+        nodes control-out 2723kg 5.307MPa x0.9915; drum 4121kg 6.017MPa x0.0357; exhaust 77kg 0.010MPa x0.9075; feedwater-inventory 9323kg 0.010MPa x0.0000; header 2980kg 5.803MPa x0.9972; hotwell 9893kg 0.061MPa x-1.0000; outlet 1160kg 6.262MPa x0.2461; pressure 7578kg 6.506MPa x-1.0000; steam 3080kg 5.995MPa x0.9994; stop-out 2864kg 5.578MPa x0.9944; suction 7449kg 5.995MPa x0.0007; turbine-inlet 2601kg 5.083MPa x0.9913;
+        valves admission 100.00% control 90.71% stop 100.00% total 53850 kg steam 14.818 kg/s
+   1047 s lowered to 5.50            MWe 5.503  shaft 6.115  valve 83.43 % (integral 82.60)  drum 6.001  thermal 37.28  Hz 49.991..50.030  angle 0.37 rad  turns 0  pump 98.9..100.1  level 0.523..0.527 
+        nodes control-out 2717kg 5.301MPa x0.9924; drum 4141kg 6.001MPa x0.0352; exhaust 73kg 0.010MPa x0.9083; feedwater-inventory 9245kg 0.010MPa x0.0000; header 2979kg 5.803MPa x0.9976; hotwell 9893kg 0.043MPa x-1.0000; outlet 1205kg 6.246MPa x0.2345; pressure 7580kg 6.492MPa x-1.0000; steam 3072kg 5.980MPa x0.9994; stop-out 2871kg 5.597MPa x0.9955; suction 7464kg 5.983MPa x0.0007; turbine-inlet 2608kg 5.095MPa x0.9913;
+        valves admission 100.00% control 83.43% stop 100.00% total 53850 kg steam 14.221 kg/s
+   1167 s lowered to 5.25            MWe 5.252  shaft 5.859  valve 77.55 % (integral 76.76)  drum 5.981  thermal 35.63  Hz 49.991..50.029  angle 0.35 rad  turns 0  pump 99.1..100.3  level 0.526..0.530 
+        nodes control-out 2713kg 5.297MPa x0.9931; drum 4164kg 5.981MPa x0.0347; exhaust 69kg 0.009MPa x0.9091; feedwater-inventory 9168kg 0.010MPa x0.0000; header 2977kg 5.801MPa x0.9977; hotwell 9894kg 0.026MPa x-1.0000; outlet 1253kg 6.228MPa x0.2231; pressure 7583kg 6.474MPa x-1.0000; steam 3063kg 5.962MPa x0.9993; stop-out 2877kg 5.611MPa x0.9961; suction 7475kg 5.967MPa x0.0006; turbine-inlet 2614kg 5.109MPa x0.9918;
+        valves admission 100.00% control 77.55% stop 100.00% total 53850 kg steam 13.625 kg/s
+   1287 s lowered to 5.00            MWe 5.001  shaft 5.603  valve 72.69 % (integral 71.94)  drum 5.959  thermal 33.91  Hz 49.991..50.029  angle 0.34 rad  turns 0  pump 99.3..100.5  level 0.529..0.533 
+        nodes control-out 2710kg 5.295MPa x0.9937; drum 4187kg 5.959MPa x0.0341; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9097kg 0.010MPa x0.0000; header 2974kg 5.794MPa x0.9977; hotwell 9890kg 0.010MPa x0.0000; outlet 1304kg 6.206MPa x0.2118; pressure 7587kg 6.453MPa x-1.0000; steam 3052kg 5.942MPa x0.9992; stop-out 2882kg 5.621MPa x0.9965; suction 7482kg 5.947MPa x0.0006; turbine-inlet 2620kg 5.122MPa x0.9924;
+        valves admission 100.00% control 72.69% stop 100.00% total 53850 kg steam 13.030 kg/s
+   1587 s held at 5                  MWe 5.000  shaft 5.602  valve 72.59 % (integral 71.84)  drum 5.961  thermal 33.89  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 99.3..99.5  level 0.533..0.533 
+        nodes control-out 2710kg 5.299MPa x0.9947; drum 4186kg 5.961MPa x0.0342; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9054kg 0.010MPa x0.0000; header 2974kg 5.798MPa x0.9984; hotwell 9885kg 0.010MPa x0.0000; outlet 1308kg 6.209MPa x0.2110; pressure 7589kg 6.456MPa x-1.0000; steam 3051kg 5.944MPa x0.9997; stop-out 2883kg 5.626MPa x0.9970; suction 7523kg 5.950MPa x0.0004; turbine-inlet 2620kg 5.127MPa x0.9933;
+        valves admission 100.00% control 72.59% stop 100.00% total 53850 kg steam 13.028 kg/s
+
+increment 0.1 MWe every 30 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+    175 s raised to 5.50             MWe 5.529  shaft 6.142  valve 49.49 % (integral 48.70)  drum 6.230  thermal 37.16  Hz 49.975..50.009  angle 0.30 rad  turns 0  pump 99.7..104.1  level 0.500..0.510 
+        nodes control-out 2339kg 4.614MPa x0.9956; drum 3999kg 6.230MPa x0.0394; exhaust 73kg 0.010MPa x0.9114; feedwater-inventory 9861kg 0.010MPa x0.0000; header 3098kg 5.989MPa x0.9925; hotwell 9898kg 0.040MPa x-1.0000; outlet 1260kg 6.501MPa x0.2325; pressure 7511kg 6.770MPa x-1.0000; steam 3210kg 6.206MPa x0.9958; stop-out 2957kg 5.719MPa x0.9892; suction 7445kg 6.309MPa x0.0005; turbine-inlet 2199kg 4.376MPa x-1.0000;
+        valves admission 100.00% control 49.49% stop 100.00% total 53850 kg steam 14.284 kg/s
+    352 s raised to 6.00             MWe 5.890  shaft 6.510  valve 100.00 % (integral 99.14)  drum 6.051  thermal 40.46  Hz 49.975..50.007  angle 0.39 rad  turns 0  pump 102.0..103.8  level 0.510..0.520 
+        nodes control-out 2642kg 5.181MPa x0.9961; drum 4084kg 6.051MPa x0.0366; exhaust 79kg 0.011MPa x0.9122; feedwater-inventory 9728kg 0.010MPa x0.0000; header 2988kg 5.778MPa x0.9895; hotwell 9898kg 0.065MPa x-1.0000; outlet 1130kg 6.313MPa x0.2561; pressure 7542kg 6.573MPa x-1.0000; steam 3110kg 6.024MPa x0.9948; stop-out 2834kg 5.477MPa x0.9851; suction 7354kg 6.095MPa x0.0012; turbine-inlet 2460kg 4.915MPa x-1.0000;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.139 kg/s
+    652 s held at the top            MWe 5.944  shaft 6.565  valve 100.00 % (integral 99.14)  drum 6.019  thermal 40.71  Hz 50.000..50.000  angle 0.23 rad  turns 0  pump 98.4..102.2  level 0.520..0.523 
+        nodes control-out 2722kg 5.300MPa x0.9903; drum 4107kg 6.019MPa x0.0360; exhaust 80kg 0.011MPa x0.9070; feedwater-inventory 9474kg 0.010MPa x0.0000; header 2978kg 5.787MPa x0.9949; hotwell 9896kg 0.073MPa x-1.0000; outlet 1111kg 6.261MPa x0.2588; pressure 7577kg 6.502MPa x-1.0000; steam 3083kg 5.995MPa x0.9987; stop-out 2854kg 5.543MPa x0.9910; suction 7388kg 5.986MPa x0.0011; turbine-inlet 2582kg 5.060MPa x0.9940;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.267 kg/s
+    802 s lowered to 5.50            MWe 5.504  shaft 6.117  valve 82.71 % (integral 81.88)  drum 5.981  thermal 37.13  Hz 49.994..50.025  angle 0.17 rad  turns 0  pump 98.4..99.7  level 0.522..0.527 
+        nodes control-out 2711kg 5.279MPa x0.9903; drum 4145kg 5.981MPa x0.0350; exhaust 73kg 0.010MPa x0.9083; feedwater-inventory 9335kg 0.010MPa x0.0000; header 2974kg 5.786MPa x0.9962; hotwell 9894kg 0.043MPa x-1.0000; outlet 1196kg 6.226MPa x0.2358; pressure 7580kg 6.474MPa x-1.0000; steam 3064kg 5.960MPa x0.9986; stop-out 2867kg 5.580MPa x0.9935; suction 7417kg 5.969MPa x0.0010; turbine-inlet 2595kg 5.072MPa x0.9913;
+        valves admission 100.00% control 82.71% stop 100.00% total 53850 kg steam 14.225 kg/s
+    952 s lowered to 5.00            MWe 4.994  shaft 5.596  valve 71.36 % (integral 70.59)  drum 5.938  thermal 34.09  Hz 49.996..50.012  angle 0.14 rad  turns 0  pump 99.5..100.0  level 0.527..0.533 
+        nodes control-out 2700kg 5.263MPa x0.9912; drum 4191kg 5.938MPa x0.0339; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9200kg 0.010MPa x0.0000; header 2967kg 5.776MPa x0.9966; hotwell 9894kg 0.010MPa x0.0000; outlet 1291kg 6.185MPa x0.2135; pressure 7586kg 6.434MPa x-1.0000; steam 3042kg 5.921MPa x0.9984; stop-out 2876kg 5.603MPa x0.9949; suction 7430kg 5.933MPa x0.0009; turbine-inlet 2606kg 5.090MPa x0.9909;
+        valves admission 100.00% control 71.36% stop 100.00% total 53850 kg steam 13.013 kg/s
+   1252 s held at 5                  MWe 4.999  shaft 5.601  valve 72.79 % (integral 72.04)  drum 5.936  thermal 33.94  Hz 50.000..50.000  angle 0.02 rad  turns 0  pump 99.1..99.9  level 0.533..0.535 
+        nodes control-out 2700kg 5.274MPa x0.9932; drum 4201kg 5.936MPa x0.0337; exhaust 66kg 0.009MPa x0.9100; feedwater-inventory 9135kg 0.010MPa x0.0000; header 2962kg 5.773MPa x0.9977; hotwell 9889kg 0.010MPa x0.0000; outlet 1300kg 6.182MPa x0.2116; pressure 7593kg 6.428MPa x-1.0000; steam 3038kg 5.919MPa x0.9994; stop-out 2872kg 5.600MPa x0.9958; suction 7483kg 5.920MPa x0.0006; turbine-inlet 2610kg 5.101MPa x0.9916;
+        valves admission 100.00% control 72.79% stop 100.00% total 53850 kg steam 13.025 kg/s
+== gain 400
+increment 0.5 MWe every 120 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+    135 s raised to 5.50             MWe 5.508  shaft 6.120  valve 50.37 % (integral 49.54)  drum 6.089  thermal 37.29  Hz 49.887..50.019  angle 1.22 rad  turns 0  pump 99.3..109.3  level 0.500..0.521 
+        nodes control-out 2464kg 4.844MPa x0.9950; drum 4092kg 6.089MPa x0.0366; exhaust 73kg 0.010MPa x0.9145; feedwater-inventory 9787kg 0.010MPa x0.0000; header 3036kg 5.864MPa x0.9899; hotwell 9898kg 0.039MPa x-1.0000; outlet 1238kg 6.363MPa x0.2319; pressure 7519kg 6.635MPa x-1.0000; steam 3137kg 6.064MPa x0.9934; stop-out 2916kg 5.642MPa x0.9885; suction 7376kg 6.182MPa x0.0010; turbine-inlet 2314kg 4.638MPa x-1.0000;
+        valves admission 100.00% control 50.37% stop 100.00% total 53850 kg steam 14.233 kg/s
+    267 s raised to 6.00             MWe 5.925  shaft 6.546  valve 100.00 % (integral 99.20)  drum 6.018  thermal 40.69  Hz 49.894..50.035  angle 1.03 rad  turns 0  pump 99.4..104.6  level 0.515..0.522 
+        nodes control-out 2669kg 5.224MPa x0.9945; drum 4103kg 6.018MPa x0.0360; exhaust 79kg 0.011MPa x0.9115; feedwater-inventory 9697kg 0.010MPa x0.0000; header 2979kg 5.763MPa x0.9898; hotwell 9898kg 0.068MPa x-1.0000; outlet 1119kg 6.274MPa x0.2573; pressure 7550kg 6.530MPa x-1.0000; steam 3092kg 5.991MPa x0.9949; stop-out 2839kg 5.491MPa x0.9862; suction 7332kg 6.043MPa x0.0014; turbine-inlet 2493kg 4.971MPa x-1.0000;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.224 kg/s
+    567 s held at the top            MWe 5.940  shaft 6.561  valve 100.00 % (integral 99.20)  drum 6.019  thermal 40.72  Hz 50.000..50.000  angle 0.15 rad  turns 0  pump 98.3..101.3  level 0.522..0.523 
+        nodes control-out 2724kg 5.302MPa x0.9903; drum 4107kg 6.019MPa x0.0359; exhaust 80kg 0.011MPa x0.9070; feedwater-inventory 9460kg 0.010MPa x0.0000; header 2977kg 5.787MPa x0.9954; hotwell 9895kg 0.073MPa x-1.0000; outlet 1112kg 6.260MPa x0.2586; pressure 7578kg 6.502MPa x-1.0000; steam 3082kg 5.994MPa x0.9989; stop-out 2853kg 5.544MPa x0.9915; suction 7397kg 5.985MPa x0.0011; turbine-inlet 2586kg 5.062MPa x0.9931;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.258 kg/s
+    687 s lowered to 5.50            MWe 5.502  shaft 6.115  valve 84.00 % (integral 83.18)  drum 5.983  thermal 37.33  Hz 49.971..50.073  angle 0.67 rad  turns 0  pump 98.3..100.5  level 0.521..0.529 
+        nodes control-out 2714kg 5.287MPa x0.9905; drum 4153kg 5.983MPa x0.0349; exhaust 73kg 0.010MPa x0.9084; feedwater-inventory 9320kg 0.010MPa x0.0000; header 2973kg 5.785MPa x0.9962; hotwell 9895kg 0.043MPa x-1.0000; outlet 1198kg 6.227MPa x0.2354; pressure 7582kg 6.471MPa x-1.0000; steam 3064kg 5.962MPa x0.9988; stop-out 2867kg 5.578MPa x0.9935; suction 7413kg 5.960MPa x0.0010; turbine-inlet 2600kg 5.081MPa x0.9915;
+        valves admission 100.00% control 84.00% stop 100.00% total 53850 kg steam 14.220 kg/s
+    807 s lowered to 5.00            MWe 5.001  shaft 5.603  valve 73.30 % (integral 72.54)  drum 5.939  thermal 33.88  Hz 49.974..50.057  angle 0.58 rad  turns 0  pump 98.9..100.9  level 0.527..0.535 
+        nodes control-out 2708kg 5.279MPa x0.9913; drum 4199kg 5.939MPa x0.0338; exhaust 66kg 0.009MPa x0.9100; feedwater-inventory 9184kg 0.010MPa x0.0000; header 2966kg 5.774MPa x0.9964; hotwell 9892kg 0.010MPa x0.0000; outlet 1295kg 6.185MPa x0.2128; pressure 7587kg 6.431MPa x-1.0000; steam 3043kg 5.922MPa x0.9985; stop-out 2876kg 5.601MPa x0.9946; suction 7420kg 5.923MPa x0.0010; turbine-inlet 2614kg 5.106MPa x0.9913;
+        valves admission 100.00% control 73.30% stop 100.00% total 53850 kg steam 13.030 kg/s
+   1107 s held at 5                  MWe 4.999  shaft 5.601  valve 74.76 % (integral 74.01)  drum 5.934  thermal 33.94  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 99.0..99.2  level 0.534..0.535 
+        nodes control-out 2709kg 5.289MPa x0.9932; drum 4202kg 5.934MPa x0.0337; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9123kg 0.010MPa x0.0000; header 2961kg 5.771MPa x0.9977; hotwell 9888kg 0.010MPa x0.0000; outlet 1300kg 6.180MPa x0.2116; pressure 7593kg 6.426MPa x-1.0000; steam 3037kg 5.917MPa x0.9994; stop-out 2871kg 5.598MPa x0.9957; suction 7480kg 5.918MPa x0.0006; turbine-inlet 2618kg 5.116MPa x0.9917;
+        valves admission 100.00% control 74.76% stop 100.00% total 53850 kg steam 13.026 kg/s
+
+increment 0.25 MWe every 60 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+     68 s raised to 5.25             MWe 5.402  shaft 6.012  valve 39.46 % (integral 38.72)  drum 6.298  thermal 35.68  Hz 49.944..50.021  angle 0.50 rad  turns 0  pump 99.6..104.3  level 0.500..0.504 
+        nodes control-out 2250kg 4.443MPa x0.9954; drum 3955kg 6.298MPa x0.0407; exhaust 71kg 0.010MPa x0.9117; feedwater-inventory 9890kg 0.010MPa x0.0000; header 3129kg 6.052MPa x0.9938; hotwell 9898kg 0.031MPa x-1.0000; outlet 1316kg 6.571MPa x0.2234; pressure 7506kg 6.843MPa x-1.0000; steam 3247kg 6.277MPa x0.9969; stop-out 2982kg 5.768MPa x0.9900; suction 7487kg 6.386MPa x0.0001; turbine-inlet 2120kg 4.208MPa x0.9982;
+        valves admission 100.00% control 39.46% stop 100.00% total 53850 kg steam 13.980 kg/s
+    134 s raised to 5.50             MWe 5.555  shaft 6.168  valve 52.19 % (integral 51.41)  drum 6.219  thermal 37.35  Hz 49.982..50.005  angle 0.32 rad  turns 0  pump 102.9..104.5  level 0.504..0.509 
+        nodes control-out 2364kg 4.661MPa x0.9962; drum 3999kg 6.219MPa x0.0393; exhaust 74kg 0.010MPa x0.9117; feedwater-inventory 9868kg 0.010MPa x0.0000; header 3088kg 5.969MPa x0.9921; hotwell 9898kg 0.041MPa x-1.0000; outlet 1252kg 6.489MPa x0.2338; pressure 7512kg 6.758MPa x-1.0000; steam 3204kg 6.196MPa x0.9957; stop-out 2938kg 5.681MPa x0.9883; suction 7438kg 6.295MPa x0.0005; turbine-inlet 2215kg 4.413MPa x-1.0000;
+        valves admission 100.00% control 52.19% stop 100.00% total 53850 kg steam 14.344 kg/s
+    200 s raised to 5.75             MWe 5.785  shaft 6.403  valve 90.37 % (integral 89.56)  drum 6.099  thermal 39.06  Hz 49.937..50.017  angle 0.52 rad  turns 0  pump 102.6..104.8  level 0.509..0.515 
+        nodes control-out 2561kg 5.043MPa x0.9990; drum 4049kg 6.099MPa x0.0376; exhaust 77kg 0.010MPa x0.9144; feedwater-inventory 9816kg 0.010MPa x0.0000; header 3009kg 5.811MPa x0.9889; hotwell 9898kg 0.057MPa x-1.0000; outlet 1186kg 6.374MPa x0.2445; pressure 7524kg 6.648MPa x-1.0000; steam 3141kg 6.073MPa x0.9940; stop-out 2831kg 5.466MPa x0.9837; suction 7391kg 6.197MPa x0.0009; turbine-inlet 2367kg 4.755MPa x-1.0000;
+        valves admission 100.00% control 90.37% stop 100.00% total 53850 kg steam 14.890 kg/s
+    266 s raised to 6.00             MWe 5.900  shaft 6.520  valve 100.00 % (integral 99.20)  drum 6.031  thermal 40.77  Hz 49.937..50.017  angle 0.55 rad  turns 0  pump 102.6..104.8  level 0.515..0.521 
+        nodes control-out 2646kg 5.189MPa x0.9963; drum 4095kg 6.031MPa x0.0363; exhaust 79kg 0.011MPa x0.9134; feedwater-inventory 9751kg 0.010MPa x0.0000; header 2981kg 5.761MPa x0.9889; hotwell 9898kg 0.066MPa x-1.0000; outlet 1126kg 6.295MPa x0.2562; pressure 7540kg 6.556MPa x-1.0000; steam 3101kg 6.004MPa x0.9942; stop-out 2831kg 5.472MPa x0.9850; suction 7341kg 6.083MPa x0.0013; turbine-inlet 2461kg 4.931MPa x-1.0000;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.163 kg/s
+    566 s held at the top            MWe 5.940  shaft 6.561  valve 100.00 % (integral 99.20)  drum 6.012  thermal 40.67  Hz 50.000..50.000  angle 0.21 rad  turns 0  pump 98.3..102.6  level 0.521..0.523 
+        nodes control-out 2720kg 5.294MPa x0.9900; drum 4111kg 6.012MPa x0.0358; exhaust 80kg 0.011MPa x0.9070; feedwater-inventory 9492kg 0.010MPa x0.0000; header 2975kg 5.780MPa x0.9948; hotwell 9896kg 0.073MPa x-1.0000; outlet 1109kg 6.254MPa x0.2589; pressure 7578kg 6.495MPa x-1.0000; steam 3079kg 5.988MPa x0.9986; stop-out 2851kg 5.537MPa x0.9908; suction 7382kg 5.978MPa x0.0012; turbine-inlet 2579kg 5.054MPa x0.9939;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.258 kg/s
+    626 s lowered to 5.75            MWe 5.752  shaft 6.370  valve 90.42 % (integral 89.57)  drum 5.991  thermal 39.07  Hz 49.984..50.045  angle 0.37 rad  turns 0  pump 98.3..99.5  level 0.522..0.526 
+        nodes control-out 2714kg 5.283MPa x0.9898; drum 4132kg 5.991MPa x0.0353; exhaust 77kg 0.010MPa x0.9076; feedwater-inventory 9419kg 0.010MPa x0.0000; header 2973kg 5.780MPa x0.9954; hotwell 9895kg 0.060MPa x-1.0000; outlet 1153kg 6.236MPa x0.2467; pressure 7579kg 6.481MPa x-1.0000; steam 3069kg 5.969MPa x0.9985; stop-out 2859kg 5.557MPa x0.9920; suction 7395kg 5.972MPa x0.0011; turbine-inlet 2585kg 5.059MPa x0.9925;
+        valves admission 100.00% control 90.42% stop 100.00% total 53850 kg steam 14.813 kg/s
+    686 s lowered to 5.50            MWe 5.503  shaft 6.116  valve 83.30 % (integral 82.48)  drum 5.973  thermal 37.24  Hz 49.986..50.031  angle 0.32 rad  turns 0  pump 99.0..99.9  level 0.525..0.529 
+        nodes control-out 2709kg 5.274MPa x0.9900; drum 4155kg 5.973MPa x0.0348; exhaust 73kg 0.010MPa x0.9084; feedwater-inventory 9351kg 0.010MPa x0.0000; header 2970kg 5.778MPa x0.9958; hotwell 9895kg 0.042MPa x-1.0000; outlet 1197kg 6.219MPa x0.2353; pressure 7581kg 6.465MPa x-1.0000; steam 3060kg 5.952MPa x0.9985; stop-out 2865kg 5.572MPa x0.9929; suction 7403kg 5.958MPa x0.0010; turbine-inlet 2592kg 5.067MPa x0.9916;
+        valves admission 100.00% control 83.30% stop 100.00% total 53850 kg steam 14.223 kg/s
+    746 s lowered to 5.25            MWe 5.254  shaft 5.861  valve 77.50 % (integral 76.72)  drum 5.952  thermal 35.52  Hz 49.986..50.030  angle 0.30 rad  turns 0  pump 99.3..100.1  level 0.528..0.532 
+        nodes control-out 2705kg 5.268MPa x0.9903; drum 4178kg 5.952MPa x0.0343; exhaust 69kg 0.009MPa x0.9092; feedwater-inventory 9284kg 0.010MPa x0.0000; header 2967kg 5.774MPa x0.9960; hotwell 9895kg 0.026MPa x-1.0000; outlet 1243kg 6.199MPa x0.2240; pressure 7584kg 6.447MPa x-1.0000; steam 3050kg 5.934MPa x0.9984; stop-out 2869kg 5.584MPa x0.9937; suction 7408kg 5.941MPa x0.0010; turbine-inlet 2599kg 5.077MPa x0.9912;
+        valves admission 100.00% control 77.50% stop 100.00% total 53850 kg steam 13.630 kg/s
+    806 s lowered to 5.00            MWe 5.003  shaft 5.605  valve 72.68 % (integral 71.94)  drum 5.930  thermal 33.84  Hz 49.986..50.029  angle 0.30 rad  turns 0  pump 99.5..100.3  level 0.531..0.535 
+        nodes control-out 2701kg 5.263MPa x0.9907; drum 4201kg 5.930MPa x0.0337; exhaust 66kg 0.009MPa x0.9100; feedwater-inventory 9217kg 0.010MPa x0.0000; header 2963kg 5.766MPa x0.9961; hotwell 9894kg 0.010MPa x0.0000; outlet 1293kg 6.177MPa x0.2129; pressure 7587kg 6.425MPa x-1.0000; steam 3038kg 5.912MPa x0.9982; stop-out 2873kg 5.593MPa x0.9942; suction 7412kg 5.922MPa x0.0010; turbine-inlet 2605kg 5.089MPa x0.9910;
+        valves admission 100.00% control 72.68% stop 100.00% total 53850 kg steam 13.036 kg/s
+   1106 s held at 5                  MWe 4.999  shaft 5.601  valve 73.87 % (integral 73.12)  drum 5.927  thermal 33.89  Hz 50.000..50.000  angle 0.01 rad  turns 0  pump 98.9..99.7  level 0.535..0.535 
+        nodes control-out 2701kg 5.273MPa x0.9928; drum 4207kg 5.927MPa x0.0336; exhaust 66kg 0.009MPa x0.9100; feedwater-inventory 9153kg 0.010MPa x0.0000; header 2958kg 5.763MPa x0.9975; hotwell 9890kg 0.010MPa x0.0000; outlet 1298kg 6.172MPa x0.2117; pressure 7595kg 6.418MPa x-1.0000; steam 3033kg 5.910MPa x0.9993; stop-out 2868kg 5.591MPa x0.9954; suction 7472kg 5.910MPa x0.0007; turbine-inlet 2611kg 5.100MPa x0.9913;
+        valves admission 100.00% control 73.87% stop 100.00% total 53850 kg steam 13.026 kg/s
+
+increment 0.25 MWe every 120 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+    128 s raised to 5.25             MWe 5.251  shaft 5.858  valve 35.67 % (integral 34.89)  drum 6.266  thermal 35.64  Hz 49.944..50.021  angle 0.50 rad  turns 0  pump 99.6..104.9  level 0.500..0.510 
+        nodes control-out 2240kg 4.408MPa x0.9915; drum 3995kg 6.266MPa x0.0397; exhaust 69kg 0.009MPa x0.9117; feedwater-inventory 9853kg 0.010MPa x0.0000; header 3139kg 6.074MPa x0.9946; hotwell 9898kg 0.023MPa x-1.0000; outlet 1308kg 6.526MPa x0.2233; pressure 7512kg 6.784MPa x-1.0000; steam 3229kg 6.245MPa x0.9969; stop-out 3034kg 5.879MPa x0.9932; suction 7442kg 6.303MPa x0.0005; turbine-inlet 2131kg 4.221MPa x0.9965;
+        valves admission 100.00% control 35.67% stop 100.00% total 53850 kg steam 13.623 kg/s
+    255 s raised to 5.50             MWe 5.502  shaft 6.114  valve 42.93 % (integral 42.11)  drum 6.182  thermal 37.28  Hz 49.943..50.030  angle 0.51 rad  turns 0  pump 99.6..103.3  level 0.507..0.514 
+        nodes control-out 2377kg 4.665MPa x0.9914; drum 4033kg 6.182MPa x0.0384; exhaust 73kg 0.010MPa x0.9103; feedwater-inventory 9804kg 0.010MPa x0.0000; header 3088kg 5.976MPa x0.9932; hotwell 9899kg 0.039MPa x-1.0000; outlet 1236kg 6.437MPa x0.2354; pressure 7528kg 6.691MPa x-1.0000; steam 3182kg 6.159MPa x0.9965; stop-out 2977kg 5.765MPa x0.9911; suction 7401kg 6.200MPa x0.0008; turbine-inlet 2253kg 4.462MPa x0.9985;
+        valves admission 100.00% control 42.93% stop 100.00% total 53850 kg steam 14.218 kg/s
+    381 s raised to 5.75             MWe 5.761  shaft 6.379  valve 64.68 % (integral 63.81)  drum 6.037  thermal 39.04  Hz 49.943..50.018  angle 0.53 rad  turns 0  pump 99.0..103.9  level 0.512..0.523 
+        nodes control-out 2579kg 5.048MPa x0.9928; drum 4108kg 6.037MPa x0.0360; exhaust 77kg 0.010MPa x0.9100; feedwater-inventory 9700kg 0.010MPa x0.0000; header 3002kg 5.807MPa x0.9907; hotwell 9898kg 0.057MPa x-1.0000; outlet 1171kg 6.297MPa x0.2448; pressure 7546kg 6.556MPa x-1.0000; steam 3104kg 6.013MPa x0.9950; stop-out 2880kg 5.574MPa x0.9878; suction 7356kg 6.075MPa x0.0012; turbine-inlet 2431kg 4.824MPa x-1.0000;
+        valves admission 100.00% control 64.68% stop 100.00% total 53850 kg steam 14.835 kg/s
+    507 s raised to 6.00             MWe 5.944  shaft 6.566  valve 100.00 % (integral 99.14)  drum 6.006  thermal 40.72  Hz 49.952..50.012  angle 0.47 rad  turns 0  pump 99.2..101.9  level 0.520..0.524 
+        nodes control-out 2689kg 5.248MPa x0.9922; drum 4112kg 6.006MPa x0.0358; exhaust 80kg 0.011MPa x0.9072; feedwater-inventory 9610kg 0.010MPa x0.0000; header 2973kg 5.762MPa x0.9918; hotwell 9898kg 0.070MPa x-1.0000; outlet 1113kg 6.255MPa x0.2580; pressure 7565kg 6.504MPa x-1.0000; steam 3081kg 5.981MPa x0.9965; stop-out 2841kg 5.504MPa x0.9878; suction 7353kg 6.003MPa x0.0013; turbine-inlet 2536kg 5.001MPa x0.9999;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.269 kg/s
+    807 s held at the top            MWe 5.939  shaft 6.560  valve 100.00 % (integral 99.14)  drum 6.025  thermal 40.68  Hz 50.000..50.000  angle 0.13 rad  turns 0  pump 98.4..99.9  level 0.522..0.523 
+        nodes control-out 2726kg 5.311MPa x0.9911; drum 4104kg 6.025MPa x0.0360; exhaust 80kg 0.011MPa x0.9069; feedwater-inventory 9410kg 0.010MPa x0.0000; header 2977kg 5.794MPa x0.9966; hotwell 9894kg 0.074MPa x-1.0000; outlet 1116kg 6.268MPa x0.2578; pressure 7579kg 6.510MPa x-1.0000; steam 3084kg 6.001MPa x0.9995; stop-out 2853kg 5.552MPa x0.9931; suction 7434kg 5.996MPa x0.0008; turbine-inlet 2593kg 5.072MPa x0.9921;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.257 kg/s
+    927 s lowered to 5.75            MWe 5.752  shaft 6.370  valve 90.96 % (integral 90.10)  drum 6.013  thermal 38.99  Hz 49.986..50.040  angle 0.32 rad  turns 0  pump 98.5..99.7  level 0.521..0.525 
+        nodes control-out 2721kg 5.305MPa x0.9917; drum 4123kg 6.013MPa x0.0356; exhaust 77kg 0.010MPa x0.9075; feedwater-inventory 9325kg 0.010MPa x0.0000; header 2978kg 5.799MPa x0.9973; hotwell 9893kg 0.061MPa x-1.0000; outlet 1160kg 6.258MPa x0.2459; pressure 7579kg 6.502MPa x-1.0000; steam 3078kg 5.990MPa x0.9995; stop-out 2861kg 5.574MPa x0.9946; suction 7455kg 5.991MPa x0.0007; turbine-inlet 2600kg 5.081MPa x0.9913;
+        valves admission 100.00% control 90.96% stop 100.00% total 53850 kg steam 14.813 kg/s
+   1047 s lowered to 5.50            MWe 5.501  shaft 6.114  valve 83.65 % (integral 82.82)  drum 5.998  thermal 37.28  Hz 49.987..50.029  angle 0.30 rad  turns 0  pump 98.9..100.1  level 0.524..0.528 
+        nodes control-out 2716kg 5.300MPa x0.9926; drum 4144kg 5.998MPa x0.0351; exhaust 73kg 0.010MPa x0.9083; feedwater-inventory 9245kg 0.010MPa x0.0000; header 2977kg 5.800MPa x0.9977; hotwell 9893kg 0.043MPa x-1.0000; outlet 1205kg 6.243MPa x0.2344; pressure 7581kg 6.489MPa x-1.0000; steam 3070kg 5.977MPa x0.9995; stop-out 2869kg 5.594MPa x0.9957; suction 7470kg 5.980MPa x0.0006; turbine-inlet 2607kg 5.094MPa x0.9914;
+        valves admission 100.00% control 83.65% stop 100.00% total 53850 kg steam 14.218 kg/s
+   1167 s lowered to 5.25            MWe 5.251  shaft 5.858  valve 77.71 % (integral 76.93)  drum 5.979  thermal 35.63  Hz 49.987..50.028  angle 0.29 rad  turns 0  pump 99.1..100.3  level 0.526..0.530 
+        nodes control-out 2712kg 5.297MPa x0.9934; drum 4165kg 5.979MPa x0.0346; exhaust 69kg 0.009MPa x0.9091; feedwater-inventory 9167kg 0.010MPa x0.0000; header 2976kg 5.798MPa x0.9979; hotwell 9894kg 0.026MPa x-1.0000; outlet 1253kg 6.225MPa x0.2230; pressure 7584kg 6.472MPa x-1.0000; steam 3061kg 5.960MPa x0.9994; stop-out 2875kg 5.609MPa x0.9963; suction 7480kg 5.965MPa x0.0006; turbine-inlet 2613kg 5.108MPa x0.9919;
+        valves admission 100.00% control 77.71% stop 100.00% total 53850 kg steam 13.623 kg/s
+   1287 s lowered to 5.00            MWe 5.001  shaft 5.603  valve 72.79 % (integral 72.04)  drum 5.957  thermal 33.91  Hz 49.987..50.028  angle 0.28 rad  turns 0  pump 99.3..100.5  level 0.529..0.533 
+        nodes control-out 2709kg 5.294MPa x0.9940; drum 4188kg 5.957MPa x0.0341; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9096kg 0.010MPa x0.0000; header 2973kg 5.792MPa x0.9979; hotwell 9890kg 0.010MPa x0.0000; outlet 1304kg 6.204MPa x0.2117; pressure 7587kg 6.451MPa x-1.0000; steam 3050kg 5.940MPa x0.9992; stop-out 2880kg 5.620MPa x0.9967; suction 7487kg 5.946MPa x0.0006; turbine-inlet 2619kg 5.122MPa x0.9926;
+        valves admission 100.00% control 72.79% stop 100.00% total 53850 kg steam 13.029 kg/s
+   1587 s held at 5                  MWe 5.000  shaft 5.602  valve 72.63 % (integral 71.88)  drum 5.960  thermal 33.89  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 99.3..99.5  level 0.533..0.533 
+        nodes control-out 2709kg 5.299MPa x0.9949; drum 4186kg 5.960MPa x0.0341; exhaust 66kg 0.009MPa x0.9099; feedwater-inventory 9054kg 0.010MPa x0.0000; header 2973kg 5.797MPa x0.9985; hotwell 9884kg 0.010MPa x0.0000; outlet 1309kg 6.208MPa x0.2109; pressure 7590kg 6.455MPa x-1.0000; steam 3051kg 5.943MPa x0.9998; stop-out 2882kg 5.625MPa x0.9971; suction 7527kg 5.950MPa x0.0004; turbine-inlet 2620kg 5.127MPa x0.9935;
+        valves admission 100.00% control 72.63% stop 100.00% total 53850 kg steam 13.028 kg/s
+
+increment 0.1 MWe every 30 s
+      1 s start                      MWe 5.000  shaft 5.602  valve 29.28 % (integral 28.53)  drum 6.413  thermal 33.91  Hz 50.000..50.000  angle 0.00 rad  turns 0  pump 100.0..100.0  level 0.500..0.500 
+        nodes control-out 2056kg 4.044MPa x0.9878; drum 3918kg 6.413MPa x0.0423; exhaust 66kg 0.009MPa x0.9133; feedwater-inventory 9898kg 0.020MPa x-1.0000; header 3224kg 6.248MPa x0.9988; hotwell 9898kg 0.020MPa x-1.0000; outlet 1380kg 6.663MPa x0.2141; pressure 7506kg 6.913MPa x-1.0000; steam 3305kg 6.396MPa x0.9999; stop-out 3130kg 6.074MPa x0.9975; suction 7503kg 6.414MPa x-1.0000; turbine-inlet 1966kg 3.870MPa x0.9875;
+        valves admission 100.00% control 29.28% stop 100.00% total 53850 kg steam 13.028 kg/s
+    175 s raised to 5.50             MWe 5.475  shaft 6.087  valve 49.34 % (integral 48.56)  drum 6.259  thermal 37.16  Hz 49.975..50.012  angle 0.23 rad  turns 0  pump 99.7..103.9  level 0.500..0.509 
+        nodes control-out 2307kg 4.546MPa x0.9941; drum 3990kg 6.259MPa x0.0397; exhaust 73kg 0.010MPa x0.9109; feedwater-inventory 9875kg 0.010MPa x0.0000; header 3117kg 6.030MPa x0.9936; hotwell 9898kg 0.037MPa x-1.0000; outlet 1259kg 6.521MPa x0.2337; pressure 7513kg 6.780MPa x-1.0000; steam 3224kg 6.235MPa x0.9968; stop-out 2982kg 5.771MPa x0.9905; suction 7442kg 6.300MPa x0.0005; turbine-inlet 2171kg 4.308MPa x0.9988;
+        valves admission 100.00% control 49.34% stop 100.00% total 53850 kg steam 14.155 kg/s
+    352 s raised to 6.00             MWe 5.905  shaft 6.525  valve 100.00 % (integral 99.54)  drum 6.026  thermal 40.46  Hz 49.975..50.008  angle 0.32 rad  turns 0  pump 101.6..104.0  level 0.509..0.522 
+        nodes control-out 2653kg 5.196MPa x0.9953; drum 4102kg 6.026MPa x0.0361; exhaust 79kg 0.011MPa x0.9120; feedwater-inventory 9730kg 0.010MPa x0.0000; header 2979kg 5.760MPa x0.9893; hotwell 9898kg 0.066MPa x-1.0000; outlet 1123kg 6.286MPa x0.2566; pressure 7546kg 6.543MPa x-1.0000; steam 3097kg 5.999MPa x0.9947; stop-out 2832kg 5.475MPa x0.9853; suction 7338kg 6.060MPa x0.0013; turbine-inlet 2474kg 4.939MPa x-1.0000;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.175 kg/s
+    652 s held at the top            MWe 5.937  shaft 6.558  valve 100.00 % (integral 99.54)  drum 6.012  thermal 40.71  Hz 50.000..50.000  angle 0.20 rad  turns 0  pump 98.3..101.7  level 0.522..0.523 
+        nodes control-out 2720kg 5.295MPa x0.9901; drum 4111kg 6.012MPa x0.0358; exhaust 80kg 0.011MPa x0.9070; feedwater-inventory 9481kg 0.010MPa x0.0000; header 2974kg 5.780MPa x0.9951; hotwell 9895kg 0.073MPa x-1.0000; outlet 1110kg 6.253MPa x0.2587; pressure 7579kg 6.495MPa x-1.0000; steam 3078kg 5.988MPa x0.9988; stop-out 2850kg 5.537MPa x0.9911; suction 7390kg 5.978MPa x0.0011; turbine-inlet 2581kg 5.055MPa x0.9934;
+        valves admission 100.00% control 100.00% stop 100.00% total 53850 kg steam 15.252 kg/s
+    802 s lowered to 5.50            MWe 5.501  shaft 6.113  valve 82.66 % (integral 81.83)  drum 5.976  thermal 37.13  Hz 49.994..50.025  angle 0.13 rad  turns 0  pump 98.3..99.7  level 0.523..0.528 
+        nodes control-out 2708kg 5.274MPa x0.9903; drum 4148kg 5.976MPa x0.0349; exhaust 73kg 0.010MPa x0.9083; feedwater-inventory 9340kg 0.010MPa x0.0000; header 2971kg 5.781MPa x0.9964; hotwell 9894kg 0.043MPa x-1.0000; outlet 1195kg 6.221MPa x0.2357; pressure 7581kg 6.469MPa x-1.0000; steam 3061kg 5.955MPa x0.9987; stop-out 2864kg 5.575MPa x0.9937; suction 7420kg 5.964MPa x0.0009; turbine-inlet 2594kg 5.068MPa x0.9911;
+        valves admission 100.00% control 82.66% stop 100.00% total 53850 kg steam 14.217 kg/s
+    952 s lowered to 5.00            MWe 4.992  shaft 5.594  valve 71.47 % (integral 70.71)  drum 5.935  thermal 34.09  Hz 49.994..50.013  angle 0.12 rad  turns 0  pump 99.5..100.0  level 0.528..0.534 
+        nodes control-out 2698kg 5.260MPa x0.9913; drum 4194kg 5.935MPa x0.0339; exhaust 66kg 0.009MPa x0.9100; feedwater-inventory 9204kg 0.010MPa x0.0000; header 2965kg 5.773MPa x0.9968; hotwell 9894kg 0.010MPa x0.0000; outlet 1291kg 6.182MPa x0.2134; pressure 7587kg 6.431MPa x-1.0000; steam 3040kg 5.918MPa x0.9985; stop-out 2874kg 5.600MPa x0.9951; suction 7434kg 5.929MPa x0.0009; turbine-inlet 2605kg 5.086MPa x0.9908;
+        valves admission 100.00% control 71.47% stop 100.00% total 53850 kg steam 13.010 kg/s
+   1252 s held at 5                  MWe 4.999  shaft 5.601  valve 72.85 % (integral 72.10)  drum 5.933  thermal 33.94  Hz 50.000..50.000  angle 0.02 rad  turns 0  pump 99.1..99.8  level 0.534..0.535 
+        nodes control-out 2698kg 5.271MPa x0.9933; drum 4203kg 5.933MPa x0.0337; exhaust 66kg 0.009MPa x0.9100; feedwater-inventory 9139kg 0.010MPa x0.0000; header 2960kg 5.769MPa x0.9978; hotwell 9889kg 0.010MPa x0.0000; outlet 1300kg 6.179MPa x0.2115; pressure 7594kg 6.425MPa x-1.0000; steam 3036kg 5.915MPa x0.9995; stop-out 2870kg 5.597MPa x0.9960; suction 7486kg 5.917MPa x0.0006; turbine-inlet 2608kg 5.098MPa x0.9918;
+        valves admission 100.00% control 72.85% stop 100.00% total 53850 kg steam 13.027 kg/s

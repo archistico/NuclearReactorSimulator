@@ -1,6 +1,4 @@
 using System.Globalization;
-using System.IO.Compression;
-using System.Text.Json;
 using NuclearReactorSimulator.Application.ControlRoom;
 using NuclearReactorSimulator.Application.Scenarios.Training;
 using NuclearReactorSimulator.Simulation.Plant;
@@ -9,14 +7,12 @@ using Xunit;
 namespace NuclearReactorSimulator.Application.Tests.Scenarios.Gameplay;
 
 /// <summary>
-/// The opt-in candidate built from the equilibrium of trial 103. The ordinary test checks health, official
-/// ranges and residuals; the explicit one requires the exact states of trial 103, which hold on the host that measured them.
-/// Neither is the 120 s R3 qualification.
+/// The opt-in candidate built from the equilibrium of trial 103. These tests check health, official
+/// ranges, residuals and one load command. The starting point is compared with trial 103 by the R3 qualification, which also holds 120 s.
 /// </summary>
 public sealed class M10R3ConfirmedEquilibriumCandidateIntegrationTests
 {
     private const int RunningSteps = 100;
-    private const string Evidence = "eng/frozen-evidence/r3-balanced-equilibrium103/run-1.jsonl.gz";
     private static readonly TimeSpan RuntimeStep = TimeSpan.FromMilliseconds(10d);
 
     [Fact]
@@ -41,6 +37,26 @@ public sealed class M10R3ConfirmedEquilibriumCandidateIntegrationTests
         }
     }
 
+    /// <summary>Document 108: one load command is 0.1 MWe and the turbine follows it without losing step with the grid.</summary>
+    [Fact]
+    public void Candidate_FollowsOneFineLoadCommandInStepWithTheGrid()
+    {
+        var engine = CreateCandidate();
+        var generator = Assert.Single(engine.CreatePresentationSnapshot(ControlRoomRunState.Paused).Electrical.Generators);
+        engine.QueueOperatorCommand(new ControlRoomCommand(ControlRoomCommandKind.GeneratorLoadRaise, generator.GeneratorId, ControlRoomCommandTargetKind.Generator));
+        for (var step = 1; step <= 3_000; step++)
+        {
+            engine.Step(ControlRoomRunState.Running);
+            var cycle = engine.LatestCanonicalSnapshot.Control.ProtectedControl.FullPlant.IntegratedCycle;
+            var phase = Assert.Single(cycle.Generators).FinalElectricalPhaseAngle.Radians - cycle.GeneratorGrid.Grid.FinalPhaseAngle.Radians;
+            Assert.InRange(Math.Abs(Math.IEEERemainder(phase, 2d * Math.PI)), 0d, 0.5d);
+        }
+
+        var output = Assert.Single(engine.LatestCanonicalSnapshot.Control.ProtectedControl.FullPlant.IntegratedCycle.Generators);
+        Assert.Equal(5.1d, output.RequestedElectricalPower.Megawatts, 9);
+        Assert.InRange(output.ElectricalOutputPower.Megawatts, 5.05d, 5.15d);
+    }
+
     [Fact]
     public void Candidate_RejectsStepsThatDoNotDivideThePreconditioning()
     {
@@ -50,39 +66,7 @@ public sealed class M10R3ConfirmedEquilibriumCandidateIntegrationTests
             DesktopSustainedGenerationInitialConditionFactory.CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine(TimeSpan.FromMilliseconds(3d)));
     }
 
-    [Fact(Explicit = true)]
-    public void Candidate_ReproducesEveryStateOfTheConfirmation()
-    {
-        var expected = ReadExpected();
-        Assert.Equal(RunningSteps + 1, expected.Count);
-        var engine = CreateCandidate();
-        Assert.Equal(expected[0], R3HFeasibilityHarness.Hash(R3HFeasibilityHarness.StateJson(engine)));
-        for (var step = 1; step <= RunningSteps; step++)
-        {
-            engine.Step(ControlRoomRunState.Running);
-            Assert.Equal((step, expected[step]), (step, R3HFeasibilityHarness.Hash(R3HFeasibilityHarness.StateJson(engine))));
-        }
-    }
-
     private static IntegratedAutomaticOperationRuntimeEngine CreateCandidate() =>
         Assert.IsType<IntegratedAutomaticOperationRuntimeEngine>(
             DesktopSustainedGenerationInitialConditionFactory.CreateReferenceConsistentConfirmedEquilibriumCandidateRuntimeEngine(RuntimeStep));
-
-    /// <summary>State hashes of the post-seed checkpoint and of Running steps 1 to 100.</summary>
-    private static List<string> ReadExpected()
-    {
-        using var file = File.OpenRead(Path.Combine(R3HFeasibilityHarness.Root, Evidence));
-        using var reader = new StreamReader(new GZipStream(file, CompressionMode.Decompress));
-        List<string> hashes = [];
-        while (reader.ReadLine() is { } line)
-        {
-            using var document = JsonDocument.Parse(line);
-            if (document.RootElement.GetProperty("Step").GetInt32() >= 0)
-            {
-                hashes.Add(document.RootElement.GetProperty("StateSha256").GetString()!);
-            }
-        }
-
-        return hashes;
-    }
 }

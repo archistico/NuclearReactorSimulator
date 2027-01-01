@@ -1,9 +1,11 @@
 using NuclearReactorSimulator.Domain.Physics.Control;
 using NuclearReactorSimulator.Domain.Physics.Control.TurbineSecondary;
+using NuclearReactorSimulator.Domain.Physics.Electrical;
 using NuclearReactorSimulator.Domain.Physics.Fluids;
 using NuclearReactorSimulator.Domain.Physics.Instrumentation;
 using NuclearReactorSimulator.Domain.Plant;
 using NuclearReactorSimulator.Simulation.Physics.Control;
+using NuclearReactorSimulator.Simulation.Physics.Electrical;
 using NuclearReactorSimulator.Simulation.Physics.Instrumentation;
 using NuclearReactorSimulator.Simulation.Physics.TurbineIsland.Integration;
 
@@ -15,6 +17,12 @@ namespace NuclearReactorSimulator.Simulation.Physics.Control.TurbineSecondary;
 /// </summary>
 public sealed class TurbineSecondaryControlSolver
 {
+    /// <summary>
+    /// Speed error, seen by the integral term only, that stands for one megawatt of missing power. Educational value from the
+    /// P4 design study 108: between 50 and 400 the 5-6-5 MWe manoeuvre stays in step with the grid.
+    /// </summary>
+    private const double RequestedPowerIntegralRpmPerMegawatt = 100d;
+
     private readonly TurbineSecondaryControlSystemDefinition _definition;
     private readonly ControlAndActuatorSolver _controlSolver;
 
@@ -155,9 +163,13 @@ public sealed class TurbineSecondaryControlSolver
         var effectiveDroopSetpointRpm = synchronousMechanicalRpm
             + (governor.FullLoadSpeedReferenceRise.RevolutionsPerMinute * requestedLoadFraction);
 
-        var integralSetpointRpm = governor.IntegralReferenceMode == TurbineGovernorIntegralReferenceMode.SynchronousSpeedWhenParalleled
-            ? synchronousMechanicalRpm
-            : (double?)null;
+        double? integralSetpointRpm = governor.IntegralReferenceMode switch
+        {
+            TurbineGovernorIntegralReferenceMode.SynchronousSpeedWhenParalleled => synchronousMechanicalRpm,
+            TurbineGovernorIntegralReferenceMode.RequestedPowerWhenParalleled => synchronousMechanicalRpm
+                + (RequestedPowerIntegralRpmPerMegawatt * ResolvePowerShortfallMegawatts(committedFullPlantState, generator)),
+            _ => null,
+        };
         var effectiveInputs = requestedControllerInputs.Controllers
             .Select(input => string.Equals(input.ControllerId, governor.SpeedControllerId, StringComparison.Ordinal)
                 ? new ControllerInput(
@@ -169,6 +181,26 @@ public sealed class TurbineSecondaryControlSolver
                 : input)
             .ToArray();
         return new ControllerInputs(requestedControllerInputs.Definition, effectiveInputs);
+    }
+
+    /// <summary>
+    /// Requested minus delivered mechanical power at the committed state. The grid law delivers the request plus its phase and
+    /// frequency corrections, so their opposite is the power that the turbine still has to supply.
+    /// </summary>
+    private double ResolvePowerShortfallMegawatts(FullPlantState committed, SynchronousGeneratorDefinition generator)
+    {
+        if (generator.GridCoupling is not { } coupling)
+        {
+            return 0d;
+        }
+
+        var (phase, frequency) = GeneratorGridSolver.ResolveGridCorrectionPowers(
+            coupling,
+            generator.ElectricalFrequencyAt(committed.TurbineState.GetRotor(generator.RotorId).AngularSpeed),
+            _definition.PlantDefinition.GeneratorGridSystem.Grid.NominalFrequency,
+            committed.ElectricalState.GetGenerator(generator.Id).ElectricalPhaseAngle,
+            committed.ElectricalState.GridPhaseAngle);
+        return -(phase.Megawatts + frequency.Megawatts);
     }
 
     private PlantState ApplyCommands(PlantState committed, ActuatorCommandFrame commands, TimeSpan deltaTime)
