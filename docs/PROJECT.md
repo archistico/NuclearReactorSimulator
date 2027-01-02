@@ -43,7 +43,7 @@ Checkpoint del **1° gennaio 2027**.
 - **Candidato per la versione 11:** portata della turbina corretta, interno e non qualificato ([ADR 0221](adr/0221-cone-law-turbine-candidate.md)). Versioni 9 e 10 identiche a prima.
 - **In pausa, non annullato:** il [contratto 128](../eng/contracts/turbine-candidate128.md) con le prove del candidato 11. Per scelta dell'utente viene prima l'interfaccia; si riprende dopo.
 - **Nuova interfaccia:** tutte e dieci le schermate costruite, si aprono con `--nuova-interfaccia`; manca la prova a mano dell'utente ([stato e immagini](INTERFACCIA.md)).
-- **Prossimo passo:** giudizio dell'utente sul pilota, poi le altre nove schermate.
+- **Prossimo passo:** prova a mano della nuova interfaccia, con l'elenco in [Da dove si riprende](INTERFACCIA.md#da-dove-si-riprende).
 - **M10 chiuso** il 2 gennaio 2027.
 
 | Ambito | Stato verificato |
@@ -1495,8 +1495,8 @@ però stati già risolti, compresi tre nodi del punto R3.
 
 ## Handoff
 
-La causa della deriva è confermata; la riparazione del ricircolo è confermata a 5 MWe e nella manovra 5→6→5. La versione 10 è attiva. La prossima attività è
-completare la [nuova interfaccia](INTERFACCIA.md), poi riprendere il [contratto 128](../eng/contracts/turbine-candidate128.md), in pausa dopo la [chiusura di M10](../eng/contracts/m10-closure126.md). Il contratto 124 si rilegge, ora che `src` e `tests` sono cambiati, dalla cartella ricostruita con `baseline-restore-124`. Con l'attivazione `src` e `tests` sono cambiati: le prove da 118 a 122 si rileggono
+La causa della deriva è confermata; la riparazione del ricircolo è confermata a 5 MWe e nella manovra 5→6→5. La versione 10 è attiva. La nuova interfaccia ha tutte e dieci le schermate, ma non è ancora predefinita. La prossima attività è
+la prova a mano dell'utente ([da dove si riprende](INTERFACCIA.md#da-dove-si-riprende)); dopo la chiusura dell'interfaccia si riprende il [contratto 128](../eng/contracts/turbine-candidate128.md), in pausa dopo la [chiusura di M10](../eng/contracts/m10-closure126.md). Il contratto 124 si rilegge, ora che `src` e `tests` sono cambiati, dalla cartella ricostruita con `baseline-restore-124`. Con l'attivazione `src` e `tests` sono cambiati: le prove da 118 a 122 si rileggono
 dalla cartella ricostruita con `baseline-restore-122`. La prova P4 113 si
 rilegge dalla cartella ricostruita con `baseline-restore-113`. P3-R1, VR4, VR3, R5 e R4 si
 rileggono dalla cartella ricostruita con `baseline-restore-94`, perché `src` e `tests` sono cambiati,

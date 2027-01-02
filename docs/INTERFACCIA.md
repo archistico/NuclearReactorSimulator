@@ -48,7 +48,21 @@ Con una missione si aggiunge `--mission-pack=bounded-demand-following-5-6-5@1`.
 - Immagini controllate: tutte le schermate a 1440×870; alcune a 1100×640, a 1920×1017 e al 150%.
 - Ridisegno: in media fino a 15 ms, al peggio 31 ms, con un aggiornamento ogni 50 ms. Misura fatta senza schermo reale.
 
-**Parere:** l'idea è buona. Oggi la finestra ripete gli stessi dati in più punti, li spiega con lunghi testi e mescola comandi e diagnostica. Propongo di rifare solo la parte grafica (`NuclearReactorSimulator.App`), lasciando intatti fisica, protezioni e comandi.
+## Da dove si riprende
+**Prova a mano dell'utente, non ancora fatta:**
+1. SALVA e CARICA nella pagina Sessione del Computer: unica parte mai provata dalla nuova finestra.
+2. In Rete, scegliere 5,5 MWe con la manopola e premere CONFERMA.
+3. SCRAM, poi tacitare e ripristinare gli allarmi.
+4. Fluidità e leggibilità sullo schermo vero.
+
+**Poi, solo dopo l'accettazione:** correggere ciò che emerge, rendere predefinita la nuova interfaccia, togliere i vecchi controlli, adeguare test e script di M10 che citano la vecchia finestra, rifare le figure del manuale e scrivere l'ADR 0222. Infine si riprende il contratto 128.
+
+**Da decidere:** se correggere in IndustrialControls i due difetti elencati sopra. La libreria non è stata toccata.
+
+**Ultimi controlli, 2 gennaio 2027:** Domain 288, Infrastructure 33, Simulation 544, Application 475 e App 169 prove superate, nessuna fallita; 184 prove ad avvio esplicito non eseguite. Release e Debug senza avvisi; `eng/ci-current-evidence.cmd` superato.
+
+## Parere iniziale
+L'idea è buona. Oggi la finestra ripete gli stessi dati in più punti, li spiega con lunghi testi e mescola comandi e diagnostica. Propongo di rifare solo la parte grafica (`NuclearReactorSimulator.App`), lasciando intatti fisica, protezioni e comandi.
 
 ## Regole comuni
 - Ogni schermata risponde a una domanda e sta in 1440×900 senza scorrimento; un Flat Panel per funzione.
