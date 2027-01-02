@@ -179,6 +179,7 @@ public sealed class M10982Hotfix1Rev5ListRefreshStabilityTests
                 "{Binding ReactorCore.Rods}",
                 "{Binding ReactorCore.Zones}",
                 "{Binding ScoreDimensions}",
+                "{Binding Screens}", // control desk navigation: ten fixed entries, never refreshed
                 "{Binding Timeline}",
                 "{Binding TurbineSecondary.AdmissionTrains}",
                 "{Binding TurbineSecondary.Condensers}",
@@ -198,9 +199,9 @@ public sealed class M10982Hotfix1Rev5ListRefreshStabilityTests
             .ToArray();
         Assert.Equal(new[] { "{Binding Timeline}" }, interactiveItemsControls);
         Assert.Equal(4, itemSources.Length);
-        Assert.Equal(20, itemsControlSources.Length);
-        Assert.Equal(24, itemSources.Length + itemsControlSources.Length);
-        Assert.Equal(19, itemsControlSources.Length - interactiveItemsControls.Length);
+        Assert.Equal(21, itemsControlSources.Length);
+        Assert.Equal(25, itemSources.Length + itemsControlSources.Length);
+        Assert.Equal(20, itemsControlSources.Length - interactiveItemsControls.Length);
 
         var programmaticSelectorLabels = documents
             .SelectMany(static document => document.Descendants())

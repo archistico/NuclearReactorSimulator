@@ -1,0 +1,18 @@
+<UserControl
+    x:Class="NuclearReactorSimulator.App.ControlDesk.DeskReadout"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:industrial="using:IndustrialControls.Avalonia.Controls"
+    xmlns:desk="using:NuclearReactorSimulator.App.ControlDesk"
+    x:Name="Root">
+  <!-- Name and unit above, seven-segment value below, like the fixed strip. Text stays the last attribute: the other ones would reformat it. -->
+  <StackPanel Spacing="3" DataContext="{Binding #Root}" x:DataType="desk:DeskReadout">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+      <TextBlock FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                 Foreground="{DynamicResource Industrial90.TextBrush}" Text="{Binding Label}" />
+      <TextBlock Grid.Column="1" FontSize="14" Foreground="{DynamicResource Industrial90.TextBrush}" Text="{Binding Unit}" />
+    </Grid>
+    <industrial:SevenSegmentDisplay Height="54" MinHeight="0" AutomationProperties.Name="{Binding Label}"
+                                    Digits="6" LedColor="{Binding LedColor}" Text="{Binding Reading.Text}" />
+  </StackPanel>
+</UserControl>

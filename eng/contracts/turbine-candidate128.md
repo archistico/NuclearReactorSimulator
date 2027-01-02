@@ -1,6 +1,6 @@
 # Contratto 128: prove del candidato con la nuova portata della turbina
 
-**Proposta da approvare.** Nulla è stato scritto o eseguito. Riguarda il candidato interno dell'[ADR 0221](../../docs/adr/0221-cone-law-turbine-candidate.md), nato dallo [studio 127](turbine-flow-law127.md).
+**In pausa dal 2 gennaio 2027, non annullata:** l'utente dà priorità alla nuova interfaccia. **Proposta ancora da approvare.** Nulla è stato scritto o eseguito. Riguarda il candidato interno dell'[ADR 0221](../../docs/adr/0221-cone-law-turbine-candidate.md), nato dallo [studio 127](turbine-flow-law127.md).
 
 ## Prove, in quest'ordine
 

@@ -67,6 +67,9 @@ public sealed class ControlRoomRuntimeCoordinator : IControlRoomSnapshotSource, 
 
     public ControlRoomRuntimeExecutionBudget ExecutionBudget => _executionBudget;
 
+    /// <summary>Simulated time covered by one logical step, for displays only; null when the engine does not declare it.</summary>
+    public TimeSpan? StepDuration => (_engine as IntegratedAutomaticOperationRuntimeEngine)?.FixedDeltaTime;
+
     public ControlRoomRunState RunState
     {
         get

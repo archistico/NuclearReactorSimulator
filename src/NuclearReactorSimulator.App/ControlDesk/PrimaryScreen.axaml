@@ -1,0 +1,78 @@
+<UserControl
+    x:Class="NuclearReactorSimulator.App.ControlDesk.PrimaryScreen"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:industrial="using:IndustrialControls.Avalonia.Controls"
+    xmlns:desk="using:NuclearReactorSimulator.App.ControlDesk"
+    x:DataType="desk:ControlDeskViewModel">
+  <Grid RowDefinitions="*,224" RowSpacing="10">
+    <Grid ColumnDefinitions="47*,53*" ColumnSpacing="10">
+      <industrial:IndustrialPanel Header="CIRCOLAZIONE" Subtitle="POMPA PRINCIPALE" Depth="Flat" Padding="14">
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+          <Grid RowDefinitions="*,Auto" RowSpacing="10">
+            <Viewbox Stretch="Uniform">
+              <industrial:EquipmentIndicator Width="392" Title="POMPA PRINCIPALE" Kind="Pump" ShowSpeed="False"
+                                             Snapshot="{Binding Primary.Pump}" />
+            </Viewbox>
+            <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+              <desk:DeskReadout Label="Velocità" Unit="%" Reading="{Binding Primary.PumpSpeed}" />
+              <desk:DeskReadout Grid.Column="1" Label="Prevalenza" Unit="MPa" Reading="{Binding Primary.PumpBoost}" />
+            </Grid>
+          </Grid>
+          <Viewbox Grid.Column="1" Stretch="Uniform">
+            <industrial:RadialGauge Title="PORTATA" Unit="kg/s" DecimalPlaces="1" ShowOperatingBands="False"
+                                    Minimum="{Binding Primary.PumpFlow.Minimum}" Maximum="{Binding Primary.PumpFlow.Maximum}" MajorTickCount="{Binding Primary.PumpFlow.MajorTicks}"
+                                    IsAvailable="{Binding Primary.PumpFlow.IsAvailable}" Value="{Binding Primary.PumpFlow.Value}" />
+          </Viewbox>
+        </Grid>
+      </industrial:IndustrialPanel>
+
+      <industrial:IndustrialPanel Grid.Column="1" Header="CORPO CILINDRICO" Subtitle="SEPARA IL VAPORE DALL'ACQUA" Depth="Flat" Padding="14">
+        <Grid ColumnDefinitions="12*,8*,170" ColumnSpacing="14">
+          <Grid RowDefinitions="*,Auto" RowSpacing="8">
+            <industrial:TankDisplay Title="LIVELLO ACQUA" IsCompact="True" AspectRatio="1.5" CornerFraction="0.45" Unit="%"
+                                    Minimum="{Binding Primary.DrumLevel.Minimum}" Maximum="{Binding Primary.DrumLevel.Maximum}"
+                                    Thresholds="{Binding Primary.DrumLevel.LevelLimits}"
+                                    Quality="{Binding Primary.DrumLevel.Quality}" Value="{Binding Primary.DrumLevel.Value}" />
+            <desk:DeskReadout Grid.Row="1" Label="Livello" Unit="%" Reading="{Binding Primary.DrumLevel}" />
+          </Grid>
+          <Viewbox Grid.Column="1" Stretch="Uniform">
+            <industrial:RadialGauge Title="PRESSIONE" Unit="MPa" DecimalPlaces="2" ShowOperatingBands="False"
+                                    Minimum="{Binding Primary.DrumPressure.Minimum}" Maximum="{Binding Primary.DrumPressure.Maximum}" MajorTickCount="{Binding Primary.DrumPressure.MajorTicks}"
+                                    WarningHigh="{Binding Primary.DrumPressure.HighLimit}"
+                                    IsAvailable="{Binding Primary.DrumPressure.IsAvailable}" Value="{Binding Primary.DrumPressure.Value}" />
+          </Viewbox>
+          <StackPanel Grid.Column="2" Spacing="14" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Temperatura" Unit="°C" Reading="{Binding Primary.DrumTemperature}" />
+            <desk:DeskReadout Label="Vapore uscente" Unit="kg/s" Reading="{Binding Primary.DrumSteamFlow}" />
+            <desk:DeskReadout Label="Ricircolo" Unit="kg/s" Reading="{Binding Primary.Recirculation}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="336,*,400,400" ColumnSpacing="10">
+      <industrial:IndustrialPanel Header="COMANDO POMPA" Depth="Flat" Padding="10,6">
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+          <industrial:IlluminatedPushButton x:Name="PumpStart" Content="AVVIA" SecondaryCaption="POMPA" LampColor="Green" IlluminateOnPress="False" Padding="6"
+                                            IsLampOn="{Binding IsPumpRunning}" IsEnabled="{Binding CanStartPump}" Command="{Binding PumpStartCommand}" />
+          <industrial:IlluminatedPushButton x:Name="PumpStop" Grid.Column="1" Content="ARRESTA" SecondaryCaption="POMPA" LampColor="Red" IlluminateOnPress="False" Padding="6"
+                                            IsLampOn="{Binding IsPumpStopped}" IsEnabled="{Binding CanStopPump}" Command="{Binding PumpStopCommand}" />
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Column="1" Header="CANALI DEL REATTORE" Subtitle="100 CANALI UGUALI, CALCOLATI COME UNO" Depth="Flat" Padding="14,6">
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" VerticalAlignment="Center">
+          <desk:DeskReadout Label="Portata" Unit="kg/s" Reading="{Binding Primary.ChannelFlow}" />
+          <desk:DeskReadout Grid.Column="1" Label="Caduta" Unit="MPa" Reading="{Binding Primary.ChannelPressureDrop}" />
+          <desk:DeskReadout Grid.Column="2" Label="Vuoto" Unit="%" Reading="{Binding Primary.ChannelVoid}" />
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:BoltedDataPlate Grid.Column="2" Title="COSA GUARDO" Material="Aluminum">
+        <TextBlock Foreground="#17191B" FontSize="14" TextWrapping="Wrap"
+                   Text="La pompa spinge l'acqua nei canali, dove una parte diventa vapore. Il corpo cilindrico separa il vapore, che va in turbina, dall'acqua, che torna alla pompa." />
+      </industrial:BoltedDataPlate>
+      <industrial:SafetyPlacard Grid.Column="3" Level="Warning" Icon="Warning" Title="ATTENZIONE"
+                                Text="Fermare la pompa provoca lo SCRAM. Livello del corpo cilindrico: sotto L suona l'allarme, sotto LL scattano reattore, turbina e generatore." />
+    </Grid>
+  </Grid>
+</UserControl>

@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using NuclearReactorSimulator.App.Composition;
+using NuclearReactorSimulator.App.ControlDesk;
 using NuclearReactorSimulator.App.ViewModels;
 using NuclearReactorSimulator.App.Views;
 using NuclearReactorSimulator.Application.ControlRoom;
@@ -32,9 +33,18 @@ public sealed partial class App : Avalonia.Application
             }
 
             var runtime = CreateDesktopRuntime();
-            var mainWindow = new MainWindow();
-            mainWindow.AttachRuntime(runtime.Coordinator, runtime.ViewModel, CreateDesktopRuntime);
-            desktop.MainWindow = mainWindow;
+            if (ControlDeskStartup.IsRequested(Environment.GetCommandLineArgs().Skip(1)))
+            {
+                var deskWindow = new ControlDeskWindow();
+                deskWindow.AttachRuntime(runtime.Coordinator, runtime.ViewModel);
+                desktop.MainWindow = deskWindow;
+            }
+            else
+            {
+                var mainWindow = new MainWindow();
+                mainWindow.AttachRuntime(runtime.Coordinator, runtime.ViewModel, CreateDesktopRuntime);
+                desktop.MainWindow = mainWindow;
+            }
         }
 
         base.OnFrameworkInitializationCompleted();

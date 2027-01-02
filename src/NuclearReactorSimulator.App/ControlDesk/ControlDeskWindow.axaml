@@ -1,0 +1,126 @@
+<Window
+    x:Class="NuclearReactorSimulator.App.ControlDesk.ControlDeskWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:industrial="using:IndustrialControls.Avalonia.Controls"
+    xmlns:desk="using:NuclearReactorSimulator.App.ControlDesk"
+    x:DataType="desk:ControlDeskViewModel"
+    Width="1440" Height="900" MinWidth="1100" MinHeight="640"
+    WindowState="Maximized"
+    Background="#1B1F22"
+    Title="Nuclear Reactor Simulator">
+  <Window.Styles>
+    <Style Selector="TextBlock.stripLabel">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{DynamicResource Industrial90.TextBrush}" />
+    </Style>
+    <Style Selector="industrial|SevenSegmentDisplay.strip">
+      <Setter Property="Width" Value="168" />
+      <Setter Property="Height" Value="52" />
+      <Setter Property="MinHeight" Value="0" />
+    </Style>
+    <!-- The gauge would write its state in English under the value; the needle colour already carries it. -->
+    <Style Selector="industrial|RadialGauge /template/ TextBlock#PART_RadialInternalStatus">
+      <Setter Property="Opacity" Value="0" />
+    </Style>
+  </Window.Styles>
+
+  <!-- Drawn for 1600 x 880 and scaled as a whole by the code-behind: it always fills the window and nothing scrolls. -->
+  <LayoutTransformControl x:Name="Scaler">
+    <Grid Margin="8" RowDefinitions="Auto,*,Auto" RowSpacing="10">
+      <Border Background="{DynamicResource Industrial90.PanelDarkBrush}" BorderBrush="{DynamicResource Industrial90.EdgeLightBrush}"
+              BorderThickness="1" CornerRadius="3" Padding="14,8">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="20">
+          <StackPanel Orientation="Horizontal" Spacing="14">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="stripLabel" Text="TERMICA  MW" />
+              <industrial:SevenSegmentDisplay Classes="strip" Digits="6" LedColor="Amber" Text="{Binding Frame.ThermalPower.Text}" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+              <TextBlock Classes="stripLabel" Text="RETE  MWe" />
+              <industrial:SevenSegmentDisplay Classes="strip" Digits="6" LedColor="Amber" Text="{Binding Frame.ElectricalPower.Text}" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+              <TextBlock Classes="stripLabel" Text="TURBINA  giri/min" />
+              <industrial:SevenSegmentDisplay Classes="strip" Digits="6" LedColor="Amber" Text="{Binding Frame.TurbineSpeed.Text}" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+              <TextBlock Classes="stripLabel" Text="TEMPO SIMULATO" />
+              <Border Width="236" Height="52" Background="#060806" BorderBrush="{DynamicResource Industrial90.EdgeDarkBrush}" BorderThickness="5" CornerRadius="3" Padding="8,4">
+                <industrial:LedMatrixDisplay Classes="compact" CharacterSpacing="0" LedColor="Green" Text="{Binding Frame.TimeText}" />
+              </Border>
+            </StackPanel>
+          </StackPanel>
+
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="18" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <industrial:IndustrialLamp Label="SCRAM" LampColor="Red" IsOn="{Binding Frame.ScramActive}" />
+            <industrial:IndustrialLamp Label="SCATTO TURBINA" LampColor="Red" IsOn="{Binding Frame.TurbineTripActive}" />
+            <industrial:IndustrialLamp Label="SCATTO GENERATORE" LampColor="Red" IsOn="{Binding Frame.GeneratorTripActive}" />
+          </StackPanel>
+
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <industrial:IlluminatedPushButton x:Name="Run" Classes="compact" Content="MARCIA" BezelSize="50" LampColor="Green" IlluminateOnPress="False"
+                                              IsLampOn="{Binding Frame.IsRunning}" Command="{Binding RunCommand}" />
+            <industrial:IlluminatedPushButton x:Name="Pause" Classes="compact" Content="PAUSA" BezelSize="50" LampColor="Amber" IlluminateOnPress="False"
+                                              IsLampOn="{Binding Frame.IsPaused}" Command="{Binding PauseCommand}" />
+            <industrial:IlluminatedPushButton x:Name="Step" Classes="compact" Content="PASSO" BezelSize="50" LampColor="White"
+                                              Command="{Binding SingleStepCommand}" />
+          </StackPanel>
+
+          <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="stripLabel" Text="ALLARMI NUOVI" />
+              <industrial:SevenSegmentDisplay Width="104" Height="52" MinHeight="0" Digits="2" LedColor="Red" Text="{Binding Frame.AlarmText}" />
+            </StackPanel>
+            <industrial:IlluminatedPushButton x:Name="Acknowledge" Classes="compact" Content="TACITA" BezelSize="50" LampColor="Amber" IlluminateOnPress="False"
+                                              IsLampOn="{Binding Frame.HasUnacknowledgedAlarms}" Command="{Binding AcknowledgeAllCommand}" />
+          </StackPanel>
+
+          <industrial:IlluminatedPushButton x:Name="Scram" Grid.Column="4" Classes="compact round" Content="SCRAM" BezelSize="72" LampColor="Red" IlluminateOnPress="False"
+                                            IsLampOn="{Binding Frame.ScramActive}" IsEnabled="{Binding Frame.CanScram}" Command="{Binding ScramCommand}" />
+        </Grid>
+      </Border>
+
+      <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="8">
+        <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource Industrial90.TextBrush}">
+          <Run Text="{Binding Selected.Title, Mode=OneWay}" /><Run Text="  ·  " /><Run Text="{Binding Selected.Question, Mode=OneWay}" FontWeight="Normal" />
+        </TextBlock>
+        <desk:PrimaryScreen Grid.Row="1" IsVisible="{Binding IsPrimarySelected}" />
+        <industrial:SafetyPlacard Grid.Row="1" Width="520" Height="170" IsVisible="{Binding IsPlaceholderSelected}"
+                                  Level="Information" Icon="Information" Title="IN PREPARAZIONE"
+                                  Text="Questa schermata arriva dopo l'approvazione della prova. Le stesse funzioni sono nell'interfaccia attuale." />
+      </Grid>
+
+      <Grid Grid.Row="2" RowDefinitions="Auto,Auto" RowSpacing="6">
+        <Border Background="#060806" BorderBrush="{DynamicResource Industrial90.EdgeDarkBrush}" BorderThickness="2" Padding="12,5">
+          <TextBlock x:Name="MessageLine" Classes.fault="{Binding IsMessageFault}" FontSize="14" FontFamily="{StaticResource DataFont}"
+                     TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Message}" Text="{Binding Message}">
+            <TextBlock.Styles>
+              <Style Selector="TextBlock">
+                <Setter Property="Foreground" Value="#63D678" />
+              </Style>
+              <Style Selector="TextBlock.fault">
+                <Setter Property="Foreground" Value="#F2A33A" />
+              </Style>
+            </TextBlock.Styles>
+          </TextBlock>
+        </Border>
+        <ItemsControl Grid.Row="1" ItemsSource="{Binding Screens}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Rows="1" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="desk:ControlDeskScreenEntry">
+              <industrial:IlluminatedPushButton Classes="compact" LabelPosition="Right" BezelSize="38" LampColor="Green" IlluminateOnPress="False"
+                                                IsLampOn="{Binding IsSelected}" Content="{Binding Label}" Click="OnNavigate" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Grid>
+    </Grid>
+  </LayoutTransformControl>
+</Window>
