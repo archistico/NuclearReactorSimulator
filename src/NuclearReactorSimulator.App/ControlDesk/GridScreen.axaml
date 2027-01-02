@@ -1,0 +1,91 @@
+<UserControl
+    x:Class="NuclearReactorSimulator.App.ControlDesk.GridScreen"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:industrial="using:IndustrialControls.Avalonia.Controls"
+    xmlns:desk="using:NuclearReactorSimulator.App.ControlDesk"
+    x:DataType="desk:ControlDeskViewModel">
+  <Grid RowDefinitions="*,250" RowSpacing="10">
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+      <industrial:IndustrialPanel Header="POTENZA" Depth="Flat" Padding="14">
+        <Grid ColumnDefinitions="*,220" ColumnSpacing="20">
+          <Viewbox Stretch="Uniform">
+            <Panel Height="242" ClipToBounds="True"><industrial:RadialGauge Height="362" VerticalAlignment="Top" Title="CONSEGNATA ALLA RETE" Unit="MWe" DecimalPlaces="2" ShowOperatingBands="False"
+                                    Minimum="{Binding Grid.Output.Minimum}" Maximum="{Binding Grid.Output.Maximum}" MajorTickCount="{Binding Grid.Output.MajorTicks}"
+                                    IsAvailable="{Binding Grid.Output.IsAvailable}" Value="{Binding Grid.Output.Value}" /></Panel>
+          </Viewbox>
+          <StackPanel Grid.Column="1" Spacing="18" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Consegnata" Unit="MWe" Reading="{Binding Grid.Output}" />
+            <desk:DeskReadout Label="Richiesta ora" Unit="MWe" Reading="{Binding Grid.Requested}" />
+            <desk:DeskReadout Label="Obiettivo rampa" Unit="MWe" Reading="{Binding Grid.Target}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Column="1" Header="SINCRONISMO" Subtitle="GENERATORE E RETE DEVONO GIRARE INSIEME" Depth="Flat" Padding="14">
+        <Grid ColumnDefinitions="*,220" RowDefinitions="*,Auto" ColumnSpacing="20" RowSpacing="12">
+          <Viewbox Stretch="Uniform">
+            <Panel Height="242" ClipToBounds="True"><industrial:RadialGauge Height="362" VerticalAlignment="Top" Title="ANGOLO" Unit="gradi" DecimalPlaces="1" ShowOperatingBands="False"
+                                    Minimum="{Binding Grid.PhaseDifference.Minimum}" Maximum="{Binding Grid.PhaseDifference.Maximum}" MajorTickCount="{Binding Grid.PhaseDifference.MajorTicks}"
+                                    IsAvailable="{Binding Grid.PhaseDifference.IsAvailable}" Value="{Binding Grid.PhaseDifference.Value}" /></Panel>
+          </Viewbox>
+          <StackPanel Grid.Column="1" Spacing="18" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Generatore" Unit="Hz" Reading="{Binding Grid.GeneratorFrequency}" />
+            <desk:DeskReadout Label="Rete" Unit="Hz" Reading="{Binding Grid.GridFrequency}" />
+            <desk:DeskReadout Label="Angolo" Unit="gradi" Reading="{Binding Grid.PhaseDifference}" />
+          </StackPanel>
+          <UniformGrid Grid.Row="1" Grid.ColumnSpan="2" Columns="3">
+            <industrial:IndustrialLamp HorizontalAlignment="Center" Label="FREQUENZA" LampColor="Green" IsOn="{Binding Grid.IsFrequencyMatched}" />
+            <industrial:IndustrialLamp HorizontalAlignment="Center" Label="ANGOLO" LampColor="Green" IsOn="{Binding Grid.IsPhaseMatched}" />
+            <industrial:IndustrialLamp HorizontalAlignment="Center" Label="TENSIONE" LampColor="Green" IsOn="{Binding Grid.IsVoltageMatched}" />
+          </UniformGrid>
+        </Grid>
+      </industrial:IndustrialPanel>
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="470,362,188,286,*" ColumnSpacing="10">
+      <industrial:IndustrialPanel Header="CARICO" Depth="Flat" Padding="10,6">
+        <Grid RowDefinitions="*,Auto" ColumnDefinitions="180,*" ColumnSpacing="16" RowSpacing="4">
+          <industrial:IndustrialKnob x:Name="LoadKnob" Classes="desk" Title="CARICO SCELTO" Minimum="0" Maximum="{Binding Grid.MaximumLoad}" MajorDivisions="6" SmallChange="0.1" LargeChange="0.5" ShowDisplay="False" ShowScaleLabels="False"
+                                     IsCommandEnabled="{Binding CanChooseLoad}" Value="{Binding LoadDemand, Mode=OneWay}" />
+          <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="6" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Manopola" Unit="MWe" LedColor="Amber" Reading="{Binding LoadDemandReading}" />
+            <UniformGrid Grid.Row="1" Columns="3">
+              <industrial:IlluminatedPushButton x:Name="LoadLower" Classes="compact" Content="- 0.1" BezelSize="50" LampColor="White" IlluminateOnPress="False"
+                                             IsEnabled="{Binding CanStepLoad}" Command="{Binding LoadLowerCommand}" />
+              <industrial:IlluminatedPushButton x:Name="LoadRaise" Classes="compact" Content="+ 0.1" BezelSize="50" LampColor="White" IlluminateOnPress="False"
+                                             IsEnabled="{Binding CanStepLoad}" Command="{Binding LoadRaiseCommand}" />
+              <industrial:IlluminatedPushButton x:Name="LoadConfirm" Classes="compact" Content="CONFERMA" BezelSize="50" LampColor="Amber" IlluminateOnPress="False"
+                                             IsLampOn="{Binding CanConfirmLoad}" IsEnabled="{Binding CanConfirmLoad}" Command="{Binding LoadConfirmCommand}" />
+            </UniformGrid>
+          </Grid>
+          <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="deskNote" Text="{Binding Grid.LoadText}" />
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Column="1" Header="INTERRUTTORE" Depth="Flat" Padding="10,6">
+        <Grid RowDefinitions="*,Auto" RowSpacing="4">
+          <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="8">
+            <industrial:IlluminatedPushButton x:Name="BreakerClose" Content="CHIUDI" SecondaryCaption="RETE" LampColor="Green" IlluminateOnPress="False" Padding="6"
+                                            IsLampOn="{Binding Plant.BreakerCloseCommandActive}" IsEnabled="{Binding Plant.BreakerCloseCommandEnabled}" Command="{Binding BreakerCloseCommand}" />
+            <industrial:IlluminatedPushButton x:Name="BreakerOpen" Grid.Column="1" Content="APRI" SecondaryCaption="RETE" LampColor="Red" IlluminateOnPress="False" Padding="6"
+                                            IsLampOn="{Binding Plant.BreakerOpenCommandActive}" IsEnabled="{Binding Plant.BreakerOpenCommandEnabled}" Command="{Binding BreakerOpenCommand}" />
+            <StackPanel Grid.Column="2" Spacing="8" VerticalAlignment="Center">
+              <industrial:IlluminatedPushButton x:Name="SpeedRaise" Classes="compact" Content="GIRI +" BezelSize="50" LampColor="White" IlluminateOnPress="False"
+                                             IsEnabled="{Binding CanChangeSpeed}" Command="{Binding SpeedRaiseCommand}" />
+              <industrial:IlluminatedPushButton x:Name="SpeedLower" Classes="compact" Content="GIRI -" BezelSize="50" LampColor="White" IlluminateOnPress="False"
+                                             IsEnabled="{Binding CanChangeSpeed}" Command="{Binding SpeedLowerCommand}" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Grid.Row="1" Classes="deskNote" Text="{Binding Grid.BreakerText}" />
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Column="2" Header="PROTEZIONE" Depth="Flat" Padding="10,6">
+        <industrial:IlluminatedPushButton x:Name="GeneratorTrip" Content="SCATTO" SecondaryCaption="GENERATORE" LampColor="Red" IlluminateOnPress="False" Padding="6"
+                                            IsLampOn="{Binding Grid.IsTripped}" IsEnabled="{Binding Plant.GeneratorTripCommandEnabled}" Command="{Binding GeneratorTripCommand}" />
+      </industrial:IndustrialPanel>
+      <industrial:BoltedDataPlate Grid.Column="3" Title="RETE 400 kV, 50 Hz" Material="Aluminum">
+        <TextBlock Foreground="#17191B" FontSize="13" TextWrapping="Wrap" Text="Campo dichiarato: da 5 a 6 MWe." />
+      </industrial:BoltedDataPlate>
+      <industrial:SafetyPlacard Grid.Column="4" Level="Caution" Icon="Warning" Title="FUORI CAMPO"
+                                Text="Sotto 5 MWe i valori sono solo indicativi." />
+    </Grid>
+  </Grid>
+</UserControl>

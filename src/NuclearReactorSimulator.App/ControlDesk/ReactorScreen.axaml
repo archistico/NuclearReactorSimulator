@@ -1,0 +1,72 @@
+<UserControl
+    x:Class="NuclearReactorSimulator.App.ControlDesk.ReactorScreen"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:industrial="using:IndustrialControls.Avalonia.Controls"
+    xmlns:desk="using:NuclearReactorSimulator.App.ControlDesk"
+    x:DataType="desk:ControlDeskViewModel">
+  <Grid RowDefinitions="*,224" RowSpacing="10">
+    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+      <industrial:IndustrialPanel Header="POTENZA" Subtitle="CALORE PRODOTTO DAL NOCCIOLO" Depth="Flat" Padding="14">
+          <Viewbox Stretch="Uniform">
+            <Panel Height="242" ClipToBounds="True"><industrial:RadialGauge Height="362" VerticalAlignment="Top" Title="POTENZA TERMICA" Unit="MW" DecimalPlaces="1" ShowOperatingBands="False"
+                                    Minimum="{Binding Reactor.ThermalPower.Minimum}" Maximum="{Binding Reactor.ThermalPower.Maximum}" MajorTickCount="{Binding Reactor.ThermalPower.MajorTicks}"
+                                    IsAvailable="{Binding Reactor.ThermalPower.IsAvailable}" Value="{Binding Reactor.ThermalPower.Value}" /></Panel>
+          </Viewbox>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Column="1" Header="REATTIVITÀ" Subtitle="ZERO: POTENZA COSTANTE" Depth="Flat" Padding="14">
+        <Grid RowDefinitions="*,Auto" RowSpacing="10">
+          <Viewbox Stretch="Uniform">
+            <Panel Height="242" ClipToBounds="True"><industrial:RadialGauge Height="362" VerticalAlignment="Top" Title="REATTIVITÀ" Unit="cent" DecimalPlaces="1" ShowOperatingBands="False"
+                                    Minimum="{Binding Reactor.Reactivity.Minimum}" Maximum="{Binding Reactor.Reactivity.Maximum}" MajorTickCount="{Binding Reactor.Reactivity.MajorTicks}"
+                                    IsAvailable="{Binding Reactor.Reactivity.IsAvailable}" Value="{Binding Reactor.Reactivity.Value}" /></Panel>
+          </Viewbox>
+          <desk:DeskReadout Grid.Row="1" Label="Periodo" Unit="s" Reading="{Binding Reactor.Period}" />
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Column="2" Header="NOCCIOLO" Subtitle="UNA SOLA ZONA" Depth="Flat" Padding="14">
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+          <industrial:LevelMeter x:Name="VoidMeter" Title="VUOTO NEI CANALI" Unit="%" IsCompact="True" ShowPeak="False" />
+          <StackPanel Grid.Column="1" Spacing="18" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Combustibile" Unit="°C" Reading="{Binding Reactor.FuelTemperature}" />
+            <desk:DeskReadout Label="Refrigerante" Unit="°C" Reading="{Binding Reactor.CoolantTemperature}" />
+            <desk:DeskReadout Label="Vuoto" Unit="%" Reading="{Binding Reactor.Void}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="690,300,*,*" ColumnSpacing="10">
+      <industrial:IndustrialPanel Header="BARRE DI CONTROLLO, GRUPPO REGOLANTE" Depth="Flat" Padding="10,6">
+        <Grid ColumnDefinitions="*,*,*,200" ColumnSpacing="10">
+          <industrial:IlluminatedPushButton x:Name="RodInsert" Content="INSERISCI" SecondaryCaption="BARRE" LampColor="Amber" IlluminateOnPress="False" Padding="6"
+                                            IsLampOn="{Binding Plant.RodInsertCommandActive}" IsEnabled="{Binding Plant.RodInsertCommandEnabled}" Command="{Binding RodInsertCommand}" />
+          <industrial:IlluminatedPushButton x:Name="RodHold" Grid.Column="1" Content="FERMA" SecondaryCaption="BARRE" LampColor="Green" IlluminateOnPress="False" Padding="6"
+                                            IsLampOn="{Binding Plant.RodHoldCommandActive}" IsEnabled="{Binding Plant.RodHoldCommandEnabled}" Command="{Binding RodHoldCommand}" />
+          <industrial:IlluminatedPushButton x:Name="RodWithdraw" Grid.Column="2" Content="ESTRAI" SecondaryCaption="BARRE" LampColor="Amber" IlluminateOnPress="False" Padding="6"
+                                            IsLampOn="{Binding Plant.RodWithdrawCommandActive}" IsEnabled="{Binding Plant.RodWithdrawCommandEnabled}" Command="{Binding RodWithdrawCommand}" />
+          <StackPanel Grid.Column="3" Spacing="6" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Estratte" Unit="%" Reading="{Binding Reactor.RodPosition}" />
+            <TextBlock Classes="deskNote" Text="{Binding Reactor.RodMotionText}" />
+            <TextBlock Classes="deskNote" Text="{Binding Reactor.WithdrawalText}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Column="1" Header="PROTEZIONE" Depth="Flat" Padding="10,8">
+        <Grid RowDefinitions="Auto,*" RowSpacing="8">
+          <UniformGrid Columns="3">
+            <industrial:IndustrialLamp HorizontalAlignment="Center" Label="SCRAM" LampColor="Red" IsOn="{Binding Reactor.IsScramActive}" />
+            <industrial:IndustrialLamp HorizontalAlignment="Center" Label="ESTRAZIONE" LampColor="Green" IsOn="{Binding Reactor.IsWithdrawalPermitted}" />
+            <industrial:IlluminatedPushButton x:Name="ProtectionReset" Classes="compact" Content="RIPRISTINA" BezelSize="50" LampColor="Amber" IlluminateOnPress="False"
+                                             IsLampOn="{Binding Plant.ProtectionResetCommandEnabled}" IsEnabled="{Binding Plant.ProtectionResetCommandEnabled}" Command="{Binding ProtectionResetCommand}" />
+          </UniformGrid>
+          <TextBlock Grid.Row="1" Classes="deskNote" Text="{Binding Reactor.ResetText}" />
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:BoltedDataPlate Grid.Column="2" Title="COSA GUARDO" Material="Aluminum">
+        <TextBlock Foreground="#17191B" FontSize="14" TextWrapping="Wrap"><Run Text="Più le barre sono dentro, meno reazioni avvengono e meno calore si produce. " /><Run Text="{Binding Reactor.XenonText, Mode=OneWay}" /></TextBlock>
+      </industrial:BoltedDataPlate>
+      <industrial:SafetyPlacard Grid.Column="3" Level="Information" Icon="Information" Title="AUTOMATICO"
+                                Text="Con il carico in automatico, il reattore segue la richiesta elettrica: di solito le barre si muovono da sole." />
+    </Grid>
+  </Grid>
+</UserControl>

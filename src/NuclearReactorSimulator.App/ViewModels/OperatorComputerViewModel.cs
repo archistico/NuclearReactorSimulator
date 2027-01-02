@@ -90,6 +90,8 @@ public sealed class OperatorComputerViewModel : INotifyPropertyChanged
 
     public IReadOnlyList<OperatorComputerPageSnapshot> Pages => _snapshot.Pages;
 
+    internal OperatorComputerSnapshot Snapshot => _snapshot;
+
     public OperatorComputerPageSnapshot SelectedPage
     {
         get => _selectedPage;

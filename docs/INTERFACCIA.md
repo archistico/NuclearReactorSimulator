@@ -2,15 +2,51 @@
 
 **Schermate approvate dall'utente il 2 gennaio 2027.** Scelte: italiano, dieci schermate separate, SCRAM al primo clic. Gli scatti di turbina e generatore restano a un clic, come oggi, finché non si decide altrimenti.
 
-**Stato:** pronto il pilota, cioè cornice e schermata Primario, in attesa del giudizio dell'utente. Si apre con
+**Stato:** pilota approvato il 2 gennaio 2027; costruite tutte e dieci le schermate. Manca la prova a mano dell'utente. Si apre con
 `dotnet run --project src/NuclearReactorSimulator.App -- --nuova-interfaccia`; senza l'opzione parte l'interfaccia attuale.
+Con una missione si aggiunge `--mission-pack=bounded-demand-following-5-6-5@1`.
 
-![Primario in marcia](interfaccia/f3-primario.png)
+![Impianto](interfaccia/f1-impianto.png)
+
+![Reattore](interfaccia/f2-reattore.png)
+
+![Primario](interfaccia/f3-primario.png)
 
 ![Primario con la pompa ferma](interfaccia/f3-primario-pompa-ferma.png)
 
-Rispetto al disegno, nel pilota la targa e il cartello stanno accanto ai comandi, per lasciare più spazio agli strumenti, e in basso c'è una riga con l'esito dell'ultimo comando.
-Il cartello del disegno era sbagliato: sotto il 25% di livello c'è l'allarme, ma sotto il 10% scattano reattore, turbina e generatore.
+![Turbina](interfaccia/f4-turbina.png)
+
+![Condensato](interfaccia/f5-condensato.png)
+
+![Rete, con la manopola su 5,5 MWe](interfaccia/f6-rete.png)
+
+![Allarmi dopo SCRAM e scatti](interfaccia/f7-allarmi.png)
+
+![Segnali durante lo scatto](interfaccia/f8-segnali.png)
+
+![Missione 5→6→5](interfaccia/f9-missione.png)
+
+![Computer, pagina Guida](interfaccia/f10-computer.png)
+
+### Differenze dal disegno
+- Targa e cartello stanno accanto ai comandi; in basso c'è una riga con l'esito dell'ultimo comando.
+- Il cartello del Primario era sbagliato: sotto il 25% di livello c'è l'allarme, ma sotto il 10% scattano reattore, turbina e generatore.
+- Allarmi, Missione e Computer: il terminale sta di fianco, non sotto, perché ha proporzioni fisse 4:3.
+- "Primo scattato" è il più vecchio tra gli allarmi ancora accesi: la versione 10 non pubblica gruppi di primo evento.
+- Segnali: si registra un valore ogni mezzo secondo simulato, per 15 minuti, anche da un'altra schermata.
+- Computer: la catena di dipendenze di ogni comando è sostituita da una riga "effetto e cosa guardare". Un testo senza traduzione appare come lo scrive il simulatore.
+- Il terminale non ha lettere accentate: "è" diventa "e'".
+
+### Difetti visti nella libreria, da decidere a parte
+- Scritte fisse in inglese: "STATE" e "STATE QUALITY" nell'Equipment Indicator, "DIAGNOSTIC TERMINAL" nel terminale.
+- La lancetta dello strumento radiale può coprire un numero della scala.
+
+### Prove automatiche
+- I 27 tipi di comando dell'impianto hanno tutti un posto e mandano la stessa richiesta della vecchia finestra; aggiornare o cambiare schermata non manda comandi.
+- CONFERMA del carico manda i passi esistenti da 0,1 MWe e si ferma al primo rifiuto.
+- Provate da capo, registrazione, punto e ripresa. **Non provati:** i file di SALVA e CARICA dalla nuova finestra.
+- Immagini controllate: tutte le schermate a 1440×870; alcune a 1100×640, a 1920×1017 e al 150%.
+- Ridisegno: in media fino a 15 ms, al peggio 31 ms, con un aggiornamento ogni 50 ms. Misura fatta senza schermo reale.
 
 **Parere:** l'idea è buona. Oggi la finestra ripete gli stessi dati in più punti, li spiega con lunghi testi e mescola comandi e diagnostica. Propongo di rifare solo la parte grafica (`NuclearReactorSimulator.App`), lasciando intatti fisica, protezioni e comandi.
 
@@ -184,7 +220,7 @@ Terminale CRT a fosfori verdi con le otto pagine attuali. Liste e salvataggio re
 +--------------------------------------------------------------------------+---------------------+
 ```
 
-## Lavoro, dopo la tua approvazione
+## Piano approvato
 1. **Contratto 128 in pausa:** resta in `eng/contracts/turbine-candidate128.md`; lo segno "in pausa, non annullato" in `docs/PROJECT.md` e `docs/ROADMAP.md`, come ripresa dopo l'interfaccia. Il desktop resta sulla versione 10.
 2. **Libreria:** pacchetto di IndustrialControls dalla revisione `f836050`, salvato nel repository, così funziona anche la CI di GitHub. La libreria usa Avalonia 12.0.5 e il simulatore 12.1.0: provo prima tema, avvio e cambio schermata.
 3. **Pilota:** cornice e schermata Primario. Ti mando le immagini reali e mi fermo per il tuo giudizio.

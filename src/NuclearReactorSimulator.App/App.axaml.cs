@@ -36,7 +36,7 @@ public sealed partial class App : Avalonia.Application
             if (ControlDeskStartup.IsRequested(Environment.GetCommandLineArgs().Skip(1)))
             {
                 var deskWindow = new ControlDeskWindow();
-                deskWindow.AttachRuntime(runtime.Coordinator, runtime.ViewModel);
+                deskWindow.AttachRuntime(runtime.Coordinator, runtime.ViewModel, CreateDesktopRuntime);
                 desktop.MainWindow = deskWindow;
             }
             else

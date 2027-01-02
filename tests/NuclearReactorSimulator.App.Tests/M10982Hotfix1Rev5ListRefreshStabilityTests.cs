@@ -168,10 +168,12 @@ public sealed class M10982Hotfix1Rev5ListRefreshStabilityTests
             {
                 "{Binding AlarmEvents.Alarms}",
                 "{Binding AlarmEvents.FirstOutGroups}",
+                "{Binding AlarmTiles}", // control desk alarms: fixed tiles, each updated in place
                 "{Binding Branches}",
                 "{Binding Electrical.Generators}",
                 "{Binding OperationalHistory.Events}",
                 "{Binding OperationalHistory.TrendSeries}",
+                "{Binding Pages}", // control desk computer: eight fixed keys
                 "{Binding PrimaryCircuit.Loops}",
                 "{Binding PrimaryCircuit.SteamDrums}",
                 "{Binding PrimaryCircuit.Valves}",
@@ -197,11 +199,11 @@ public sealed class M10982Hotfix1Rev5ListRefreshStabilityTests
             .Select(static element => (string?)element.Attribute("ItemsSource") ?? string.Empty)
             .OrderBy(static value => value, StringComparer.Ordinal)
             .ToArray();
-        Assert.Equal(new[] { "{Binding Timeline}" }, interactiveItemsControls);
+        Assert.Equal(new[] { "{Binding AlarmTiles}", "{Binding Timeline}" }, interactiveItemsControls);
         Assert.Equal(4, itemSources.Length);
-        Assert.Equal(21, itemsControlSources.Length);
-        Assert.Equal(25, itemSources.Length + itemsControlSources.Length);
-        Assert.Equal(20, itemsControlSources.Length - interactiveItemsControls.Length);
+        Assert.Equal(23, itemsControlSources.Length);
+        Assert.Equal(27, itemSources.Length + itemsControlSources.Length);
+        Assert.Equal(21, itemsControlSources.Length - interactiveItemsControls.Length);
 
         var programmaticSelectorLabels = documents
             .SelectMany(static document => document.Descendants())

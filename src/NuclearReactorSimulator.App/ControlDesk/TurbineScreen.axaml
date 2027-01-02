@@ -1,0 +1,92 @@
+<UserControl
+    x:Class="NuclearReactorSimulator.App.ControlDesk.TurbineScreen"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:industrial="using:IndustrialControls.Avalonia.Controls"
+    xmlns:desk="using:NuclearReactorSimulator.App.ControlDesk"
+    x:DataType="desk:ControlDeskViewModel">
+  <Grid RowDefinitions="186,*,222" RowSpacing="10">
+    <industrial:IndustrialPanel Header="PERCORSO DEL VAPORE" Depth="Flat" Padding="6">
+      <industrial:IndustrialDiagram x:Name="Diagram" ShowGrid="False" Document="{Binding SteamPath.Document}" IsAnimationEnabled="{Binding Frame.IsRunning}" />
+    </industrial:IndustrialPanel>
+    <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+      <industrial:IndustrialPanel Header="TURBINA" Depth="Flat" Padding="10">
+        <Grid ColumnDefinitions="*,220" ColumnSpacing="20">
+          <Viewbox Stretch="Uniform">
+            <Panel Height="242" ClipToBounds="True"><industrial:RadialGauge Height="362" VerticalAlignment="Top" Title="VELOCITÀ" Unit="giri/min" DecimalPlaces="0" ShowOperatingBands="False"
+                                    Minimum="{Binding Turbine.Speed.Minimum}" Maximum="{Binding Turbine.Speed.Maximum}" MajorTickCount="{Binding Turbine.Speed.MajorTicks}"
+                                    IsAvailable="{Binding Turbine.Speed.IsAvailable}" Value="{Binding Turbine.Speed.Value}" /></Panel>
+          </Viewbox>
+          <StackPanel Grid.Column="1" Spacing="18" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Potenza all&apos;albero" Unit="MW" Reading="{Binding Turbine.ShaftPower}" />
+            <desk:DeskReadout Label="Scarico al condensatore" Unit="kg/s" Reading="{Binding Turbine.ExhaustFlow}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Column="1" Header="VAPORE ALL'INGRESSO" Depth="Flat" Padding="10">
+        <Grid ColumnDefinitions="*,220" ColumnSpacing="20">
+          <Viewbox Stretch="Uniform">
+            <Panel Height="242" ClipToBounds="True"><industrial:RadialGauge Height="362" VerticalAlignment="Top" Title="PRESSIONE" Unit="MPa" DecimalPlaces="2" ShowOperatingBands="False"
+                                    Minimum="{Binding Turbine.InletPressure.Minimum}" Maximum="{Binding Turbine.InletPressure.Maximum}" MajorTickCount="{Binding Turbine.InletPressure.MajorTicks}"
+                                    IsAvailable="{Binding Turbine.InletPressure.IsAvailable}" Value="{Binding Turbine.InletPressure.Value}" /></Panel>
+          </Viewbox>
+          <StackPanel Grid.Column="1" Spacing="18" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Temperatura" Unit="°C" Reading="{Binding Turbine.InletTemperature}" />
+            <desk:DeskReadout Label="Portata" Unit="kg/s" Reading="{Binding Turbine.SteamFlow}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+    </Grid>
+    <Grid Grid.Row="2" ColumnDefinitions="660,*,336" ColumnSpacing="10">
+      <industrial:IndustrialPanel Header="VALVOLA DI REGOLAZIONE" Depth="Flat" Padding="10,6">
+        <Grid ColumnDefinitions="Auto,210,*" ColumnSpacing="16">
+          <Grid RowDefinitions="*,*" ColumnDefinitions="Auto,Auto" ColumnSpacing="6" VerticalAlignment="Center">
+            <industrial:IlluminatedPushButton x:Name="ControlValveAutomatic" Classes="compact" Content="AUTO" BezelSize="50" LampColor="Green" IlluminateOnPress="False"
+                                             IsLampOn="{Binding Plant.TurbineControlValveAutomaticModeActive}" IsEnabled="{Binding Plant.TurbineControlValveModeCommandEnabled}" Command="{Binding ControlValveAutomaticCommand}" />
+            <industrial:IlluminatedPushButton x:Name="ControlValveManual" Grid.Column="1" Classes="compact" Content="MANUALE" BezelSize="50" LampColor="Amber" IlluminateOnPress="False"
+                                             IsLampOn="{Binding Plant.TurbineControlValveManualModeActive}" IsEnabled="{Binding Plant.TurbineControlValveModeCommandEnabled}" Command="{Binding ControlValveManualCommand}" />
+            <industrial:IlluminatedPushButton x:Name="ControlValveConfirm" Grid.Row="1" Grid.ColumnSpan="2" HorizontalAlignment="Center" Classes="compact" Content="CONFERMA" BezelSize="50" LampColor="Amber" IlluminateOnPress="False"
+                                             IsLampOn="{Binding Plant.TurbineControlValveManualDemandApplyEnabled}" IsEnabled="{Binding Plant.TurbineControlValveManualDemandApplyEnabled}" Command="{Binding ControlValveConfirmCommand}" />
+          </Grid>
+          <industrial:IndustrialKnob x:Name="ValveKnob" Grid.Column="1" Classes="desk" Title="POSIZIONE CHIESTA A MANO" Minimum="0" Maximum="100" DetentCount="101" SmallChange="1" LargeChange="5" ShowDisplay="False" ShowScaleLabels="False"
+                                     IsCommandEnabled="{Binding Plant.TurbineControlValveManualDemandEnabled}" Value="{Binding Plant.TurbineControlValveManualDemandPercent, Mode=OneWay}" />
+          <StackPanel Grid.Column="2" Spacing="6" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Manopola" Unit="%" LedColor="Amber" Reading="{Binding ControlValveDemand}" />
+            <desk:DeskReadout Label="Richiesta" Unit="%" Reading="{Binding Turbine.ControlValveRequest}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Column="1" Header="ARRESTO E AMMISSIONE" Depth="Flat" Padding="10,6">
+        <Grid RowDefinitions="*,Auto" RowSpacing="6">
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="10" VerticalAlignment="Center">
+            <StackPanel Spacing="6"><TextBlock Classes="deskNote" Text="ARRESTO" />
+              <UniformGrid Columns="2">
+                <industrial:IlluminatedPushButton x:Name="StopValveOpen" Classes="compact" Content="APRI" BezelSize="50" LampColor="Green" IlluminateOnPress="False"
+                                             IsEnabled="{Binding Plant.TurbineValveOpenCommandEnabled}" Command="{Binding StopValveOpenCommand}" />
+                <industrial:IlluminatedPushButton x:Name="StopValveClose" Classes="compact" Content="CHIUDI" BezelSize="50" LampColor="Red" IlluminateOnPress="False"
+                                             IsEnabled="{Binding Plant.TurbineValveCloseCommandEnabled}" Command="{Binding StopValveCloseCommand}" />
+              </UniformGrid></StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6"><TextBlock Classes="deskNote" Text="AMMISSIONE" />
+              <UniformGrid Columns="2">
+                <industrial:IlluminatedPushButton x:Name="AdmissionValveOpen" Classes="compact" Content="APRI" BezelSize="50" LampColor="Green" IlluminateOnPress="False"
+                                             IsEnabled="{Binding Plant.TurbineValveOpenCommandEnabled}" Command="{Binding AdmissionValveOpenCommand}" />
+                <industrial:IlluminatedPushButton x:Name="AdmissionValveClose" Classes="compact" Content="CHIUDI" BezelSize="50" LampColor="Red" IlluminateOnPress="False"
+                                             IsEnabled="{Binding Plant.TurbineValveCloseCommandEnabled}" Command="{Binding AdmissionValveCloseCommand}" />
+              </UniformGrid></StackPanel>
+          </Grid>
+          <TextBlock Grid.Row="1" Classes="deskNote" Text="{Binding Turbine.ValveText}" />
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Column="2" Header="PROTEZIONE" Depth="Flat" Padding="10,6">
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+          <industrial:IlluminatedPushButton x:Name="TurbineTrip" Content="SCATTO" SecondaryCaption="TURBINA" LampColor="Red" IlluminateOnPress="False" Padding="6"
+                                            IsLampOn="{Binding Turbine.IsTripped}" IsEnabled="{Binding Plant.TurbineTripCommandEnabled}" Command="{Binding TurbineTripCommand}" />
+          <StackPanel Grid.Column="1" Spacing="14" VerticalAlignment="Center">
+            <industrial:IndustrialLamp HorizontalAlignment="Center" Label="SCATTATA" LampColor="Red" IsOn="{Binding Turbine.IsTripped}" />
+            <industrial:IndustrialLamp HorizontalAlignment="Center" Label="SOVRAVELOCITÀ" LampColor="Red" IsOn="{Binding Turbine.IsOverspeed}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+    </Grid>
+  </Grid>
+</UserControl>

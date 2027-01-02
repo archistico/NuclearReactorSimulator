@@ -1,0 +1,67 @@
+<UserControl
+    x:Class="NuclearReactorSimulator.App.ControlDesk.AlarmsScreen"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:industrial="using:IndustrialControls.Avalonia.Controls"
+    xmlns:desk="using:NuclearReactorSimulator.App.ControlDesk"
+    x:DataType="desk:ControlDeskViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button.alarm">
+      <Setter Property="Padding" Value="3" />
+      <Setter Property="Margin" Value="3" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.alarm.chosen">
+      <Setter Property="BorderBrush" Value="#F1F1DF" />
+    </Style>
+  </UserControl.Styles>
+  <Grid ColumnDefinitions="*,836" ColumnSpacing="10">
+    <Grid RowDefinitions="*,92,246" RowSpacing="10">
+      <industrial:IndustrialPanel Header="ALLARMI DELL'IMPIANTO" Subtitle="LAMPEGGIA: DA TACITARE. CLIC: SCEGLIE L'ALLARME" Depth="Flat" Padding="8">
+        <ItemsControl ItemsSource="{Binding AlarmTiles}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Columns="2" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="desk:AlarmTile">
+              <Button Classes="alarm" Classes.chosen="{Binding IsSelected}" Click="OnChoose">
+                <industrial:BacklitAlarmIndicator IsHitTestVisible="False" Focusable="False" HostSnapshot="{Binding State}" />
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Row="1" Header="PRIMO SCATTATO, TRA QUELLI ACCESI" Depth="Flat" Padding="14,6">
+        <TextBlock FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource Industrial90.TextBrush}" Text="{Binding Alarms.FirstText}" />
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Row="2" Header="COMANDI" Depth="Flat" Padding="10,6">
+        <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="4">
+          <TextBlock Classes="deskNote" Text="{Binding Alarms.SelectedText}" />
+          <UniformGrid Grid.Row="1" Columns="5" VerticalAlignment="Center">
+            <industrial:IlluminatedPushButton x:Name="AlarmAcknowledge" Classes="compact" Content="TACITA" BezelSize="56" LampColor="Amber" IlluminateOnPress="False"
+                                              IsLampOn="{Binding Alarms.CanAcknowledge}" IsEnabled="{Binding Alarms.CanAcknowledge}" Command="{Binding AcknowledgeCommand}" />
+            <industrial:IlluminatedPushButton x:Name="AlarmAcknowledgeAll" Classes="compact" Content="TACITA TUTTI" BezelSize="56" LampColor="Amber" IlluminateOnPress="False"
+                                              IsLampOn="{Binding Alarms.CanAcknowledgeAll}" IsEnabled="{Binding Alarms.CanAcknowledgeAll}" Command="{Binding AcknowledgeAllCommand}" />
+            <industrial:IlluminatedPushButton x:Name="AlarmReset" Classes="compact" Content="RIPRISTINA" BezelSize="56" LampColor="White" IlluminateOnPress="False"
+                                              IsLampOn="{Binding Alarms.CanReset}" IsEnabled="{Binding Alarms.CanReset}" Command="{Binding AlarmResetCommand}" />
+            <industrial:IlluminatedPushButton x:Name="AlarmResetAll" Classes="compact" Content="RIPR. TUTTI" BezelSize="56" LampColor="White" IlluminateOnPress="False"
+                                              IsLampOn="{Binding Alarms.CanResetAll}" IsEnabled="{Binding Alarms.CanResetAll}" Command="{Binding AlarmResetAllCommand}" />
+            <industrial:IlluminatedPushButton x:Name="ProtectionReset" Classes="compact" Content="PROTEZIONI" BezelSize="56" LampColor="Amber" IlluminateOnPress="False"
+                                              IsLampOn="{Binding Alarms.CanResetProtection}" IsEnabled="{Binding Plant.ProtectionResetCommandEnabled}" Command="{Binding ProtectionResetCommand}" />
+          </UniformGrid>
+          <TextBlock Grid.Row="2" Classes="deskNote" Text="RIPRISTINA: solo se tacitato e rientrato. PROTEZIONI: libera gli scatti." />
+          <TextBlock Grid.Row="3" Classes="deskNote" Text="{Binding Alarms.ProtectionText}" />
+        </Grid>
+      </industrial:IndustrialPanel>
+    </Grid>
+    <desk:DeskTerminal Grid.Column="1" Title="CRONOLOGIA" Lines="{Binding Alarms.Events}" />
+  </Grid>
+</UserControl>

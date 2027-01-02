@@ -36,7 +36,7 @@ aveva fallito. VR3, su iodio e xeno, è accettato come non bloccante; VR4, sul c
 
 | Ordine | Consegna da ottenere | Condizione per avanzare |
 | --- | --- | --- |
-| Adesso | [Nuova interfaccia](INTERFACCIA.md): giudizio sul pilota, poi le altre nove schermate. | Ogni comando attuale ha un posto e invia la stessa richiesta; prova a mano dell'utente. |
+| Adesso | [Nuova interfaccia](INTERFACCIA.md): prova a mano delle dieci schermate, poi diventa predefinita e si tolgono i vecchi controlli. | Interfaccia accettata dall'utente; manuale e prove aggiornati. |
 | In pausa | Approvare il [contratto 128](../eng/contracts/turbine-candidate128.md): prove del candidato con la nuova portata della turbina. | Criteri approvati prima delle prove. |
 | Poi | Comandi, R3, R4, P4 e R5 sul candidato; poi attivazione della versione 11 e P5. | Ogni prova conforme e revisionata. |
 | Dopo | M11: adottare i piani e definire che cosa si supporta e come si distribuisce. | Criteri approvati prima di ogni modifica. |

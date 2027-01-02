@@ -1,0 +1,48 @@
+<UserControl
+    x:Class="NuclearReactorSimulator.App.ControlDesk.MissionScreen"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:industrial="using:IndustrialControls.Avalonia.Controls"
+    xmlns:desk="using:NuclearReactorSimulator.App.ControlDesk"
+    x:DataType="desk:ControlDeskViewModel">
+  <Grid ColumnDefinitions="*,836" ColumnSpacing="10">
+    <Grid RowDefinitions="200,160,*" RowSpacing="10">
+      <industrial:IndustrialPanel Header="OBIETTIVO" Depth="Flat" Padding="14,8">
+        <StackPanel Spacing="6" VerticalAlignment="Center">
+          <TextBlock FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource Industrial90.TextBrush}" Text="{Binding Mission.Title}" />
+          <TextBlock FontSize="15" TextWrapping="Wrap" Foreground="{DynamicResource Industrial90.TextBrush}" Text="{Binding Mission.Description}" />
+          <StackPanel Orientation="Horizontal" Spacing="24">
+            <Panel>
+              <TextBlock FontSize="15" FontWeight="Bold" Foreground="#63D678" IsVisible="{Binding !Mission.IsFailed}" Text="{Binding Mission.StateText}" />
+              <TextBlock FontSize="15" FontWeight="Bold" Foreground="#FF6B60" IsVisible="{Binding Mission.IsFailed}" Text="{Binding Mission.StateText}" />
+            </Panel>
+            <TextBlock FontSize="15" Foreground="{DynamicResource Industrial90.TextBrush}" Text="{Binding Mission.TimeText}" />
+          </StackPanel>
+        </StackPanel>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Row="1" Header="CARICO" Depth="Flat" Padding="14,6">
+        <Grid RowDefinitions="*,Auto" RowSpacing="4">
+          <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Domanda rete" Unit="MWe" LedColor="Amber" Reading="{Binding Mission.Demand}" />
+            <desk:DeskReadout Grid.Column="1" Label="Richiesta tua" Unit="MWe" Reading="{Binding Mission.Requested}" />
+            <desk:DeskReadout Grid.Column="2" Label="Consegnata" Unit="MWe" Reading="{Binding Mission.Output}" />
+          </Grid>
+          <TextBlock Grid.Row="1" Classes="deskNote" Text="{Binding Mission.NextDemandText}" />
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Row="2" Header="PUNTEGGIO" Depth="Flat" Padding="14,8">
+        <Grid RowDefinitions="*,Auto" ColumnDefinitions="260,*" ColumnSpacing="18" RowSpacing="8">
+          <StackPanel Spacing="10" VerticalAlignment="Center">
+            <industrial:CounterDisplay Title="PUNTI SU 100" Digits="4" DecimalPlaces="1" ShowLeadingZeros="False" Data="{Binding Mission.Score}" />
+            <TextBlock Classes="deskNote" FontSize="15" Text="{Binding Mission.GradeText}" />
+          </StackPanel>
+          <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="14" LineHeight="27" TextWrapping="Wrap" Foreground="{DynamicResource Industrial90.TextBrush}" Text="{Binding Mission.DimensionsText}" />
+          <industrial:IndustrialLamp Grid.Row="1" HorizontalAlignment="Center" Label="SICUREZZA VIOLATA" LampColor="Red" IsOn="{Binding Mission.HasSafetyFailure}" />
+          <industrial:IlluminatedPushButton x:Name="OpenEvent" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" Classes="compact" Content="APRI LA SCHERMATA DELL'EVENTO" BezelSize="50" LampColor="Green" IlluminateOnPress="False"
+                                            IsLampOn="{Binding CanOpenEvent}" IsEnabled="{Binding CanOpenEvent}" Command="{Binding OpenEventCommand}" />
+        </Grid>
+      </industrial:IndustrialPanel>
+    </Grid>
+    <desk:DeskTerminal x:Name="Events" Grid.Column="1" Title="MISSIONE" Lines="{Binding MissionEvents}" />
+  </Grid>
+</UserControl>

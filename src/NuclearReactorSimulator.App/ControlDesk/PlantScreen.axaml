@@ -1,0 +1,30 @@
+<UserControl
+    x:Class="NuclearReactorSimulator.App.ControlDesk.PlantScreen"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:industrial="using:IndustrialControls.Avalonia.Controls"
+    xmlns:desk="using:NuclearReactorSimulator.App.ControlDesk"
+    x:DataType="desk:ControlDeskViewModel">
+  <Grid RowDefinitions="*,190" RowSpacing="10">
+    <industrial:IndustrialPanel Header="SCHEMA VIVO" Subtitle="CLIC: DESCRIVE IL COMPONENTE. DOPPIO CLIC: APRE LA SUA SCHERMATA" Depth="Flat" Padding="6">
+      <industrial:IndustrialDiagram x:Name="Diagram" ShowGrid="False" Document="{Binding PlantDiagram.Document}" IsAnimationEnabled="{Binding Frame.IsRunning}"
+                                    SelectedElementId="{Binding SelectedComponentId, Mode=TwoWay}" />
+    </industrial:IndustrialPanel>
+    <Grid Grid.Row="1" ColumnDefinitions="*,620" ColumnSpacing="10">
+      <industrial:IndustrialPanel Header="COMPONENTE SELEZIONATO" Depth="Flat" Padding="18,10">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="20">
+          <StackPanel Spacing="8" VerticalAlignment="Center">
+            <TextBlock FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource Industrial90.TextBrush}" Text="{Binding ComponentTitle}" />
+            <TextBlock FontSize="16" TextWrapping="Wrap" Foreground="{DynamicResource Industrial90.TextBrush}" Text="{Binding ComponentDescription}" />
+          </StackPanel>
+          <industrial:IlluminatedPushButton x:Name="OpenComponent" Grid.Column="1" Classes="compact" Content="APRI" BezelSize="64" LampColor="Green" VerticalAlignment="Center"
+                                            Command="{Binding OpenComponentCommand}" />
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:BoltedDataPlate Grid.Column="1" Title="COSA GUARDO" Material="Aluminum">
+        <TextBlock Foreground="#17191B" FontSize="14" TextWrapping="Wrap"
+                   Text="Calore, vapore, rotazione, elettricità: l'energia va da sinistra a destra. L'acqua fa il giro e torna al reattore." />
+      </industrial:BoltedDataPlate>
+    </Grid>
+  </Grid>
+</UserControl>

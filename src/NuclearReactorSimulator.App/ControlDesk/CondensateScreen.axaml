@@ -1,0 +1,66 @@
+<UserControl
+    x:Class="NuclearReactorSimulator.App.ControlDesk.CondensateScreen"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:industrial="using:IndustrialControls.Avalonia.Controls"
+    xmlns:desk="using:NuclearReactorSimulator.App.ControlDesk"
+    x:DataType="desk:ControlDeskViewModel">
+  <Grid RowDefinitions="*,344" RowSpacing="10">
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+      <industrial:IndustrialPanel Header="CONDENSATORE" Subtitle="IL VAPORE DI SCARICO TORNA ACQUA" Depth="Flat" Padding="14">
+        <Grid ColumnDefinitions="*,220" ColumnSpacing="20">
+          <Viewbox Stretch="Uniform">
+            <Panel Height="242" ClipToBounds="True"><industrial:RadialGauge Height="362" VerticalAlignment="Top" Title="PRESSIONE ASSOLUTA" Unit="kPa" DecimalPlaces="2" ShowOperatingBands="False"
+                                    Minimum="{Binding Condensate.Pressure.Minimum}" Maximum="{Binding Condensate.Pressure.Maximum}" MajorTickCount="{Binding Condensate.Pressure.MajorTicks}"
+                                    IsAvailable="{Binding Condensate.Pressure.IsAvailable}" Value="{Binding Condensate.Pressure.Value}" /></Panel>
+          </Viewbox>
+          <StackPanel Grid.Column="1" Spacing="18" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Calore ceduto" Unit="MW" Reading="{Binding Condensate.HeatRejection}" />
+            <desk:DeskReadout Label="Condensazione" Unit="kg/s" Reading="{Binding Condensate.CondensationFlow}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Column="1" Header="POZZO CALDO" Subtitle="RACCOGLIE L'ACQUA CONDENSATA" Depth="Flat" Padding="14">
+        <Grid ColumnDefinitions="*,220" ColumnSpacing="20">
+          <industrial:TankDisplay Title="ACQUA NEL POZZO, kg" IsCompact="True" AspectRatio="1.3" Unit="kg" DecimalPlaces="0"
+                                  Minimum="{Binding Condensate.HotwellMass.Minimum}" Maximum="{Binding Condensate.HotwellMass.Maximum}"
+                                  Quality="{Binding Condensate.HotwellMass.Quality}" Value="{Binding Condensate.HotwellMass.Value}" />
+          <StackPanel Grid.Column="1" Spacing="18" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Massa" Unit="kg" Reading="{Binding Condensate.HotwellMass}" />
+            <desk:DeskReadout Label="Temperatura" Unit="°C" Reading="{Binding Condensate.HotwellTemperature}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="*,*,360" ColumnSpacing="10">
+      <industrial:IndustrialPanel Header="POMPA CONDENSATO" Subtitle="AUTOMATICA, SENZA COMANDI" Depth="Flat" Padding="14">
+        <Grid ColumnDefinitions="*,200" ColumnSpacing="16">
+          <Viewbox Stretch="Uniform">
+            <industrial:EquipmentIndicator Width="392" Title="POMPA CONDENSATO" Kind="Pump" ShowSpeed="False" Snapshot="{Binding Condensate.CondensatePump}" />
+          </Viewbox>
+          <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Velocità" Unit="%" Reading="{Binding Condensate.CondensatePumpSpeed}" />
+            <desk:DeskReadout Label="Portata" Unit="kg/s" Reading="{Binding Condensate.CondensatePumpFlow}" />
+            <desk:DeskReadout Label="Prevalenza" Unit="MPa" Reading="{Binding Condensate.CondensatePumpBoost}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Column="1" Header="POMPA ALIMENTO" Subtitle="AUTOMATICA, SENZA COMANDI" Depth="Flat" Padding="14">
+        <Grid ColumnDefinitions="*,200" ColumnSpacing="16">
+          <Viewbox Stretch="Uniform">
+            <industrial:EquipmentIndicator Width="392" Title="POMPA ALIMENTO" Kind="Pump" ShowSpeed="False" Snapshot="{Binding Condensate.FeedwaterPump}" />
+          </Viewbox>
+          <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center">
+            <desk:DeskReadout Label="Velocità" Unit="%" Reading="{Binding Condensate.FeedwaterPumpSpeed}" />
+            <desk:DeskReadout Label="Portata" Unit="kg/s" Reading="{Binding Condensate.FeedwaterPumpFlow}" />
+            <desk:DeskReadout Label="Prevalenza" Unit="MPa" Reading="{Binding Condensate.FeedwaterPumpBoost}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:BoltedDataPlate Grid.Column="2" Title="COSA GUARDO" Material="Aluminum">
+        <TextBlock Foreground="#17191B" FontSize="14" TextWrapping="Wrap"
+                   Text="Più è bassa la pressione allo scarico, più lavoro rende il vapore in turbina. Le due pompe riportano l'acqua al corpo cilindrico." />
+      </industrial:BoltedDataPlate>
+    </Grid>
+  </Grid>
+</UserControl>

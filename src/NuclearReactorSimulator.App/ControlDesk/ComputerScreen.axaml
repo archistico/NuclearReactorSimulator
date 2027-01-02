@@ -1,0 +1,77 @@
+<UserControl
+    x:Class="NuclearReactorSimulator.App.ControlDesk.ComputerScreen"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:industrial="using:IndustrialControls.Avalonia.Controls"
+    xmlns:desk="using:NuclearReactorSimulator.App.ControlDesk"
+    x:DataType="desk:ControlDeskViewModel">
+  <Grid ColumnDefinitions="836,*" ColumnSpacing="10" DataContext="{Binding Computer}" x:DataType="desk:ComputerDesk">
+    <desk:DeskTerminal x:Name="Terminal" Title="NRS" Lines="{Binding Lines}" />
+    <Grid Grid.Column="1" RowDefinitions="250,*" RowSpacing="10">
+      <industrial:IndustrialPanel Header="PAGINE" Depth="Flat" Padding="10,8">
+        <ItemsControl ItemsSource="{Binding Pages}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Columns="4" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="desk:DeskPageKey">
+              <industrial:IlluminatedPushButton Classes="compact" Content="{Binding Title}" BezelSize="52" LampColor="Green" IlluminateOnPress="False"
+                                                IsLampOn="{Binding IsSelected}" Command="{Binding Command}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Row="1" Header="AZIONI" Depth="Flat" Padding="14,10">
+        <Grid>
+          <StackPanel IsVisible="{Binding IsReadingPage}" VerticalAlignment="Center" Spacing="18">
+            <UniformGrid Columns="2">
+              <industrial:IlluminatedPushButton Classes="compact" Content="SU" BezelSize="56" LampColor="White" Click="OnUp" />
+              <industrial:IlluminatedPushButton Classes="compact" Content="GIÙ" BezelSize="56" LampColor="White" Click="OnDown" />
+            </UniformGrid>
+            <TextBlock Classes="deskNote" Text="Anche con la rotella o con le frecce, dopo un clic sullo schermo." />
+          </StackPanel>
+
+          <StackPanel IsVisible="{Binding IsCommandsPage}" VerticalAlignment="Center" Spacing="18">
+            <UniformGrid Columns="3">
+              <industrial:IlluminatedPushButton Classes="compact" Content="SU" BezelSize="56" LampColor="White" Click="OnUp" />
+              <industrial:IlluminatedPushButton Classes="compact" Content="GIÙ" BezelSize="56" LampColor="White" Click="OnDown" />
+              <industrial:IlluminatedPushButton x:Name="Execute" Classes="compact" Content="ESEGUI" BezelSize="56" LampColor="Amber" IlluminateOnPress="False" IsLampOn="{Binding CanExecute}" IsEnabled="{Binding CanExecute}" Command="{Binding ExecuteCommand}" />
+            </UniformGrid>
+            <TextBlock Classes="deskNote" Text="Scegli un comando con le frecce o con un clic sulla riga, poi ESEGUI." />
+          </StackPanel>
+
+          <StackPanel IsVisible="{Binding IsModesPage}" VerticalAlignment="Center" Spacing="14">
+            <TextBlock Classes="deskNote" Text="AIUTO SULLO SCHERMO" />
+            <UniformGrid Columns="3">
+              <industrial:IlluminatedPushButton x:Name="TrainingNone" Classes="compact" Content="NESSUNO" BezelSize="50" LampColor="Green" IlluminateOnPress="False" IsLampOn="{Binding IsTrainingNone}" Command="{Binding TrainingNoneCommand}" />
+              <industrial:IlluminatedPushButton x:Name="TrainingChecklist" Classes="compact" Content="SOLO TAPPE" BezelSize="50" LampColor="Green" IlluminateOnPress="False" IsLampOn="{Binding IsTrainingChecklist}" Command="{Binding TrainingChecklistCommand}" />
+              <industrial:IlluminatedPushButton x:Name="TrainingGuided" Classes="compact" Content="GUIDATO" BezelSize="50" LampColor="Green" IlluminateOnPress="False" IsLampOn="{Binding IsTrainingGuided}" Command="{Binding TrainingGuidedCommand}" />
+            </UniformGrid>
+            <TextBlock Classes="deskNote" Text="CHI COMANDA L'IMPIANTO" />
+            <UniformGrid Columns="4">
+              <industrial:IlluminatedPushButton x:Name="PlantManual" Classes="compact" Content="MANUALE" BezelSize="50" LampColor="Amber" IlluminateOnPress="False" IsLampOn="{Binding IsPlantManual}" Command="{Binding PlantManualCommand}" />
+              <industrial:IlluminatedPushButton x:Name="PlantAssisted" Classes="compact" Content="ASSISTITO" BezelSize="50" LampColor="Green" IlluminateOnPress="False" IsLampOn="{Binding IsPlantAssisted}" Command="{Binding PlantAssistedCommand}" />
+              <industrial:IlluminatedPushButton x:Name="PlantSupervisory" Classes="compact" Content="AUTOMATICO" BezelSize="50" LampColor="Green" IlluminateOnPress="False" IsLampOn="{Binding IsPlantSupervisory}" Command="{Binding PlantSupervisoryCommand}" />
+              <industrial:IlluminatedPushButton x:Name="HoldPoint" Classes="compact" Content="MANTIENI" BezelSize="50" LampColor="White" IlluminateOnPress="False" Command="{Binding HoldPointCommand}" />
+            </UniformGrid>
+          </StackPanel>
+
+          <StackPanel IsVisible="{Binding IsSessionPage}" VerticalAlignment="Center" Spacing="14">
+            <UniformGrid Columns="4" Rows="2">
+              <industrial:IlluminatedPushButton x:Name="SessionRestart" Classes="compact" Content="DA CAPO" BezelSize="50" LampColor="White" IlluminateOnPress="False" Command="{Binding RestartCommand}" />
+              <industrial:IlluminatedPushButton x:Name="SessionRecord" Classes="compact" Content="REGISTRA" BezelSize="50" LampColor="Red" IlluminateOnPress="False" IsLampOn="{Binding IsRecording}" Command="{Binding StartRecordedCommand}" />
+              <industrial:IlluminatedPushButton x:Name="SessionCheckpoint" Classes="compact" Content="PUNTO" BezelSize="50" LampColor="White" IlluminateOnPress="False" IsEnabled="{Binding IsRecording}" Command="{Binding CheckpointCommand}" />
+              <industrial:IlluminatedPushButton x:Name="SessionVerify" Classes="compact" Content="VERIFICA" BezelSize="50" LampColor="White" IlluminateOnPress="False" IsEnabled="{Binding IsRecording}" Command="{Binding VerifyCommand}" />
+              <industrial:IlluminatedPushButton x:Name="SessionSave" Classes="compact" Content="SALVA" BezelSize="50" LampColor="White" IlluminateOnPress="False" IsEnabled="{Binding IsRecording}" Command="{Binding SaveCommand}" />
+              <industrial:IlluminatedPushButton x:Name="SessionLoad" Classes="compact" Content="CARICA" BezelSize="50" LampColor="White" IlluminateOnPress="False" Command="{Binding LoadCommand}" />
+              <industrial:IlluminatedPushButton x:Name="SessionRestore" Classes="compact" Content="RIPRENDI" BezelSize="50" LampColor="White" IlluminateOnPress="False" IsEnabled="{Binding CanRestore}" Command="{Binding RestoreCommand}" />
+            </UniformGrid>
+            <TextBlock Classes="deskNote" Text="DA CAPO, REGISTRA, CARICA e RIPRENDI sostituiscono l'impianto in corso. Salva prima quello che ti serve." />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+    </Grid>
+  </Grid>
+</UserControl>

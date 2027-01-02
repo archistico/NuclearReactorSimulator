@@ -42,7 +42,7 @@ Checkpoint del **1° gennaio 2027**.
 - **P6 concluso:** interfaccia accettata, verifica cumulativa 23 su 23, CI verde e causa della prova settimanale trovata ([documento 126](../eng/contracts/m10-closure126.md)).
 - **Candidato per la versione 11:** portata della turbina corretta, interno e non qualificato ([ADR 0221](adr/0221-cone-law-turbine-candidate.md)). Versioni 9 e 10 identiche a prima.
 - **In pausa, non annullato:** il [contratto 128](../eng/contracts/turbine-candidate128.md) con le prove del candidato 11. Per scelta dell'utente viene prima l'interfaccia; si riprende dopo.
-- **Nuova interfaccia:** dieci schermate approvate; pronto il pilota, cornice e Primario ([piano e immagini](INTERFACCIA.md)).
+- **Nuova interfaccia:** tutte e dieci le schermate costruite, si aprono con `--nuova-interfaccia`; manca la prova a mano dell'utente ([stato e immagini](INTERFACCIA.md)).
 - **Prossimo passo:** giudizio dell'utente sul pilota, poi le altre nove schermate.
 - **M10 chiuso** il 2 gennaio 2027.
 

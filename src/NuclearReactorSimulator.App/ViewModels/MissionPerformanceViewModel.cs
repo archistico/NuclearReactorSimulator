@@ -30,6 +30,8 @@ public sealed class MissionPerformanceViewModel : INotifyPropertyChanged
 
     public long PresentationRevision => _presentationRevision;
 
+    internal MissionPerformanceSnapshot? Snapshot => _snapshot;
+
     public bool HasMission => _snapshot is not null;
 
     public bool HasNoMission => !HasMission;

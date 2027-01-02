@@ -10,6 +10,7 @@ Lo [stato corrente](docs/PROJECT.md), l'[handoff](docs/PROJECT.md#handoff) e la
 - Studio 127 della portata della turbina, su una copia separata: trovata la causa esatta dell'accumulo di vapore e proposta una correzione per una futura versione 11.
 - **Candidato interno con la nuova portata della turbina** (ADR 0221): legge di Stodola, volumi ridotti e limite sulle valvole, tutto spento per impostazione predefinita. Versioni 9 e 10 identiche bit per bit.
 - **Nuova interfaccia, pilota** (`--nuova-interfaccia`): cornice e schermata Primario con i controlli di IndustrialControls, da un pacchetto locale nel repository. L'interfaccia attuale resta predefinita; fisica e protezioni invariate. Contratto 128 in pausa.
+- **Nuova interfaccia, tutte le schermate:** aggiunte Impianto, Reattore, Turbina, Condensato, Rete, Allarmi, Segnali, Missione e Computer, con sessioni registrate. Ogni comando della vecchia finestra ha un posto. Manca la prova a mano.
 
 ## 2027-01-01
 

@@ -21,6 +21,21 @@
       <Setter Property="Height" Value="52" />
       <Setter Property="MinHeight" Value="0" />
     </Style>
+    <Style Selector="TextBlock.deskNote">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="TextAlignment" Value="Center" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{DynamicResource Industrial90.TextBrush}" />
+    </Style>
+    <!-- Desk knobs are compact: the readout, the limits and the confirmation stand beside them. -->
+    <Style Selector="industrial|IndustrialKnob.desk">
+      <Setter Property="MinWidth" Value="0" />
+    </Style>
+    <Style Selector="industrial|IndustrialKnob.desk /template/ industrial|IndustrialKnobDial#PART_Dial">
+      <Setter Property="Height" Value="124" />
+    </Style>
     <!-- The gauge would write its state in English under the value; the needle colour already carries it. -->
     <Style Selector="industrial|RadialGauge /template/ TextBlock#PART_RadialInternalStatus">
       <Setter Property="Opacity" Value="0" />
@@ -87,10 +102,7 @@
         <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource Industrial90.TextBrush}">
           <Run Text="{Binding Selected.Title, Mode=OneWay}" /><Run Text="  ·  " /><Run Text="{Binding Selected.Question, Mode=OneWay}" FontWeight="Normal" />
         </TextBlock>
-        <desk:PrimaryScreen Grid.Row="1" IsVisible="{Binding IsPrimarySelected}" />
-        <industrial:SafetyPlacard Grid.Row="1" Width="520" Height="170" IsVisible="{Binding IsPlaceholderSelected}"
-                                  Level="Information" Icon="Information" Title="IN PREPARAZIONE"
-                                  Text="Questa schermata arriva dopo l'approvazione della prova. Le stesse funzioni sono nell'interfaccia attuale." />
+        <ContentControl x:Name="ScreenHost" Grid.Row="1" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
       </Grid>
 
       <Grid Grid.Row="2" RowDefinitions="Auto,Auto" RowSpacing="6">

@@ -1,0 +1,49 @@
+<UserControl
+    x:Class="NuclearReactorSimulator.App.ControlDesk.SignalsScreen"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:industrial="using:IndustrialControls.Avalonia.Controls"
+    xmlns:desk="using:NuclearReactorSimulator.App.ControlDesk"
+    x:DataType="desk:ControlDeskViewModel">
+  <Grid ColumnDefinitions="*,380" ColumnSpacing="10">
+    <industrial:IndustrialPanel Header="REGISTRATORE" Subtitle="TEMPO SIMULATO, FINO AGLI ULTIMI 15 MINUTI" Depth="Flat" Padding="8">
+      <Grid RowDefinitions="*,Auto,*,Auto,*,Auto" RowSpacing="2">
+        <industrial:TrendChart x:Name="PowerChart" Title="POTENZA, MW" Minimum="0" Maximum="50" />
+        <TextBlock Grid.Row="1" x:Name="PowerReadout" Classes="deskNote" />
+        <industrial:TrendChart x:Name="PressureChart" Grid.Row="2" Title="PRESSIONE, MPa" Minimum="0" Maximum="10" />
+        <TextBlock Grid.Row="3" x:Name="PressureReadout" Classes="deskNote" />
+        <industrial:TrendChart x:Name="PercentChart" Grid.Row="4" Title="LIVELLO E VALVOLA, %" Minimum="0" Maximum="100" />
+        <TextBlock Grid.Row="5" x:Name="PercentReadout" Classes="deskNote" />
+      </Grid>
+    </industrial:IndustrialPanel>
+    <Grid Grid.Column="1" RowDefinitions="*,Auto" RowSpacing="10">
+      <industrial:IndustrialPanel Header="QUALITÀ DEI SEGNALI" Depth="Flat" Padding="10,8">
+        <Grid RowDefinitions="*,Auto" RowSpacing="8">
+          <UniformGrid Columns="1">
+            <industrial:SignalQualityIndicator MinWidth="0" MinHeight="0" SignalName="POTENZA TERMICA" Quality="{Binding Signals.Readings[0].Quality}" />
+            <industrial:SignalQualityIndicator MinWidth="0" MinHeight="0" SignalName="POTENZA ELETTRICA" Quality="{Binding Signals.Readings[1].Quality}" />
+            <industrial:SignalQualityIndicator MinWidth="0" MinHeight="0" SignalName="PRESSIONE CORPO CILINDRICO" Quality="{Binding Signals.Readings[2].Quality}" />
+            <industrial:SignalQualityIndicator MinWidth="0" MinHeight="0" SignalName="PRESSIONE INGRESSO TURBINA" Quality="{Binding Signals.Readings[3].Quality}" />
+            <industrial:SignalQualityIndicator MinWidth="0" MinHeight="0" SignalName="LIVELLO CORPO CILINDRICO" Quality="{Binding Signals.Readings[4].Quality}" />
+            <industrial:SignalQualityIndicator MinWidth="0" MinHeight="0" SignalName="POSIZIONE DELLA VALVOLA" Quality="{Binding Signals.Readings[5].Quality}" />
+          </UniformGrid>
+          <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+            <TextBlock Classes="deskNote" VerticalAlignment="Center" Text="MISURE VALIDE" />
+            <TextBlock Classes="deskNote" FontSize="18" VerticalAlignment="Center" Text="{Binding Signals.ValidText}" />
+          </StackPanel>
+        </Grid>
+      </industrial:IndustrialPanel>
+      <industrial:IndustrialPanel Grid.Row="1" Header="TEMPO MOSTRATO" Depth="Flat" Padding="10,6">
+        <StackPanel Spacing="6">
+          <UniformGrid Columns="3">
+            <industrial:IlluminatedPushButton x:Name="Window1" Classes="compact" Content="1 MINUTO" BezelSize="46" LampColor="Green" IlluminateOnPress="False" Click="OnWindow" Tag="60" />
+            <industrial:IlluminatedPushButton x:Name="Window5" Classes="compact" Content="5 MINUTI" BezelSize="46" LampColor="Green" IlluminateOnPress="False" Click="OnWindow" Tag="300" />
+            <industrial:IlluminatedPushButton x:Name="Window15" Classes="compact" Content="15 MINUTI" BezelSize="46" LampColor="Green" IlluminateOnPress="False" Click="OnWindow" Tag="900" />
+          </UniformGrid>
+          <TextBlock Classes="deskNote" Text="CURSORE: SCEGLIE L'ISTANTE DA LEGGERE" />
+          <Slider Foreground="#63D678" x:Name="ReadingCursor" Minimum="0" Maximum="1" Value="1" SmallChange="0.01" LargeChange="0.1" />
+        </StackPanel>
+      </industrial:IndustrialPanel>
+    </Grid>
+  </Grid>
+</UserControl>

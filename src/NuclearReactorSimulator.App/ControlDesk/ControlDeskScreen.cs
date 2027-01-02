@@ -17,7 +17,7 @@ public enum ControlDeskScreen
 }
 
 /// <summary>One key of the navigation row. Its lamp follows <see cref="IsSelected"/>.</summary>
-public sealed class ControlDeskScreenEntry(ControlDeskScreen screen, string key, string title, string question, bool isReady) : INotifyPropertyChanged
+public sealed class ControlDeskScreenEntry(ControlDeskScreen screen, string key, string title, string question) : INotifyPropertyChanged
 {
     private bool _isSelected;
 
@@ -28,8 +28,6 @@ public sealed class ControlDeskScreenEntry(ControlDeskScreen screen, string key,
     public string Title { get; } = title;
 
     public string Question { get; } = question;
-
-    public bool IsReady { get; } = isReady;
 
     public string Label { get; } = $"{key} {title}";
 

@@ -1,3 +1,4 @@
+using System.Globalization;
 using IndustrialControls.Avalonia.Controls;
 using NuclearReactorSimulator.Application.ControlRoom;
 using NuclearReactorSimulator.Application.ControlRoom.Hmi;
@@ -41,6 +42,14 @@ public sealed record DeskReading(
             Limit(scale, ControlRoomLimitDirection.High) ?? double.NaN,
             LowLevels(scale));
     }
+
+    /// <summary>A plain published number, shown with one decimal.</summary>
+    public static DeskReading From(double? value, string unit, double minimum, double maximum) => From(
+        value is { } number
+            ? new ControlRoomValueSnapshot(number.ToString("0.0", CultureInfo.InvariantCulture), unit, number, ControlRoomVisualState.Normal)
+            : null,
+        minimum,
+        maximum);
 
     /// <summary>LL is the protection limit, L the alarm just above it; both come from the simulator.</summary>
     private static TankThresholds? LowLevels(ControlRoomInstrumentScaleSnapshot? scale)
